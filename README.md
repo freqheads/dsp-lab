@@ -74,6 +74,11 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 
 ## Guides
 
+- [Browser preview checks](docs/BROWSER_CHECKS.md): reusable Chrome lifecycle,
+  interactions, screenshots and reports with plugin-owned assertions.
+- [Browser API](docs/api/browser.md): Python and JavaScript contracts.
+- [Comparison objectives](docs/COMPARISON_OBJECTIVES.md): define timing, inputs,
+  measurements and acceptance before calling a result a match.
 - [API guide](docs/API.md), [complete reference](docs/reference.md), and [machine-readable index](docs/api-index.json).
 - [Runnable examples](examples/README.md): audio, firmware, custom decoder and C++ workflows.
 - [Firmware/backend guide](docs/FIRMWARE.md): generic analysis and processor extensions.

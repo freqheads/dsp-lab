@@ -32,6 +32,10 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
 | `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
 | `inspection`, `cli` | Read-only tool wrappers and user commands |
+| `browser`, `browser_runtime` | Owned browser lifecycle, DevTools transport, UI interactions and screenshots |
+
+New public browser APIs are documented in [the API reference](api/browser.md).
+Update their docstrings, the browser guide and failure-path tests together.
 
 Keep host-specific imports lazy so base installation supports hygiene and
 workspaces without NumPy, SciPy, Mido, or Pedalboard. Do not add `sys.path`
@@ -40,8 +44,10 @@ fallbacks to sibling checkouts or vendor copies into consuming plugins.
 Plugin repositories own named fixture suites, plugin-specific tests, metric
 policies and expected results, parameter mappings/units, native ABI adapters,
 firmware protocols and offsets, DSP algorithms, hypothesis/campaign definitions,
-acceptance thresholds, and interpretation. Share a mechanism once multiple
-consumers can use it with explicit inputs. Preserve unique device startup and
+acceptance thresholds, and interpretation. Put every reusable infrastructure
+mechanism in DSP Lab and consume it through explicit APIs. A first consumer is
+not a reason to retain clearly reusable browser/host/report plumbing locally.
+Preserve unique device startup and
 calibration behavior in its adapter.
 
 ## Compatibility rules

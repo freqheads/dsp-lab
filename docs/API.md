@@ -181,3 +181,9 @@ For local inspection, `python -m pydoc dsp_lab.firmware` works without a web
 service. Maintainers regenerate the reference/index using
 `python tools/build_api_docs.py --output docs`; a searchable standalone HTML
 reference is available with `--output build/api --html`.
+
+## Browser preview checks
+
+Use `dsp_lab.browser.browser_check` for owned Chrome sessions, interactions,
+screenshots and provenance. See the [browser API](api/browser.md) for Python and
+JavaScript contracts and the [browser guide](BROWSER_CHECKS.md) for consumer suites.

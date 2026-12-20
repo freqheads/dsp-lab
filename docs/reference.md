@@ -328,6 +328,53 @@ mode chooses an nm-compatible symbol reader or objdump-compatible -d output.
 No shell is involved. Return the exact command, executable digest and tool
 output; architecture-specific interpretation remains with the consumer.
 
+## dsp_lab.browser.BrowserCheckFailed
+
+```python
+dsp_lab.browser.BrowserCheckFailed(message, output_dir)
+```
+
+A browser launch, suite, protocol or timeout failure.
+
+``output_dir`` points to the preserved diagnostics. An existing output
+directory is rejected separately by FileExistsError, before it is modified.
+
+## dsp_lab.browser.browser_check
+
+```python
+dsp_lab.browser.browser_check(target, output_dir, *, checks=None, browser=None, node='node', viewport=(1320, 850), timeout=120.0, launch_timeout=15.0, fail_on_console_error=True, metadata=None)
+```
+
+Run browser checks in a fresh, owned Chrome/Chromium process.
+
+Args:
+    target: Local HTML file/directory, file URL, or explicit HTTP(S) URL.
+    output_dir: New directory for JSON, logs and screenshots. Never reused.
+    checks: Optional consumer ``.mjs`` exporting ``default async (page)``.
+        Omitting it checks document content and loaded image/font assets.
+    browser: Chrome/Chromium executable; autodetected when omitted.
+    node: Node.js 22+ executable. No npm dependency or browser download.
+    viewport: Positive integer ``(width, height)`` viewport request in pixels.
+    timeout: Positive finite deadline for the Node suite, in seconds.
+    launch_timeout: Positive finite browser-readiness deadline, in seconds.
+    fail_on_console_error: Fail for browser exceptions/error-level logs.
+    metadata: Optional finite JSON object supplied by the plugin adapter.
+
+Returns:
+    Report dict with status, named checks, provenance and artifact names.
+
+Raises:
+    FileExistsError: Output directory exists; it remains untouched.
+    ValueError: Invalid inputs before a browser is started.
+    BrowserCheckFailed: Launch, test or timeout failure; diagnostics remain
+        in ``error.output_dir``. Browser/profile cleanup still runs.
+
+The process uses an ephemeral profile and loopback-only DevTools connection;
+it never attaches to a user's running browser. No audio DSP, parameter
+mapping or screenshot-similarity threshold is inferred. Kill/crash cannot
+execute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread
+SIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API.
+
 ## dsp_lab.cpp.cmake_dir
 
 ```python

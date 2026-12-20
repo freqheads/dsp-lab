@@ -73,6 +73,16 @@ machine with the same Python/OS/architecture, then use pip's `--no-index` and
 
 ## Check the installation
 
+For browser checks, install Node.js 22+ and Chrome/Chromium using your normal
+platform tools. No npm packages or Python analysis/host extras are needed for
+this command. Check `node --version`, then run:
+
+```sh
+python -m dsp_lab browser-check /absolute/path/preview.html --output work/ui-001
+```
+
+See the [browser guide](BROWSER_CHECKS.md) and [API reference](api/browser.md).
+
 ```sh
 dsp-lab --help
 dsp-lab --version
@@ -106,3 +116,26 @@ environment you created solely for these tools.
   license services, and your plugin-specific startup instructions in a working DAW.
 - **Inspection tool missing**: install LLVM or your platform developer tools,
   or pass `--tool /absolute/path/to/nm` (or an objdump-compatible disassembler).
+
+## Install the agent skill
+
+The repository's `SKILL.md` covers both use and development, including the rule
+that reusable plugin infrastructure belongs in DSP Lab and that comparison
+objectives/thresholds belong in the consuming plugin. Its linked docs and API
+reference must remain available with it.
+
+For a stable source checkout, link that whole checkout into your skill directory:
+
+```sh
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s /absolute/stable/path/dsp-lab "${CODEX_HOME:-$HOME/.codex}/skills/dsp-lab"
+```
+
+Do not point the link at a temporary checkout. If a `dsp-lab` skill already
+exists, inspect it before updating; do not replace unrelated instructions.
+Alternatively, install an instruction snapshot containing `SKILL.md`, `README.md`,
+`LICENSE` and the complete `docs/` and `examples/` trees. Record the source commit alongside it.
+The skill folder is then documentation, not a buildable checkout.
+
+Skill installation does not install the Python package or change any plugin's
+pin. Install the consuming plugin's `requirements-dsp-lab.txt` separately.

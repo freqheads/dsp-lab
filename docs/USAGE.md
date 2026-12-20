@@ -1,5 +1,11 @@
 # Use DSP Lab
 
+For plugin preview pages, use `dsp-lab browser-check TARGET --output NEW_DIR`.
+Add `--checks plugin-owned-checks.mjs` for control/preset assertions. See the
+[browser guide](BROWSER_CHECKS.md) and [API reference](api/browser.md). Before
+choosing audio or visual acceptance metrics, record the
+[comparison objective](COMPARISON_OBJECTIVES.md).
+
 Run `dsp-lab --help` or `dsp-lab COMMAND --help` for all flags. Every command is
 also available as `python -m dsp_lab COMMAND`.
 

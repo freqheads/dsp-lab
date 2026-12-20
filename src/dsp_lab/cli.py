@@ -50,6 +50,15 @@ def main():
     inspect.add_argument('--mode', choices=['symbols', 'disassemble'], default='symbols')
     inspect.add_argument('--tool', help='Path to nm or objdump compatible tool')
     inspect.add_argument('--output', required=True, type=Path)
+    browser = commands.add_parser('browser-check', help='Check a plugin preview in isolated Chrome/Chromium')
+    browser.add_argument('target', help='HTML file, preview directory or HTTP(S) URL')
+    browser.add_argument('--checks', type=Path, help='Plugin-owned .mjs check module; omit for generic smoke checks')
+    browser.add_argument('--output', type=Path, required=True, help='New report/screenshot directory')
+    browser.add_argument('--browser', help='Chrome/Chromium executable')
+    browser.add_argument('--node', default='node', help='Node.js 22+ executable')
+    browser.add_argument('--viewport', default='1320x850', help='WIDTHxHEIGHT in pixels')
+    browser.add_argument('--timeout', type=float, default=120, help='Suite deadline in seconds')
+    browser.add_argument('--launch-timeout', type=float, default=15, help='Browser-readiness deadline in seconds')
     args = parser.parse_args()
     try:
         if args.command == 'signal':
@@ -112,5 +121,12 @@ def main():
             from .inspection import inspect_binary
             from .provenance import write_json
             write_json(args.output, inspect_binary(args.binary, args.mode, args.tool))
+        elif args.command == 'browser-check':
+            from .browser import browser_check
+            viewport = tuple(int(part) for part in args.viewport.lower().split('x'))
+            result = browser_check(args.target, args.output, checks=args.checks, browser=args.browser,
+                                   node=args.node, viewport=viewport, timeout=args.timeout, launch_timeout=args.launch_timeout)
+            print(json.dumps({'status': result['status'], 'checks': len(result['checks']),
+                              'report': str(args.output.resolve()/'report.json')}))
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, str(error) + '\n')

@@ -201,6 +201,19 @@
       "doc": "Run an installed symbol/disassembly tool against one executable file.\n\nmode chooses an nm-compatible symbol reader or objdump-compatible -d output.\nNo shell is involved. Return the exact command, executable digest and tool\noutput; architecture-specific interpretation remains with the consumer."
     },
     {
+      "name": "dsp_lab.browser.BrowserCheckFailed",
+      "kind": "class",
+      "signature": "(message, output_dir)",
+      "doc": "A browser launch, suite, protocol or timeout failure.\n\n``output_dir`` points to the preserved diagnostics. An existing output\ndirectory is rejected separately by FileExistsError, before it is modified.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.browser.browser_check",
+      "kind": "function",
+      "signature": "(target, output_dir, *, checks=None, browser=None, node='node', viewport=(1320, 850), timeout=120.0, launch_timeout=15.0, fail_on_console_error=True, metadata=None)",
+      "doc": "Run browser checks in a fresh, owned Chrome/Chromium process.\n\nArgs:\n    target: Local HTML file/directory, file URL, or explicit HTTP(S) URL.\n    output_dir: New directory for JSON, logs and screenshots. Never reused.\n    checks: Optional consumer ``.mjs`` exporting ``default async (page)``.\n        Omitting it checks document content and loaded image/font assets.\n    browser: Chrome/Chromium executable; autodetected when omitted.\n    node: Node.js 22+ executable. No npm dependency or browser download.\n    viewport: Positive integer ``(width, height)`` viewport request in pixels.\n    timeout: Positive finite deadline for the Node suite, in seconds.\n    launch_timeout: Positive finite browser-readiness deadline, in seconds.\n    fail_on_console_error: Fail for browser exceptions/error-level logs.\n    metadata: Optional finite JSON object supplied by the plugin adapter.\n\nReturns:\n    Report dict with status, named checks, provenance and artifact names.\n\nRaises:\n    FileExistsError: Output directory exists; it remains untouched.\n    ValueError: Invalid inputs before a browser is started.\n    BrowserCheckFailed: Launch, test or timeout failure; diagnostics remain\n        in ``error.output_dir``. Browser/profile cleanup still runs.\n\nThe process uses an ephemeral profile and loopback-only DevTools connection;\nit never attaches to a user's running browser. No audio DSP, parameter\nmapping or screenshot-similarity threshold is inferred. Kill/crash cannot\nexecute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread\nSIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API."
+    },
+    {
       "name": "dsp_lab.cpp.cmake_dir",
       "kind": "function",
       "signature": "() -> pathlib._local.Path",
