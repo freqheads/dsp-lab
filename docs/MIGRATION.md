@@ -43,8 +43,9 @@ contain plugin patches, named fixture profiles or plugin-specific expectations.
 
 Target-specific binary reconstruction, debug addresses, firmware boot, SDK
 volatile-parameter identities, DSP research and archived evidence also remain
-with their plugins. VoxShift initially contained only `.gitignore`; it receives
-shared tooling setup and documentation without claiming a migrated DSP suite.
+with their plugins. VoxShift retains its Little AlterBoy/native comparison harness, selected probe
+recipes and plugin-specific tests while importing generic signal, transport,
+provenance and measurement functions.
 
 Compatibility entry points and capture policies are retained. New capture
 manifests identify DSP Lab. No reference audio, binaries, firmware, or dense
