@@ -7,9 +7,11 @@ from pathlib import Path
 import wave
 
 import numpy as np
+from .metrics import rms, db
 
 
 def read_wav(path):
+    """Read stereo signed PCM16/24/32 WAV into (frames, 2) float64 at its stored rate."""
     with wave.open(str(path), 'rb') as stream:
         rate, channels, width = stream.getframerate(), stream.getnchannels(), stream.getsampwidth()
         if channels != 2 or width not in (2, 3, 4) or stream.getcomptype() != 'NONE':
@@ -18,6 +20,8 @@ def read_wav(path):
         raw = stream.readframes(stream.getnframes())
         if len(raw) != expected_bytes:
             raise ValueError('Truncated WAV data')
+    # NumPy has no native int24 dtype: assemble each little-endian triplet,
+    # then sign-extend bit 23 before converting to normalized float samples.
     if width == 3:
         octets = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 3).astype(np.int32)
         values = octets[:, 0] | octets[:, 1] << 8 | octets[:, 2] << 16
@@ -30,15 +34,8 @@ def read_wav(path):
     return rate, audio
 
 
-def db(value):
-    return float(20 * np.log10(max(float(value), 1e-12)))
-
-
-def rms(audio):
-    return float(np.sqrt(np.mean(audio * audio)))
-
-
 def stats(audio):
+    """Summarize level, per-channel DC, silence and near-full-scale sample counts."""
     return {'rms_dbfs': db(rms(audio)), 'peak_dbfs': db(np.max(np.abs(audio))),
             'dc_per_channel': np.mean(audio, axis=0).tolist(),
             'clipped_samples': int(np.sum(np.abs(audio) >= 1 - 2**-15)),
@@ -46,6 +43,12 @@ def stats(audio):
 
 
 def compare(reference, candidate, rate, offset=0):
+    """Compare equal-size stereo arrays at a known rate with an explicit sample offset.
+
+    No automatic alignment, gain fitting or polarity correction is performed.
+    Positive offset means the candidate arrives later, so its start is trimmed.
+    Return scalar measurements; the consumer defines its acceptance criteria.
+    """
     reference, candidate = np.asarray(reference), np.asarray(candidate)
     if (reference.ndim != 2 or reference.shape[1] != 2 or candidate.ndim != 2
             or candidate.shape[1] != 2 or not np.isrealobj(reference) or not np.isrealobj(candidate)
@@ -86,6 +89,8 @@ def compare(reference, candidate, rate, offset=0):
     active = ref_mag > max(float(np.max(ref_mag)) * 1e-4, 1e-10)
     spectral_error = float(np.sqrt(np.mean((20*np.log10(np.maximum(cand_mag[active], 1e-10) /
                                                     ref_mag[active]))**2))) if np.any(active) else None
+    # Envelope blocks describe 10 ms of audio. Very short valid comparisons
+    # use their whole overlap rather than producing an empty/NaN envelope.
     block = min(len(reference), max(1, round(rate*.01)))
     end = len(reference)//block * block
     envelopes = [np.sqrt(np.mean(a[:end].reshape(-1, block, 2)**2, axis=1))

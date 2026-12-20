@@ -6,19 +6,22 @@ also available as `python -m dsp_lab COMMAND`.
 ## Generate deterministic input
 
 ```sh
-dsp-lab probes focus-v1 work/focus-input
-dsp-lab probes fatstack-v1 work/fatstack-input --name noise
+dsp-lab signal tone work/input/tone.wav --sample-rate 48000 --frequency 1000 --level-db -12
+dsp-lab signal noise work/input/noise.wav --sample-rate 44100 --level-db -18 --seed 42
+dsp-lab signal impulse work/input/impulse.wav --seconds 1
+dsp-lab signal sweep work/input/sweep.wav --frequency 20 --end-frequency 20000
 ```
 
-`focus-v1` preserves 22 original three-second, 48 kHz stereo float32 probes:
-tones, stepped tones, multitone, noise, bursts, and asymmetric stereo.
-`fatstack-v1` preserves 19 original three-second, 44.1 kHz float32 probes:
-sines, a logarithmic sweep, amplitude steps, and seeded stereo noise.
-The profiles retain original random-number ordering and fades. They have
-separate names because changing those details invalidates historical captures.
-Exports are explicit and can replace same-named probe files. Pick a fresh output
-location when preserving an experiment. Validators can call `probe(name)` to
-process a single fixture without writing audio.
+The CLI generates stereo float32 audio with explicit rate, duration, level,
+frequency and seed. Default duration is three seconds and default rate is
+48 kHz. Exports are explicit and can replace the requested file; use a fresh
+location when preserving an experiment.
+
+Shared `dsp_lab.signals` functions implement time axes, tones, noise, logarithmic
+sweeps, fades, level windows and stereo assembly. Plugin-specific named probe
+suites, random-draw recipes, thresholds, and regression tests stay in each
+plugin repository and compose those shared functions. There are no plugin
+profiles built into DSP Lab.
 
 ## Render and capture
 
@@ -26,14 +29,15 @@ For a VST3/AU effect, install `analysis,host` and create a JSON object with exac
 host parameter names and values. Enum strings can contain significant spaces.
 
 ```sh
-dsp-lab capture-effect /absolute/path/Effect.vst3 work/focus-input/noise.wav \
+dsp-lab capture-effect /absolute/path/Effect.vst3 work/input/noise.wav \
   --settings settings.json --plugin-name 'Component name' \
   --sample-rate 48000 --block 128 --output work/reference-001
 ```
 
 Omit `--plugin-name` for a single-component bundle. Default block size is 512.
 The input must be finite stereo float32 at the requested sample rate. Parameter
-readback is checked; a rounded host display may require a plugin-specific raw
+readback is checked (default absolute numeric tolerance `1e-6`, explicitly
+configurable with `--parameter-atol`); a rounded host display may require a plugin-specific raw
 parameter adapter. Capture does not infer units, convert parameter scales,
 normalize output, or silently warm up a plugin.
 
@@ -64,17 +68,17 @@ resampling and duration selection are explicit preparation steps.
 
 The report includes per-channel DC, peak/RMS, clipping/silence indicators,
 residual, SNR, correlation, level difference, 10 ms envelope error, and
-channelwise windowed spectral magnitude error. The PCM comparison keeps
-Virion's original clipping threshold (`1 - 2^-15`) for compatibility.
+channelwise windowed spectral magnitude error. The generic comparison uses a clipping threshold of `1 - 2^-15`; a consumer
+can select its own acceptance criteria from the measured results.
 Undefined correlation/SNR for silence is JSON `null`. At least 1024 overlapping
 frames are required. Metrics do not constitute a compatibility verdict.
 
 Use `--offset-frames N` only for a measured uncompensated delay. A positive
 value means the candidate arrives later; comparison trims its start and the
 reference's end. Default offset is zero. No gain/polarity fit or automatic
-alignment is applied. FATSTACK's existing adapter deliberately retains its
-historical cross-correlation alignment and harmonic report; those metrics are
-separate from this explicit-offset comparison.
+alignment is applied. A consumer may explicitly choose shared correlation alignment or harmonic
+analysis instead; those operations are separate from the default explicit-offset
+comparison.
 
 ## Run a test without retaining audio
 
@@ -133,3 +137,12 @@ Exceptions propagate. It does not retry, resume, or cache work implicitly.
 streams file bytes. Native stdin/stdout renderers can use
 `dsp_lab.hosts.render_float32(command, stereo_frames)` for length/finite checks;
 command arguments and control/calibration encoding remain in the adapter.
+
+## Compose measurements without moving plugin policy
+
+`dsp_lab.metrics` supplies `rms`, `db`, `aligned_by_correlation`,
+`harmonic_levels`, and `band_energy_db`. Callers supply the desired numeric dtype,
+maximum lag, harmonic analysis region/count, spectral band edges, FFT/overlap,
+and energy floor. Plugin adapters keep their named report fields, thresholds,
+reference recipes and expected results locally. For MIDI, `encode_event` requires
+an explicit `bend_range_semitones`; the consumer owns that mapping policy.

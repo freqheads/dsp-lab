@@ -1,6 +1,5 @@
 """DSP Lab user commands; optional packages are loaded only when needed."""
 import argparse
-import importlib
 import json
 import subprocess
 from pathlib import Path
@@ -11,10 +10,15 @@ def main():
     parser = argparse.ArgumentParser(description='Shared plugin experiment and audio comparison tools')
     parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command', required=True)
-    probes = commands.add_parser('probes', help='Export a frozen deterministic stereo fixture profile')
-    probes.add_argument('profile', choices=['focus-v1', 'fatstack-v1'])
-    probes.add_argument('output', type=Path)
-    probes.add_argument('--name', help='Export one named probe; omit for the full profile')
+    signal = commands.add_parser('signal', help='Generate a parameterized stereo float32 WAV')
+    signal.add_argument('kind', choices=['tone', 'noise', 'impulse', 'sweep'])
+    signal.add_argument('output', type=Path)
+    signal.add_argument('--sample-rate', type=int, default=48000)
+    signal.add_argument('--seconds', type=float, default=3.)
+    signal.add_argument('--frequency', type=float, default=1000.)
+    signal.add_argument('--end-frequency', type=float, default=20000.)
+    signal.add_argument('--level-db', type=float, default=-12.)
+    signal.add_argument('--seed', type=int, default=42)
     compare = commands.add_parser('compare', help='Compare WAVs without fitted gain or alignment')
     compare.add_argument('reference', type=Path)
     compare.add_argument('candidate', type=Path)
@@ -28,6 +32,7 @@ def main():
     capture.add_argument('--output', type=Path, required=True, help='New capture directory')
     capture.add_argument('--settings', type=Path, required=True, help='JSON parameter object')
     capture.add_argument('--plugin-name')
+    capture.add_argument('--parameter-atol', type=float, default=1e-6)
     capture.add_argument('--sample-rate', type=int, default=48000)
     capture.add_argument('--block', type=int, default=512)
     capture.add_argument('--no-reset', action='store_true', help='Retain raw host timing without end-of-render latency compensation')
@@ -42,11 +47,14 @@ def main():
     inspect.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     try:
-        if args.command == 'probes':
-            module = importlib.import_module('.' + args.profile.split('-')[0] + '_fixtures', __package__)
-            if args.name and args.name not in module.PROBE_NAMES:
-                raise ValueError('Unknown probe; choose: ' + ', '.join(module.PROBE_NAMES))
-            module.generate(args.output, [args.name] if args.name else module.PROBE_NAMES)
+        if args.command == 'signal':
+            from .signals import generate
+            from scipy.io import wavfile
+            samples = generate(args.kind, sample_rate=args.sample_rate, seconds=args.seconds,
+                               frequency=args.frequency, end_frequency=args.end_frequency,
+                               level_db=args.level_db, seed=args.seed)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            wavfile.write(args.output, args.sample_rate, samples)
         elif args.command == 'compare':
             from .waveform import compare, read_wav
             from .provenance import sha256, toolchain, write_json
@@ -70,7 +78,7 @@ def main():
             from .capture import capture_effect
             report = capture_effect(args.plugin, args.input, args.output, json.loads(args.settings.read_text()),
                                     sample_rate=args.sample_rate, block=args.block, reset=not args.no_reset,
-                                    plugin_name=args.plugin_name)
+                                    plugin_name=args.plugin_name, parameter_atol=args.parameter_atol)
             print(json.dumps(report, indent=2, allow_nan=False))
         elif args.command == 'run':
             from .workspace import run_case

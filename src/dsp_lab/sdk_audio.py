@@ -11,6 +11,7 @@ from .workspace import audio_workspace
 
 
 def main():
+    """Run a caller-supplied SDK host, validate its temporary PCM16 output, and retain scalars."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host',type=Path,required=True)
     parser.add_argument('--plugin',type=Path,required=True)

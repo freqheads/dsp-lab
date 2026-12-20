@@ -27,11 +27,11 @@ the exact shared implementation used by that plugin's experiments.
 
 ## Try a comparison
 
-Create one stereo float32 probe at 48 kHz, then compare it with itself:
+Create one parameterized stereo float32 tone at 48 kHz, then compare it with itself:
 
 ```sh
-dsp-lab probes focus-v1 work/input --name tone_1000_-12
-dsp-lab compare work/input/tone_1000_-12.wav work/input/tone_1000_-12.wav \
+dsp-lab signal tone work/input/tone.wav --frequency 1000 --level-db -12
+dsp-lab compare work/input/tone.wav work/input/tone.wav \
   --format float32 --output work/identity.json
 ```
 
@@ -47,9 +47,9 @@ Create `settings.json` containing the parameter names and values advertised by
 your plugin; `{}` uses its defaults. Then run:
 
 ```sh
-dsp-lab capture-effect /absolute/path/YourEffect.vst3 work/input/tone_1000_-12.wav \
+dsp-lab capture-effect /absolute/path/YourEffect.vst3 work/input/tone.wav \
   --settings settings.json --output work/capture
-dsp-lab compare work/input/tone_1000_-12.wav work/capture/output.wav \
+dsp-lab compare work/input/tone.wav work/capture/output.wav \
   --format float32 --output work/capture/comparison.json
 ```
 

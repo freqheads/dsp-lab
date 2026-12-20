@@ -6,6 +6,12 @@ from .provenance import sha256, toolchain
 
 
 def inspect_binary(path, mode='symbols', tool=None):
+    """Run an installed symbol/disassembly tool against one executable file.
+
+    mode chooses an nm-compatible symbol reader or objdump-compatible -d output.
+    No shell is involved. Return the exact command, executable digest and tool
+    output; architecture-specific interpretation remains with the consumer.
+    """
     binary = Path(path).resolve(strict=True)
     if not binary.is_file():
         raise ValueError('Supply the executable file inside the plugin bundle')

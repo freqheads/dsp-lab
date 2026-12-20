@@ -111,16 +111,16 @@ class SharedTools(unittest.TestCase):
     def test_documented_cli_identity_comparison(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            subprocess.run([sys.executable, '-m', 'dsp_lab', 'probes', 'focus-v1', str(root),
-                            '--name', 'tone_1000_-12'], check=True, capture_output=True)
-            source = str(root / 'tone_1000_-12.wav')
+            subprocess.run([sys.executable, '-m', 'dsp_lab', 'signal', 'tone', str(root / 'tone.wav'),
+                            '--frequency', '1000', '--level-db', '-12'], check=True, capture_output=True)
+            source = str(root / 'tone.wav')
             subprocess.run([sys.executable, '-m', 'dsp_lab', 'compare', source, source,
                             '--format', 'float32', '--output', str(root / 'report.json')], check=True, capture_output=True)
             report = json.loads((root / 'report.json').read_text())
             self.assertEqual(report['residual_rms_dbfs'], -240)
             self.assertEqual(report['candidate_offset_frames'], 0)
             self.assertEqual(report['inputs']['candidate']['sha256'], provenance.sha256(source))
-            self.assertEqual(report['dsp_lab']['version'], '0.1.0')
+            self.assertEqual(report['dsp_lab']['package'], 'freqheads-dsp-lab')
 
 
 if __name__ == '__main__': unittest.main()

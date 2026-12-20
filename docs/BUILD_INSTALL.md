@@ -15,7 +15,7 @@ that plugin's documented compiler, SDK, and build process.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v0.1.0'
+python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v0.2.0'
 python -m dsp_lab --version
 ```
 
@@ -39,7 +39,7 @@ that interpreter too. Existing release downloads need none of these packages.
 | Installation | Provides |
 | --- | --- |
 | `pip install .` | CLI help/version, temporary workspaces, Git audio checks, hashing/reporting, scheduling, binary inspection |
-| `pip install '.[analysis]'` | NumPy/SciPy audio I/O, frozen probes, metrics, PCM export |
+| `pip install '.[analysis]'` | NumPy/SciPy audio I/O, parameterized signals, metrics, PCM export |
 | `pip install '.[midi]'` | Mido event encoding |
 | `pip install '.[host]'` | Pedalboard 0.9.26 and NumPy; combine with `analysis` for capture commands |
 | `pip install '.[analysis,midi,host,dev]'` | All functionality and distribution build tools |
@@ -58,11 +58,11 @@ python -m pip install '.[dev]'
 python -m build
 ```
 
-This creates `dist/freqheads_dsp_lab-0.1.0-py3-none-any.whl` and a `.tar.gz` source
+This creates `dist/freqheads_dsp_lab-0.2.0-py3-none-any.whl` and a `.tar.gz` source
 archive. Install the wheel with:
 
 ```sh
-python -m pip install 'dist/freqheads_dsp_lab-0.1.0-py3-none-any.whl[analysis,midi]'
+python -m pip install 'dist/freqheads_dsp_lab-0.2.0-py3-none-any.whl[analysis,midi]'
 ```
 
 For offline use, download the wheel and all selected dependency wheels on a
@@ -85,7 +85,7 @@ The [usage guide](USAGE.md) explains output formats and host timing.
 Plugin checkouts intentionally pin a full commit. Upgrade by changing that pin
 and rerunning the plugin's compatibility checks; reinstalling an unmodified pin
 keeps its selected implementation. For a standalone checkout, select a release
-with `git switch --detach v0.1.0`, then reinstall with the chosen extras.
+with `git switch --detach v0.2.0`, then reinstall with the chosen extras.
 Remove with `python -m pip uninstall freqheads-dsp-lab`, or delete a virtual
 environment you created solely for these tools.
 
@@ -97,7 +97,7 @@ environment you created solely for these tools.
   extra above. Hosting is optional for WAV-only comparisons.
 - **`dsp-lab` is not found**: use `python -m dsp_lab` or activate the environment.
 - **Float32 WAV rejected**: the `compare` command defaults to integer PCM. Use
-  `--format float32 --sample-rate 48000` for the Focus profile; use 44100 for FATSTACK.
+  `--format float32 --sample-rate 48000` or pass the sample rate of your own input file.
 - **Capture directory exists**: choose a new directory. Failed captures retain a
   `failure.json`; inspect it before removing that run manually.
 - **Host cannot load a plugin**: check its format, architecture, installation,

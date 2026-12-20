@@ -15,36 +15,43 @@ owner for this extraction; its repository did not contain a root license file
 at the recorded baseline. This package's license applies to the shared source
 published here and does not relicense firmware or third-party dependencies.
 
-| Original implementation | Shared module |
+## Current boundary (0.2.0)
+
+The first extraction was refined to keep all plugin-specific configuration and
+tests in their source repositories. DSP Lab contains generic mechanisms:
+
+| Mechanism | Shared module |
 | --- | --- |
-| FATSTACK/Focus `tools/audio_test.py` | `workspace` |
-| FATSTACK/Focus `tools/check_no_audio.py` | `hygiene` |
-| FATSTACK `tools/check_host_audio.py` | `sdk_audio` |
-| FATSTACK/Focus `tools/compare.py` deterministic probes | Frozen `fatstack_fixtures` / `focus_fixtures` |
-| FATSTACK `tools/compare.py` WAV policy, alignment, residual/harmonic rows | `audio`, `fatstack_metrics` |
-| Focus `tools/compare.py` float WAV policy, band energy, RMS, raw renderer transport | `audio`, `band_metrics`, `hosts` |
-| Virion `comparison/compare.py` | `waveform` |
-| Virion `comparison/host.py` | `messages` |
-| Virion `comparison/suite.py` event encoding | `midi` |
-| Virion `comparison/render_ostirus.py` PCM24 encoding | `pcm` |
-| Virion `comparison/run_osc_filter_bank.py` execution and atomic JSON | `campaign`, `provenance` |
-| Repeated file-hashing helpers across active tools | `provenance` |
+| Temporary workspaces, indexed-audio checks, SDK WAV validation | `workspace`, `hygiene`, `sdk_audio` |
+| Time axes, tones, noise, sweeps, fades, level windows and stereo assembly | `signals` |
+| WAV format validation and PCM24 encoding | `audio`, `pcm` |
+| Scalar metrics, correlation alignment, harmonics and configurable spectral bands | `metrics` |
+| Generic explicit-offset stereo comparison/report | `waveform` |
+| Host loading, raw float32 transport and message pumping | `hosts`, `messages` |
+| Explicit MIDI event encoding | `midi` |
+| Capture provenance, hashes and atomic reports | `capture`, `provenance` |
+| Bounded independent case execution | `campaign` |
+| Read-only platform symbol/disassembly tool invocation | `inspection` |
 
-Old command paths remain wrappers/adapters, so existing command lines and
-plugin-specific policies survive. New capture manifests add a `dsp_lab` field.
-Comparison metric dictionaries retain their previous fields. No audio or dense
-sample arrays are moved into the new repository.
+FATSTACK and Focus keep their named probes, numeric settings, band choices,
+analysis windows, report naming and acceptance thresholds in `tools/compare.py`,
+composing shared signal/measurement functions. Virion keeps its fixture patches,
+bend-range selection, firmware setup, campaign definitions and reference criteria
+in its comparison adapters. All plugin-specific tests remain in those projects.
+DSP Lab's tests use generic synthetic arrays and host doubles; they do not
+contain plugin patches, named fixture profiles or plugin-specific expectations.
 
-Target-specific binary reconstruction, debugging addresses, firmware boot,
-SDK simulator patches encoding volatile parameter identities, DSP research,
-calibration objectives, and archived reports remain in their source projects.
-The new `inspection` module shares the platform tool launch/hash/report
-mechanism; it does not generalize architecture-specific interpretation.
-VoxShift had only `.gitignore` at baseline, so its integration establishes the
-shared dependency and documents future adapter ownership rather than claiming
-a migrated experiment suite.
+Target-specific binary reconstruction, debug addresses, firmware boot, SDK
+volatile-parameter identities, DSP research and archived evidence also remain
+with their plugins. VoxShift initially contained only `.gitignore`; it receives
+shared tooling setup and documentation without claiming a migrated DSP suite.
 
-Verification includes one-time baseline comparisons of every procedural probe,
-legacy metric dictionaries, MIDI bytes and PCM output against the recorded
-source, plus existing consumer tests. Permanent DSP Lab tests cover behavior and
-failure paths without needing the source repositories alongside an installation.
+Compatibility entry points and capture policies are retained. New capture
+manifests identify DSP Lab. No reference audio, binaries, firmware, or dense
+sample arrays are moved into the shared repository. Earlier tags remain
+historical snapshots; consumers now select the refined 0.2.0 boundary.
+
+Validation compares every original plugin probe, legacy metric dictionaries,
+MIDI bytes, PCM output and native renderer transport against the original source,
+then runs the consuming plugin's own tests. Shared tests exercise only generic
+API behavior and failure paths.

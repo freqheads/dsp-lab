@@ -5,7 +5,6 @@ import tempfile
 import unittest
 import wave
 
-import mido
 import numpy as np
 
 from dsp_lab import waveform as compare

@@ -8,9 +8,18 @@ from .provenance import sha256, toolchain, write_json
 
 
 def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate=48000,
-                   block=512, reset=True, plugin_name=None):
+                   block=512, reset=True, plugin_name=None, parameter_atol=1e-6):
+    """Capture one float32 stereo input with a fresh effect instance.
+
+    The caller owns parameter names/units and readback tolerance. sample_rate is
+    Hz and block is frames per process call. reset selects the host's reset and
+    latency-compensation behavior. output_dir must be new; failed runs retain
+    failure.json, while successful runs include audio and a provenance manifest.
+    """
     if not isinstance(block, int) or block < 1 or sample_rate < 1:
         raise ValueError('Positive sample rate and block size required')
+    if not np.isfinite(parameter_atol) or parameter_atol < 0:
+        raise ValueError('Finite nonnegative parameter tolerance required')
     source = read_float32_stereo(input_path, sample_rate)
     if not len(source):
         raise ValueError('Empty input')
@@ -18,6 +27,7 @@ def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate
     if not isinstance(controls, dict):
         raise ValueError('Settings must be a JSON object')
     inputs = {'path': str(Path(input_path).resolve()), 'sha256': sha256(input_path)}
+    # A VST3 may be a directory bundle. Hash its contents, not the directory name.
     files = sorted(p for p in plugin_path.rglob('*') if p.is_file()) if plugin_path.is_dir() else [plugin_path]
     plugin_hashes = {str(p.relative_to(plugin_path)) if plugin_path.is_dir() else p.name: sha256(p) for p in files}
     output_dir = Path(output_dir)
@@ -34,9 +44,10 @@ def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate
             setattr(plugin, key, value)
             actual = getattr(plugin, key)
             numeric = isinstance(value, (int, float)) and not isinstance(value, bool)
-            if (numeric and not np.isclose(float(actual), value, atol=.05, rtol=0)) or (not numeric and actual != value):
+            if (numeric and not np.isclose(float(actual), value, atol=parameter_atol, rtol=0)) or (not numeric and actual != value):
                 raise ValueError(f'{key}: requested {value!r}, read back {actual!r}')
             applied[key] = float(actual) if numeric else actual
+        # Host audio is (channels, frames); our public arrays are (frames, channels).
         rendered = np.asarray(plugin(source.T.copy(), sample_rate, buffer_size=block, reset=reset)).T
         if rendered.shape != source.shape or not np.isfinite(rendered).all():
             raise ValueError('Invalid effect output')
@@ -44,7 +55,7 @@ def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate
         wavfile.write(dest, sample_rate, rendered.astype('float32'))
         report = {'status': 'captured', 'dsp_lab': toolchain(), 'input': inputs,
                   'plugin': str(plugin_path), 'plugin_name': plugin_name, 'plugin_sha256': plugin_hashes,
-                  'settings': controls, 'readback': applied, 'sample_rate': sample_rate, 'block_size': block,
+                  'settings': controls, 'readback': applied, 'parameter_atol': parameter_atol, 'sample_rate': sample_rate, 'block_size': block,
                   'reset': reset, 'host_latency_compensation': reset,
                   'reported_latency_samples': int(plugin.reported_latency_samples),
                   'output': {'path': dest.name, 'sha256': sha256(dest)}, 'normalization': 'none'}

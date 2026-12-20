@@ -9,6 +9,7 @@ from . import __version__
 
 
 def sha256(path):
+    """Hash file bytes in bounded chunks so large captures do not need to fit in RAM."""
     digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
@@ -17,6 +18,12 @@ def sha256(path):
 
 
 def toolchain():
+    """Identify the package and, when pip recorded it, its source commit.
+
+    Direct Git installs carry a commit in direct_url.json. Ordinary wheel
+    installs may only identify the version; editable installs are marked so
+    mutable development code is distinguishable in capture evidence.
+    """
     result = {'package': 'freqheads-dsp-lab', 'version': __version__}
     try:
         direct = metadata.distribution('freqheads-dsp-lab').read_text('direct_url.json')
@@ -31,6 +38,7 @@ def toolchain():
 
 
 def write_json(path, value):
+    """Write finite JSON, then atomically replace the report without exposing partial bytes."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     # Serialize before creating a file; invalid values must leave no partial report.

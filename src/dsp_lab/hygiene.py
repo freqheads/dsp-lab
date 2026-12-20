@@ -9,6 +9,7 @@ EXTENSIONS = {'.wav', '.wave', '.aif', '.aiff', '.aifc', '.flac', '.mp3', '.m4a'
 
 
 def audio_header(head):
+    """Recognize supported audio/array signatures even when the filename is misleading."""
     return (head[:4] in (b'fLaC', b'OggS', b'caff') or head[:3] == b'ID3'
             or head.startswith(b'\x93NUMPY')
             or head[:4] in (b'RIFF', b'RF64', b'RIFX') and head[8:12] == b'WAVE'
@@ -16,6 +17,7 @@ def audio_header(head):
 
 
 def violations(repo):
+    """Return indexed paths containing audio/sample arrays, inspecting staged Git blobs."""
     paths = subprocess.check_output(['git', '-C', str(repo), 'ls-files', '--stage', '-z'])
     result = []
     inspect = []

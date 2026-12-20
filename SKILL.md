@@ -39,8 +39,9 @@ Do not silently substitute metrics: the generic waveform comparison uses an
 explicit offset and no fitted gain/alignment; FATSTACK's historical adapter
 uses cross-correlation alignment; Focus's band objective is distinct. A host's
 reported latency is not necessarily the residual delay in its returned audio.
-Preserve frozen fixture samples/RNG order; intentional changes require a new
-profile. A low metric alone does not establish complete sonic equivalence.
+Keep plugin-specific profiles, settings, expectations and tests in their plugin
+repositories. Compose shared parameterized signal/metric functions there, and
+preserve each fixture suite's samples and RNG order when extracting mechanisms. A low metric alone does not establish complete sonic equivalence.
 
 ## Change and verify shared tooling
 

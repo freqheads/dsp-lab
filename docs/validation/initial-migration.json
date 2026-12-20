@@ -6,7 +6,7 @@
   "virion_metric_dictionaries_exact": 15,
   "midi_messages_exact": 6,
   "pcm24_bytes_exact": true,
-  "shared_unit_tests": 16,
+  "shared_unit_tests": 19,
   "fatstack_python_tests": 6,
   "focus_python_tests": 50,
   "virion_comparison_pipeline_campaign_bank_tests": 23,
@@ -20,5 +20,8 @@
     "virion render-sequence",
     "virion preset-tool"
   ],
-  "read_only_binary_inspection": "passed against focus_render"
+  "read_only_binary_inspection": "passed against focus_render",
+  "current_boundary_version": "0.2.0",
+  "plugin_specific_code_and_tests": "retained in consumer repositories",
+  "refined_probe_and_metric_compatibility": "passed for all 41 probes"
 }

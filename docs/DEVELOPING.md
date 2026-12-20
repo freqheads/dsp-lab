@@ -26,9 +26,9 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | Module | Responsibility |
 | --- | --- |
 | `workspace`, `hygiene`, `sdk_audio` | Disposable audio and SDK output validation |
-| `focus_fixtures`, `fatstack_fixtures` | Frozen historical stimulus profiles |
+| `signals` | Parameterized signal primitives; consuming plugins own profiles |
 | `audio`, `pcm`, `midi` | Explicit formats and sample/event encoding |
-| `waveform`, `band_metrics`, `fatstack_metrics` | Distinct, versioned measurement policies |
+| `waveform`, `metrics` | Generic reports and parameterized measurement primitives |
 | `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
 | `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
 | `inspection`, `cli` | Read-only tool wrappers and user commands |
@@ -37,7 +37,8 @@ Keep host-specific imports lazy so base installation supports hygiene and
 workspaces without NumPy, SciPy, Mido, or Pedalboard. Do not add `sys.path`
 fallbacks to sibling checkouts or vendor copies into consuming plugins.
 
-Plugin repositories own parameter mappings/units, native ABI adapters,
+Plugin repositories own named fixture suites, plugin-specific tests, metric
+policies and expected results, parameter mappings/units, native ABI adapters,
 firmware protocols and offsets, DSP algorithms, hypothesis/campaign definitions,
 acceptance thresholds, and interpretation. Share a mechanism once multiple
 consumers can use it with explicit inputs. Preserve unique device startup and
@@ -80,7 +81,7 @@ replace the editable setup with the exact committed revision in the plugin's
    tests before merging its integration PR. Keep plugin release installation
    instructions separate from these development dependencies.
 
-The initial migration uses version 0.1.0 with full commit pins. Updating shared
+The refined shared boundary uses version 0.2.0 with full commit pins. Updating shared
 `main` never silently changes a consuming plugin's selected tool implementation.
 
 ## Agent skill
