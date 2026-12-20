@@ -1,5 +1,10 @@
 # DSP Lab API guide
 
+For hash-verified reuse of retained reference captures, see the
+[archive validation API](api/archive.md). Capture controls and reset/timing
+expectations stay with the experiment; the shared helper verifies their declared
+policy and the input, output and plugin bytes without loading a plugin.
+
 DSP Lab is a general audio and firmware-analysis toolkit. No FreqHeads plugin,
 MPC SDK, commercial plugin, firmware image, or organization-specific setup is
 needed to use its public APIs. Start with this guide before writing new host,
@@ -187,3 +192,9 @@ reference is available with `--output build/api --html`.
 Use `dsp_lab.browser.browser_check` for owned Chrome sessions, interactions,
 screenshots and provenance. See the [browser API](api/browser.md) for Python and
 JavaScript contracts and the [browser guide](BROWSER_CHECKS.md) for consumer suites.
+
+## Blind listening preparation
+
+Use `dsp_lab.listening.prepare_abx` for reproducible, unchanged local audio stimuli,
+counterbalanced trials and a separate private assignment key. Read [the listening
+guide](LISTENING.md) for API contracts and the limits of discrimination evidence.

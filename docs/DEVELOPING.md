@@ -31,6 +31,7 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | `waveform`, `metrics` | Generic reports and parameterized measurement primitives |
 | `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
 | `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
+| `archive` | Read-only capture identity and consumer-declared policy checks before reuse |
 | `inspection`, `cli` | Read-only tool wrappers and user commands |
 | `browser`, `browser_runtime` | Owned browser lifecycle, DevTools transport, UI interactions and screenshots |
 

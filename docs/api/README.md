@@ -1,5 +1,7 @@
 # API reference
 
+- [Archived captures](archive.md): read-only identity and explicit policy checks
+  before reusing reference audio.
 - [Browser checks](browser.md): Python lifecycle/CLI contract and JavaScript
   `BrowserPage` helpers for plugin-owned preview suites.
 
@@ -7,3 +9,6 @@ Python modules carry docstrings for their public signal, metric, host, capture,
 workspace, provenance and inspection functions. See [usage](../USAGE.md) for
 examples and [comparison objectives](../COMPARISON_OBJECTIVES.md) before choosing
 measurement policies or acceptance gates.
+
+- [Blind listening preparation](../LISTENING.md): `prepare_abx`, stimulus identity,
+  counterbalancing, private keys and interpretation limits.

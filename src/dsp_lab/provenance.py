@@ -17,6 +17,22 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def bundle_hashes(path):
+    """Hash one existing file or every regular file of a directory bundle.
+
+    Returns ``{relative_posix_path: sha256}`` for a directory, or
+    ``{filename: sha256}`` for a single file. Paths and contents are explicit;
+    no plugin is loaded. Missing paths and empty directories are rejected.
+    Symbolic-link files are hashed by their target bytes, like :func:`sha256`.
+    """
+    path = Path(path).resolve(strict=True)
+    files = sorted(p for p in path.rglob('*') if p.is_file()) if path.is_dir() else [path]
+    if not files or any(not p.is_file() for p in files):
+        raise ValueError('Expected a nonempty bundle directory or regular file')
+    return {(p.relative_to(path).as_posix() if path.is_dir() else p.name): sha256(p)
+            for p in files}
+
+
 def toolchain():
     """Identify the package and, when pip recorded it, its source commit.
 

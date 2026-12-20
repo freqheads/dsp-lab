@@ -54,6 +54,13 @@ and its `docs/DSP_LAB.md` when choosing the implementation to run.
 - For historical behavior or extraction provenance, consult
   [docs/MIGRATION.md](docs/MIGRATION.md).
 
+For archived-reference reuse, use [the archive API](docs/api/archive.md) to
+verify bytes and caller-declared control/timing policy. For blind listening
+preparation, read [docs/LISTENING.md](docs/LISTENING.md). Keep assignment keys and
+seeds separate from participants; unchanged-capture discrimination includes
+latency, neutral coloration and startup. A nondiscrimination result does not
+prove sonic identity.
+
 ## Preserve experiment meaning
 
 State the concrete objective before selecting metrics: functional correctness,
