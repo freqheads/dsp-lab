@@ -3,10 +3,26 @@ import unittest
 
 import numpy as np
 
-from dsp_lab.metrics import spectral_peak, spectral_peak_track
+from dsp_lab.metrics import harmonic_profile, spectral_peak, spectral_peak_track
 
 
 class FrequencyMeasurements(unittest.TestCase):
+    def test_harmonic_shape_phase_cancels_origin_but_retains_shape_changes(self):
+        time=np.arange(48000)/48000
+        def wave(origin,second=0.37):
+            theta=2*np.pi*440.37*time+origin
+            mono=.25*np.cos(theta)+.1*np.cos(2*theta+second)
+            return np.column_stack((mono,mono))
+        first=harmonic_profile(wave(0),440.37,48000,max_harmonics=3)
+        shifted=harmonic_profile(wave(1.2),440.37,48000,max_harmonics=3)
+        changed=harmonic_profile(wave(1.2,second=.81),440.37,48000,max_harmonics=3)
+        self.assertAlmostEqual(first[1]['shape_phase_radians'],.37,delta=1e-6)
+        self.assertAlmostEqual(first[1]['shape_phase_radians'],shifted[1]['shape_phase_radians'],delta=1e-6)
+        self.assertAlmostEqual(changed[1]['shape_phase_radians'],.81,delta=1e-6)
+        self.assertAlmostEqual(first[1]['level_relative_fundamental_db'],20*np.log10(.4),delta=1e-6)
+        self.assertIsNone(first[2]['shape_phase_radians'])
+        self.assertIsNone(harmonic_profile(np.zeros((48000,2)),440,48000)[0]['phase_radians'])
+
     def tone(self, frequency, phase=0, seconds=1, level=0.25):
         time = np.arange(round(seconds * 48000)) / 48000
         mono = level * np.sin(2 * np.pi * frequency * time + phase)

@@ -159,3 +159,51 @@ def spectral_peak_track(audio, sample_rate, low_hz, high_hz, *, window_frames,
         row.update(start_frame=start, center_seconds=float((start + window_frames / 2) / sample_rate))
         result.append(row)
     return result
+
+
+def harmonic_profile(audio, frequency, sample_rate, *, max_harmonics=10,
+                     channel=0, amplitude_floor=1e-6):
+    """Measure absolute levels and phase relationships of a periodic component.
+
+    audio is finite (frames, channels), at least 16 frames; frequency and
+    sample_rate are positive Hz with frequency below Nyquist. The caller must
+    establish the fundamental and stationarity. A grain/formant dominant peak
+    is not automatically a fundamental. max_harmonics is a positive integer;
+    harmonics at or above Nyquist are omitted. amplitude_floor is a positive
+    linear amplitude reliability floor, not a matching tolerance.
+
+    Returns one dict per harmonic: harmonic, amplitude_dbfs, phase_radians,
+    level_relative_fundamental_db and shape_phase_radians. Unreliable phases
+    and ratios are None. shape_phase_radians is wrapped phi_h - h*phi_1, which
+    removes a constant time origin analytically for a stationary periodic
+    waveform. It is NOT a fitted audio shift or a waveform-similarity score.
+    Raw levels and absolute phases remain available; caller audio is untouched.
+    Hann-windowed projections can be unreliable for short/inharmonic/drifting
+    signals even above the floor; no stationarity or acceptance is inferred.
+    """
+    values=np.asarray(audio,dtype=np.float64)
+    if (values.ndim!=2 or len(values)<16 or values.shape[1]==0
+            or type(channel) is not int or not 0<=channel<values.shape[1]
+            or not np.isfinite(values).all()
+            or not np.isfinite([frequency,sample_rate,amplitude_floor]).all()
+            or not 0<frequency<sample_rate/2 or amplitude_floor<=0
+            or type(max_harmonics) is not int or max_harmonics<1):
+        raise ValueError('Invalid harmonic-profile audio, geometry or policy')
+    selected=values[:,channel]
+    window=np.hanning(len(selected))
+    time=np.arange(len(selected))/sample_rate
+    phasors=[]
+    for harmonic in range(1,max_harmonics+1):
+        if harmonic*frequency>=sample_rate/2:break
+        phasors.append(2*np.sum(selected*window*np.exp(-2j*np.pi*frequency*harmonic*time))/window.sum())
+    fundamental=abs(phasors[0]);base_phase=float(np.angle(phasors[0]))
+    result=[]
+    for harmonic,phasor in enumerate(phasors,1):
+        amplitude=float(abs(phasor));phase=float(np.angle(phasor))
+        reliable=amplitude>amplitude_floor
+        paired=reliable and fundamental>amplitude_floor
+        result.append(dict(harmonic=harmonic,amplitude_dbfs=db(amplitude,floor=amplitude_floor),
+                           phase_radians=phase if reliable else None,
+                           level_relative_fundamental_db=db(amplitude/fundamental) if paired else None,
+                           shape_phase_radians=float(np.angle(np.exp(1j*(phase-harmonic*base_phase)))) if paired else None))
+    return result

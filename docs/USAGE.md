@@ -170,6 +170,15 @@ Use raw audio, level/harmonic/band measurements and event timing alongside this
 diagnostic. Constant starting-phase differences and growing pitch/drift errors
 are different questions; these functions do not declare audible equivalence.
 
+For a separately established stationary fundamental, `metrics.harmonic_profile`
+also reports absolute harmonic levels/phases and `phi_h - h*phi_1` wrapped to
+one turn. This describes harmonic phase relationships independently of a
+constant time origin, without shifting audio or fitting two signals together.
+It can expose waveform-shape changes hidden by magnitude-only comparisons.
+Weak harmonics/fundamentals have undefined phase fields. Grain sidebands and
+drifting/inharmonic signals need separate analysis; a dominant spectral peak
+alone does not justify calling this a waveform signature.
+
 ## Reuse the APIs, firmware tools and C++ helpers
 
 Use the [API task map and reference](API.md) before writing custom infrastructure.

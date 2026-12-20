@@ -119,6 +119,30 @@ frequency/sample_rate are Hz; start_frame/stop_frame are sample indices.
 The channel, minimum region length, and harmonic count are caller policy.
 Harmonics at or above Nyquist are omitted; short regions return an empty list.
 
+## dsp_lab.metrics.harmonic_profile
+
+```python
+dsp_lab.metrics.harmonic_profile(audio, frequency, sample_rate, *, max_harmonics=10, channel=0, amplitude_floor=1e-06)
+```
+
+Measure absolute levels and phase relationships of a periodic component.
+
+audio is finite (frames, channels), at least 16 frames; frequency and
+sample_rate are positive Hz with frequency below Nyquist. The caller must
+establish the fundamental and stationarity. A grain/formant dominant peak
+is not automatically a fundamental. max_harmonics is a positive integer;
+harmonics at or above Nyquist are omitted. amplitude_floor is a positive
+linear amplitude reliability floor, not a matching tolerance.
+
+Returns one dict per harmonic: harmonic, amplitude_dbfs, phase_radians,
+level_relative_fundamental_db and shape_phase_radians. Unreliable phases
+and ratios are None. shape_phase_radians is wrapped phi_h - h*phi_1, which
+removes a constant time origin analytically for a stationary periodic
+waveform. It is NOT a fitted audio shift or a waveform-similarity score.
+Raw levels and absolute phases remain available; caller audio is untouched.
+Hann-windowed projections can be unreliable for short/inharmonic/drifting
+signals even above the floor; no stationarity or acceptance is inferred.
+
 ## dsp_lab.metrics.rms
 
 ```python

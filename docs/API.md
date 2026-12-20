@@ -27,7 +27,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Generate input | `signals.generate`, or compose `time_axis`, `tone`, `normal_noise`, `linear_fade`, `level_window`, `stereo` |
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
-| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `spectral_peak`, `spectral_peak_track`, `aligned_by_correlation` |
+| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_profile`, `spectral_peak`, `spectral_peak_track`, `aligned_by_correlation` |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |

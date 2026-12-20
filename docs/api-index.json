@@ -75,6 +75,12 @@
       "doc": "Measure windowed harmonic amplitudes in dB for a caller-selected region.\n\nfrequency/sample_rate are Hz; start_frame/stop_frame are sample indices.\nThe channel, minimum region length, and harmonic count are caller policy.\nHarmonics at or above Nyquist are omitted; short regions return an empty list."
     },
     {
+      "name": "dsp_lab.metrics.harmonic_profile",
+      "kind": "function",
+      "signature": "(audio, frequency, sample_rate, *, max_harmonics=10, channel=0, amplitude_floor=1e-06)",
+      "doc": "Measure absolute levels and phase relationships of a periodic component.\n\naudio is finite (frames, channels), at least 16 frames; frequency and\nsample_rate are positive Hz with frequency below Nyquist. The caller must\nestablish the fundamental and stationarity. A grain/formant dominant peak\nis not automatically a fundamental. max_harmonics is a positive integer;\nharmonics at or above Nyquist are omitted. amplitude_floor is a positive\nlinear amplitude reliability floor, not a matching tolerance.\n\nReturns one dict per harmonic: harmonic, amplitude_dbfs, phase_radians,\nlevel_relative_fundamental_db and shape_phase_radians. Unreliable phases\nand ratios are None. shape_phase_radians is wrapped phi_h - h*phi_1, which\nremoves a constant time origin analytically for a stationary periodic\nwaveform. It is NOT a fitted audio shift or a waveform-similarity score.\nRaw levels and absolute phases remain available; caller audio is untouched.\nHann-windowed projections can be unreliable for short/inharmonic/drifting\nsignals even above the floor; no stationarity or acceptance is inferred."
+    },
+    {
       "name": "dsp_lab.metrics.rms",
       "kind": "function",
       "signature": "(audio, *, dtype=None)",
