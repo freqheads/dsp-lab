@@ -22,5 +22,21 @@ jobs:
       - run: python -m pip install '.[analysis,midi,dev]'
       - run: python -m unittest discover -s tests -v
       - run: python -m build
+      - name: Build standalone C++ example
+        run: |
+          cmake -S . -B build/cpp -DDSP_LAB_BUILD_EXAMPLES=ON
+          cmake --build build/cpp
+          ./build/cpp/dsp-lab-words-example
+      - name: Check generated API reference
+        if: matrix.python == '3.13' && matrix.os == 'ubuntu-latest'
+        run: python tools/build_api_docs.py --output docs --check
+      - name: Generate searchable API artifact
+        if: matrix.python == '3.13' && matrix.os == 'ubuntu-latest'
+        run: python tools/build_api_docs.py --output build/api --html
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13' && matrix.os == 'ubuntu-latest'
+        with:
+          name: dsp-lab-api
+          path: build/api/
       - run: dsp-lab --version
       - run: dsp-lab check-no-audio --repo .

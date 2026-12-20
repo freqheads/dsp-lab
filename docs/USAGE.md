@@ -146,3 +146,11 @@ maximum lag, harmonic analysis region/count, spectral band edges, FFT/overlap,
 and energy floor. Plugin adapters keep their named report fields, thresholds,
 reference recipes and expected results locally. For MIDI, `encode_event` requires
 an explicit `bend_range_semitones`; the consumer owns that mapping policy.
+
+## Reuse the APIs, firmware tools and C++ helpers
+
+Use the [API task map and reference](API.md) before writing custom infrastructure.
+The [examples](../examples/README.md) are runnable end-to-end workflows.
+`dsp-lab firmware --help` covers generic word decoding, bounded chunk inspection
+and pluggable disassembly; [FIRMWARE.md](FIRMWARE.md) documents their formats.
+`dsp-lab cpp --include-dir` and `--cmake-dir` locate the optional native API.

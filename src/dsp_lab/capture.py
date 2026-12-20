@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 from .audio import read_float32_stereo
-from .hosts import load_plugin
+from .hosts import load_plugin, apply_controls
 from .provenance import sha256, toolchain, write_json
 
 
@@ -37,16 +37,7 @@ def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate
         plugin = load_plugin(plugin_path, **({'plugin_name': plugin_name} if plugin_name else {}))
         if plugin.is_instrument:
             raise ValueError('capture-effect requires an effect; use the instrument adapter for MIDI')
-        applied = {}
-        for key, value in controls.items():
-            if key not in plugin.parameters:
-                raise ValueError('Unknown parameter: ' + key)
-            setattr(plugin, key, value)
-            actual = getattr(plugin, key)
-            numeric = isinstance(value, (int, float)) and not isinstance(value, bool)
-            if (numeric and not np.isclose(float(actual), value, atol=parameter_atol, rtol=0)) or (not numeric and actual != value):
-                raise ValueError(f'{key}: requested {value!r}, read back {actual!r}')
-            applied[key] = float(actual) if numeric else actual
+        applied = apply_controls(plugin, controls, numeric_atol=parameter_atol)
         # Host audio is (channels, frames); our public arrays are (frames, channels).
         rendered = np.asarray(plugin(source.T.copy(), sample_rate, buffer_size=block, reset=reset)).T
         if rendered.shape != source.shape or not np.isfinite(rendered).all():

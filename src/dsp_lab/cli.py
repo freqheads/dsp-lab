@@ -10,6 +10,8 @@ def main():
     parser = argparse.ArgumentParser(description='Shared plugin experiment and audio comparison tools')
     parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command', required=True)
+    from .firmware.cli import add_parser as add_firmware_parser
+    add_firmware_parser(commands)
     signal = commands.add_parser('signal', help='Generate a parameterized stereo float32 WAV')
     signal.add_argument('kind', choices=['tone', 'noise', 'impulse', 'sweep'])
     signal.add_argument('output', type=Path)
@@ -40,6 +42,9 @@ def main():
     run.add_argument('argv', nargs=argparse.REMAINDER)
     guard = commands.add_parser('check-no-audio', help='Check the Git index for tracked audio')
     guard.add_argument('--repo', type=Path, default=Path.cwd())
+    cpp = commands.add_parser('cpp', help='Locate optional C++17 analysis headers and CMake files')
+    cpp.add_argument('--include-dir', action='store_true')
+    cpp.add_argument('--cmake-dir', action='store_true')
     inspect = commands.add_parser('inspect', help='Record symbols or disassembly from a local executable')
     inspect.add_argument('binary', type=Path)
     inspect.add_argument('--mode', choices=['symbols', 'disassemble'], default='symbols')
@@ -56,6 +61,8 @@ def main():
             args.output.parent.mkdir(parents=True, exist_ok=True)
             wavfile.write(args.output, args.sample_rate, samples)
         elif args.command == 'compare':
+            if args.output.resolve() in (args.reference.resolve(), args.candidate.resolve()):
+                raise ValueError('Comparison output must not replace an input WAV')
             from .waveform import compare, read_wav
             from .provenance import sha256, toolchain, write_json
             if args.format == 'pcm':
@@ -93,6 +100,14 @@ def main():
             if found:
                 raise ValueError('Tracked audio/sample arrays: ' + ', '.join(found))
             print('PASS: no tracked audio or dense sample arrays')
+        elif args.command == 'firmware':
+            from .firmware.cli import run as run_firmware
+            run_firmware(args)
+        elif args.command == 'cpp':
+            from .cpp import get_include, cmake_dir
+            if args.include_dir == args.cmake_dir:
+                raise ValueError('Choose exactly one of --include-dir or --cmake-dir')
+            print(get_include() if args.include_dir else cmake_dir())
         elif args.command == 'inspect':
             from .inspection import inspect_binary
             from .provenance import write_json

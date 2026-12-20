@@ -81,7 +81,7 @@ replace the editable setup with the exact committed revision in the plugin's
    tests before merging its integration PR. Keep plugin release installation
    instructions separate from these development dependencies.
 
-The refined shared boundary uses version 1.0.0 with full commit pins. Updating shared
+The shared firmware/C++ extension uses version 1.1.0 with full commit pins. Updating shared
 `main` never silently changes a consuming plugin's selected tool implementation.
 
 ## Agent skill
@@ -91,3 +91,20 @@ or improving DSP Lab. Point an agent at that file, or install the repository as
 a skill directory using your agent's normal skill installation mechanism.
 Keep its routing and behavioral constraints consistent with the maintained
 user and developer guides.
+
+## Maintain the API surface and examples
+
+Public entry points are indexed in [API.md](API.md) and generated directly from
+signatures/docstrings in [reference.md](reference.md) and [api-index.json](api-index.json).
+Update docstrings with shapes, units, ownership, defaults and failure behavior;
+then run `python tools/build_api_docs.py --output docs`. Verify drift with
+`--check`. Use `--output build/api --html` for a standalone searchable reference.
+CI checks the reference on Python 3.13 and publishes the generated HTML/index
+as an artifact. Keep examples runnable with synthetic data.
+
+Firmware mechanisms and chip backends have separate contracts. Follow
+[FIRMWARE.md](FIRMWARE.md) to add a backend or external decoder; device formats,
+addresses, expected outputs and device-specific tests remain with the consumer.
+The native API uses C++17 with no Python runtime dependency; see [CPP.md](CPP.md).
+Release versions also occur in the root CMake project and packaged
+`DSPLabConfigVersion.cmake`; update them with Python package metadata.

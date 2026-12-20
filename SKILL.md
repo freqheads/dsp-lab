@@ -1,15 +1,25 @@
 ---
 name: dsp-lab
-description: Run reproducible audio plugin experiments or improve FreqHeads DSP Lab and its plugin integrations, including probe generation, host capture, render comparison, and shared experiment tooling.
+description: Use or extend DSP Lab for reproducible audio experiments, firmware and memory analysis, C++ word helpers, and processor backends across any plugin or device project.
 ---
 
 # DSP Lab
 
-Use this repository's shared mechanisms when working on FreqHeads plugin
-measurements. Keep the experiment's question, controls, and acceptance criteria
-in the consuming plugin repository.
+Use this repository's shared mechanisms for audio or firmware analysis in any
+project. Keep the experiment's question, controls, and acceptance criteria
+in the consuming project.
 
 ## Choose the relevant guide
+
+- Before implementing new infrastructure, consult [docs/API.md](docs/API.md),
+  the generated [reference](docs/reference.md), and
+  [machine-readable index](docs/api-index.json). Reuse their public functions;
+  [examples/README.md](examples/README.md) supplies runnable integrations.
+- For firmware word/storage formats, memory, traces and new chips, read
+  [docs/FIRMWARE.md](docs/FIRMWARE.md). Keep device rules local and use the
+  backend protocol or JSON command adapter for architecture decoders.
+- For native consumers, read [docs/CPP.md](docs/CPP.md); use the C++17 headers
+  and `DSPLab::analysis` target rather than copying word-conversion code.
 
 - For installation/build or a missing `dsp_lab` import, read
   [docs/BUILD_INSTALL.md](docs/BUILD_INSTALL.md). A consumer's
@@ -18,15 +28,15 @@ in the consuming plugin repository.
 - For probes, captures, metrics, disposable audio, and inspection commands,
   read [docs/USAGE.md](docs/USAGE.md).
 - Before changing shared code or upgrading a consumer pin, read
-  [docs/DEVELOPING.md](docs/DEVELOPING.md) and the relevant consumer's
-  `docs/DSP_LAB.md`. [docs/PLUGINS.md](docs/PLUGINS.md) identifies the consumers.
+  [docs/DEVELOPING.md](docs/DEVELOPING.md) and any integration instructions in
+  the consuming project. [docs/PLUGINS.md](docs/PLUGINS.md) lists existing examples.
 - For historical behavior or extraction provenance, consult
   [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## Preserve experiment meaning
 
-Use the plugin's existing adapter for parameter mapping, native ABI, firmware
-startup, and calibration. `capture-effect` handles effects; instrument MIDI and
+Use the consumer's adapter for parameter mapping, native ABI, device startup,
+firmware format and calibration. `capture-effect` handles effects; instrument MIDI and
 device boot belong in the instrument adapter. Released MPC/DAW plugin installs
 do not require DSP Lab.
 
@@ -41,7 +51,13 @@ uses cross-correlation alignment; Focus's band objective is distinct. A host's
 reported latency is not necessarily the residual delay in its returned audio.
 Keep plugin-specific profiles, settings, expectations and tests in their plugin
 repositories. Compose shared parameterized signal/metric functions there, and
-preserve each fixture suite's samples and RNG order when extracting mechanisms. A low metric alone does not establish complete sonic equivalence.
+preserve each fixture suite's samples and RNG order when extracting mechanisms.
+A low metric alone does not establish complete sonic equivalence.
+
+Firmware byte order, storage width, payload width and address units are explicit.
+A chip backend carries processor semantics; device loader opcodes, addresses,
+firmware versions and expected traces stay with that device. Shared tests use
+synthetic data. C++ consumers can use the headers/CMake target without Python.
 
 ## Change and verify shared tooling
 

@@ -28,3 +28,41 @@ def render_float32(command, source):
     if not np.isfinite(audio).all():
         raise ValueError('Invalid candidate output')
     return audio
+
+
+def apply_controls(plugin, controls, *, numeric_atol=1e-6):
+    """Set an explicit control map, then return JSON-safe physical-unit readbacks.
+
+    All requested controls are set before any readback is accepted, so coupled
+    controls cannot silently invalidate an earlier check. Names, units, enum
+    strings and tolerance come from the caller. Host wrapper objects are
+    converted according to the requested bool/string/numeric type.
+    """
+    import math
+    if not isinstance(controls, dict) or not math.isfinite(numeric_atol) or numeric_atol < 0:
+        raise ValueError('Provide a control object and finite nonnegative tolerance')
+    for name, value in controls.items():
+        if name not in plugin.parameters:
+            raise ValueError('Unknown parameter: ' + name)
+        scalar = isinstance(value, (bool, str, int, float))
+        nonfinite = isinstance(value, (int, float)) and not math.isfinite(value)
+        if not scalar or nonfinite:
+            raise ValueError('Controls must contain finite JSON scalars')
+    for name, value in controls.items():
+        setattr(plugin, name, value)
+    applied = {}
+    for name, requested in controls.items():
+        actual = getattr(plugin, name)
+        if isinstance(requested, bool):
+            actual = bool(actual)
+            accepted = actual == requested
+        elif isinstance(requested, str):
+            actual = str(actual)
+            accepted = actual == requested
+        else:
+            actual = float(actual)
+            accepted = math.isfinite(actual) and math.isclose(actual, requested, abs_tol=numeric_atol, rel_tol=0)
+        if not accepted:
+            raise ValueError(f'{name}: requested {requested!r}, read back {actual!r}')
+        applied[name] = actual
+    return applied

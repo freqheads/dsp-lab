@@ -15,7 +15,7 @@ owner for this extraction; its repository did not contain a root license file
 at the recorded baseline. This package's license applies to the shared source
 published here and does not relicense firmware or third-party dependencies.
 
-## Current boundary (1.0.0)
+## Current boundary (1.1.0)
 
 The first extraction was refined to keep all plugin-specific configuration and
 tests in their source repositories. DSP Lab contains generic mechanisms:
@@ -50,9 +50,23 @@ provenance and measurement functions.
 Compatibility entry points and capture policies are retained. New capture
 manifests identify DSP Lab. No reference audio, binaries, firmware, or dense
 sample arrays are moved into the shared repository. Earlier tags remain
-historical snapshots; consumers now select the refined 1.0.0 boundary.
+historical snapshots; consumers select explicit release commits.
 
 Validation compares every original plugin probe, legacy metric dictionaries,
 MIDI bytes, PCM output and native renderer transport against the original source,
 then runs the consuming plugin's own tests. Shared tests exercise only generic
 API behavior and failure paths.
+
+## Firmware/C++ extension in 1.1
+
+Firmware storage/word decoding, bounded chunk/record iteration, generic sparse
+memory writes and sign extension now have public processor-neutral APIs.
+Virion's research scripts delegate these mechanics while retaining their Virus
+container rules, loader opcodes, addresses, table identities and tests locally.
+The processor-only DSP56300 driver is packaged as an optional backend; Virion's
+previous source path forwards to it. Other chips register another decoder
+without changing the shared readers, memory or trace APIs.
+
+C++17 headers and CMake targets expose the same word/storage concepts without
+a Python runtime. Runnable examples, generated API docs/index and the backend
+protocol schemas document integration for projects outside FreqHeads.
