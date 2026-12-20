@@ -4,7 +4,7 @@ import numpy as np
 from scipy.io import wavfile
 from .audio import read_float32_stereo
 from .hosts import load_plugin, apply_controls
-from .provenance import sha256, toolchain, write_json
+from .provenance import bundle_hashes, sha256, toolchain, write_json
 
 
 def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate=48000,
@@ -28,8 +28,7 @@ def capture_effect(plugin_path, input_path, output_dir, controls, *, sample_rate
         raise ValueError('Settings must be a JSON object')
     inputs = {'path': str(Path(input_path).resolve()), 'sha256': sha256(input_path)}
     # A VST3 may be a directory bundle. Hash its contents, not the directory name.
-    files = sorted(p for p in plugin_path.rglob('*') if p.is_file()) if plugin_path.is_dir() else [plugin_path]
-    plugin_hashes = {str(p.relative_to(plugin_path)) if plugin_path.is_dir() else p.name: sha256(p) for p in files}
+    plugin_hashes = bundle_hashes(plugin_path)
     output_dir = Path(output_dir)
     # Create before host load: a capture never overwrites another run.
     output_dir.mkdir(parents=True, exist_ok=False)

@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.1.0",
+  "version": "1.2.0.dev0",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -67,6 +67,12 @@
       "kind": "function",
       "signature": "(value, *, floor=1e-12)",
       "doc": "Convert a linear amplitude ratio to dB, clamping to the supplied positive floor."
+    },
+    {
+      "name": "dsp_lab.metrics.harmonic_components",
+      "kind": "function",
+      "signature": "(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, channel=0)",
+      "doc": "Project a finite region onto exact harmonics with a rectangular window.\n\nAudio is (frames, channels), frequency/sample_rate are Hz, and region bounds\nare integer sample indices. Return complex peak-amplitude components in\nharmonic order, omitting harmonics at/above Nyquist. Phase uses absolute\nrecording time (frame zero), so changing start_frame does not reset phase.\nThis is an unfitted Fourier projection, not fitted delay/gain or FFT-bin\ninterpolation. Choose coherent steady regions explicitly: leakage and\nnonstationarity can otherwise contaminate components. No windowing or DC\nsubtraction is inferred. Requires NumPy; malformed/nonfinite inputs raise\nValueError. Values are complex, so callers must encode real/imaginary parts\nexplicitly when writing JSON."
     },
     {
       "name": "dsp_lab.metrics.harmonic_levels",
@@ -147,6 +153,12 @@
       "doc": "Capture one float32 stereo input with a fresh effect instance.\n\nThe caller owns parameter names/units and readback tolerance. sample_rate is\nHz and block is frames per process call. reset selects the host's reset and\nlatency-compensation behavior. output_dir must be new; failed runs retain\nfailure.json, while successful runs include audio and a provenance manifest."
     },
     {
+      "name": "dsp_lab.archive.validate_capture_archive",
+      "kind": "function",
+      "signature": "(manifest_path, input_path, output_path, *, plugin_path, expected=None, readback=None, numeric_atol=1e-06)",
+      "doc": "Validate immutable capture files and explicit consumer policy before reuse.\n\nArgs:\n    manifest_path: Existing finite JSON object with ``status='captured'``,\n        ``plugin_sha256`` and input/output hashes. Audio hashes may use\n        nested ``input.sha256``/``output.sha256`` (DSP Lab captures) or\n        flat ``input_sha256``/``output_sha256`` fields. When both are\n        present, both must agree with current bytes.\n    input_path: Exact input file whose bytes must match the manifest.\n    output_path: Exact retained output file; it is hashed, never rendered.\n    plugin_path: Existing reference file/bundle to compare against every\n        archived ``plugin_sha256`` entry. No plugin or licensing code loads.\n    expected: Optional finite JSON object of top-level manifest fields to\n        match exactly, e.g. settings, sample_rate, block_size, reset and\n        normalization. Nested objects are compared completely; extra\n        top-level manifest fields are preserved. Bool is distinct from int.\n    readback: Optional requested scalar control dictionary. Each requested\n        bool/string must match its type/value; numeric controls must be\n        finite and within ``numeric_atol`` absolute units. Extra archived\n        readback controls are permitted.\n    numeric_atol: Finite nonnegative tolerance in caller control units.\n\nReturns:\n    Parsed manifest dictionary, unchanged. The helper does not copy files,\n    rewrite provenance, choose timing policy or assert sonic equivalence.\n\nRaises:\n    ValueError: Malformed/nonfinite metadata, missing required identity,\n        mismatched bytes, policy or controls. Missing/unreadable files raise\n        their normal ``OSError`` subclass. All checks are read-only."
+    },
+    {
       "name": "dsp_lab.workspace.audio_workspace",
       "kind": "function",
       "signature": "()",
@@ -169,6 +181,12 @@
       "kind": "function",
       "signature": "(repo)",
       "doc": "Return indexed paths containing audio/sample arrays, inspecting staged Git blobs."
+    },
+    {
+      "name": "dsp_lab.provenance.bundle_hashes",
+      "kind": "function",
+      "signature": "(path)",
+      "doc": "Hash one existing file or every regular file of a directory bundle.\n\nReturns ``{relative_posix_path: sha256}`` for a directory, or\n``{filename: sha256}`` for a single file. Paths and contents are explicit;\nno plugin is loaded. Missing paths and empty directories are rejected.\nSymbolic-link files are hashed by their target bytes, like :func:`sha256`."
     },
     {
       "name": "dsp_lab.provenance.sha256",
@@ -212,6 +230,12 @@
       "kind": "function",
       "signature": "(target, output_dir, *, checks=None, browser=None, node='node', viewport=(1320, 850), timeout=120.0, launch_timeout=15.0, fail_on_console_error=True, metadata=None)",
       "doc": "Run browser checks in a fresh, owned Chrome/Chromium process.\n\nArgs:\n    target: Local HTML file/directory, file URL, or explicit HTTP(S) URL.\n    output_dir: New directory for JSON, logs and screenshots. Never reused.\n    checks: Optional consumer ``.mjs`` exporting ``default async (page)``.\n        Omitting it checks document content and loaded image/font assets.\n    browser: Chrome/Chromium executable; autodetected when omitted.\n    node: Node.js 22+ executable. No npm dependency or browser download.\n    viewport: Positive integer ``(width, height)`` viewport request in pixels.\n    timeout: Positive finite deadline for the Node suite, in seconds.\n    launch_timeout: Positive finite browser-readiness deadline, in seconds.\n    fail_on_console_error: Fail for browser exceptions/error-level logs.\n    metadata: Optional finite JSON object supplied by the plugin adapter.\n\nReturns:\n    Report dict with status, named checks, provenance and artifact names.\n\nRaises:\n    FileExistsError: Output directory exists; it remains untouched.\n    ValueError: Invalid inputs before a browser is started.\n    BrowserCheckFailed: Launch, test or timeout failure; diagnostics remain\n        in ``error.output_dir``. Browser/profile cleanup still runs.\n\nThe process uses an ephemeral profile and loopback-only DevTools connection;\nit never attaches to a user's running browser. No audio DSP, parameter\nmapping or screenshot-similarity threshold is inferred. Kill/crash cannot\nexecute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread\nSIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API."
+    },
+    {
+      "name": "dsp_lab.listening.prepare_abx",
+      "kind": "function",
+      "signature": "(pairs, output_dir, *, answer_key, seed, trials_per_pair=4, metadata=None)",
+      "doc": "Create a fresh local ABX page and a separate private assignment manifest.\n\n``pairs`` is a sequence of dictionaries with distinct string ``id``, optional\nparticipant-visible ``label``, and two source paths ``first``/``second``.\nOptional ``first_sha256``/``second_sha256`` must match the source files.\nSources must be existing WAV files. Audio bytes are copied unchanged to\nopaque, per-trial filenames; X has a distinct filename even when matching A.\n\n``seed`` is an explicit integer (not a secret); keep it with the answer key.\n``trials_per_pair`` must be a positive multiple of four: every pair receives\nequal counts of both A/B assignments crossed with both X choices. Trial order\nis shuffled reproducibly. The output and answer-key paths must not exist,\nand the key must be outside the public output tree. The private key records\nsource paths, hashes, assignments, seed and finite JSON metadata. The public\npage contains no assignment key, hashes, seed or processor identity.\n\nReturns paths/counts; no listener answers are collected by Python. The page\nexports choices without grading or identity claims. Developer tools, timing,\nsource waveforms or access to the key can unblind a technically able listener;\nuse an independent facilitator and restrict key/source access for formal work.\nMissing files raise OSError, bad arguments/identity raise ValueError, and\nexisting output/key paths raise FileExistsError. Failed preparation retains\nits new output directory with failure.json; original captures are untouched."
     },
     {
       "name": "dsp_lab.cpp.cmake_dir",

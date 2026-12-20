@@ -107,6 +107,25 @@ dsp_lab.metrics.db(value, *, floor=1e-12)
 
 Convert a linear amplitude ratio to dB, clamping to the supplied positive floor.
 
+## dsp_lab.metrics.harmonic_components
+
+```python
+dsp_lab.metrics.harmonic_components(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, channel=0)
+```
+
+Project a finite region onto exact harmonics with a rectangular window.
+
+Audio is (frames, channels), frequency/sample_rate are Hz, and region bounds
+are integer sample indices. Return complex peak-amplitude components in
+harmonic order, omitting harmonics at/above Nyquist. Phase uses absolute
+recording time (frame zero), so changing start_frame does not reset phase.
+This is an unfitted Fourier projection, not fitted delay/gain or FFT-bin
+interpolation. Choose coherent steady regions explicitly: leakage and
+nonstationarity can otherwise contaminate components. No windowing or DC
+subtraction is inferred. Requires NumPy; malformed/nonfinite inputs raise
+ValueError. Values are complex, so callers must encode real/imaginary parts
+explicitly when writing JSON.
+
 ## dsp_lab.metrics.harmonic_levels
 
 ```python
@@ -244,6 +263,43 @@ Hz and block is frames per process call. reset selects the host's reset and
 latency-compensation behavior. output_dir must be new; failed runs retain
 failure.json, while successful runs include audio and a provenance manifest.
 
+## dsp_lab.archive.validate_capture_archive
+
+```python
+dsp_lab.archive.validate_capture_archive(manifest_path, input_path, output_path, *, plugin_path, expected=None, readback=None, numeric_atol=1e-06)
+```
+
+Validate immutable capture files and explicit consumer policy before reuse.
+
+Args:
+    manifest_path: Existing finite JSON object with ``status='captured'``,
+        ``plugin_sha256`` and input/output hashes. Audio hashes may use
+        nested ``input.sha256``/``output.sha256`` (DSP Lab captures) or
+        flat ``input_sha256``/``output_sha256`` fields. When both are
+        present, both must agree with current bytes.
+    input_path: Exact input file whose bytes must match the manifest.
+    output_path: Exact retained output file; it is hashed, never rendered.
+    plugin_path: Existing reference file/bundle to compare against every
+        archived ``plugin_sha256`` entry. No plugin or licensing code loads.
+    expected: Optional finite JSON object of top-level manifest fields to
+        match exactly, e.g. settings, sample_rate, block_size, reset and
+        normalization. Nested objects are compared completely; extra
+        top-level manifest fields are preserved. Bool is distinct from int.
+    readback: Optional requested scalar control dictionary. Each requested
+        bool/string must match its type/value; numeric controls must be
+        finite and within ``numeric_atol`` absolute units. Extra archived
+        readback controls are permitted.
+    numeric_atol: Finite nonnegative tolerance in caller control units.
+
+Returns:
+    Parsed manifest dictionary, unchanged. The helper does not copy files,
+    rewrite provenance, choose timing policy or assert sonic equivalence.
+
+Raises:
+    ValueError: Malformed/nonfinite metadata, missing required identity,
+        mismatched bytes, policy or controls. Missing/unreadable files raise
+        their normal ``OSError`` subclass. All checks are read-only.
+
 ## dsp_lab.workspace.audio_workspace
 
 ```python
@@ -275,6 +331,19 @@ dsp_lab.hygiene.violations(repo)
 ```
 
 Return indexed paths containing audio/sample arrays, inspecting staged Git blobs.
+
+## dsp_lab.provenance.bundle_hashes
+
+```python
+dsp_lab.provenance.bundle_hashes(path)
+```
+
+Hash one existing file or every regular file of a directory bundle.
+
+Returns ``{relative_posix_path: sha256}`` for a directory, or
+``{filename: sha256}`` for a single file. Paths and contents are explicit;
+no plugin is loaded. Missing paths and empty directories are rejected.
+Symbolic-link files are hashed by their target bytes, like :func:`sha256`.
 
 ## dsp_lab.provenance.sha256
 
@@ -374,6 +443,36 @@ it never attaches to a user's running browser. No audio DSP, parameter
 mapping or screenshot-similarity threshold is inferred. Kill/crash cannot
 execute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread
 SIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API.
+
+## dsp_lab.listening.prepare_abx
+
+```python
+dsp_lab.listening.prepare_abx(pairs, output_dir, *, answer_key, seed, trials_per_pair=4, metadata=None)
+```
+
+Create a fresh local ABX page and a separate private assignment manifest.
+
+``pairs`` is a sequence of dictionaries with distinct string ``id``, optional
+participant-visible ``label``, and two source paths ``first``/``second``.
+Optional ``first_sha256``/``second_sha256`` must match the source files.
+Sources must be existing WAV files. Audio bytes are copied unchanged to
+opaque, per-trial filenames; X has a distinct filename even when matching A.
+
+``seed`` is an explicit integer (not a secret); keep it with the answer key.
+``trials_per_pair`` must be a positive multiple of four: every pair receives
+equal counts of both A/B assignments crossed with both X choices. Trial order
+is shuffled reproducibly. The output and answer-key paths must not exist,
+and the key must be outside the public output tree. The private key records
+source paths, hashes, assignments, seed and finite JSON metadata. The public
+page contains no assignment key, hashes, seed or processor identity.
+
+Returns paths/counts; no listener answers are collected by Python. The page
+exports choices without grading or identity claims. Developer tools, timing,
+source waveforms or access to the key can unblind a technically able listener;
+use an independent facilitator and restrict key/source access for formal work.
+Missing files raise OSError, bad arguments/identity raise ValueError, and
+existing output/key paths raise FileExistsError. Failed preparation retains
+its new output directory with failure.json; original captures are untouched.
 
 ## dsp_lab.cpp.cmake_dir
 
