@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "freqheads-dsp-lab"
-version = "1.0.0"
+version = "1.1.0.dev0"
 description = "Shared audio experiment, capture, analysis and plugin host tooling"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -27,3 +27,6 @@ Documentation = "https://github.com/freqheads/dsp-lab/blob/main/docs/USAGE.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+dsp_lab = ["browser_runtime/*.mjs"]

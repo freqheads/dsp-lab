@@ -60,6 +60,12 @@ firmware startup, special parameter conversions, and native engine comparisons.
 
 ## Guides
 
+- [Browser preview checks](docs/BROWSER_CHECKS.md): reusable Chrome lifecycle,
+  interactions, screenshots and reports with plugin-owned assertions.
+- [Browser API](docs/api/browser.md): Python and JavaScript contracts.
+- [Comparison objectives](docs/COMPARISON_OBJECTIVES.md): define timing, inputs,
+  measurements and acceptance before calling a result a match.
+
 - [Build and installation](docs/BUILD_INSTALL.md): environments, optional packages, wheels, upgrades, troubleshooting.
 - [Usage](docs/USAGE.md): probes, captures, comparisons, temporary audio, binary inspection, and experiment APIs.
 - [Plugin integrations](docs/PLUGINS.md): where to run each project's existing commands.
