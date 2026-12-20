@@ -15,7 +15,7 @@ that plugin's documented compiler, SDK, and build process.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v0.2.0'
+python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v1.0.0'
 python -m dsp_lab --version
 ```
 
@@ -58,11 +58,11 @@ python -m pip install '.[dev]'
 python -m build
 ```
 
-This creates `dist/freqheads_dsp_lab-0.2.0-py3-none-any.whl` and a `.tar.gz` source
+This creates `dist/freqheads_dsp_lab-1.0.0-py3-none-any.whl` and a `.tar.gz` source
 archive. Install the wheel with:
 
 ```sh
-python -m pip install 'dist/freqheads_dsp_lab-0.2.0-py3-none-any.whl[analysis,midi]'
+python -m pip install 'dist/freqheads_dsp_lab-1.0.0-py3-none-any.whl[analysis,midi]'
 ```
 
 For offline use, download the wheel and all selected dependency wheels on a
@@ -85,7 +85,7 @@ The [usage guide](USAGE.md) explains output formats and host timing.
 Plugin checkouts intentionally pin a full commit. Upgrade by changing that pin
 and rerunning the plugin's compatibility checks; reinstalling an unmodified pin
 keeps its selected implementation. For a standalone checkout, select a release
-with `git switch --detach v0.2.0`, then reinstall with the chosen extras.
+with `git switch --detach v1.0.0`, then reinstall with the chosen extras.
 Remove with `python -m pip uninstall freqheads-dsp-lab`, or delete a virtual
 environment you created solely for these tools.
 

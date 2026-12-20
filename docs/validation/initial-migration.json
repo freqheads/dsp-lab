@@ -21,7 +21,7 @@
     "virion preset-tool"
   ],
   "read_only_binary_inspection": "passed against focus_render",
-  "current_boundary_version": "0.2.0",
+  "current_boundary_version": "1.0.0",
   "plugin_specific_code_and_tests": "retained in consumer repositories",
   "refined_probe_and_metric_compatibility": "passed for all 41 probes"
 }

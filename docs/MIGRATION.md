@@ -15,7 +15,7 @@ owner for this extraction; its repository did not contain a root license file
 at the recorded baseline. This package's license applies to the shared source
 published here and does not relicense firmware or third-party dependencies.
 
-## Current boundary (0.2.0)
+## Current boundary (1.0.0)
 
 The first extraction was refined to keep all plugin-specific configuration and
 tests in their source repositories. DSP Lab contains generic mechanisms:
@@ -49,7 +49,7 @@ shared tooling setup and documentation without claiming a migrated DSP suite.
 Compatibility entry points and capture policies are retained. New capture
 manifests identify DSP Lab. No reference audio, binaries, firmware, or dense
 sample arrays are moved into the shared repository. Earlier tags remain
-historical snapshots; consumers now select the refined 0.2.0 boundary.
+historical snapshots; consumers now select the refined 1.0.0 boundary.
 
 Validation compares every original plugin probe, legacy metric dictionaries,
 MIDI bytes, PCM output and native renderer transport against the original source,

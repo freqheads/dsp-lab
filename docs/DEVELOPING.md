@@ -81,7 +81,7 @@ replace the editable setup with the exact committed revision in the plugin's
    tests before merging its integration PR. Keep plugin release installation
    instructions separate from these development dependencies.
 
-The refined shared boundary uses version 0.2.0 with full commit pins. Updating shared
+The refined shared boundary uses version 1.0.0 with full commit pins. Updating shared
 `main` never silently changes a consuming plugin's selected tool implementation.
 
 ## Agent skill
