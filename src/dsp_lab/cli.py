@@ -1,0 +1,93 @@
+"""DSP Lab user commands; optional packages are loaded only when needed."""
+import argparse
+import importlib
+import json
+import subprocess
+from pathlib import Path
+from . import __version__
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Shared plugin experiment and audio comparison tools')
+    parser.add_argument('--version', action='version', version=__version__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    probes = commands.add_parser('probes', help='Export a frozen deterministic stereo fixture profile')
+    probes.add_argument('profile', choices=['focus-v1', 'fatstack-v1'])
+    probes.add_argument('output', type=Path)
+    probes.add_argument('--name', help='Export one named probe; omit for the full profile')
+    compare = commands.add_parser('compare', help='Compare WAVs without fitted gain or alignment')
+    compare.add_argument('reference', type=Path)
+    compare.add_argument('candidate', type=Path)
+    compare.add_argument('--output', type=Path, required=True)
+    compare.add_argument('--offset-frames', type=int, default=0)
+    compare.add_argument('--format', choices=['pcm', 'float32'], default='pcm')
+    compare.add_argument('--sample-rate', type=int, default=48000, help='Required rate for float32 inputs')
+    capture = commands.add_parser('capture-effect', help='Render one float32 stereo probe through an effect')
+    capture.add_argument('plugin', type=Path)
+    capture.add_argument('input', type=Path)
+    capture.add_argument('--output', type=Path, required=True, help='New capture directory')
+    capture.add_argument('--settings', type=Path, required=True, help='JSON parameter object')
+    capture.add_argument('--plugin-name')
+    capture.add_argument('--sample-rate', type=int, default=48000)
+    capture.add_argument('--block', type=int, default=512)
+    capture.add_argument('--no-reset', action='store_true', help='Retain raw host timing without end-of-render latency compensation')
+    run = commands.add_parser('run', help='Run a test in temporary audio storage')
+    run.add_argument('argv', nargs=argparse.REMAINDER)
+    guard = commands.add_parser('check-no-audio', help='Check the Git index for tracked audio')
+    guard.add_argument('--repo', type=Path, default=Path.cwd())
+    inspect = commands.add_parser('inspect', help='Record symbols or disassembly from a local executable')
+    inspect.add_argument('binary', type=Path)
+    inspect.add_argument('--mode', choices=['symbols', 'disassemble'], default='symbols')
+    inspect.add_argument('--tool', help='Path to nm or objdump compatible tool')
+    inspect.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == 'probes':
+            module = importlib.import_module('.' + args.profile.split('-')[0] + '_fixtures', __package__)
+            if args.name and args.name not in module.PROBE_NAMES:
+                raise ValueError('Unknown probe; choose: ' + ', '.join(module.PROBE_NAMES))
+            module.generate(args.output, [args.name] if args.name else module.PROBE_NAMES)
+        elif args.command == 'compare':
+            from .waveform import compare, read_wav
+            from .provenance import sha256, toolchain, write_json
+            if args.format == 'pcm':
+                rate, ref = read_wav(args.reference)
+                other, candidate = read_wav(args.candidate)
+                if rate != other:
+                    raise ValueError('Sample rates differ; resample explicitly')
+            else:
+                from .audio import read_float32_stereo
+                rate = args.sample_rate
+                ref = read_float32_stereo(args.reference, rate)
+                candidate = read_float32_stereo(args.candidate, rate)
+            result = compare(ref, candidate, rate, args.offset_frames)
+            result['inputs'] = {role: {'path': str(path), 'sha256': sha256(path)} for role, path in
+                                [('reference', args.reference), ('candidate', args.candidate)]}
+            result['dsp_lab'] = toolchain()
+            write_json(args.output, result)
+            print(json.dumps(result, indent=2, allow_nan=False))
+        elif args.command == 'capture-effect':
+            from .capture import capture_effect
+            report = capture_effect(args.plugin, args.input, args.output, json.loads(args.settings.read_text()),
+                                    sample_rate=args.sample_rate, block=args.block, reset=not args.no_reset,
+                                    plugin_name=args.plugin_name)
+            print(json.dumps(report, indent=2, allow_nan=False))
+        elif args.command == 'run':
+            from .workspace import run_case
+            command = args.argv[1:] if args.argv[:1] == ['--'] else args.argv
+            if not command:
+                parser.error('Supply -- /absolute/test [arguments]')
+            code = run_case(command).returncode
+            raise SystemExit(code if code >= 0 else 128 - code)
+        elif args.command == 'check-no-audio':
+            from .hygiene import violations
+            found = violations(args.repo.resolve())
+            if found:
+                raise ValueError('Tracked audio/sample arrays: ' + ', '.join(found))
+            print('PASS: no tracked audio or dense sample arrays')
+        elif args.command == 'inspect':
+            from .inspection import inspect_binary
+            from .provenance import write_json
+            write_json(args.output, inspect_binary(args.binary, args.mode, args.tool))
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        parser.exit(1, str(error) + '\n')

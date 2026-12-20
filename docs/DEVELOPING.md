@@ -1,0 +1,92 @@
+# Develop and contribute to DSP Lab
+
+This guide is for changes to DSP Lab. For running experiments, start with the
+[user README](../README.md) and [usage guide](USAGE.md).
+
+## Set up and test
+
+```sh
+git clone https://github.com/freqheads/dsp-lab.git
+cd dsp-lab
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[analysis,midi,dev]'
+python -m unittest discover -s tests -v
+python -m build
+```
+
+The suite runs without commercial plugins, firmware, hardware, or network calls.
+Capture tests use a host double. For a real host change, separately exercise a
+locally installed plugin with `.[host]` and record OS, plugin/host versions,
+block/rate, reset behavior, and observed latency. Never claim real-host parity
+from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
+
+## Code layout and ownership
+
+| Module | Responsibility |
+| --- | --- |
+| `workspace`, `hygiene`, `sdk_audio` | Disposable audio and SDK output validation |
+| `focus_fixtures`, `fatstack_fixtures` | Frozen historical stimulus profiles |
+| `audio`, `pcm`, `midi` | Explicit formats and sample/event encoding |
+| `waveform`, `band_metrics`, `fatstack_metrics` | Distinct, versioned measurement policies |
+| `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
+| `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
+| `inspection`, `cli` | Read-only tool wrappers and user commands |
+
+Keep host-specific imports lazy so base installation supports hygiene and
+workspaces without NumPy, SciPy, Mido, or Pedalboard. Do not add `sys.path`
+fallbacks to sibling checkouts or vendor copies into consuming plugins.
+
+Plugin repositories own parameter mappings/units, native ABI adapters,
+firmware protocols and offsets, DSP algorithms, hypothesis/campaign definitions,
+acceptance thresholds, and interpretation. Share a mechanism once multiple
+consumers can use it with explicit inputs. Preserve unique device startup and
+calibration behavior in its adapter.
+
+## Compatibility rules
+
+- Preserve probe samples, RNG draw ordering, endpoint conventions, and dtypes.
+  Introduce a new profile/version when intentionally changing them.
+- Do not replace historical metrics with a different metric under the same name.
+  FATSTACK's fitted alignment and Virion's explicit offset intentionally differ.
+- Make sample rate, channel ordering, block size, reset, warmup, normalization,
+  and latency treatment explicit. Test phase/polarity errors, not just levels.
+- Keep existing plugin entry points as thin compatibility adapters. Test
+  subprocess entry points as well as imported functions.
+- Record source/build/input hashes in new experiments. Preserve archived
+  reports and their original source revisions; do not rewrite old evidence.
+- Test failure paths: malformed/truncated WAV, silent reference, invalid
+  parameter mapping, child failure, and cleanup after graceful termination.
+
+## Submit a change
+
+Create a branch, make a focused change, add behavioral/regression coverage, and
+update user documentation for any changed command or output. Run the suite and
+build above. Explain the trigger, resulting behavior, validation, and any real
+host limitations in a draft pull request. Retain MIT notices when moving source;
+source origins are recorded in [MIGRATION.md](MIGRATION.md).
+
+For local cross-repository work, install DSP Lab editable into the environment
+used by the plugin, then run its existing tests. Before submitting an integration,
+replace the editable setup with the exact committed revision in the plugin's
+`requirements-dsp-lab.txt` and verify that installation in a fresh environment.
+
+## Release and upgrade consumers
+
+1. Update `pyproject.toml` and `dsp_lab.__version__` together and document changes.
+2. Run the suite, build wheel/sdist, and test installation outside the source tree.
+3. Publish the commit and create an immutable `vX.Y.Z` Git tag. PyPI is optional.
+4. Update each plugin's full commit pin, reinstall, and run affected compatibility
+   tests before merging its integration PR. Keep plugin release installation
+   instructions separate from these development dependencies.
+
+The initial migration uses version 0.1.0 with full commit pins. Updating shared
+`main` never silently changes a consuming plugin's selected tool implementation.
+
+## Agent skill
+
+The repository includes [SKILL.md](../SKILL.md) for agents running experiments
+or improving DSP Lab. Point an agent at that file, or install the repository as
+a skill directory using your agent's normal skill installation mechanism.
+Keep its routing and behavioral constraints consistent with the maintained
+user and developer guides.

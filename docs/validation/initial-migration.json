@@ -1,0 +1,17 @@
+{
+  "fatstack-mpc_probes_exact": 19,
+  "fatstack-mpc_metrics_exact": true,
+  "focus-dynamics-mpc_probes_exact": 22,
+  "focus-dynamics-mpc_metrics_exact": true,
+  "virion_metric_dictionaries_exact": 15,
+  "midi_messages_exact": 6,
+  "pcm24_bytes_exact": true,
+  "shared_unit_tests": 16,
+  "fatstack_python_tests": 6,
+  "focus_python_tests": 50,
+  "virion_comparison_pipeline_campaign_bank_tests": 23,
+  "wheel_and_sdist_build": "passed",
+  "wheel_base_install_without_analysis_dependencies": "passed",
+  "skill_validation": "passed",
+  "actual_vst_host_or_hardware_validation": false
+}

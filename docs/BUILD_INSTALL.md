@@ -1,0 +1,106 @@
+# Build and install DSP Lab
+
+## Requirements
+
+- Python 3.9 or later, pip, and Git for installation from source.
+- macOS or Linux for the tested command paths. Windows supports the Python tools
+  where their dependencies are available; native hosting/inspection varies.
+- A virtual environment keeps experiment dependencies separate from system Python.
+
+DSP Lab has no native compilation step. A plugin's native renderer still needs
+that plugin's documented compiler, SDK, and build process.
+
+## Install a released revision
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v0.1.0'
+python -m dsp_lab --version
+```
+
+There is no dependency on a PyPI publication of DSP Lab. On Windows, use
+`py -m venv .venv` and `.venv\Scripts\Activate.ps1`.
+
+If working in a plugin checkout, use its exact commit pin:
+
+```sh
+python -m pip install -r requirements-dsp-lab.txt
+```
+
+Install into the same interpreter used to run experiments and CMake/CTest.
+For example, configure Focus with
+`cmake -S . -B build -DPython3_EXECUTABLE="$(command -v python)"`.
+If a test uses a separate SDK Python environment, install the requirements with
+that interpreter too. Existing release downloads need none of these packages.
+
+## Choose optional packages
+
+| Installation | Provides |
+| --- | --- |
+| `pip install .` | CLI help/version, temporary workspaces, Git audio checks, hashing/reporting, scheduling, binary inspection |
+| `pip install '.[analysis]'` | NumPy/SciPy audio I/O, frozen probes, metrics, PCM export |
+| `pip install '.[midi]'` | Mido event encoding |
+| `pip install '.[host]'` | Pedalboard 0.9.26 and NumPy; combine with `analysis` for capture commands |
+| `pip install '.[analysis,midi,host,dev]'` | All functionality and distribution build tools |
+
+A plugin installation may require a matching OS and CPU architecture. DSP Lab
+uses the installed host; it does not bridge VST2 into Pedalboard. Use the MPC SDK
+host or external WAV exports for VST2. Plugin licensing and startup services
+must already work in your environment.
+
+## Build a wheel and source archive
+
+From a DSP Lab source checkout:
+
+```sh
+python -m pip install '.[dev]'
+python -m build
+```
+
+This creates `dist/freqheads_dsp_lab-0.1.0-py3-none-any.whl` and a `.tar.gz` source
+archive. Install the wheel with:
+
+```sh
+python -m pip install 'dist/freqheads_dsp_lab-0.1.0-py3-none-any.whl[analysis,midi]'
+```
+
+For offline use, download the wheel and all selected dependency wheels on a
+machine with the same Python/OS/architecture, then use pip's `--no-index` and
+`--find-links` options. A wheel installation does not need Git.
+
+## Check the installation
+
+```sh
+dsp-lab --help
+dsp-lab --version
+python -m dsp_lab --version
+```
+
+Run the self-comparison in the [README](../README.md) to exercise audio analysis.
+The [usage guide](USAGE.md) explains output formats and host timing.
+
+## Upgrade or remove
+
+Plugin checkouts intentionally pin a full commit. Upgrade by changing that pin
+and rerunning the plugin's compatibility checks; reinstalling an unmodified pin
+keeps its selected implementation. For a standalone checkout, select a release
+with `git switch --detach v0.1.0`, then reinstall with the chosen extras.
+Remove with `python -m pip uninstall freqheads-dsp-lab`, or delete a virtual
+environment you created solely for these tools.
+
+## Troubleshooting
+
+- **`No module named dsp_lab`**: activate the environment and install the plugin's
+  requirements with the same `python` used by the failing command.
+- **Missing `numpy`, `scipy`, `mido`, or `pedalboard`**: install the corresponding
+  extra above. Hosting is optional for WAV-only comparisons.
+- **`dsp-lab` is not found**: use `python -m dsp_lab` or activate the environment.
+- **Float32 WAV rejected**: the `compare` command defaults to integer PCM. Use
+  `--format float32 --sample-rate 48000` for the Focus profile; use 44100 for FATSTACK.
+- **Capture directory exists**: choose a new directory. Failed captures retain a
+  `failure.json`; inspect it before removing that run manually.
+- **Host cannot load a plugin**: check its format, architecture, installation,
+  license services, and your plugin-specific startup instructions in a working DAW.
+- **Inspection tool missing**: install LLVM or your platform developer tools,
+  or pass `--tool /absolute/path/to/nm` (or an objdump-compatible disassembler).

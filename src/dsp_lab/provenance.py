@@ -1,0 +1,44 @@
+"""Streaming hashes and atomically replaced JSON reports."""
+from importlib import metadata
+import hashlib
+import json
+import os
+from pathlib import Path
+import tempfile
+from . import __version__
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def toolchain():
+    result = {'package': 'freqheads-dsp-lab', 'version': __version__}
+    try:
+        direct = metadata.distribution('freqheads-dsp-lab').read_text('direct_url.json')
+        source = json.loads(direct) if direct else {}
+        if source.get('vcs_info', {}).get('commit_id'):
+            result['source_commit'] = source['vcs_info']['commit_id']
+        if source.get('dir_info', {}).get('editable'):
+            result['editable_install'] = True
+    except metadata.PackageNotFoundError:
+        result['installed_distribution'] = False
+    return result
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Serialize before creating a file; invalid values must leave no partial report.
+    data = json.dumps(value, indent=2, allow_nan=False) + '\n'
+    descriptor, temporary = tempfile.mkstemp(prefix=path.name + '.', suffix='.tmp', dir=path.parent)
+    try:
+        with os.fdopen(descriptor, 'w') as output:
+            output.write(data)
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
