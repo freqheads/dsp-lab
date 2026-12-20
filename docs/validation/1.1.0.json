@@ -1,0 +1,18 @@
+{
+  "version": "1.1.0",
+  "shared_generic_tests": 32,
+  "device_specific_tests_location": "consumer repositories",
+  "virion_synthetic_firmware_policy_tests": 2,
+  "synthetic_loader_reconstructions_matching_baseline": 40,
+  "legacy_plugin_probes_sample_exact": 41,
+  "cpp_header_boundary_test": "passed for widths 1 through 64",
+  "cpp_cmake_modes": [
+    "standalone build/install",
+    "Python-package config consumer",
+    "standalone-prefix consumer"
+  ],
+  "runnable_examples": "audio, firmware and custom-chip examples passed",
+  "actual_firmware_images_required": false,
+  "actual_upstream_decoder_validation": false,
+  "commercial_reference_or_mpc_hardware_retested": false
+}

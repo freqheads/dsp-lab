@@ -4,3 +4,7 @@ recursive-include tests *.py
 recursive-include tests *.mjs *.html
 include SKILL.md
 recursive-include docs *.json
+recursive-include examples *.py *.cpp *.txt *.md
+include CMakeLists.txt
+recursive-include cmake *.in
+recursive-include tools *.py

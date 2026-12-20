@@ -1,0 +1,8 @@
+# Header-only target. Installing DSP Lab does not require a compiler.
+if(NOT TARGET DSPLab::analysis)
+  add_library(DSPLab::analysis INTERFACE IMPORTED)
+  get_filename_component(_DSP_LAB_PACKAGE "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+  set_target_properties(DSPLab::analysis PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${_DSP_LAB_PACKAGE}/include"
+    INTERFACE_COMPILE_FEATURES cxx_std_17)
+endif()

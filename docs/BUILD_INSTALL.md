@@ -7,7 +7,9 @@
   where their dependencies are available; native hosting/inspection varies.
 - A virtual environment keeps experiment dependencies separate from system Python.
 
-DSP Lab has no native compilation step. A plugin's native renderer still needs
+The Python distribution has no native compilation step. The optional C++17
+headers and CMake configuration are included in wheels and source archives;
+see [C++ builds](CPP.md) for standalone use without Python. A plugin's native renderer still needs
 that plugin's documented compiler, SDK, and build process.
 
 ## Install a released revision
@@ -15,7 +17,7 @@ that plugin's documented compiler, SDK, and build process.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v1.0.0'
+python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com/freqheads/dsp-lab.git@v1.1.0'
 python -m dsp_lab --version
 ```
 
@@ -58,11 +60,11 @@ python -m pip install '.[dev]'
 python -m build
 ```
 
-This creates `dist/freqheads_dsp_lab-1.0.0-py3-none-any.whl` and a `.tar.gz` source
+This creates `dist/freqheads_dsp_lab-1.1.0-py3-none-any.whl` and a `.tar.gz` source
 archive. Install the wheel with:
 
 ```sh
-python -m pip install 'dist/freqheads_dsp_lab-1.0.0-py3-none-any.whl[analysis,midi]'
+python -m pip install 'dist/freqheads_dsp_lab-1.1.0-py3-none-any.whl[analysis,midi]'
 ```
 
 For offline use, download the wheel and all selected dependency wheels on a
@@ -95,7 +97,7 @@ The [usage guide](USAGE.md) explains output formats and host timing.
 Plugin checkouts intentionally pin a full commit. Upgrade by changing that pin
 and rerunning the plugin's compatibility checks; reinstalling an unmodified pin
 keeps its selected implementation. For a standalone checkout, select a release
-with `git switch --detach v1.0.0`, then reinstall with the chosen extras.
+with `git switch --detach v1.1.0`, then reinstall with the chosen extras.
 Remove with `python -m pip uninstall freqheads-dsp-lab`, or delete a virtual
 environment you created solely for these tools.
 
@@ -132,7 +134,7 @@ ln -s /absolute/stable/path/dsp-lab "${CODEX_HOME:-$HOME/.codex}/skills/dsp-lab"
 Do not point the link at a temporary checkout. If a `dsp-lab` skill already
 exists, inspect it before updating; do not replace unrelated instructions.
 Alternatively, install an instruction snapshot containing `SKILL.md`, `README.md`,
-`LICENSE` and the complete `docs/` tree. Record the source commit alongside it.
+`LICENSE` and the complete `docs/` and `examples/` trees. Record the source commit alongside it.
 The skill folder is then documentation, not a buildable checkout.
 
 Skill installation does not install the Python package or change any plugin's

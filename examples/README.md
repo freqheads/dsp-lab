@@ -1,0 +1,35 @@
+# Runnable DSP Lab examples
+
+These examples use public APIs and synthetic inputs. They require no FreqHeads
+plugin or firmware image. Run them from this checkout after installing DSP Lab.
+Output directories must be new.
+
+| Example | Run | Expected result |
+| --- | --- | --- |
+| [Audio workflow](audio_workflow.py) | `python examples/audio_workflow.py --output /tmp/dsp-lab-audio-demo` | A tone WAV and JSON report measuring approximately -6.0206 dB level change |
+| [Firmware workflow](firmware_workflow.py) | `python examples/firmware_workflow.py --output /tmp/dsp-lab-firmware-demo` | A synthetic container, memory/listing/trace report under the chosen directory |
+| [Custom chip backend](custom_chip.py) | `python examples/custom_chip.py` | Four 16-bit words decoded into three instructions at addresses 0x100, 0x102, 0x106 |
+| [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
+
+The audio example needs the `analysis` extra. Python firmware examples use the
+standard-library-only base package. The C++ example needs a C++17 compiler:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_words.cpp -o /tmp/dsp-lab-words
+/tmp/dsp-lab-words
+```
+
+Or build without Python using the repository's CMake project:
+
+```sh
+cmake -S . -B build/cpp -DDSP_LAB_BUILD_EXAMPLES=ON
+cmake --build build/cpp
+./build/cpp/dsp-lab-words-example
+```
+
+Run `dsp-lab firmware --help` for CLI equivalents. Before implementing a new
+binary reader or experiment runner, consult [the API task map](../docs/API.md).
+The [generated reference](../docs/reference.md) and
+[machine-readable index](../docs/api-index.json) expose the complete public
+Python interfaces. The [backend guide](../docs/FIRMWARE.md) documents adding a
+real decoder or a C++ executable via the versioned JSON protocol.

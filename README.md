@@ -1,13 +1,14 @@
 # FreqHeads DSP Lab
 
-Generate repeatable audio probes, capture plugin output, compare renders, and run
-experiments with the same tools across FATSTACK, Focus DX, Virion, and VoxShift.
-DSP Lab is for people measuring and developing audio plugins. Installing a
+Generate repeatable audio, capture plugin output, compare renders, and analyze
+binary words, memory images and processor listings through reusable Python and
+C++ interfaces. DSP Lab works independently of any plugin project or organization.
+FATSTACK, Focus DX, Virion and VoxShift are examples of its consumers. Installing a
 released plugin on your MPC or in a DAW does not require DSP Lab.
 
 ## Install
 
-Use Python 3.9 or newer and Git. No C++ build is needed for DSP Lab itself.
+Use Python 3.9 or newer and Git. The Python package needs no C++ build; native helpers are optional.
 
 ```sh
 git clone https://github.com/freqheads/dsp-lab.git
@@ -58,6 +59,19 @@ settings/readback, input and plugin hashes, block size, sample rate, reset and
 host latency behavior. Use the plugin repository's adapter for instruments,
 firmware startup, special parameter conversions, and native engine comparisons.
 
+## Firmware and C++ quick starts
+
+```sh
+python examples/firmware_workflow.py --output /tmp/dsp-lab-firmware-demo
+python examples/custom_chip.py
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_words.cpp -o /tmp/dsp-lab-words
+/tmp/dsp-lab-words
+```
+
+These examples use synthetic data and no device firmware. A new processor plugs
+into a documented backend interface; device formats and address maps remain in
+its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
+
 ## Guides
 
 - [Browser preview checks](docs/BROWSER_CHECKS.md): reusable Chrome lifecycle,
@@ -65,6 +79,10 @@ firmware startup, special parameter conversions, and native engine comparisons.
 - [Browser API](docs/api/browser.md): Python and JavaScript contracts.
 - [Comparison objectives](docs/COMPARISON_OBJECTIVES.md): define timing, inputs,
   measurements and acceptance before calling a result a match.
+- [API guide](docs/API.md), [complete reference](docs/reference.md), and [machine-readable index](docs/api-index.json).
+- [Runnable examples](examples/README.md): audio, firmware, custom decoder and C++ workflows.
+- [Firmware/backend guide](docs/FIRMWARE.md): generic analysis and processor extensions.
+- [C++ guide](docs/CPP.md): header API, include paths, CMake and optional decoder driver.
 
 - [Build and installation](docs/BUILD_INSTALL.md): environments, optional packages, wheels, upgrades, troubleshooting.
 - [Usage](docs/USAGE.md): probes, captures, comparisons, temporary audio, binary inspection, and experiment APIs.

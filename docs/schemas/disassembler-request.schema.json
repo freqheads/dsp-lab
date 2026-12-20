@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DSP Lab external decoder request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "architecture", "word_bits", "address_step", "base_address", "words"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "architecture": {"type": "string", "minLength": 1},
+    "word_bits": {"type": "integer", "minimum": 1},
+    "address_step": {"type": "integer", "minimum": 1},
+    "base_address": {"type": "integer", "minimum": 0},
+    "words": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+  }
+}

@@ -123,4 +123,26 @@ class SharedTools(unittest.TestCase):
             self.assertEqual(report['dsp_lab']['package'], 'freqheads-dsp-lab')
 
 
+
+
+class PhysicalControlReadback(unittest.TestCase):
+    def test_host_wrappers_become_json_safe_types_and_coupled_controls_are_checked(self):
+        class Wrapped:
+            def __init__(self,value):self.value=value
+            def __float__(self):return float(self.value)
+            def __bool__(self):return bool(self.value)
+            def __str__(self):return str(self.value)
+        class Plugin:
+            parameters={'gain':None,'enabled':None,'mode':None}
+            def __init__(self):object.__setattr__(self,'values',{'gain':0,'enabled':False,'mode':'plain'})
+            def __setattr__(self,key,value):
+                self.values[key]=value
+                if key=='mode' and value=='reset':self.values['gain']=0
+            def __getattr__(self,key):return Wrapped(self.values[key])
+        plugin=Plugin()
+        applied=hosts.apply_controls(plugin,{'gain':3,'enabled':True,'mode':'plain'})
+        self.assertEqual(json.loads(json.dumps(applied)),{'gain':3.0,'enabled':True,'mode':'plain'})
+        with self.assertRaises(ValueError):hosts.apply_controls(plugin,{'gain':3,'mode':'reset'})
+
+
 if __name__ == '__main__': unittest.main()

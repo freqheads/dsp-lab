@@ -1,6 +1,6 @@
 ---
 name: dsp-lab
-description: Use and develop FreqHeads DSP Lab for plugin experiments and reusable infrastructure, including audio comparisons, host capture, browser UI checks, builds, installation and shared tooling.
+description: Use and develop FreqHeads DSP Lab for plugin experiments and reusable infrastructure, including audio comparisons, browser UI checks, firmware analysis, C++ APIs, builds and installation.
 ---
 
 # DSP Lab
@@ -26,6 +26,16 @@ and its `docs/DSP_LAB.md` when choosing the implementation to run.
 
 ## Choose the relevant guide
 
+- Before implementing new infrastructure, consult [docs/API.md](docs/API.md),
+  the generated [reference](docs/reference.md), and
+  [machine-readable index](docs/api-index.json). Reuse their public functions;
+  [examples/README.md](examples/README.md) supplies runnable integrations.
+- For firmware word/storage formats, memory, traces and new chips, read
+  [docs/FIRMWARE.md](docs/FIRMWARE.md). Keep device rules local and use the
+  backend protocol or JSON command adapter for architecture decoders.
+- For native consumers, read [docs/CPP.md](docs/CPP.md); use the C++17 headers
+  and `DSPLab::analysis` target rather than copying word-conversion code.
+
 - For installation/build or a missing `dsp_lab` import, read
   [docs/BUILD_INSTALL.md](docs/BUILD_INSTALL.md). A consumer's
   `requirements-dsp-lab.txt` pins the intended revision; install it into the
@@ -39,8 +49,8 @@ and its `docs/DSP_LAB.md` when choosing the implementation to run.
   [docs/COMPARISON_OBJECTIVES.md](docs/COMPARISON_OBJECTIVES.md) and the plugin's
   comparison guide. Record what is being compared and what a pass means.
 - Before changing shared code or upgrading a consumer pin, read
-  [docs/DEVELOPING.md](docs/DEVELOPING.md) and the relevant consumer's
-  `docs/DSP_LAB.md`. [docs/PLUGINS.md](docs/PLUGINS.md) identifies the consumers.
+  [docs/DEVELOPING.md](docs/DEVELOPING.md) and any integration instructions in
+  the consuming project. [docs/PLUGINS.md](docs/PLUGINS.md) lists existing examples.
 - For historical behavior or extraction provenance, consult
   [docs/MIGRATION.md](docs/MIGRATION.md).
 
@@ -53,8 +63,8 @@ inputs/levels/stereo policy, rates/blocks, reset/warmup/preroll/tails, measured 
 reported latency, and explicit acceptance thresholds. If no fidelity threshold
 exists, label the output as a baseline measurement rather than a match.
 
-Use the plugin's existing adapter for parameter mapping, native ABI, firmware
-startup, and calibration. `capture-effect` handles effects; instrument MIDI and
+Use the consumer's adapter for parameter mapping, native ABI, device startup,
+firmware format and calibration. `capture-effect` handles effects; instrument MIDI and
 device boot belong in the instrument adapter. Released MPC/DAW plugin installs
 do not require DSP Lab.
 
@@ -69,7 +79,13 @@ uses cross-correlation alignment; Focus's band objective is distinct. A host's
 reported latency is not necessarily the residual delay in its returned audio.
 Keep plugin-specific profiles, settings, expectations and tests in their plugin
 repositories. Compose shared parameterized signal/metric functions there, and
-preserve each fixture suite's samples and RNG order when extracting mechanisms. A low metric alone does not establish complete sonic equivalence.
+preserve each fixture suite's samples and RNG order when extracting mechanisms.
+A low metric alone does not establish complete sonic equivalence.
+
+Firmware byte order, storage width, payload width and address units are explicit.
+A chip backend carries processor semantics; device loader opcodes, addresses,
+firmware versions and expected traces stay with that device. Shared tests use
+synthetic data. C++ consumers can use the headers/CMake target without Python.
 
 Keep unfitted results. Any exploratory gain/delay/polarity fitting must be
 explicit and reported separately. Include representative real material as well
@@ -122,5 +138,5 @@ plugin installs do not require DSP Lab.
 
 Keep this skill and its linked guides with the shared source. Install a stable
 checkout or a complete instruction snapshot into `~/.codex/skills/dsp-lab` for
-discovery, including its referenced docs. Do not link a skill to a temporary
+discovery, including its referenced docs and examples. Do not link a skill to a temporary
 checkout. See the build/install guide for installing and updating the skill.
