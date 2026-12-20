@@ -72,3 +72,90 @@ def band_energy_db(audio, sample_rate, edges, *, nperseg, noverlap, power_floor)
         energy = power[:, selected_bins].sum(axis=1)
         bands.append(10 * np.log10(np.maximum(energy, power_floor)))
     return np.stack(bands)
+
+
+def spectral_peak(audio, sample_rate, low_hz, high_hz, *, channel=0,
+                  oversampling=8, amplitude_floor=1e-12):
+    """Measure the strongest Hann-windowed peak within an explicit Hz band.
+
+    audio has shape (frames, channels), with at least 16 finite frames. The
+    positive search band must end below Nyquist. oversampling is an integer
+    FFT zero-padding factor from 1 to 32; it does not add signal information.
+    DC is removed for this measurement only. A three-bin log-parabolic
+    interpolation refines an interior peak; boundary peaks are not refined.
+
+    Returns frequency_hz (or None for silence), amplitude_dbfs, edge_peak,
+    bin_spacing_hz and observation_seconds. Silence means every demeaned input
+    sample is at or below the positive linear amplitude_floor. amplitude_dbfs
+    is the interpolated Hann amplitude estimate, not an acceptance criterion.
+    Peak frequency is not necessarily fundamental frequency: the caller must
+    choose a justified band and qualify weak/absent fundamentals, modulation
+    and mixtures. edge_peak marks a search-boundary result requiring review.
+
+    Does not align, resample or modify caller audio and does not infer a match.
+    Invalid geometry, nonfinite input or a band with no FFT bins raises
+    ValueError. Sub-bin precision must be qualified for the measured material.
+    """
+    values = np.asarray(audio, dtype=np.float64)
+    if (values.ndim != 2 or len(values) < 16 or values.shape[1] == 0
+            or type(channel) is not int or not 0 <= channel < values.shape[1]
+            or not np.isfinite(values).all()):
+        raise ValueError('Expected at least 16 finite frames and a valid channel')
+    if (not np.isfinite([sample_rate, low_hz, high_hz, amplitude_floor]).all()
+            or not 0 < low_hz < high_hz < sample_rate / 2
+            or amplitude_floor <= 0 or type(oversampling) is not int
+            or not 1 <= oversampling <= 32):
+        raise ValueError('Invalid spectral peak band, rate, floor or padding')
+    selected = values[:, channel] - values[:, channel].mean()
+    nfft = len(selected) * oversampling
+    frequencies = np.fft.rfftfreq(nfft, 1 / sample_rate)
+    bins = np.flatnonzero((frequencies >= low_hz) & (frequencies <= high_hz))
+    if len(bins) == 0:
+        raise ValueError('Search band contains no FFT bins')
+    result = dict(frequency_hz=None, amplitude_dbfs=None, edge_peak=False,
+                  bin_spacing_hz=float(sample_rate / nfft),
+                  observation_seconds=float(len(selected) / sample_rate))
+    if np.max(np.abs(selected)) <= amplitude_floor:
+        return result
+    window = np.hanning(len(selected))
+    magnitudes = 2 * np.abs(np.fft.rfft(selected * window, n=nfft)) / window.sum()
+    index = int(bins[np.argmax(magnitudes[bins])])
+    edge = bool(index == bins[0] or index == bins[-1])
+    delta = 0.0
+    amplitude = float(magnitudes[index])
+    if not edge:
+        left, center, right = np.log(np.maximum(magnitudes[index-1:index+2], amplitude_floor))
+        curvature = left - 2 * center + right
+        if curvature < 0:
+            delta = float(np.clip(0.5 * (left - right) / curvature, -0.5, 0.5))
+            amplitude = float(np.exp(center - 0.25 * (left - right) * delta))
+    result.update(frequency_hz=float((index + delta) * sample_rate / nfft),
+                  amplitude_dbfs=db(amplitude, floor=amplitude_floor), edge_peak=edge)
+    return result
+
+
+def spectral_peak_track(audio, sample_rate, low_hz, high_hz, *, window_frames,
+                        hop_frames, channel=0, oversampling=8, amplitude_floor=1e-12):
+    """Measure bounded spectral peaks in complete caller-sized sliding windows.
+
+    Uses spectral_peak with identical band/channel/padding/floor policy for
+    every window. Returns a list of measurement dicts with start_frame and
+    center_seconds. Incomplete final windows are excluded; a signal shorter
+    than window_frames raises ValueError. No automatic search-band tracking,
+    temporal smoothing, phase alignment, silence replacement or drift fit is
+    applied. The caller interprets frequency changes and search-edge flags.
+    """
+    values = np.asarray(audio)
+    if (type(window_frames) is not int or window_frames < 16
+            or type(hop_frames) is not int or hop_frames < 1
+            or values.ndim != 2 or len(values) < window_frames
+            or not np.isfinite(values).all()):
+        raise ValueError('Invalid peak-track geometry or nonfinite audio')
+    result = []
+    for start in range(0, len(values) - window_frames + 1, hop_frames):
+        row = spectral_peak(values[start:start+window_frames], sample_rate, low_hz,
+                            high_hz, channel=channel, oversampling=oversampling,
+                            amplitude_floor=amplitude_floor)
+        row.update(start_frame=start, center_seconds=float((start + window_frames / 2) / sample_rate))
+        result.append(row)
+    return result

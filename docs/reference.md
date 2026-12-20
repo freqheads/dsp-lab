@@ -127,6 +127,47 @@ dsp_lab.metrics.rms(audio, *, dtype=None)
 
 Measure linear RMS; dtype lets the caller explicitly choose accumulation precision.
 
+## dsp_lab.metrics.spectral_peak
+
+```python
+dsp_lab.metrics.spectral_peak(audio, sample_rate, low_hz, high_hz, *, channel=0, oversampling=8, amplitude_floor=1e-12)
+```
+
+Measure the strongest Hann-windowed peak within an explicit Hz band.
+
+audio has shape (frames, channels), with at least 16 finite frames. The
+positive search band must end below Nyquist. oversampling is an integer
+FFT zero-padding factor from 1 to 32; it does not add signal information.
+DC is removed for this measurement only. A three-bin log-parabolic
+interpolation refines an interior peak; boundary peaks are not refined.
+
+Returns frequency_hz (or None for silence), amplitude_dbfs, edge_peak,
+bin_spacing_hz and observation_seconds. Silence means every demeaned input
+sample is at or below the positive linear amplitude_floor. amplitude_dbfs
+is the interpolated Hann amplitude estimate, not an acceptance criterion.
+Peak frequency is not necessarily fundamental frequency: the caller must
+choose a justified band and qualify weak/absent fundamentals, modulation
+and mixtures. edge_peak marks a search-boundary result requiring review.
+
+Does not align, resample or modify caller audio and does not infer a match.
+Invalid geometry, nonfinite input or a band with no FFT bins raises
+ValueError. Sub-bin precision must be qualified for the measured material.
+
+## dsp_lab.metrics.spectral_peak_track
+
+```python
+dsp_lab.metrics.spectral_peak_track(audio, sample_rate, low_hz, high_hz, *, window_frames, hop_frames, channel=0, oversampling=8, amplitude_floor=1e-12)
+```
+
+Measure bounded spectral peaks in complete caller-sized sliding windows.
+
+Uses spectral_peak with identical band/channel/padding/floor policy for
+every window. Returns a list of measurement dicts with start_frame and
+center_seconds. Incomplete final windows are excluded; a signal shorter
+than window_frames raises ValueError. No automatic search-band tracking,
+temporal smoothing, phase alignment, silence replacement or drift fit is
+applied. The caller interprets frequency changes and search-edge flags.
+
 ## dsp_lab.audio.read_float32_stereo
 
 ```python

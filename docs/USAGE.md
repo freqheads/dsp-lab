@@ -147,6 +147,29 @@ and energy floor. Plugin adapters keep their named report fields, thresholds,
 reference recipes and expected results locally. For MIDI, `encode_event` requires
 an explicit `bend_range_semitones`; the consumer owns that mapping policy.
 
+## Measure frequency without matching random starts
+
+Use `metrics.spectral_peak` for the strongest frequency in a justified band,
+and `spectral_peak_track` to measure it in complete sliding windows:
+
+```python
+from dsp_lab.metrics import spectral_peak, spectral_peak_track
+
+peak = spectral_peak(audio, 48000, 420, 460, channel=0)
+track = spectral_peak_track(audio, 48000, 420, 460,
+                            window_frames=24000, hop_frames=12000)
+```
+
+Both return frequency measurements without altering, aligning or normalizing
+audio. Choose the band from the declared experiment, not from whichever band
+makes two signals agree. A peak is not automatically the fundamental: missing
+fundamentals, stronger harmonics, grain sidebands and spectral leakage require
+separate interpretation. Silence returns `None`; a peak on a search boundary
+is flagged. Zero padding refines interpolation but does not add observations.
+Use raw audio, level/harmonic/band measurements and event timing alongside this
+diagnostic. Constant starting-phase differences and growing pitch/drift errors
+are different questions; these functions do not declare audible equivalence.
+
 ## Reuse the APIs, firmware tools and C++ helpers
 
 Use the [API task map and reference](API.md) before writing custom infrastructure.

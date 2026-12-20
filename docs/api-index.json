@@ -81,6 +81,18 @@
       "doc": "Measure linear RMS; dtype lets the caller explicitly choose accumulation precision."
     },
     {
+      "name": "dsp_lab.metrics.spectral_peak",
+      "kind": "function",
+      "signature": "(audio, sample_rate, low_hz, high_hz, *, channel=0, oversampling=8, amplitude_floor=1e-12)",
+      "doc": "Measure the strongest Hann-windowed peak within an explicit Hz band.\n\naudio has shape (frames, channels), with at least 16 finite frames. The\npositive search band must end below Nyquist. oversampling is an integer\nFFT zero-padding factor from 1 to 32; it does not add signal information.\nDC is removed for this measurement only. A three-bin log-parabolic\ninterpolation refines an interior peak; boundary peaks are not refined.\n\nReturns frequency_hz (or None for silence), amplitude_dbfs, edge_peak,\nbin_spacing_hz and observation_seconds. Silence means every demeaned input\nsample is at or below the positive linear amplitude_floor. amplitude_dbfs\nis the interpolated Hann amplitude estimate, not an acceptance criterion.\nPeak frequency is not necessarily fundamental frequency: the caller must\nchoose a justified band and qualify weak/absent fundamentals, modulation\nand mixtures. edge_peak marks a search-boundary result requiring review.\n\nDoes not align, resample or modify caller audio and does not infer a match.\nInvalid geometry, nonfinite input or a band with no FFT bins raises\nValueError. Sub-bin precision must be qualified for the measured material."
+    },
+    {
+      "name": "dsp_lab.metrics.spectral_peak_track",
+      "kind": "function",
+      "signature": "(audio, sample_rate, low_hz, high_hz, *, window_frames, hop_frames, channel=0, oversampling=8, amplitude_floor=1e-12)",
+      "doc": "Measure bounded spectral peaks in complete caller-sized sliding windows.\n\nUses spectral_peak with identical band/channel/padding/floor policy for\nevery window. Returns a list of measurement dicts with start_frame and\ncenter_seconds. Incomplete final windows are excluded; a signal shorter\nthan window_frames raises ValueError. No automatic search-band tracking,\ntemporal smoothing, phase alignment, silence replacement or drift fit is\napplied. The caller interprets frequency changes and search-edge flags."
+    },
+    {
       "name": "dsp_lab.audio.read_float32_stereo",
       "kind": "function",
       "signature": "(path, sample_rate=48000)",
