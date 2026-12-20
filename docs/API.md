@@ -198,3 +198,7 @@ JavaScript contracts and the [browser guide](BROWSER_CHECKS.md) for consumer sui
 Use `dsp_lab.listening.prepare_abx` for reproducible, unchanged local audio stimuli,
 counterbalanced trials and a separate private assignment key. Read [the listening
 guide](LISTENING.md) for API contracts and the limits of discrimination evidence.
+
+For exact complex harmonic projections with recording-time phase, see the
+[harmonic API contract](api/harmonics.md). This complements the existing Hann-window
+`harmonic_levels` measurement without changing historical metrics.

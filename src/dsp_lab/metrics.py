@@ -72,3 +72,38 @@ def band_energy_db(audio, sample_rate, edges, *, nperseg, noverlap, power_floor)
         energy = power[:, selected_bins].sum(axis=1)
         bands.append(10 * np.log10(np.maximum(energy, power_floor)))
     return np.stack(bands)
+
+
+def harmonic_components(audio, frequency, sample_rate, *, start_frame=0,
+                        stop_frame=None, max_harmonics=10, channel=0):
+    """Project a finite region onto exact harmonics with a rectangular window.
+
+    Audio is (frames, channels), frequency/sample_rate are Hz, and region bounds
+    are integer sample indices. Return complex peak-amplitude components in
+    harmonic order, omitting harmonics at/above Nyquist. Phase uses absolute
+    recording time (frame zero), so changing start_frame does not reset phase.
+    This is an unfitted Fourier projection, not fitted delay/gain or FFT-bin
+    interpolation. Choose coherent steady regions explicitly: leakage and
+    nonstationarity can otherwise contaminate components. No windowing or DC
+    subtraction is inferred. Requires NumPy; malformed/nonfinite inputs raise
+    ValueError. Values are complex, so callers must encode real/imaginary parts
+    explicitly when writing JSON.
+    """
+    values=np.asarray(audio)
+    if values.ndim!=2 or np.iscomplexobj(values) or not np.isfinite(values).all():
+        raise ValueError('Finite real (frames, channels) audio required')
+    if (not np.isfinite(sample_rate) or sample_rate<=0 or not np.isfinite(frequency)
+            or frequency<=0 or frequency>=sample_rate/2):
+        raise ValueError('Positive frequency below Nyquist and positive sample rate required')
+    if isinstance(max_harmonics,bool) or not isinstance(max_harmonics,int) or max_harmonics<1:
+        raise ValueError('Positive integer harmonic count required')
+    stop_frame=len(values) if stop_frame is None else stop_frame
+    if any(isinstance(n,bool) or not isinstance(n,int) for n in (start_frame,stop_frame,channel)):
+        raise ValueError('Integer frame bounds and channel required')
+    if not (0<=start_frame<stop_frame<=len(values) and stop_frame-start_frame>=3 and 0<=channel<values.shape[1]):
+        raise ValueError('Valid channel and region of at least three frames required')
+    selected=values[start_frame:stop_frame,channel].astype(float)
+    time=np.arange(start_frame,stop_frame)/sample_rate
+    count=min(max_harmonics,int(np.ceil(sample_rate/(2*frequency)))-1)
+    return np.asarray([2*np.mean(selected*np.exp(-2j*np.pi*frequency*k*time))
+                       for k in range(1,count+1)])

@@ -107,6 +107,25 @@ dsp_lab.metrics.db(value, *, floor=1e-12)
 
 Convert a linear amplitude ratio to dB, clamping to the supplied positive floor.
 
+## dsp_lab.metrics.harmonic_components
+
+```python
+dsp_lab.metrics.harmonic_components(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, channel=0)
+```
+
+Project a finite region onto exact harmonics with a rectangular window.
+
+Audio is (frames, channels), frequency/sample_rate are Hz, and region bounds
+are integer sample indices. Return complex peak-amplitude components in
+harmonic order, omitting harmonics at/above Nyquist. Phase uses absolute
+recording time (frame zero), so changing start_frame does not reset phase.
+This is an unfitted Fourier projection, not fitted delay/gain or FFT-bin
+interpolation. Choose coherent steady regions explicitly: leakage and
+nonstationarity can otherwise contaminate components. No windowing or DC
+subtraction is inferred. Requires NumPy; malformed/nonfinite inputs raise
+ValueError. Values are complex, so callers must encode real/imaginary parts
+explicitly when writing JSON.
+
 ## dsp_lab.metrics.harmonic_levels
 
 ```python

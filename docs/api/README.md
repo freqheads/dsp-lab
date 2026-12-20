@@ -12,3 +12,5 @@ measurement policies or acceptance gates.
 
 - [Blind listening preparation](../LISTENING.md): `prepare_abx`, stimulus identity,
   counterbalancing, private keys and interpretation limits.
+- [Complex harmonics](harmonics.md): exact-frequency projections with explicit
+  region and absolute phase origin.
