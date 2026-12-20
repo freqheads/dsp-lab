@@ -13,5 +13,12 @@
   "wheel_and_sdist_build": "passed",
   "wheel_base_install_without_analysis_dependencies": "passed",
   "skill_validation": "passed",
-  "actual_vst_host_or_hardware_validation": false
+  "actual_vst_host_or_hardware_validation": false,
+  "focus_native_ctest": 16,
+  "native_renderers_built": [
+    "focus_render",
+    "virion render-sequence",
+    "virion preset-tool"
+  ],
+  "read_only_binary_inspection": "passed against focus_render"
 }
