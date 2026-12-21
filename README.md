@@ -59,6 +59,16 @@ settings/readback, input and plugin hashes, block size, sample rate, reset and
 host latency behavior. Use the plugin repository's adapter for instruments,
 firmware startup, special parameter conversions, and native engine comparisons.
 
+## Reuse runtime DSP (C++17)
+
+The header-only audio runtime shares FFT, filter, smoothing, delay, compressor,
+clipper and limiter mechanisms with explicit numerical/behavior policies.
+Link `DSPLab::runtime` or include `<dsp_lab/runtime.hpp>`. The
+[runtime API reference](docs/RUNTIME_DSP.md) documents every block, parameter,
+state/reset rule and latency, with examples and verification commands.
+Plugins retain their sound-specific signal chains and tuning. Compiled plugins
+have no DSP Lab/Python runtime dependency.
+
 ## Firmware and C++ quick starts
 
 ```sh
@@ -82,6 +92,7 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 - [API guide](docs/API.md), [complete reference](docs/reference.md), and [machine-readable index](docs/api-index.json).
 - [Runnable examples](examples/README.md): audio, firmware, custom decoder and C++ workflows.
 - [Firmware/backend guide](docs/FIRMWARE.md): generic analysis and processor extensions.
+- [Runtime DSP API reference](docs/RUNTIME_DSP.md): reusable audio blocks, policies, parameters and contracts.
 - [C++ guide](docs/CPP.md): header API, include paths, CMake and optional decoder driver.
 
 - [Build and installation](docs/BUILD_INSTALL.md): environments, optional packages, wheels, upgrades, troubleshooting.

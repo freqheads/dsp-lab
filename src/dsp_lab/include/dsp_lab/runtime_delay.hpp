@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <vector>
+namespace dsp_lab::runtime {
+// Owning fractional delay. Only prepare allocates. Delays use samples and
+// clamp to [1, capacity-2]; nonfinite requests read one sample ago.
+// read precedes write for a one-sample minimum delay; reset clears all state.
+// Separate instances are required per independent signal/channel.
+template <class T = double> class DelayLine {
+  public:
+    // zeroBelow is a nonnegative write-side magnitude floor; zero disables it.
+    explicit DelayLine(T zeroBelow = T(1e-20)) : zeroBelow_(zeroBelow) {}
+    // Setup only: allocation can throw; clears state/cursor after successful assign.
+    void prepare(std::size_t capacity) {
+        samples_.assign(std::max<std::size_t>(capacity, 4), T(0));
+        position_ = 0;
+    }
+    // No allocation; retain capacity and the write-side floor.
+    void reset() {
+        std::fill(samples_.begin(), samples_.end(), T(0));
+        position_ = 0;
+    }
+    // Non-destructive fractional read; independent of subsequent writes.
+    T read(T delaySamples) const noexcept {
+        if (samples_.empty())
+            return T(0);
+        const T delay = std::isfinite(delaySamples)
+                            ? std::clamp(delaySamples, T(1), static_cast<T>(samples_.size() - 2))
+                            : T(1);
+        T position = static_cast<T>(position_) - delay;
+        if (position < T(0))
+            position += static_cast<T>(samples_.size());
+        if (position >= static_cast<T>(samples_.size()))
+            position = T(0);
+        const auto first = static_cast<std::size_t>(position),
+                   second = (first + 1) % samples_.size();
+        return samples_[first] +
+               (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);
+    }
+    // Write at the current cursor, then advance modulo capacity.
+    void write(T sample) noexcept {
+        if (samples_.empty())
+            return;
+        samples_[position_] = std::abs(sample) < zeroBelow_ ? T(0) : sample;
+        if (++position_ == samples_.size())
+            position_ = 0;
+    }
+
+  private:
+    std::vector<T> samples_;
+    std::size_t position_ = 0;
+    T zeroBelow_;
+};
+// Caller-owned integer delay/ring, preserving read-before-write order.
+template <class Buffer, class T>
+inline T exchangeDelay(Buffer &buffer, std::size_t position, T input) noexcept {
+    const T delayed = buffer[position];
+    buffer[position] = input;
+    return delayed;
+}
+} // namespace dsp_lab::runtime

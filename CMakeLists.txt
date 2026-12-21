@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(DSPLab VERSION 1.1.0 LANGUAGES CXX)
+project(DSPLab VERSION 1.2.0 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
@@ -12,10 +12,29 @@ target_include_directories(dsp_lab_analysis INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/dsp_lab/include>
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-option(DSP_LAB_BUILD_EXAMPLES "Build the standalone C++ word example" OFF)
+# Audio runtime has no Python or architecture-decoder dependency.
+add_library(dsp_lab_runtime INTERFACE)
+add_library(DSPLab::runtime ALIAS dsp_lab_runtime)
+set_target_properties(dsp_lab_runtime PROPERTIES EXPORT_NAME runtime)
+target_link_libraries(dsp_lab_runtime INTERFACE dsp_lab_analysis)
+
+option(DSP_LAB_BUILD_EXAMPLES "Build the standalone C++ word and runtime examples" OFF)
 if(DSP_LAB_BUILD_EXAMPLES)
   add_executable(dsp-lab-words-example examples/cpp_words.cpp)
   target_link_libraries(dsp-lab-words-example PRIVATE DSPLab::analysis)
+  add_executable(dsp-lab-runtime-example examples/cpp_runtime.cpp)
+  target_link_libraries(dsp-lab-runtime-example PRIVATE DSPLab::runtime)
+endif()
+
+option(DSP_LAB_BUILD_TESTS "Build portable runtime contract tests" OFF)
+if(DSP_LAB_BUILD_TESTS)
+  enable_testing()
+  add_executable(dsp-lab-runtime-test tests/cpp/runtime_test.cpp)
+  target_link_libraries(dsp-lab-runtime-test PRIVATE DSPLab::runtime)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(dsp-lab-runtime-test PRIVATE -ffp-contract=off)
+  endif()
+  add_test(NAME dsp-lab-runtime COMMAND dsp-lab-runtime-test)
 endif()
 
 # An embedding application supplies its chosen upstream decoder target. We do
@@ -31,7 +50,7 @@ if(DSP_LAB_BUILD_DSP56300_DRIVER)
 endif()
 
 install(DIRECTORY src/dsp_lab/include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(TARGETS dsp_lab_analysis EXPORT DSPLabTargets)
+install(TARGETS dsp_lab_analysis dsp_lab_runtime EXPORT DSPLabTargets)
 install(EXPORT DSPLabTargets NAMESPACE DSPLab:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/DSPLab)
 configure_package_config_file(cmake/DSPLabConfig.cmake.in
   ${CMAKE_CURRENT_BINARY_DIR}/DSPLabConfig.cmake

@@ -33,3 +33,17 @@ The [generated reference](../docs/reference.md) and
 [machine-readable index](../docs/api-index.json) expose the complete public
 Python interfaces. The [backend guide](../docs/FIRMWARE.md) documents adding a
 real decoder or a C++ executable via the versioned JSON protocol.
+
+## Runtime DSP building blocks (C++17)
+
+`cpp_runtime.cpp` reuses smoothing, fractional delays and lookahead limiting
+with distinct precisions, settling rules, floors, ceilings and windows:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime.cpp -o /tmp/dsp-lab-runtime
+/tmp/dsp-lab-runtime
+```
+
+Expected latency fields are `32 128`. CMake builds this as
+`dsp-lab-runtime-example` with `DSP_LAB_BUILD_EXAMPLES=ON`, or `cpp-runtime` in
+the installed-package consumer example. See [the complete API](../docs/RUNTIME_DSP.md).
