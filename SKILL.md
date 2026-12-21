@@ -181,3 +181,8 @@ each consumer's settings and rationale in `docs/RUNTIME_DSP.md`. Keep shared
 headers a build dependency; compiled plugins require no Python or shared runtime
 installation. Follow the consumer's pinned build instructions and rebuild when
 that pin changes.
+
+Preserve numerical call boundaries when extracting inlined DSP. A standalone
+kernel can match while the complete engine differs under another compiler;
+compare both levels with production flags. A fixed-size shared plan can retain
+the original combined algorithm boundary when smaller helper calls cannot.

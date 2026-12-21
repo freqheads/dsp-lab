@@ -36,7 +36,7 @@ real decoder or a C++ executable via the versioned JSON protocol.
 
 ## Runtime DSP building blocks (C++17)
 
-`cpp_runtime.cpp` reuses smoothing, fractional delays and lookahead limiting
+`cpp_runtime.cpp` reuses a fixed-size FFT plan, smoothing, fractional delays and lookahead limiting
 with distinct precisions, settling rules, floors, ceilings and windows:
 
 ```sh
