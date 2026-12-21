@@ -27,7 +27,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Generate input | `signals.generate`, or compose `time_axis`, `tone`, `normal_noise`, `linear_fade`, `level_window`, `stereo` |
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
-| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_profile`, `spectral_peak`, `spectral_peak_track`, `aligned_by_correlation` |
+| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_profile`, `spectral_peak`, `spectral_peak_track`, `phase_evolution`, `aligned_by_correlation` |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |
@@ -93,6 +93,32 @@ bands = band_energy_db(reference, 48000, [0, 500, 2000, 24001],
 harmonics = harmonic_levels(reference, 1000, 48000, start_frame=0,
                             stop_frame=48000, min_frames=1024, max_harmonics=8)
 ```
+
+`metrics.phase_evolution` measures an explicitly established component's raw
+phase and phase evolution. It does not select a fundamental or align audio:
+
+```python
+from dsp_lab.metrics import phase_evolution
+
+trajectory = phase_evolution(reference, 48000, carrier_hz=1000,
+                            band_hz=(990, 1010), window_frames=4096,
+                            hop_frames=256, channel=0, window='hann',
+                            amplitude_floor=1e-6)
+```
+
+The band is a declared component-frequency bound, **not a band-pass filter**.
+Hann or boxcar projections about the fixed carrier retain each window's raw
+phase, wrapped carrier-relative phase and adjacent principal phase increment.
+No phase is bridged across an undefined or low-amplitude window. Frequency-like
+values are interval-average phase rates: a discrete reset also changes them.
+`phase_rate_hz` and `period_frames` are conditional on a declared band strictly
+inside `carrier_hz +/- sample_rate/(2*hop_frames)` and an in-band principal
+estimate. Wide-band results retain `principal_frequency_hz` but leave those
+conditional values `None`; alternatives separated by `sample_rate/hop_frames`
+cannot be distinguished. The accumulated principal increments are not a unique
+physical unwrapping. A violated component bound, interference, weak carrier or
+phase jump can remain ambiguous even for a nominally safe band. See the
+[comparison objectives](COMPARISON_OBJECTIVES.md) before interpreting any value.
 
 ## Capture effects and call native renderers
 

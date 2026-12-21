@@ -30,6 +30,10 @@ in the consuming project.
 - Before changing shared code or upgrading a consumer pin, read
   [docs/DEVELOPING.md](docs/DEVELOPING.md) and any integration instructions in
   the consuming project. [docs/PLUGINS.md](docs/PLUGINS.md) lists existing examples.
+- Before defining a comparison or choosing metrics, read
+  [docs/COMPARISON_OBJECTIVES.md](docs/COMPARISON_OBJECTIVES.md). Phase evolution
+  retains raw phases and alias limits; a constant offset and evolving drift
+  are different behaviors, and neither defines a universal fidelity threshold.
 - For historical behavior or extraction provenance, consult
   [docs/MIGRATION.md](docs/MIGRATION.md).
 

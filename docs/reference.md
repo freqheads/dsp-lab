@@ -143,6 +143,49 @@ Raw levels and absolute phases remain available; caller audio is untouched.
 Hann-windowed projections can be unreliable for short/inharmonic/drifting
 signals even above the floor; no stationarity or acceptance is inferred.
 
+## dsp_lab.metrics.phase_evolution
+
+```python
+dsp_lab.metrics.phase_evolution(audio, sample_rate, *, carrier_hz, band_hz, window_frames, hop_frames, channel, window, amplitude_floor, start_frame=0, stop_frame=None)
+```
+
+Measure carrier-relative phase evolution without fitting or aligning audio.
+
+audio is real finite (frames, channels); rate/carrier/band endpoints are Hz.
+Select an explicit channel, region, window ('hann' or 'boxcar'), positive
+linear amplitude_floor, window_frames >=16 and hop_frames >=1. Complete
+windows only are measured; an incomplete tail is counted but not padded.
+Each window is demeaned and projected on a fixed cosine/sine carrier about
+its sample-center (start + (window_frames-1)/2). phase_radians is that raw
+carrier-centered phase, with cosine phase0; residual_phase_radians removes
+only the declared carrier's advance from frame0. Caller audio is untouched.
+
+band_hz=(low,high), with 0<low<carrier<high<Nyquist, is a DECLARED component
+frequency bound, NOT a band-pass filter or a fitted/selected frequency.
+Projections include leakage/interference and attenuate off-carrier signals
+according to the window response. The caller must establish an isolated
+component and suitable window/band; a grain/formant peak need not be f0.
+Above-floor amplitude alone does not establish reliability or stationarity.
+
+Returns policy plus rows with window bounds, real/imaginary quadrature
+projection, amplitude, phase and adjacent
+principal residual_phase_increment_radians. principal_frequency_hz equals
+carrier + increment/(2*pi*hop_seconds); phase_rate_hz/period_frames are
+supplied only when the declared band lies STRICTLY inside carrier +/-
+rate/(2*hop) and that principal rate lies inside the band. This is an
+interval-average phase rate, including any phase jump, not an instantaneous
+frequency or reset detector. Other rates separated by rate/hop are aliased;
+actual band violations, jumps or multi-component beating can be ambiguous
+even when the declared bound is safe. No alternate unwrap branch is chosen.
+
+accumulated_principal_residual_radians sums principal increments; it is NOT
+a uniquely unwrapped physical phase. Constant phase offsets change raw
+phases but cancel from increments for an isolated resolved component.
+Windows at/below amplitude_floor have None phases/rates. Gaps break the
+accumulation into separately numbered segments; no phase bridges a gap.
+Invalid/nonfinite geometry, policy, audio or projection raises ValueError.
+There is no normalization, timing/pitch/gain fit or fidelity verdict.
+
 ## dsp_lab.metrics.rms
 
 ```python

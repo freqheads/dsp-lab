@@ -179,6 +179,48 @@ Weak harmonics/fundamentals have undefined phase fields. Grain sidebands and
 drifting/inharmonic signals need separate analysis; a dominant spectral peak
 alone does not justify calling this a waveform signature.
 
+## Measure phase evolution without aligning audio
+
+For an independently established, sufficiently isolated component, select a
+fixed carrier, declared component-frequency band, channel, region and window:
+
+```python
+from dsp_lab.metrics import phase_evolution
+
+result = phase_evolution(audio, 48000, carrier_hz=440,
+                         band_hz=(430, 450), window_frames=4096,
+                         hop_frames=256, channel=0, window='hann',
+                         amplitude_floor=1e-6, start_frame=0,
+                         stop_frame=len(audio))
+```
+
+Each complete window returns raw `phase_radians` at its sample center,
+carrier-relative `residual_phase_radians`, the projection amplitude and the
+adjacent principal `residual_phase_increment_radians`. A constant phase offset
+does not change an isolated component's increments. Detune or drift accumulates
+phase; a reset also changes an increment. This measurement does not classify
+which mechanism occurred. It does not shift, resample, normalize, correct or
+fit audio. A grain/formant dominant peak is not automatically a fundamental.
+
+`band_hz` declares a bound; it does **not** filter the input. Resolve interference
+and choose a suitable projection window before interpreting phase. The window's
+frequency response attenuates off-carrier energy; an above-floor projection
+alone does not prove isolation or stationarity. Below-floor windows retain their
+amplitudes and have `None` phases and rates; gaps start a new phase segment.
+Incomplete tails are explicitly counted and never padded or interpolated.
+
+The hop permits residual phase-rate ambiguity at multiples of
+`sample_rate/hop_frames`. `phase_rate_hz` and `period_frames` are supplied only
+when the declared band is strictly within carrier plus/minus half that spacing
+and the observed principal rate lies inside the declared band. Otherwise the
+conditional values are `None`, with the raw principal diagnostic retained.
+These values describe the interval-average phase advance, including any jump;
+they are not instantaneous frequency. Accumulated principal increments are not
+a uniquely unwrapped physical phase, and an actual out-of-band component can
+still alias into the declared interval. Keep raw phases, ambiguity metadata and
+the [comparison objective](COMPARISON_OBJECTIVES.md) with the result; the API
+does not decide a numerical fidelity threshold.
+
 ## Reuse the APIs, firmware tools and C++ helpers
 
 Use the [API task map and reference](API.md) before writing custom infrastructure.

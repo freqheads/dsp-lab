@@ -207,3 +207,135 @@ def harmonic_profile(audio, frequency, sample_rate, *, max_harmonics=10,
                            level_relative_fundamental_db=db(amplitude/fundamental) if paired else None,
                            shape_phase_radians=float(np.angle(np.exp(1j*(phase-harmonic*base_phase)))) if paired else None))
     return result
+
+
+def phase_evolution(audio, sample_rate, *, carrier_hz, band_hz, window_frames,
+                    hop_frames, channel, window, amplitude_floor,
+                    start_frame=0, stop_frame=None):
+    """Measure carrier-relative phase evolution without fitting or aligning audio.
+
+    audio is real finite (frames, channels); rate/carrier/band endpoints are Hz.
+    Select an explicit channel, region, window ('hann' or 'boxcar'), positive
+    linear amplitude_floor, window_frames >=16 and hop_frames >=1. Complete
+    windows only are measured; an incomplete tail is counted but not padded.
+    Each window is demeaned and projected on a fixed cosine/sine carrier about
+    its sample-center (start + (window_frames-1)/2). phase_radians is that raw
+    carrier-centered phase, with cosine phase0; residual_phase_radians removes
+    only the declared carrier's advance from frame0. Caller audio is untouched.
+
+    band_hz=(low,high), with 0<low<carrier<high<Nyquist, is a DECLARED component
+    frequency bound, NOT a band-pass filter or a fitted/selected frequency.
+    Projections include leakage/interference and attenuate off-carrier signals
+    according to the window response. The caller must establish an isolated
+    component and suitable window/band; a grain/formant peak need not be f0.
+    Above-floor amplitude alone does not establish reliability or stationarity.
+
+    Returns policy plus rows with window bounds, real/imaginary quadrature
+    projection, amplitude, phase and adjacent
+    principal residual_phase_increment_radians. principal_frequency_hz equals
+    carrier + increment/(2*pi*hop_seconds); phase_rate_hz/period_frames are
+    supplied only when the declared band lies STRICTLY inside carrier +/-
+    rate/(2*hop) and that principal rate lies inside the band. This is an
+    interval-average phase rate, including any phase jump, not an instantaneous
+    frequency or reset detector. Other rates separated by rate/hop are aliased;
+    actual band violations, jumps or multi-component beating can be ambiguous
+    even when the declared bound is safe. No alternate unwrap branch is chosen.
+
+    accumulated_principal_residual_radians sums principal increments; it is NOT
+    a uniquely unwrapped physical phase. Constant phase offsets change raw
+    phases but cancel from increments for an isolated resolved component.
+    Windows at/below amplitude_floor have None phases/rates. Gaps break the
+    accumulation into separately numbered segments; no phase bridges a gap.
+    Invalid/nonfinite geometry, policy, audio or projection raises ValueError.
+    There is no normalization, timing/pitch/gain fit or fidelity verdict.
+    """
+    if np.iscomplexobj(audio):
+        raise ValueError('Phase evolution requires real audio')
+    values = np.asarray(audio, dtype=np.float64)
+    try:
+        low, high = band_hz
+        numeric = np.asarray([sample_rate, carrier_hz, low, high, amplitude_floor],
+                             dtype=np.float64)
+    except (TypeError, ValueError) as error:
+        raise ValueError('Expected a two-endpoint phase-frequency band') from error
+    sample_rate, carrier_hz, low, high, amplitude_floor = numeric
+    if stop_frame is None:
+        stop_frame = len(values) if values.ndim else 0
+    if (values.ndim != 2 or values.shape[1] == 0 or not np.isfinite(values).all()
+            or type(channel) is not int or not 0 <= channel < values.shape[1]
+            or type(window_frames) is not int or window_frames < 16
+            or type(hop_frames) is not int or hop_frames < 1
+            or type(start_frame) is not int or type(stop_frame) is not int
+            or not 0 <= start_frame < stop_frame <= len(values)
+            or stop_frame - start_frame < window_frames
+            or not np.isfinite(numeric).all() or amplitude_floor <= 0
+            or not 0 < low < carrier_hz < high < sample_rate / 2
+            or window not in ('hann', 'boxcar')):
+        raise ValueError('Invalid phase-evolution audio, geometry or policy')
+    rate, carrier = float(sample_rate), float(carrier_hz)
+    weights = np.hanning(window_frames) if window == 'hann' else np.ones(window_frames)
+    local_time = (np.arange(window_frames) - (window_frames - 1) / 2) / rate
+    projection = weights * np.exp(-2j * np.pi * carrier * local_time) * (2 / weights.sum())
+    hop_nyquist = rate / (2 * hop_frames)
+    safe_band = bool(low > carrier - hop_nyquist and high < carrier + hop_nyquist)
+    rows, previous, segment = [], None, -1
+    accumulated = 0.0
+    for start in range(start_frame, stop_frame - window_frames + 1, hop_frames):
+        center = start + (window_frames - 1) / 2
+        selected = values[start:start + window_frames, channel]
+        try:
+            with np.errstate(over='raise', invalid='raise'):
+                phasor = np.sum((selected - selected.mean()) * projection)
+                amplitude = float(abs(phasor))
+        except FloatingPointError as error:
+            raise ValueError('Nonfinite phase projection') from error
+        if not np.isfinite([phasor.real, phasor.imag, amplitude]).all():
+            raise ValueError('Nonfinite phase projection')
+        row = dict(start_frame=start, stop_frame=start + window_frames,
+                   center_frame=float(center), center_seconds=float(center / rate),
+                   projection_real=float(phasor.real), projection_imag=float(phasor.imag),
+                   projection_amplitude=amplitude,
+                   phase_radians=None, residual_phase_radians=None,
+                   residual_phase_increment_radians=None,
+                   accumulated_principal_residual_radians=None,
+                   principal_frequency_hz=None, phase_rate_hz=None,
+                   period_frames=None, principal_rate_in_declared_band=None,
+                   segment=None)
+        if amplitude > amplitude_floor:
+            phase = float(np.angle(phasor))
+            residual = float(np.angle(np.exp(1j * (phase - 2 * np.pi * carrier * center / rate))))
+            row.update(phase_radians=phase, residual_phase_radians=residual)
+            if previous is None:
+                segment += 1
+                accumulated = 0.0
+            else:
+                increment = float(np.angle(np.exp(1j * (residual - previous))))
+                principal = carrier + increment * rate / (2 * np.pi * hop_frames)
+                in_band = bool(low <= principal <= high)
+                accumulated += increment
+                row.update(residual_phase_increment_radians=increment,
+                           principal_frequency_hz=float(principal),
+                           principal_rate_in_declared_band=in_band)
+                if safe_band and in_band:
+                    row.update(phase_rate_hz=float(principal),
+                               period_frames=float(rate / principal))
+            row.update(segment=segment,
+                       accumulated_principal_residual_radians=float(accumulated))
+            previous = residual
+        else:
+            previous = None
+        rows.append(row)
+    return dict(sample_rate=rate, carrier_hz=carrier,
+                declared_band_hz=[float(low), float(high)],
+                band_role='declared component bound; no band-pass filtering',
+                window=window, window_frames=window_frames, hop_frames=hop_frames,
+                channel=channel, amplitude_floor=float(amplitude_floor),
+                region=[start_frame, stop_frame],
+                excluded_tail_frames=stop_frame - rows[-1]['stop_frame'],
+                residual_hop_nyquist_hz=float(hop_nyquist),
+                aliased_rate_spacing_hz=float(rate / hop_frames),
+                declared_band_within_principal_interval=safe_band,
+                phase_rate_policy='conditional interval-average rate, not instantaneous frequency',
+                unwrap_policy='principal increments only; gaps start new segments',
+                normalization='none', alignment='none',
+                status='measurement_only_not_a_fidelity_verdict', rows=rows)
