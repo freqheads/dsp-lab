@@ -228,3 +228,12 @@ The [examples](../examples/README.md) are runnable end-to-end workflows.
 `dsp-lab firmware --help` covers generic word decoding, bounded chunk inspection
 and pluggable disassembly; [FIRMWARE.md](FIRMWARE.md) documents their formats.
 `dsp-lab cpp --include-dir` and `--cmake-dir` locate the optional native API.
+
+For an embedding application that already links compatible `dsp56kEmu`, the
+optional [bounded capture API](CPP.md#optional-bounded-dsp56300-capture) records
+chosen register/memory values and caller-owned external scalar context at
+debugger callbacks. External samplers are explicitly `noexcept`, preallocated
+and opt-in; no sampler means unchanged legacy JSON. The caller owns units,
+epochs, synchronization and safe stop/detach/unload order. A sampled counter is
+not an automatically proven source-to-output timestamp. Device boot, capture
+sites and qualification against untouched audio remain with the consumer.
