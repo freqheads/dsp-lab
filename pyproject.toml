@@ -14,7 +14,7 @@ authors = [{name = "FreqHeads"}]
 
 [project.optional-dependencies]
 analysis = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
-images = ["numpy>=1.24,<3", "Pillow>=10,<13"]
+images = ["numpy>=1.24,<3", "Pillow>=10,<14"]
 midi = ["mido==1.3.3"]
 host = ["pedalboard==0.9.26", "numpy>=1.24,<3"]
 dev = ["build>=1,<2"]
