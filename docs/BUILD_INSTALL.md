@@ -46,6 +46,12 @@ that interpreter too. Existing release downloads need none of these packages.
 | `pip install '.[host]'` | Pedalboard 0.9.26 and NumPy; combine with `analysis` for capture commands |
 | `pip install '.[analysis,midi,host,dev]'` | All functionality and distribution build tools |
 
+`dsp_lab.pitch.yin_f0` needs the `analysis` extra and no host/plugin dependency.
+It is a development API after commit `ca4c8fa5`; use the exact reviewed source
+revision containing it when reproducing a new pitch experiment. An older
+consumer pin remains unchanged until that consumer explicitly upgrades. See
+the [pitch contract](api/pitch.md) for limits and a synthetic installation check.
+
 A plugin installation may require a matching OS and CPU architecture. DSP Lab
 uses the installed host; it does not bridge VST2 into Pedalboard. Use the MPC SDK
 host or external WAV exports for VST2. Plugin licensing and startup services

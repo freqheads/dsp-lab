@@ -146,6 +146,52 @@ dsp_lab.metrics.rms(audio, *, dtype=None)
 
 Measure linear RMS; dtype lets the caller explicitly choose accumulation precision.
 
+## dsp_lab.pitch.yin_f0
+
+```python
+dsp_lab.pitch.yin_f0(audio, sample_rate, *, fmin, fmax, threshold=0.15, rms_floor=1e-06, start_frame=0, stop_frame=None, channel=0)
+```
+
+Estimate stationary fundamental frequency using full-rate YIN.
+
+``audio`` is a finite real mono ``(frames,)`` or ``(frames, channels)``
+array. Frequencies and ``sample_rate`` are Hz, region bounds are integer
+frame indices, and ``rms_floor`` is a nonnegative linear sample amplitude.
+The selected region must contain at least ``2*(floor(sample_rate/fmin)+1)``
+frames. Only the selected channel is analyzed; no channels are mixed.
+
+Search every integer lag from ``ceil(sample_rate/fmax)`` through
+``floor(sample_rate/fmin)``. Each squared-difference sum uses the SAME
+``N-max_lag-1`` source frames. Cumulative mean normalization starts at lag
+one, including lags below the search minimum. Pick the first descending
+local minimum strictly below ``threshold``, then refine its period by a
+quadratic displacement bounded to +/-0.5 sample and the supplied Hz range.
+There is no expected/target pitch, resampling, amplitude normalization,
+window, frame omission, or previous-pitch state. To avoid cancellation from
+DC, evaluate the translation-invariant difference on ``x-x[0]``. This
+deterministic numerical conditioning leaves the input and raw RMS unchanged.
+
+Return a detached, finite JSON-compatible dictionary. ``voiced`` means
+the input RMS meets its floor and a below-threshold minimum exists.
+``frequency_hz`` and ``period_samples`` are None otherwise; ``reason`` is
+``voiced``, ``below_rms_floor``, or ``no_threshold_minimum``. ``confidence``
+is one minus the selected integer-lag normalized difference, a periodicity
+measure, NOT a calibrated probability or an octave-certainty guarantee.
+``candidates`` retains every below-threshold local minimum in increasing
+lag order, including subharmonic alternatives. ``lags_samples``,
+``difference`` and ``normalized_difference`` retain the whole curve from
+zero through max_lag+1, including the right-neighbor analysis sample.
+``analysis`` records region, settings, channel, and fixed comparison length.
+
+This is one stationary-region estimate, not a tracker or voicing classifier.
+Strong harmonics, missing fundamentals, modulation, noise and out-of-band
+input can produce octave errors or plausible in-band period multiples.
+Consumers must retain alternatives and define their own confidence and
+functional acceptance rules. The function neither mutates nor owns audio,
+writes files, loads plugins, nor opens a workspace. Requires NumPy.
+Invalid shape/region/settings, nonfinite/complex data, insufficient frames,
+or energy outside float64's finite range raise ValueError.
+
 ## dsp_lab.audio.read_float32_stereo
 
 ```python

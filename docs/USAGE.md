@@ -29,6 +29,14 @@ suites, random-draw recipes, thresholds, and regression tests stay in each
 plugin repository and compose those shared functions. There are no plugin
 profiles built into DSP Lab.
 
+For a stationary fundamental-frequency measurement, use
+`dsp_lab.pitch.yin_f0(audio, sample_rate, fmin=30, fmax=2200)`. Its full-rate
+search takes no expected note and returns the complete difference curves,
+every below-threshold period candidate, RMS and periodicity evidence. Define
+the region, frequency bounds, floor and acceptance in your experiment. Strong
+harmonics can still cause octave errors; read the [pitch API](api/pitch.md)
+before interpreting confidence as pitch accuracy.
+
 ## Render and capture
 
 For a VST3/AU effect, install `analysis,host` and create a JSON object with exact

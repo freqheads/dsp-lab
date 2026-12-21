@@ -29,6 +29,7 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | `signals` | Parameterized signal primitives; consuming plugins own profiles |
 | `audio`, `pcm`, `midi` | Explicit formats and sample/event encoding |
 | `waveform`, `metrics` | Generic reports and parameterized measurement primitives |
+| `pitch` | Full-range stationary fundamental measurement with explicit Hz bounds and retained ambiguity evidence |
 | `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
 | `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
 | `archive` | Read-only capture identity and consumer-declared policy checks before reuse |
