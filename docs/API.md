@@ -41,6 +41,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Add a chip decoder | `Architecture`, `Instruction`, `DisassemblerBackend`, `BackendRegistry`, `JsonCommandBackend` |
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
+| Capture optional DSP56300 callback context | `<dsp_lab/dsp56300_capture.hpp>` with caller-owned `Dsp56300ContextSampler`; see [C++ capture contract](CPP.md#optional-bounded-dsp56300-capture) |
 
 ## Audio arrays, units and timing
 

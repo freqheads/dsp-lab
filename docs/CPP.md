@@ -124,3 +124,71 @@ validation. The complete processor emulator is optional.
 Other processor backends may use C++, Python, Rust, or an existing executable.
 The [batch backend contract](FIRMWARE.md) keeps their language/runtime separate
 from shared format parsing, memory and trace analysis.
+
+## Optional bounded DSP56300 capture
+
+`<dsp_lab/dsp56300_capture.hpp>` provides `Dsp56300Capture` when the embedding
+application supplies compatible upstream `dsp56kEmu` headers and libraries.
+This optional header is not included by the ordinary word API. The consumer
+chooses verified NOP sites, register lists, memory spans, capacity and any local
+JIT precision request in `Dsp56300CaptureSpec`. Construction preallocates the
+records. `install()` replaces those NOPs with DEBUG instructions and invalidates
+the affected JIT entries; this is an instrumented variant, not untouched
+firmware or an automatic golden-audio guarantee. Never install or restore from
+an active generated-code return stack. The embedding backend must establish a
+safe setup boundary. `request_precision=false` preserves the current JIT policy.
+
+Use `arm()` to enable recording, `record(i)` to inspect retained records and
+`writeJsonl(stream)` outside the callback to export them. Hits continue counting
+when unarmed or full, but those callbacks retain no records. Every record stores
+the callback's observed PC; a debugger callback is not automatically an exact
+before/after instruction observation. Optional execution counters have the
+upstream emulator's units, not inferred audio-frame units.
+
+An embedding application can attach read-only external context values:
+
+```cpp
+struct ProducerContext { std::uint64_t committed_frames; };
+std::uint64_t read_frames(const void* pointer) noexcept {
+    return static_cast<const ProducerContext*>(pointer)->committed_frames;
+}
+
+dsp_lab::Dsp56300CaptureSpec spec;
+spec.pc = verified_nop;
+spec.capacity = 128;
+spec.context_samplers = {{&producer_context, read_frames}};
+```
+
+Each `Dsp56300ContextSampler` holds a nonowning `const void* context` and a
+`std::uint64_t (*sample)(const void*) noexcept` function. A null context is valid
+for a stateless sampler; a null function is rejected during construction.
+The caller must make the sampler nonblocking and allocation-free and must not
+change DSP execution. If another thread writes the sampled state, the caller
+must provide appropriate synchronization; the example assumes the same thread.
+No name, unit, epoch, wrap policy or physical-clock meaning is inferred.
+
+Samplers run in specification order exactly once per retained record, after
+reading observed PC and optional execution counters and before register/memory
+reads. They do not run when unarmed or full. This ordering describes the
+debugger callback, not the instruction retirement phase. Multiple values are
+sequential samples, not an atomic snapshot. Records preallocate `context_values`;
+callbacks allocate no storage. JSON adds a `context_values` integer array only
+when samplers are configured. Empty sampler lists preserve the previous JSON
+bytes. Values including `UINT64_MAX` export as exact decimal integers; consumers
+must avoid parsing them through a floating-point number type.
+
+Sampler functions, contexts, capture and DSP lifetimes must be coordinated.
+Keep the functions and all referenced state alive until callbacks have fully
+stopped. Stop the DSP, call `restoreStopped()` to verify and restore owned sites
+and detach the debugger, then destroy the capture and its contexts before
+unloading callback code. Alternatively, a backend may destroy and detach its DSP
+first only when its lifecycle guarantees no further callbacks. Destroying an
+attached capture while its DSP can execute is invalid. Failed setup, non-NOP or
+duplicate sites, null samplers and changed restore sites are reported rather
+than silently replacing another observer or program.
+
+An actual producer-commit counter may establish a useful cadence coordinate,
+but sampling it alone does not associate a source buffer with a particular
+output frame. The consuming experiment must verify counter implementation,
+thread/clock semantics, callback placement, instrumented-versus-untouched audio
+and current device state. Synthetic header tests establish API behavior only.
