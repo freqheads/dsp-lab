@@ -333,16 +333,24 @@ void rt_resource_test::point(unsigned stage) noexcept {
     }
 }
 
-void* operator new(std::size_t size) {
+// Keep the replacement allocation hooks visible at call boundaries. Inlining
+// their malloc/free bodies makes GCC diagnose a spurious new/delete mismatch
+// and can also invalidate allocation instrumentation under optimization.
+#if defined(__GNUC__) || defined(__clang__)
+#define DSP_LAB_RT_TEST_NOINLINE __attribute__((noinline))
+#else
+#define DSP_LAB_RT_TEST_NOINLINE
+#endif
+DSP_LAB_RT_TEST_NOINLINE void* operator new(std::size_t size) {
     allocated();
     if (void* p = std::malloc(size == 0 ? 1 : size)) return p;
     throw std::bad_alloc();
 }
-void* operator new[](std::size_t size) { return ::operator new(size); }
-void operator delete(void* p) noexcept { deleted(); std::free(p); }
-void operator delete[](void* p) noexcept { ::operator delete(p); }
-void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
-void operator delete[](void* p, std::size_t) noexcept { ::operator delete(p); }
+DSP_LAB_RT_TEST_NOINLINE void* operator new[](std::size_t size) { return ::operator new(size); }
+DSP_LAB_RT_TEST_NOINLINE void operator delete(void* p) noexcept { deleted(); std::free(p); }
+DSP_LAB_RT_TEST_NOINLINE void operator delete[](void* p) noexcept { ::operator delete(p); }
+DSP_LAB_RT_TEST_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
+DSP_LAB_RT_TEST_NOINLINE void operator delete[](void* p, std::size_t) noexcept { ::operator delete(p); }
 
 int main() {
     static_assert(!std::is_copy_constructible_v<Resource>);
