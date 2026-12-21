@@ -9,7 +9,12 @@ namespace dsp_lab::runtime {
 // The active size must fit the signed loop index (including its final doubling).
 // Signed indexing preserves the original consumer kernels and compiler lowering.
 // No allocation, normalization, or changes to entries beyond size.
+// Keep the original consumer's numerical optimization context. GCC can lower
+// complex multiplication differently when this loop becomes an outlined call.
 template <class Values, class Roots>
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((always_inline))
+#endif
 inline void fftButterflies(Values &values, std::size_t size, const Roots &roots,
                            bool inverse = false) noexcept {
     const int count = static_cast<int>(size);
@@ -27,6 +32,9 @@ inline void fftButterflies(Values &values, std::size_t size, const Roots &roots,
 }
 // Apply a valid caller-owned bit-reversal permutation in place.
 template <class Values, class Indices>
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((always_inline))
+#endif
 inline void fftBitReverse(Values &values, std::size_t size, const Indices &reverse) noexcept {
     for (int i = 0; i < static_cast<int>(size); ++i)
         if (i < static_cast<int>(reverse[i]))

@@ -125,6 +125,7 @@ apply their own `1/size` normalization. `fftBitReverse` applies swaps from a
 valid, caller-supplied bit-reversal permutation. Focus pre-permutes while packing
 its stereo input; VoxShift calls this permutation function. Window design,
 twiddle arithmetic, STFT overlap/add, scheduling and scaling stay in consumers.
+The kernels are forced inline on GCC/Clang to retain the consumer's complex-arithmetic optimization context; isolated FFT equality alone does not prove whole-engine equality.
 The routines add no sample delay themselves; a surrounding STFT has its own
 window/hop latency. Invalid lengths/tables are unchecked precondition violations.
 
