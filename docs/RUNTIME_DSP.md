@@ -113,7 +113,7 @@ void fftBitReverse(Values& values, std::size_t size,
                    const Indices& reverse) noexcept;
 ```
 
-`size` must be a power of two at least two and fit in a signed `int` without
+`size` must be a power of two at least two and fit in `std::size_t` without
 loop doubling overflow. `values` is caller-owned indexed complex storage with
 at least `size` entries; `roots` has at least `size/2` forward twiddles
 `exp(-2*pi*i*k/size)`. Both routines mutate only the active values. FFT tables
