@@ -14,7 +14,7 @@ Do not create plugin-local copies of reusable mechanisms or a parallel harness.
 Shared mechanisms include host/renderer transport, signals and metrics,
 capture/provenance, scheduling, temporary files, inspection/debugger wrappers,
 browser lifecycle/interactions/screenshots, and reusable build/test support.
-Keep plugin-specific DSP, parameter mappings, fixture profiles, native ABI
+Keep plugin-specific DSP composition and specialized kernels, parameter mappings, fixture profiles, native ABI
 semantics, device startup/calibration, UI selectors/assertions, comparison
 objectives and acceptance criteria in the consuming plugin. Thin adapters are
 the intended boundary, not duplication of the shared mechanism.
@@ -147,3 +147,42 @@ Keep this skill and its linked guides with the shared source. Install a stable
 checkout or a complete instruction snapshot into `~/.codex/skills/dsp-lab` for
 discovery, including its referenced docs and examples. Do not link a skill to a temporary
 checkout. See the build/install guide for installing and updating the skill.
+
+## Prefer reusable DSP building blocks
+
+Before adding or changing runtime audio code, inspect DSP Lab's
+[runtime DSP API](docs/RUNTIME_DSP.md).
+Reuse a maintained block with explicit arguments for sample type, coefficients,
+thresholds, interpolation, smoothing cadence/settling, arithmetic policy and
+lookahead when those describe a genuine common mechanism. If a needed reusable
+mechanism is missing, extend and document DSP Lab, then integrate its immutable
+commit. Do not create plugin-local copies, sibling-source fallbacks or switches
+on plugin names in shared code.
+
+Keep signal-chain topology, sound-specific coefficient/transfer design, control
+mappings, tables, state/presets and acceptance policy in the plugin. Distinct
+algorithms can share low-level kernels without merging their behavior. Preserve
+Float/double precision, explicit FMA/grouping, approximations, denormal/nonfinite
+handling, update clocks, reset/warmup/tails, stereo linking and measured/reported
+latency. A generic replacement with similar controls is not a neutral refactor.
+
+For a behavior-preserving extraction, run the consumer's
+`tests/runtime_reuse.py` (and its SDK argument when required) against its frozen
+pre-extraction commit with the same compiler recipe. Require exact unfitted
+output for the declared same-platform cohort; include automation, reset, silence,
+tails, rate/block changes and opt-in profiles affected by the change. Run real
+wrapper/native tests too. State remaining host, ARM/device, CPU and listening
+limits; do not infer universal sound parity from one cohort.
+
+Document each shared API's signature, units, bounds/preconditions, arithmetic,
+state/reset, ownership, allocation/error behavior and latency in DSP Lab's
+runtime API reference, with a runnable example and behavioral checks. Document
+each consumer's settings and rationale in `docs/RUNTIME_DSP.md`. Keep shared
+headers a build dependency; compiled plugins require no Python or shared runtime
+installation. Follow the consumer's pinned build instructions and rebuild when
+that pin changes.
+
+Preserve numerical call boundaries when extracting inlined DSP. A standalone
+kernel can match while the complete engine differs under another compiler;
+compare both levels with production flags. A fixed-size shared plan can retain
+the original combined algorithm boundary when smaller helper calls cannot.

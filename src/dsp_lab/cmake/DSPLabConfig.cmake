@@ -6,3 +6,8 @@ if(NOT TARGET DSPLab::analysis)
     INTERFACE_INCLUDE_DIRECTORIES "${_DSP_LAB_PACKAGE}/include"
     INTERFACE_COMPILE_FEATURES cxx_std_17)
 endif()
+
+if(NOT TARGET DSPLab::runtime)
+  add_library(DSPLab::runtime INTERFACE IMPORTED)
+  set_target_properties(DSPLab::runtime PROPERTIES INTERFACE_LINK_LIBRARIES DSPLab::analysis)
+endif()

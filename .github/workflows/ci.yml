@@ -27,9 +27,11 @@ jobs:
       - run: python -m build
       - name: Build standalone C++ example
         run: |
-          cmake -S . -B build/cpp -DDSP_LAB_BUILD_EXAMPLES=ON
+          cmake -S . -B build/cpp -DDSP_LAB_BUILD_EXAMPLES=ON -DDSP_LAB_BUILD_TESTS=ON
           cmake --build build/cpp
           ./build/cpp/dsp-lab-words-example
+          ./build/cpp/dsp-lab-runtime-example
+          ctest --test-dir build/cpp --output-on-failure
       - name: Check generated API reference
         if: matrix.python == '3.13' && matrix.os == 'ubuntu-latest'
         run: python tools/build_api_docs.py --output docs --check

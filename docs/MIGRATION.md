@@ -70,3 +70,18 @@ without changing the shared readers, memory or trace APIs.
 C++17 headers and CMake targets expose the same word/storage concepts without
 a Python runtime. Runnable examples, generated API docs/index and the backend
 protocol schemas document integration for projects outside FreqHeads.
+
+## Parameterized runtime DSP extraction
+
+The runtime C++ kernels were extracted from original FreqHeads implementations:
+FATSTACK `ab6db95` (Float/FMA filter, smoothing, compressor and soft clipping),
+Focus DX `fcb4798` (FFT butterflies, grouped filter arithmetic, gain-envelope law
+and archived lookahead limiter), Virion `b497c61` (fractional delay, transposed
+biquad and double smoothing), and VoxShift `a6bdc5f` (FFT, rational drive, DC
+blocking and dry delay). Full immutable source IDs live in each consumer's
+`tests/runtime_reuse.py`; shared algorithms contain no vendor plugin binaries,
+firmware, measured coefficient tables or captured audio. Retain consumer
+copyright/license notices. FATSTACK's fastapprox implementation and BSD notice
+stay in FATSTACK and are supplied through math callbacks; they are not copied
+into the MIT runtime. Sound-specific signal chains and coefficient design stay
+with each plugin. See [the API and compatibility contracts](RUNTIME_DSP.md).

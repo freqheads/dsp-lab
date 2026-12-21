@@ -203,3 +203,12 @@ guide](LISTENING.md) for API contracts and the limits of discrimination evidence
 For exact complex harmonic projections with recording-time phase, see the
 [harmonic API contract](api/harmonics.md). This complements the existing Hann-window
 `harmonic_levels` measurement without changing historical metrics.
+
+## Native runtime audio processing
+
+Use the [C++ runtime API reference](RUNTIME_DSP.md) for the complete signatures,
+parameter contracts, arithmetic policies, examples and validation of FFT,
+filtering, smoothing, delay, compression, saturation and limiting blocks.
+`DSPLab::runtime` is header-only and independent of the Python analysis engine.
+The Python `cpp` module supplies installed-header discovery, immutable-source
+comparison and SDK build adapters; see the generated reference for signatures.

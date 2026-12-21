@@ -8,3 +8,4 @@ recursive-include examples *.py *.cpp *.txt *.md
 include CMakeLists.txt
 recursive-include cmake *.in
 recursive-include tools *.py
+recursive-include tests *.cpp

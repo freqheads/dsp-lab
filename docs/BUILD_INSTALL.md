@@ -145,3 +145,13 @@ The skill folder is then documentation, not a buildable checkout.
 
 Skill installation does not install the Python package or change any plugin's
 pin. Install the consuming plugin's `requirements-dsp-lab.txt` separately.
+
+## Build plugins using the runtime headers
+
+Runtime consumers install their immutable `requirements-dsp-lab.txt` pin before
+compiling. Header discovery uses `dsp_lab.cpp.get_include()` / `cmake_dir()`.
+Pure C++ consumers can install with CMake and link `DSPLab::runtime` without
+Python. Build from a wheel with `python -m build`; headers and CMake targets ship
+inside it. See [RUNTIME_DSP.md](RUNTIME_DSP.md) for examples, contracts and tests.
+Rebuild consumers after changing the dependency pin; released plugins embed the
+code and need neither this package nor Python on the user's MPC/DAW machine.

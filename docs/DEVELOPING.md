@@ -45,7 +45,7 @@ fallbacks to sibling checkouts or vendor copies into consuming plugins.
 
 Plugin repositories own named fixture suites, plugin-specific tests, metric
 policies and expected results, parameter mappings/units, native ABI adapters,
-firmware protocols and offsets, DSP algorithms, hypothesis/campaign definitions,
+firmware protocols and offsets, sound-specific DSP composition and specialized kernels, hypothesis/campaign definitions,
 acceptance thresholds, and interpretation. Put every reusable infrastructure
 mechanism in DSP Lab and consume it through explicit APIs. A first consumer is
 not a reason to retain clearly reusable browser/host/report plumbing locally.
@@ -116,3 +116,15 @@ addresses, expected outputs and device-specific tests remain with the consumer.
 The native API uses C++17 with no Python runtime dependency; see [CPP.md](CPP.md).
 Release versions also occur in the root CMake project and packaged
 `DSPLabConfigVersion.cmake`; update them with Python package metadata.
+
+## Shared audio runtime ownership
+
+Prefer reusable runtime blocks with explicit parameters/policies before adding
+plugin-local algorithms. Generic kernels belong in the C++ runtime; plugin
+sound design, coefficient design, topology, mappings and acceptance stay local.
+Read [RUNTIME_DSP.md](RUNTIME_DSP.md) before extending it. Preserve arithmetic,
+approximations, update/reset timing and latency. Require same-platform unfitted
+byte parity for declared behavior-preserving extraction probes, plus affected
+plugin wrapper checks. Document contracts and run the native tests, full Python
+suite, CMake install and installed-wheel consumer checks. The tests use original
+procedural signals; native/device and listening claims need separate evidence.

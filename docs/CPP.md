@@ -1,8 +1,9 @@
 # C++17 analysis API
 
 DSP Lab includes a small, portable, header-only C++ component and an optional
-DSP56300 decoder driver. Plugin DSP engines and device-specific verification
-remain in their own projects. A Python installation needs no C++ compiler.
+DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
+specialized sound kernels and device-specific verification remain in their own
+projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
 ## Use headers from a Python installation
 
@@ -124,3 +125,11 @@ validation. The complete processor emulator is optional.
 Other processor backends may use C++, Python, Rust, or an existing executable.
 The [batch backend contract](FIRMWARE.md) keeps their language/runtime separate
 from shared format parsing, memory and trace analysis.
+
+## Runtime audio DSP
+
+Link `DSPLab::runtime` and include `<dsp_lab/runtime.hpp>` for audio processing.
+See the [complete runtime API reference](RUNTIME_DSP.md). Both source/CMake and
+wheel installations ship identical headers; no Python runtime or decoder library
+is linked into a plugin. `DSP_LAB_BUILD_TESTS=ON` builds the portable C++ contract
+suite; run it with `ctest --test-dir build/cpp --output-on-failure`.
