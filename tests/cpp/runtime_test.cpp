@@ -50,6 +50,19 @@ void fft() {
             check(data[n] == std::complex<double>{}, "FFT leaves unused storage unchanged");
     }
 }
+template<int Size,class T> void fixedPlan(){
+    dsp_lab::runtime::Radix2FFT<Size,T> plan;
+    std::array<std::complex<T>,Size> values{},original{};
+    for(int i=0;i<Size;++i)values[i]=original[i]={T(std::sin(i*.13)),T(std::cos(i*.27))};
+    plan.run(values);
+    constexpr double pi=3.14159265358979323846;
+    const double tolerance=sizeof(T)==sizeof(float)?2e-5:2e-10;
+    for(int k=0;k<Size;++k){std::complex<double> expected{};
+        for(int j=0;j<Size;++j)expected+=std::complex<double>(original[j])*std::polar(1.,-2*pi*k*j/Size);
+        check(std::abs(std::complex<double>(values[k])-expected)<tolerance,"fixed FFT plan agrees with direct DFT");}
+    plan.run(values,true);
+    for(int i=0;i<Size;++i)check(std::abs(values[i]-original[i])<tolerance,"fixed plan inverse includes 1/N normalization");
+}
 void smoothing() {
     check(smooth(0., 1., .5) == .5, "delta step");
     check(smooth(0., 1., 0.) == 0., "zero delta coefficient holds");
@@ -222,6 +235,8 @@ DSP_LAB_TEST_NOINLINE void operator delete(void *p, std::size_t) noexcept { std:
 DSP_LAB_TEST_NOINLINE void operator delete[](void *p, std::size_t) noexcept { std::free(p); }
 int main() {
     fft();
+    fixedPlan<32,float>();
+    fixedPlan<128,double>();
     smoothing();
     filters();
     delays();

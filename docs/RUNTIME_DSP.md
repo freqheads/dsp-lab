@@ -125,9 +125,39 @@ apply their own `1/size` normalization. `fftBitReverse` applies swaps from a
 valid, caller-supplied bit-reversal permutation. Focus pre-permutes while packing
 its stereo input; VoxShift calls this permutation function. Window design,
 twiddle arithmetic, STFT overlap/add, scheduling and scaling stay in consumers.
-The kernels are forced inline on GCC/Clang to retain the consumer's complex-arithmetic optimization context; isolated FFT equality alone does not prove whole-engine equality.
 The routines add no sample delay themselves; a surrounding STFT has its own
 window/hop latency. Invalid lengths/tables are unchecked precondition violations.
+
+### Fixed-size plan
+
+```cpp
+template<int Size, class T=float> class Radix2FFT {
+ public:
+  Radix2FFT();
+  void run(std::array<std::complex<T>,Size>& values,
+           bool inverse=false) const noexcept;
+};
+```
+
+`Size` is a power of two at least two. Both the final loop doubling and the
+twiddle-index product `Size*(Size/2-1)` must fit signed `int` (up to 65536
+for a 32-bit int); invalid sizes are compile-time errors. The plan owns
+fixed bit-reversal and forward-twiddle arrays; construction uses `T` arithmetic
+and transcendental functions to prepare them without heap allocation. Prepare
+plans before rendering. `run` accepts natural-order samples, applies bit reversal
+and butterflies, and applies `1/Size` scaling only for inverse transforms.
+It mutates only the supplied buffer. The plan has no signal history/reset and
+can be shared between threads with independent buffers. It adds no audio delay.
+`T=float` and `T=double` select storage/table/processing precision; no input
+sanitization, windowing or overlap/add is implicit.
+
+VoxShift uses `Radix2FFT<2048,float>`. Focus retains its existing table preparation
+and uses the raw butterflies instead. These two interfaces retain different
+planning and numerical call boundaries. GCC can lower complex arithmetic
+differently after splitting a complete FFT method into separate calls, even
+when an isolated transform test passes. The fixed plan therefore keeps its
+combined permutation/butterfly/scaling method intact. Verify the complete
+consumer under its production compiler flags, as well as standalone kernels.
 
 ## Filter API
 
