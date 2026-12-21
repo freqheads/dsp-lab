@@ -520,6 +520,99 @@ Missing files raise OSError, bad arguments/identity raise ValueError, and
 existing output/key paths raise FileExistsError. Failed preparation retains
 its new output directory with failure.json; original captures are untouched.
 
+## dsp_lab.images.FrameLayers
+
+```python
+dsp_lab.images.FrameLayers(base: Any, assets: Tuple[Any, ...], placements: Tuple[dsp_lab.images.FramePlacement, ...], frame_count: int, output_pixels: int) -> None
+```
+
+Owned, detached images and frozen records for an opaque frame sequence.
+
+``base`` is a Pillow RGBA image; ``assets`` is a tuple of RGBA patch images.
+``placements`` contains inclusive frame ranges; ``frame_count`` is positive.
+``output_pixels`` counts base pixels plus each unique asset's bounding-box
+area, including transparent holes. Images remain mutable Pillow objects:
+treat them as read-only to retain exact reconstruction. Inputs are never
+borrowed. The caller owns this result and must ``close()`` it, or use it as
+a context manager. Separately reconstructed images are owned by the caller.
+
+### dsp_lab.images.FrameLayers.close
+
+```python
+close(self) -> None
+```
+
+Close the detached base and all unique patch images; safe to repeat.
+
+Input images and independently reconstructed frames are unaffected.
+Image operations after closing follow Pillow's closed-image errors.
+
+## dsp_lab.images.FramePlacement
+
+```python
+dsp_lab.images.FramePlacement(asset_id: int, x: int, y: int, first: int, last: int) -> None
+```
+
+One asset placement, active on inclusive zero-based ``first..last``.
+
+``asset_id`` indexes ``FrameLayers.assets``. ``x`` and ``y`` are integer
+pixel offsets from the base's upper-left corner. These frozen records are
+produced by ``factor_opaque_frames``; there are no control/SDK semantics.
+
+## dsp_lab.images.factor_opaque_frames
+
+```python
+dsp_lab.images.factor_opaque_frames(frames: Iterable[Any], *, max_output_pixels: int, base: Optional[Any] = None) -> dsp_lab.images.FrameLayers
+```
+
+Factor equal-size opaque Pillow RGBA frames into exact reusable patches.
+
+``frames`` must contain at least one positive-size, 8-bit RGBA Pillow image;
+all alpha bytes must be 255. ``base`` is an optional image with the same
+contract and dimensions, defaulting to the first frame. Inputs are read but
+never changed or closed. Output images are detached, owned by the returned
+``FrameLayers``, and require ``close()`` or context-manager cleanup.
+
+Each pixel's consecutive run of the same non-base RGBA value contributes
+to the group for inclusive frame indices ``(first, last)``. Every group
+becomes one minimal bounding-box patch with original colors/alpha 255 at
+its pixels and (0, 0, 0, 0) everywhere else. Identical patch bitmaps are
+deduplicated globally, independent of placement/range. Source-over active
+patches onto a fresh base copy reproduces every input byte, with no resize,
+quantization, color-space conversion, alpha approximation or file I/O.
+
+``max_output_pixels`` is a required positive Python int (bool rejected).
+It bounds the base area plus unique patch bounding-box areas, including
+transparent holes. A new unique patch is rejected before its bitmap is
+allocated if it would exceed this budget; duplicate placements cost no
+additional output pixels. It is not a total-memory or input-size limit:
+working arrays are O(width * height), plus O(frame_count) input references
+and emitted placement records. There is no full sequence pixel stack.
+The caller must independently bound input dimensions/frame count if needed.
+
+Raises TypeError for invalid image/budget types, ValueError for empty frames,
+non-RGBA/nonopaque/mismatched images or an exceeded pixel budget. Dependency
+ImportError and allocation MemoryError propagate. On any failure newly
+created output images are closed; caller input ownership is unchanged.
+
+## dsp_lab.images.reconstruct_frame
+
+```python
+dsp_lab.images.reconstruct_frame(layers: dsp_lab.images.FrameLayers, index: int) -> Any
+```
+
+Return an owned Pillow RGBA reconstruction at zero-based ``index``.
+
+``layers`` must be an unmodified, open result of ``factor_opaque_frames``.
+Active inclusive-range patches are composited source-over onto a detached
+base copy. Patch alpha is only 0 or 255, so each output channel is exactly
+the base byte or original patch byte; integer alpha rounding is irrelevant.
+No files are accessed. The caller must close the returned image.
+
+Raises TypeError for non-FrameLayers input or a non-Python-int/bool index,
+IndexError for an index outside ``0..frame_count-1``, and Pillow's ValueError
+for closed images. Failed composition closes its new result before raising.
+
 ## dsp_lab.cpp.cmake_dir
 
 ```python

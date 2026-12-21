@@ -10,6 +10,16 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class RunnableExamples(unittest.TestCase):
+    def test_image_frame_example_reconstructs_all_64_frames(self):
+        result=subprocess.run([sys.executable,str(ROOT/'examples/image_frames.py')],
+                              check=True,capture_output=True,text=True)
+        report=json.loads(result.stdout)
+        self.assertTrue(report['all_frames_exact'])
+        self.assertEqual(report['frames'],64)
+        self.assertEqual(report['placements'],63)
+        self.assertEqual(report['unique_assets'],1)
+        self.assertLess(report['output_pixels'],report['original_pixels']/10)
+
     def test_audio_and_firmware_examples_produce_meaningful_reports(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

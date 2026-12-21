@@ -45,6 +45,9 @@ and its `docs/DSP_LAB.md` when choosing the implementation to run.
 - For browser preview checks, read [docs/BROWSER_CHECKS.md](docs/BROWSER_CHECKS.md)
   and [the browser API reference](docs/api/browser.md). The shared driver owns
   browser transport and screenshots; each plugin owns its `.mjs` checks.
+- For exact build-time image-frame reuse, read [the image API](docs/api/images.md).
+  Shared factoring owns opaque RGBA run grouping, patch deduplication and output
+  budgets; consumers own art, export formats, renderers and control mappings.
 - Before defining or changing an experiment, read
   [docs/COMPARISON_OBJECTIVES.md](docs/COMPARISON_OBJECTIVES.md) and the plugin's
   comparison guide. Record what is being compared and what a pass means.
@@ -136,7 +139,7 @@ DAWs/devices, alter firmware, or publish releases.
 
 In a consuming plugin, install `requirements-dsp-lab.txt` into the interpreter
 used by its experiments/tests. In a DSP Lab source checkout, use an editable
-`.[analysis,midi,dev]` install for development; add `host` when actually hosting a
+`.[analysis,images,midi,dev]` install for development; add `host` when actually hosting a
 licensed reference plugin. Build/test in that checkout, not the skill directory.
 Browser checks additionally require Node.js 22+ and installed Chrome/Chromium;
 they have no npm or Python analysis/host dependency. Native plugin binaries use
