@@ -15,6 +15,10 @@ binary-reader, comparison, or experiment infrastructure.
 - [Runnable examples](../examples/README.md): audio, firmware, chip backends and C++.
 - [Firmware and backend guide](FIRMWARE.md): format choices and architecture extensions.
 - [C++ API/build guide](CPP.md): headers, CMake and optional decoder driver.
+- [Scalar UI widgets](UI_SCALAR_WIDGETS.md): meter-cap and ColourBar reference rectangles.
+- [Generic line/fill geometry](UI_PLOTTER.md): compatibility helper, not an MPC scalar Plotter model.
+- [Spectrum display smoothing](UI_SPECTRUM.md): stateless adjacent-value kernels with explicit edges.
+- [Worker-owned real-time resources](RT_RESOURCE.md): bounded leases and deferred reclamation.
 
 ## Install and choose an API
 
@@ -49,6 +53,10 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Add a chip decoder | `Architecture`, `Instruction`, `DisassemblerBackend`, `BackendRegistry`, `JsonCommandBackend` |
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
+| Compute scalar meter/bar rectangles | `<dsp_lab/ui_scalar_widgets.hpp>` and `dsp_lab::ui::{scalarMeterCapGeometry,scalarColourBarGeometry}` |
+| Release optional worker-owned storage safely | `<dsp_lab/rt_resource.hpp>` and `dsp_lab::rt::SpscResource<T>` |
+| Compute generic line/fill geometry | `<dsp_lab/ui_plotter.hpp>` and `dsp_lab::ui::scalarPlotterGeometry` (not an MPC scalar model) |
+| Smooth neighboring display values | `<dsp_lab/ui_spectrum.hpp>` and `dsp_lab::ui::smoothSpectrumNeighbors` |
 
 ## Audio arrays, units and timing
 

@@ -133,3 +133,22 @@ See the [complete runtime API reference](RUNTIME_DSP.md). Both source/CMake and
 wheel installations ship identical headers; no Python runtime or decoder library
 is linked into a plugin. `DSP_LAB_BUILD_TESTS=ON` builds the portable C++ contract
 suite; run it with `ctest --test-dir build/cpp --output-on-failure`.
+
+## Scalar UI preview geometry
+
+Include `<dsp_lab/ui_scalar_widgets.hpp>` and link `DSPLab::analysis` for
+`scalarMeterCapGeometry` and `scalarColourBarGeometry`. They return unclipped
+scalar widget rectangles with explicit normalization and pixel policies.
+See the [complete contract](UI_SCALAR_WIDGETS.md). Host parameter transport,
+layout rounding and hardware acceptance remain separate checks.
+
+The older `scalarPlotterGeometry` in `<dsp_lab/ui_plotter.hpp>` remains available
+for generic mathematical line/fill calculations. Its MPC scalar-widget
+interpretation is [deprecated](UI_PLOTTER.md): native Plotter consumes vector data.
+
+`<dsp_lab/ui_spectrum.hpp>` supplies `dsp_lab::ui::smoothSpectrumNeighbors` for
+allocation-free spatial averaging into a distinct output buffer. It takes an
+explicit kernel and boundary policy; it does not assume FFT bins, a sample rate,
+display bandwidth, power/dB units, or a temporal response. See the
+[spectrum display contract](UI_SPECTRUM.md). Both UI headers use the existing
+`DSPLab::analysis` include target and are independent of the audio runtime.
