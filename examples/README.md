@@ -9,9 +9,11 @@ Output directories must be new.
 | [Audio workflow](audio_workflow.py) | `python examples/audio_workflow.py --output /tmp/dsp-lab-audio-demo` | A tone WAV and JSON report measuring approximately -6.0206 dB level change |
 | [Firmware workflow](firmware_workflow.py) | `python examples/firmware_workflow.py --output /tmp/dsp-lab-firmware-demo` | A synthetic container, memory/listing/trace report under the chosen directory |
 | [Custom chip backend](custom_chip.py) | `python examples/custom_chip.py` | Four 16-bit words decoded into three instructions at addresses 0x100, 0x102, 0x106 |
+| [Image-frame reuse](image_frames.py) | `python examples/image_frames.py` | 64 exact synthetic RGBA frames represented by a base, one shared patch and 63 placements; no file I/O |
 | [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
 
-The audio example needs the `analysis` extra. Python firmware examples use the
+The audio example needs the `analysis` extra; the image example needs `images`.
+Python firmware examples use the
 standard-library-only base package. The C++ example needs a C++17 compiler:
 
 ```sh
