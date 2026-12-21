@@ -14,9 +14,10 @@ class RuntimeAPI(unittest.TestCase):
         source=Path(__file__).parent/'cpp/runtime_test.cpp'
         with tempfile.TemporaryDirectory() as d:
             binary=Path(d)/'test'
-            subprocess.run([os.environ.get('CXX','c++'),'-std=c++17','-O2','-ffp-contract=off',
+            compiled=subprocess.run([os.environ.get('CXX','c++'),'-std=c++17','-O2','-ffp-contract=off',
                             '-Wall','-Wextra','-Werror','-pedantic',
-                            *shlex.split(os.environ.get('CXXFLAGS','')),*include_flags(),str(source),'-o',str(binary)],check=True,capture_output=True,text=True)
+                            *shlex.split(os.environ.get('CXXFLAGS','')),*include_flags(),str(source),'-o',str(binary)],capture_output=True,text=True)
+            self.assertEqual(compiled.returncode,0,compiled.stdout+compiled.stderr)
             result=subprocess.run([str(binary)],check=True,capture_output=True,text=True)
             self.assertIn('runtime contracts passed',result.stdout)
 

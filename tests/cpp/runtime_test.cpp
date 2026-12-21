@@ -185,6 +185,12 @@ void limiters() {
     DelayLine<double> delay;
     delay.prepare(128);
     track = true;
+    void *probe = ::operator new(8);
+    track = false;
+    ::operator delete(probe);
+    check(allocations == 1, "allocation probe detects a deliberate allocation");
+    allocations = 0;
+    track = true;
     for (int i = 0; i < 10000; ++i) {
         float l = .1f, r = .2f;
         limiter.process(l, r);
@@ -194,18 +200,26 @@ void limiters() {
     check(allocations == 0, "prepared delay and limiter processing do not allocate");
 }
 } // namespace
-void *operator new(std::size_t n) {
+// Keep the allocation hooks out of line. Besides preserving the probe boundary,
+// this avoids optimizer diagnostics that infer malloc/free through replacement
+// new/delete as mismatched allocation families on newer GCC releases.
+#if defined(__GNUC__) || defined(__clang__)
+#define DSP_LAB_TEST_NOINLINE __attribute__((noinline))
+#else
+#define DSP_LAB_TEST_NOINLINE
+#endif
+DSP_LAB_TEST_NOINLINE void *operator new(std::size_t n) {
     if (track)
         ++allocations;
     if (void *p = std::malloc(n ? n : 1))
         return p;
     throw std::bad_alloc();
 }
-void operator delete(void *p) noexcept { std::free(p); }
-void *operator new[](std::size_t n) { return ::operator new(n); }
-void operator delete[](void *p) noexcept { ::operator delete(p); }
-void operator delete(void *p, std::size_t) noexcept { std::free(p); }
-void operator delete[](void *p, std::size_t) noexcept { std::free(p); }
+DSP_LAB_TEST_NOINLINE void operator delete(void *p) noexcept { std::free(p); }
+DSP_LAB_TEST_NOINLINE void *operator new[](std::size_t n) { return ::operator new(n); }
+DSP_LAB_TEST_NOINLINE void operator delete[](void *p) noexcept { ::operator delete(p); }
+DSP_LAB_TEST_NOINLINE void operator delete(void *p, std::size_t) noexcept { std::free(p); }
+DSP_LAB_TEST_NOINLINE void operator delete[](void *p, std::size_t) noexcept { std::free(p); }
 int main() {
     fft();
     smoothing();
