@@ -340,6 +340,16 @@ fastGuard.prepare(1, .95f, 16);     // 32 samples of delay.
 gentlerGuard.prepare(2, .8f, 32);   // 128 samples of delay.
 ```
 
+## Optional worker-owned storage
+
+`rt::SpscResource<T>` in `<dsp_lab/rt_resource.hpp>` protects the lifetime of a
+single worker-owned `std::unique_ptr<T>` borrowed by one real-time reader. Its
+callback lease uses always-lock-free atomics and one weak-CAS attempt, with no
+allocation, deletion, locking or retry loop. The worker withdraws and reclaims
+storage only after the current lease releases; the consumer owns object
+allocation, mutable-data synchronization and audio shutdown. Read the complete
+[API, ownership, reclamation and runnable example](RT_RESOURCE.md) before use.
+
 ## Build and regression helpers (Python)
 
 `dsp_lab.cpp.get_include()` and `cmake_dir()` locate installed resources;

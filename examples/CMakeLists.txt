@@ -6,3 +6,12 @@ target_link_libraries(cpp-words PRIVATE DSPLab::analysis)
 
 add_executable(cpp-runtime cpp_runtime.cpp)
 target_link_libraries(cpp-runtime PRIVATE DSPLab::runtime)
+
+add_executable(cpp-ui-plotter cpp_ui_plotter.cpp)
+target_link_libraries(cpp-ui-plotter PRIVATE DSPLab::analysis)
+
+add_executable(cpp-ui-spectrum cpp_ui_spectrum.cpp)
+target_link_libraries(cpp-ui-spectrum PRIVATE DSPLab::analysis)
+
+add_executable(cpp-ui-scalar-widgets cpp_ui_scalar_widgets.cpp)
+target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)

@@ -69,6 +69,29 @@ state/reset rule and latency, with examples and verification commands.
 Plugins retain their sound-specific signal chains and tuning. Compiled plugins
 have no DSP Lab/Python runtime dependency.
 
+## Reuse scalar UI preview geometry (C++17)
+
+Optional display storage can use [`rt_resource.hpp`](docs/RT_RESOURCE.md): a
+worker allocates, publishes and reclaims one generation while a real-time reader
+borrows it through a bounded lease. Reader acquisition never retries, allocates
+or deletes storage. The guide documents actor, lifetime and teardown requirements.
+
+The allocation-free `<dsp_lab/ui_scalar_widgets.hpp>` helper computes scalar
+meter-cap and bottom-up ColourBar rectangles, with explicit pixel rounding,
+inset, minimum-fill and clipping policies. The
+[scalar widget API](docs/UI_SCALAR_WIDGETS.md) documents the contract and example.
+It has no graphics, image-cache or audio dependency. The older
+[`ui_plotter.hpp`](docs/UI_PLOTTER.md) remains generic mathematical geometry;
+its earlier MPC scalar-widget interpretation is superseded because native MPC
+Plotter needs vector data. These helpers do not implement host transport or
+qualify hardware rendering.
+
+For spatial display smoothing, `<dsp_lab/ui_spectrum.hpp>` applies an explicit
+weighted-neighbor kernel to caller-owned scalar arrays. The
+[spectrum display API](docs/UI_SPECTRUM.md) documents boundary handling, buffer
+ownership and finite-input policies. Consumers choose their kernel, bin layout,
+power/dB conversions and display floor. It adds no temporal smoothing or image cache.
+
 ## Firmware and C++ quick starts
 
 ```sh
@@ -93,6 +116,10 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 - [Runnable examples](examples/README.md): audio, firmware, custom decoder and C++ workflows.
 - [Firmware/backend guide](docs/FIRMWARE.md): generic analysis and processor extensions.
 - [Runtime DSP API reference](docs/RUNTIME_DSP.md): reusable audio blocks, policies, parameters and contracts.
+- [Worker-owned real-time resources](docs/RT_RESOURCE.md): bounded leases and deferred reclamation.
+- [Scalar UI widgets](docs/UI_SCALAR_WIDGETS.md): meter-cap and ColourBar reference rectangles.
+- [Generic line/fill geometry](docs/UI_PLOTTER.md): compatibility helper; not an MPC scalar Plotter model.
+- [Spectrum display smoothing](docs/UI_SPECTRUM.md): stateless weighted neighbors with explicit edge policy.
 - [C++ guide](docs/CPP.md): header API, include paths, CMake and optional decoder driver.
 
 - [Build and installation](docs/BUILD_INSTALL.md): environments, optional packages, wheels, upgrades, troubleshooting.
