@@ -64,9 +64,17 @@ public:
     }
     bool setCoefficients(std::size_t stage, const Coefficients& coefficients) noexcept {
         if (stage >= Stages) return false;
-        for (std::size_t j = 0; j < 5; ++j)
-            coefficients_[stage * 5 + j] = (Arithmetic == TransposedArithmetic::fused && j >= 3)
-                ? -coefficients[j] : coefficients[j];
+        auto* target = coefficients_.data() + stage * 5;
+        target[0] = coefficients[0];
+        target[1] = coefficients[1];
+        target[2] = coefficients[2];
+        if constexpr (Arithmetic == TransposedArithmetic::fused) {
+            target[3] = -coefficients[3];
+            target[4] = -coefficients[4];
+        } else {
+            target[3] = coefficients[3];
+            target[4] = coefficients[4];
+        }
         return true;
     }
     void reset() noexcept { state_.fill(0.); }

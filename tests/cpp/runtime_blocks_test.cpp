@@ -117,6 +117,16 @@ template<BlockBackend Backend, TransposedArithmetic Arithmetic> void filters() {
     check(maximum.process(impulse,impulse,4), "255 unity sections process");
     check(impulse[0] == 1. && impulse[1] == 0. && impulse[2] == 0. && impulse[3] == 0.,
           "255 unity sections preserve the complete impulse");
+    double expectedGain = 1.;
+    for (std::size_t stage=0; stage<255; ++stage) {
+        check(maximum.setCoefficients(stage, {.999,0.,0.,0.,0.}), "set every maximum-size section");
+        expectedGain *= .999;
+    }
+    maximum.reset();
+    impulse[0] = 1.;
+    check(maximum.process(impulse,impulse,4), "process all 255 updated sections");
+    check(impulse[0] == expectedGain && impulse[1] == 0. && impulse[2] == 0. && impulse[3] == 0.,
+          "all maximum-size coefficient updates match the scalar gain chain");
     std::fputs("block-contract: maximum stage count passed\n", stderr);
 }
 
