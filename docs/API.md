@@ -232,3 +232,7 @@ The output budget is required; the caller owns/closes the detached images and
 keeps export formats, renderer integration and control mappings locally. Read
 the [image API](api/images.md) for source-over semantics, allocation limits and
 a runnable example.
+
+## Finite-workload performance checks
+
+Use `cpp.benchmark_programs` for serial, alternating process timings with retained raw durations and deterministic stdout checks. See [runtime performance](RUNTIME_PERFORMANCE.md) for arguments, cleanup and limits. Process timing is separate from audio equivalence and device deadlines.

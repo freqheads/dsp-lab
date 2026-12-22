@@ -405,3 +405,7 @@ parameterize by plugin name, silently change approximation libraries, merge
 different detector/transfer laws, or add an unused generic framework in advance
 of a concrete need. Document new arguments, state/reset, bounds, allocation,
 latency and evidence alongside the change.
+
+## Performance building blocks
+
+[Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.

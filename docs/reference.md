@@ -613,6 +613,31 @@ Raises TypeError for non-FrameLayers input or a non-Python-int/bool index,
 IndexError for an index outside ``0..frame_count-1``, and Pillow's ValueError
 for closed images. Failed composition closes its new result before raising.
 
+## dsp_lab.cpp.benchmark_programs
+
+```python
+dsp_lab.cpp.benchmark_programs(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), arguments=(), repetitions=5, warmups=1, timeout=120.0) -> dict
+```
+
+Time two builds of one finite deterministic workload in serial pairs.
+
+Include paths select the implementations; all other build/run inputs match.
+Each process runs the complete caller-defined workload. Warmup runs are
+discarded; measured pair order alternates reference-first/candidate-first.
+Wall seconds include process startup/teardown and OS scheduling. This is
+neither per-callback deadline evidence nor target-device CPU utilization.
+Do not run concurrent workloads while collecting a benchmark. A positive
+speedup does not assert output equivalence: check ``stdout_equal`` and use
+an independent functional/audio oracle as well.
+
+Return every measured wall duration/order, per-variant median, relative
+median speedup (reference/candidate), stdout hashes, compiler/build/run
+provenance. Stdout must be deterministic across all runs of each build;
+otherwise raise ValueError. Nonzero exits raise CalledProcessError, and
+timeout is seconds per compilation or process. Repetitions must be >=3,
+warmups >=0, timeout positive. Scratch binaries/outputs are always removed;
+caller source and include trees are never modified. No persistent audio.
+
 ## dsp_lab.cpp.cmake_dir
 
 ```python
