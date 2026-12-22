@@ -1,2 +1,2 @@
 """Shared FreqHeads experiment tools; optional backends import lazily."""
-__version__ = "1.2.0.dev5"
+__version__ = "1.2.0.dev6"

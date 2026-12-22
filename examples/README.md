@@ -104,3 +104,5 @@ Expected output: `0.0625 0.25 0.375 0.25 0.0625`. CMake builds
 `dsp-lab-ui-spectrum-example`, or `cpp-ui-spectrum` in the installed-package
 consumer. The [API contract](../docs/UI_SPECTRUM.md) separates spatial averaging
 from temporal smoothing and leaves the display policy to the consumer.
+
+`cpp_runtime_performance.cpp` demonstrates independent double lanes and an exact zero-input fixed-point certificate; see [the API contracts](../docs/RUNTIME_PERFORMANCE.md).
