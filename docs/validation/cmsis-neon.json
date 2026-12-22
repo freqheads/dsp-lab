@@ -43,12 +43,34 @@
   "release_or_publication": false,
   "evidence_scope": "Top-level results retain the original b7ea998-based study. main_integration records validation of the narrower current-main publication candidate.",
   "main_integration": {
-    "base_dsp_lab": "666eb882fc5b8fb989d0d363545da21443c56e02",
-    "python_tests_passed": 94,
-    "native_ctests_passed": 7,
+    "base_dsp_lab": "65cfb0854fab84ebabdca8ff998e928bbd2d1494",
+    "platform": "macOS arm64 local checks; GitHub Ubuntu 22.04/Python 3.9 and Ubuntu latest/Python 3.13",
+    "python_tests_passed": 98,
+    "native_ctests_passed": 8,
+    "asan_ubsan_block_suites_passed": 2,
     "arm64_cortex_a55": "compiled_and_linked_not_executed",
     "arm32_cortex_a17_portable": "compiled_and_linked_not_executed",
+    "preserves_merged_fir_backend": true,
     "inherited_profiling_or_cpu_optimization_branch_changes": false,
-    "scope": "Optional block API, build support, tests and documentation only; existing portable defaults unchanged."
-  }
+    "gcc11_boundary_regression": {
+      "fixed_source_commit": "2780eedbaf6666a8b2bdf7015c06b9992eadbc67",
+      "failed_run": "https://github.com/freqheads/dsp-lab/actions/runs/51064253460",
+      "passing_run": "https://github.com/freqheads/dsp-lab/actions/runs/51065271885",
+      "change": "Direct unity initialization and explicit five-coefficient stores; unchanged 255-stage limit and stronger complete-impulse/per-stage-update checks. No processing recurrence change."
+    },
+    "hosted_macos_checks": "queued when recorded; local macOS checks pass",
+    "scope": "Optional block API, build support, tests and documentation; existing portable defaults unchanged."
+  },
+  "main_integration_history": [
+    {
+      "base_dsp_lab": "666eb882fc5b8fb989d0d363545da21443c56e02",
+      "python_tests_passed": 94,
+      "native_ctests_passed": 7,
+      "arm64_cortex_a55": "compiled_and_linked_not_executed",
+      "arm32_cortex_a17_portable": "compiled_and_linked_not_executed",
+      "inherited_profiling_or_cpu_optimization_branch_changes": false,
+      "scope": "Optional block API, build support, tests and documentation only; existing portable defaults unchanged.",
+      "platform": "macOS arm64"
+    }
+  ]
 }
