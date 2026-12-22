@@ -1,2 +1,3 @@
 @PACKAGE_INIT@
 include("${CMAKE_CURRENT_LIST_DIR}/DSPLabTargets.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/DSPLabVital.cmake")

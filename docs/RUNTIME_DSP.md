@@ -36,6 +36,20 @@ denormal modes, target instructions and math-library versions can still affect
 results. Preserve those settings when checking an extraction. `DSPLab::runtime`
 does not silently alter the entire plugin's compiler flags.
 
+## Optional external Vital SIMD API
+
+The separate `<dsp_lab/runtime_vital.hpp>` adapter exposes
+`std::array<float,4> vitalInterpolate4(const std::array<float,4>& from,
+const std::array<float,4>& to, const std::array<float,4>& fraction) noexcept`.
+It performs four independent float32 interpolations, without allocation,
+mutable state, implicit clamping, or added latency. It requires explicit
+`DSP_LAB_ENABLE_VITAL=1` and a separately supplied, hash-pinned GPL Vital header;
+the default runtime does not include it. [The complete contract and runnable
+build](VITAL_RUNTIME.md) document precision, operation order, error behavior,
+external ownership, architecture constraints and distribution licenses.
+
+## Optional CMSIS-DSP NEON API
+
 Optional AArch64 NEON block kernels are documented in
 [CMSIS-DSP backends](CMSIS_DSP.md): `BiquadCascadeF64` and `multiplyF32`.
 The portable paths remain header-only defaults; CMSIS requires an explicitly

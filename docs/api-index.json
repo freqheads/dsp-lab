@@ -336,6 +336,12 @@
       "doc": "Return SDK-style (host, guest) mounts including installed runtime headers.\n\nExisting mounts are retained; the explicit header mount maps to\n/dsp-lab-include and longest host paths come first for nested-path\ntranslation. The input iterable is not mutated. No container is started and\nno directory is copied. Intended for builders that mount external include\ndirectories when compiling inside Docker/Podman."
     },
     {
+      "name": "dsp_lab.cpp.vital_include_flags",
+      "kind": "function",
+      "signature": "(framework_dir: pathlib._local.Path) -> list[str]",
+      "doc": "Validate an explicit external Vital pin and return compiler argv tokens.\n\n``framework_dir`` contains upstream ``poly_values.h``. The installed source\nlock fixes its origin/revision and SHA256; missing or different bytes raise\nValueError before compilation. No file is downloaded, copied or modified.\nThe returned opt-in, exact-header and system-include tokens are passed as a\nlist to a compiler; use shlex.join only when a shell recipe is unavoidable.\nThey add the optional GPL-3.0-or-later dependency to the consuming binary;\nsee docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This\nsetup-only check neither selects a processing stage nor alters FP flags."
+    },
+    {
       "name": "dsp_lab.cmsis.compile_f64",
       "kind": "function",
       "signature": "(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)",

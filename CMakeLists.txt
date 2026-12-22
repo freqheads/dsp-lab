@@ -18,6 +18,9 @@ add_library(DSPLab::runtime ALIAS dsp_lab_runtime)
 set_target_properties(dsp_lab_runtime PROPERTIES EXPORT_NAME runtime)
 target_link_libraries(dsp_lab_runtime INTERFACE dsp_lab_analysis)
 
+# This separate opt-in target never fetches or redistributes the GPL dependency.
+include(src/dsp_lab/cmake/DSPLabVital.cmake)
+
 option(DSP_LAB_BUILD_CMSIS_NEON "Build optional AArch64 NEON block kernels" OFF)
 set(DSP_LAB_CMSIS_DSP_DIR "" CACHE PATH "External source at the reviewed CMSIS-DSP pin")
 if(DSP_LAB_BUILD_CMSIS_NEON)
@@ -56,6 +59,10 @@ if(DSP_LAB_BUILD_EXAMPLES)
   target_link_libraries(dsp-lab-words-example PRIVATE DSPLab::analysis)
   add_executable(dsp-lab-runtime-example examples/cpp_runtime.cpp)
   target_link_libraries(dsp-lab-runtime-example PRIVATE DSPLab::runtime)
+  if(DSP_LAB_ENABLE_VITAL)
+    add_executable(dsp-lab-vital-example examples/cpp_vital_runtime.cpp)
+    target_link_libraries(dsp-lab-vital-example PRIVATE DSPLab::vital_runtime)
+  endif()
   add_executable(dsp-lab-runtime-blocks-example examples/cpp_runtime_blocks.cpp)
   target_link_libraries(dsp-lab-runtime-blocks-example PRIVATE DSPLab::runtime)
   if(DSP_LAB_BUILD_CMSIS_NEON)
@@ -80,6 +87,14 @@ if(DSP_LAB_BUILD_TESTS)
     target_compile_options(dsp-lab-runtime-test PRIVATE -ffp-contract=off)
   endif()
   add_test(NAME dsp-lab-runtime COMMAND dsp-lab-runtime-test)
+  if(DSP_LAB_ENABLE_VITAL)
+    add_executable(dsp-lab-vital-test tests/cpp/vital_runtime_test.cpp)
+    target_link_libraries(dsp-lab-vital-test PRIVATE DSPLab::vital_runtime)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+      target_compile_options(dsp-lab-vital-test PRIVATE -ffp-contract=off)
+    endif()
+    add_test(NAME dsp-lab-vital COMMAND dsp-lab-vital-test)
+  endif()
   add_executable(dsp-lab-fir-test tests/cpp/fir_test.cpp)
   target_link_libraries(dsp-lab-fir-test PRIVATE DSPLab::runtime)
   if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
@@ -134,5 +149,7 @@ write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/DSPLabConfigVersion
   VERSION ${PROJECT_VERSION} COMPATIBILITY SameMajorVersion)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/DSPLabConfig.cmake
   ${CMAKE_CURRENT_BINARY_DIR}/DSPLabConfigVersion.cmake
+  src/dsp_lab/cmake/DSPLabVital.cmake
+  src/dsp_lab/cmake/vital-source-lock.json
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/DSPLab)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/DSPLab)
