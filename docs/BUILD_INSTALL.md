@@ -16,6 +16,10 @@ The [optional Vital SIMD adapter](VITAL_RUNTIME.md) requires a separately suppli
 hash-pinned GPL header and explicit CMake opt-in. Normal package installation and
 the default runtime do not fetch, include or enable that dependency.
 
+The optional [CMSIS-DSP AArch64 backend](CMSIS_DSP.md) is built separately from
+source with CMake and an explicit pinned upstream source directory. Pip does
+not download CMSIS or compile an architecture-specific backend automatically.
+
 ## Install a released revision
 
 ```sh

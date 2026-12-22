@@ -9,6 +9,10 @@ The [optional Vital SIMD adapter](VITAL_RUNTIME.md) has a separate explicit
 opt-in target and an external, hash-verified GPL dependency. It is not enabled
 by `DSPLab::runtime` or included in the default aggregate runtime header.
 
+For the explicitly enabled, compiled AArch64 block-kernel target, see
+[CMSIS-DSP backends](CMSIS_DSP.md). The ordinary analysis/runtime targets remain
+portable and header-only.
+
 ## Use headers from a Python installation
 
 ```sh

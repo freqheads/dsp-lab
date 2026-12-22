@@ -48,6 +48,13 @@ the default runtime does not include it. [The complete contract and runnable
 build](VITAL_RUNTIME.md) document precision, operation order, error behavior,
 external ownership, architecture constraints and distribution licenses.
 
+## Optional CMSIS-DSP NEON API
+
+Optional AArch64 NEON block kernels are documented in
+[CMSIS-DSP backends](CMSIS_DSP.md): `BiquadCascadeF64` and `multiplyF32`.
+The portable paths remain header-only defaults; CMSIS requires an explicitly
+built static target and, for biquads, an explicit fused-arithmetic policy.
+
 ## Common contracts
 
 All runtime names are in `dsp_lab::runtime`. Template sample types are `float`
@@ -417,3 +424,7 @@ parameterize by plugin name, silently change approximation libraries, merge
 different detector/transfer laws, or add an unused generic framework in advance
 of a concrete need. Document new arguments, state/reset, bounds, allocation,
 latency and evidence alongside the change.
+
+## Optional FIR kernels
+
+The [double-precision FIR/CMSIS API](api/cmsis_fir.md) provides explicit newest-first and optional CMSIS backends, polyphase interpolation, phase-zero decimation, state-preserving capacity growth and external-source build support. Existing runtime defaults are unchanged. CMSIS is an optional Apache-2.0 C dependency; selecting it does not imply numerical identity or hardware speedup.

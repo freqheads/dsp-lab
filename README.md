@@ -73,6 +73,10 @@ state/reset rule and latency, with examples and verification commands.
 Plugins retain their sound-specific signal chains and tuning. Compiled plugins
 have no DSP Lab/Python runtime dependency.
 
+An optional [CMSIS-DSP AArch64 backend](docs/CMSIS_DSP.md) provides compiled
+block biquads and float multiplication. It requires an explicit dependency and
+backend/arithmetic choice; portable defaults and existing consumers stay intact.
+
 ## Reuse scalar UI preview geometry (C++17)
 
 Optional display storage can use [`rt_resource.hpp`](docs/RT_RESOURCE.md): a
