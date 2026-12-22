@@ -162,3 +162,8 @@ they do not establish a performance improvement):
 ```sh
 python -m unittest discover -s tests -p test_benchmark.py -v
 ```
+
+For executable examples using pinned external code generation and FFT libraries,
+see the [optional Faust/Signalsmith study](faust.md). It retains failed numeric
+gates alongside timings and explains why kernel speedup alone does not qualify
+a consumer replacement.

@@ -106,3 +106,10 @@ consumer. The [API contract](../docs/UI_SPECTRUM.md) separates spatial averaging
 from temporal smoothing and leaves the display policy to the consumer.
 
 `cpp_runtime_performance.cpp` demonstrates independent double lanes and an exact zero-input fixed-point certificate; see [the API contracts](../docs/RUNTIME_PERFORMANCE.md).
+
+## Optional external DSP performance studies
+
+The [Faust and Signalsmith study guide](../docs/api/faust.md) provides dependency
+pins, build/measure commands, arithmetic/reset contracts and retained raw
+results. These examples reuse the public benchmark/provenance APIs and require
+explicit external source trees. They do not enable production backends.
