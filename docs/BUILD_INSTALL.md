@@ -12,6 +12,10 @@ headers and CMake configuration are included in wheels and source archives;
 see [C++ builds](CPP.md) for standalone use without Python. A plugin's native renderer still needs
 that plugin's documented compiler, SDK, and build process.
 
+The optional [CMSIS-DSP AArch64 backend](CMSIS_DSP.md) is built separately from
+source with CMake and an explicit pinned upstream source directory. Pip does
+not download CMSIS or compile an architecture-specific backend automatically.
+
 ## Install a released revision
 
 ```sh

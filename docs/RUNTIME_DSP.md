@@ -36,6 +36,11 @@ denormal modes, target instructions and math-library versions can still affect
 results. Preserve those settings when checking an extraction. `DSPLab::runtime`
 does not silently alter the entire plugin's compiler flags.
 
+Optional AArch64 NEON block kernels are documented in
+[CMSIS-DSP backends](CMSIS_DSP.md): `BiquadCascadeF64` and `multiplyF32`.
+The portable paths remain header-only defaults; CMSIS requires an explicitly
+built static target and, for biquads, an explicit fused-arithmetic policy.
+
 ## Common contracts
 
 All runtime names are in `dsp_lab::runtime`. Template sample types are `float`

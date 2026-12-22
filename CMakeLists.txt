@@ -18,12 +18,50 @@ add_library(DSPLab::runtime ALIAS dsp_lab_runtime)
 set_target_properties(dsp_lab_runtime PROPERTIES EXPORT_NAME runtime)
 target_link_libraries(dsp_lab_runtime INTERFACE dsp_lab_analysis)
 
+option(DSP_LAB_BUILD_CMSIS_NEON "Build optional AArch64 NEON block kernels" OFF)
+set(DSP_LAB_CMSIS_DSP_DIR "" CACHE PATH "External source at the reviewed CMSIS-DSP pin")
+if(DSP_LAB_BUILD_CMSIS_NEON)
+  if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
+    message(FATAL_ERROR "DSP Lab CMSIS NEON requires an AArch64 target")
+  endif()
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    message(FATAL_ERROR "DSP Lab CMSIS NEON currently supports Clang/GNU only")
+  endif()
+  include(cmake/CMSISDSPPin.cmake)
+  enable_language(C)
+  add_library(dsp_lab_cmsis_runtime STATIC
+    src/dsp_lab/native/cmsis_blocks.cpp
+    "${DSP_LAB_CMSIS_DSP_DIR}/Source/FilteringFunctions/arm_biquad_cascade_df2T_f64.c"
+    "${DSP_LAB_CMSIS_DSP_DIR}/Source/BasicMathFunctions/arm_mult_f32.c")
+  add_library(DSPLab::cmsis_runtime ALIAS dsp_lab_cmsis_runtime)
+  set_target_properties(dsp_lab_cmsis_runtime PROPERTIES
+    EXPORT_NAME cmsis_runtime POSITION_INDEPENDENT_CODE ON)
+  target_link_libraries(dsp_lab_cmsis_runtime PUBLIC DSPLab::runtime)
+  target_compile_definitions(dsp_lab_cmsis_runtime
+    PUBLIC DSP_LAB_HAS_CMSIS_NEON=1 PRIVATE ARM_MATH_NEON __GNUC_PYTHON__)
+  target_include_directories(dsp_lab_cmsis_runtime PRIVATE
+    "${DSP_LAB_CMSIS_DSP_DIR}/Include" "${DSP_LAB_CMSIS_DSP_DIR}/PrivateInclude")
+  target_compile_options(dsp_lab_cmsis_runtime PRIVATE -fno-fast-math -ffp-contract=off -fvisibility=hidden
+    $<$<COMPILE_LANG_AND_ID:C,Clang,AppleClang>:-fdenormal-fp-math=ieee>
+    $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fdenormal-fp-math=ieee>)
+  install(TARGETS dsp_lab_cmsis_runtime EXPORT DSPLabTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+  install(FILES "${DSP_LAB_CMSIS_DSP_DIR}/LICENSE"
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/DSPLab RENAME CMSIS-DSP-LICENSE)
+endif()
+
 option(DSP_LAB_BUILD_EXAMPLES "Build the standalone C++ examples" OFF)
 if(DSP_LAB_BUILD_EXAMPLES)
   add_executable(dsp-lab-words-example examples/cpp_words.cpp)
   target_link_libraries(dsp-lab-words-example PRIVATE DSPLab::analysis)
   add_executable(dsp-lab-runtime-example examples/cpp_runtime.cpp)
   target_link_libraries(dsp-lab-runtime-example PRIVATE DSPLab::runtime)
+  add_executable(dsp-lab-runtime-blocks-example examples/cpp_runtime_blocks.cpp)
+  target_link_libraries(dsp-lab-runtime-blocks-example PRIVATE DSPLab::runtime)
+  if(DSP_LAB_BUILD_CMSIS_NEON)
+    add_executable(dsp-lab-cmsis-blocks-example examples/cpp_runtime_blocks.cpp)
+    target_link_libraries(dsp-lab-cmsis-blocks-example PRIVATE DSPLab::cmsis_runtime)
+  endif()
   add_executable(dsp-lab-ui-plotter-example examples/cpp_ui_plotter.cpp)
   target_link_libraries(dsp-lab-ui-plotter-example PRIVATE DSPLab::analysis)
   add_executable(dsp-lab-ui-spectrum-example examples/cpp_ui_spectrum.cpp)
@@ -60,6 +98,18 @@ if(DSP_LAB_BUILD_TESTS)
   add_executable(dsp-lab-rt-resource-test tests/cpp/rt_resource_test.cpp)
   target_link_libraries(dsp-lab-rt-resource-test PRIVATE DSPLab::runtime Threads::Threads)
   add_test(NAME dsp-lab-rt-resource COMMAND dsp-lab-rt-resource-test)
+  add_executable(dsp-lab-runtime-blocks-test tests/cpp/runtime_blocks_test.cpp)
+  target_link_libraries(dsp-lab-runtime-blocks-test PRIVATE DSPLab::runtime)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(dsp-lab-runtime-blocks-test PRIVATE -ffp-contract=off)
+  endif()
+  add_test(NAME dsp-lab-runtime-blocks COMMAND dsp-lab-runtime-blocks-test)
+  if(DSP_LAB_BUILD_CMSIS_NEON)
+    add_executable(dsp-lab-cmsis-blocks-test tests/cpp/runtime_blocks_test.cpp)
+    target_link_libraries(dsp-lab-cmsis-blocks-test PRIVATE DSPLab::cmsis_runtime)
+    target_compile_options(dsp-lab-cmsis-blocks-test PRIVATE -ffp-contract=off -fno-fast-math)
+    add_test(NAME dsp-lab-cmsis-blocks COMMAND dsp-lab-cmsis-blocks-test)
+  endif()
 endif()
 
 # An embedding application supplies its chosen upstream decoder target. We do
