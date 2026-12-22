@@ -38,18 +38,22 @@ def runtime_mounts(mounts) -> list:
     return sorted(result, key=lambda item: -len(item[0]))
 
 
-def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
+def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimization=None):
     """Invoke an external MPC SDK builder with installed headers and explicit flags.
 
     ``sdk`` is its checkout directory; ``arguments`` are the builder's argv
     tokens including the plugin path. ``extra_flags`` are compiler argv tokens,
     appended last after the shared include path. The SDK file is never edited.
-    Raises ValueError if its COMMON_FLAGS/main interface is incompatible.
+    Optional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags
+    are preserved. The selected release flag is applied after SDK flag assembly.
+    Raises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.
     Returns the builder's result; build failures retain the builder's behavior.
     This setup-only API imports the user-selected SDK Python code in process.
     """
     import importlib.util
     import sys
+    if optimization not in (None,"O1","O2","O3","Os","Oz"):
+        raise ValueError("unsupported release optimization")
     source = Path(sdk).resolve() / 'tools/build.py'
     if not source.is_file():
         source = Path(sdk).resolve() / 'scripts/build.py'
@@ -68,6 +72,22 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
         raise ValueError('MPC SDK build interface changed; review the build recipe')
     if '-ffast-math' in flags or '-Ofast' in flags:
         raise ValueError('SDK flags conflict with the reviewed floating-point recipe')
+    if optimization is not None:
+        builder = getattr(module,'Builder',None)
+        if not isinstance(builder,type) or not callable(getattr(builder,'common_flags',None)):
+            raise ValueError('SDK Builder.common_flags interface changed')
+        class OptimizationBuilder(builder):
+            def common_flags(self):
+                assembled=super().common_flags()
+                if not isinstance(assembled,list) or not all(isinstance(x,str) for x in assembled):
+                    raise ValueError('SDK common_flags result changed')
+                if self.args.debug:
+                    return assembled
+                if '-Ofast' in assembled or '-ffast-math' in assembled:
+                    raise ValueError('SDK returned unsafe math flags')
+                levels={'-O0','-O1','-O2','-O3','-Os','-Oz','-Og'}
+                return [x for x in assembled if x not in levels]+['-'+optimization]
+        module.Builder=OptimizationBuilder
     module.COMMON_FLAGS = flags + include_flags() + list(extra_flags)
     # SDK container builds also need the external installed include directory.
     # Adapt only the loaded module; the SDK and installed headers stay intact.
@@ -81,7 +101,7 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
 
 
 def compare_programs(source: Path, reference_includes, candidate_includes, *,
-                     compiler='c++', flags=('-std=c++17', '-O2'), arguments=(),
+                     compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(),
                      timeout=120.0) -> dict:
     """Compile one deterministic probe against two implementations and compare bytes.
 
@@ -90,6 +110,7 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
     are argv tokens passed without shell evaluation. The probe writes its
     deterministic result stream to stdout and diagnostics to stderr. Each
     program runs in an independent scratch directory with identical arguments.
+    Optional candidate_flags replaces flags for the candidate only.
     No gain, latency, polarity or normalization fitting is applied. Stderr is
     returned separately. Raises subprocess.CalledProcessError on compile/run
     failure and subprocess.TimeoutExpired on timeout (seconds per process).
@@ -104,16 +125,17 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
     from .provenance import sha256
     source = Path(source).resolve()
     flags = list(map(str, flags))
+    candidate_flags = flags if candidate_flags is None else list(map(str,candidate_flags))
     version = subprocess.run([str(compiler), '--version'], check=True,
                              capture_output=True, text=True, timeout=timeout).stdout.splitlines()[0]
     records = []
     with audio_workspace() as scratch:
         outputs = []
-        for label, includes in [('reference', reference_includes), ('candidate', candidate_includes)]:
+        for label, includes, variant_flags in [('reference', reference_includes, flags), ('candidate', candidate_includes, candidate_flags)]:
             directory = scratch / label
             directory.mkdir()
             binary, output = directory / 'probe', directory / 'result.bin'
-            command = [str(compiler), *flags, *['-I' + str(Path(p).resolve()) for p in includes],
+            command = [str(compiler), *variant_flags, *['-I' + str(Path(p).resolve()) for p in includes],
                        str(source), '-o', str(binary)]
             built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
             with output.open('wb') as stream:
@@ -217,3 +239,84 @@ if __name__ == '__main__':
     if len(sys.argv) < 3:
         raise SystemExit('usage: python -m dsp_lab.cpp SDK PROJECT [builder arguments]')
     raise SystemExit(run_mpc_build(Path(sys.argv[1]), sys.argv[2:]))
+
+
+def benchmark_programs(source: Path, reference_includes, candidate_includes, *,
+                       compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(),
+                       repetitions=5, warmups=1, timeout=120.0) -> dict:
+    """Time two builds of one finite deterministic workload in serial pairs.
+
+    By default include paths select implementations and compiler flags match.
+    Optional candidate_flags explicitly replaces flags for the candidate only.
+    Each process runs the complete caller-defined workload. Warmup runs are
+    discarded; measured pair order alternates reference-first/candidate-first.
+    Wall seconds include process startup/teardown and OS scheduling. This is
+    neither per-callback deadline evidence nor target-device CPU utilization.
+    Do not run concurrent workloads while collecting a benchmark. A positive
+    speedup does not assert output equivalence: check ``stdout_equal`` and use
+    an independent functional/audio oracle as well.
+
+    Return every measured wall duration/order, per-variant median, relative
+    median speedup (reference/candidate), stdout hashes, compiler/build/run
+    provenance. Stdout must be deterministic across all runs of each build;
+    otherwise raise ValueError. Nonzero exits raise CalledProcessError, and
+    timeout is seconds per compilation or process. Repetitions must be >=3,
+    warmups >=0, timeout positive. Scratch binaries/outputs are always removed;
+    caller source and include trees are never modified. No persistent audio.
+    """
+    import hashlib
+    import statistics
+    import subprocess
+    import time
+    from .workspace import audio_workspace
+    from .provenance import sha256
+    if (not isinstance(repetitions, int) or isinstance(repetitions, bool) or repetitions < 3
+            or not isinstance(warmups, int) or isinstance(warmups, bool) or warmups < 0
+            or not isinstance(timeout, (int, float)) or not 0 < timeout < float('inf')):
+        raise ValueError('repetitions >= 3, warmups >= 0 and finite positive timeout required')
+    source = Path(source).resolve(strict=True)
+    flags, arguments = list(map(str, flags)), list(map(str, arguments))
+    candidate_flags = flags if candidate_flags is None else list(map(str,candidate_flags))
+    version = subprocess.run([str(compiler), '--version'], check=True, capture_output=True,
+                             text=True, timeout=timeout).stdout.splitlines()[0]
+    records, runs = [], []
+    with audio_workspace() as scratch:
+        binaries = []
+        for label, includes, variant_flags in [('reference', reference_includes, flags), ('candidate', candidate_includes, candidate_flags)]:
+            binary = scratch / label
+            command = [str(compiler), *variant_flags, *['-I' + str(Path(p).resolve()) for p in includes],
+                       str(source), '-o', str(binary)]
+            built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+            binaries.append(binary)
+            records.append({'variant': label, 'build_argv': command,
+                            'build_diagnostics': built.stderr, 'wall_seconds': [], 'stdout_sha256': None})
+
+        def run(index):
+            start = time.perf_counter()
+            result = subprocess.run([str(binaries[index]), *arguments], check=True,
+                                    cwd=scratch, capture_output=True, timeout=timeout)
+            elapsed = time.perf_counter() - start
+            digest = hashlib.sha256(result.stdout).hexdigest()
+            previous = records[index]['stdout_sha256']
+            if previous is not None and previous != digest:
+                raise ValueError('workload stdout is nondeterministic: ' + records[index]['variant'])
+            records[index]['stdout_sha256'] = digest
+            return elapsed
+
+        for _ in range(warmups):
+            run(0)
+            run(1)
+        for pair in range(repetitions):
+            order = [0, 1] if pair % 2 == 0 else [1, 0]
+            for index in order:
+                elapsed = run(index)
+                records[index]['wall_seconds'].append(elapsed)
+                runs.append({'pair': pair, 'variant': records[index]['variant'], 'wall_seconds': elapsed})
+        for record in records:
+            record['median_wall_seconds'] = statistics.median(record['wall_seconds'])
+    return {'compiler': version, 'source_sha256': sha256(source), 'arguments': arguments,
+            'warmups_per_variant': warmups, 'repetitions': repetitions,
+            'timing_scope': 'process wall time including startup, serial alternating pairs',
+            'stdout_equal': records[0]['stdout_sha256'] == records[1]['stdout_sha256'],
+            'speedup': records[0]['median_wall_seconds'] / records[1]['median_wall_seconds'],
+            'variants': records, 'runs': runs}

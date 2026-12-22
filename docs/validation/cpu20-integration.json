@@ -1,0 +1,20 @@
+{
+  "status": "locally_validated_pending_hosted_CI",
+  "version": "1.2.0.dev6",
+  "main_base": "131169176b9f5d7fa29704b9a8eca2ab1c6942a5",
+  "integrated_cpu_source": "b7ea9983273baff7759c813088a6732733bc302a",
+  "scope": "CPU paired arithmetic, exact idle certificates, opt-in profiling, compiler-policy helpers and delayed-last block biquad. Preserves current main optional CMSIS and FIR code.",
+  "python_tests_run": 107,
+  "python_optional_tests_skipped": 2,
+  "cpp_tests_passed": 12,
+  "wheel_sdist": "passed",
+  "new_block_kernel": "scalar double and independent DoublePair lanes; explicit delayed-term-last grouping; caller-owned state; no allocation or extra buffering latency",
+  "block_kernel_tests": "vector and forced-scalar lanes, full output/history bytes, signed zeros, subnormals, extreme finite values, count0/null and irregular blocks",
+  "consumer_evidence": "Focus installed-preview comparison16 rate/block combinations at O3 and 4 at O2; complete native/state/metadata cohort from the CPU study; current-main 30 tests and matchingVST3build pass locally.",
+  "limits": [
+    "No new MPC execution, CPU/deadline, stack or listening qualification.",
+    "No blanket CMSIS backend selection.",
+    "Profiling remains opt-in; timing clocks retain diagnostic overhead.",
+    "Original 8kHz baseline stress failure and rejected numeric/timing trials are preserved in Focus summaries."
+  ]
+}

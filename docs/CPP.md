@@ -156,3 +156,11 @@ explicit kernel and boundary policy; it does not assume FFT bins, a sample rate,
 display bandwidth, power/dB units, or a temporal response. See the
 [spectrum display contract](UI_SPECTRUM.md). Both UI headers use the existing
 `DSPLab::analysis` include target and are independent of the audio runtime.
+
+## Performance building blocks
+
+[Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.
