@@ -129,3 +129,11 @@ byte parity for declared behavior-preserving extraction probes, plus affected
 plugin wrapper checks. Document contracts and run the native tests, full Python
 suite, CMake install and installed-wheel consumer checks. The tests use original
 procedural signals; native/device and listening claims need separate evidence.
+
+Optional CMSIS FIR changes also require `tests/cpp/fir_test.cpp` compiled with
+`DSP_LAB_TEST_CMSIS`, the external pinned CMSIS headers and all four f64 FIR C
+objects. Run with the same strict floating-point flags across C and C++, and
+instrument the C objects as well as the test driver when using sanitizers.
+The ordinary suite tests the portable FIR and build-helper failure paths without
+downloading CMSIS. See the [optional FIR guide](api/cmsis_fir.md) for dependency
+and arithmetic contracts; each consumer must test its complete engine separately.

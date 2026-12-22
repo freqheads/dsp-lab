@@ -710,6 +710,23 @@ translation. The input iterable is not mutated. No container is started and
 no directory is copied. Intended for builders that mount external include
 directories when compiling inside Docker/Podman.
 
+## dsp_lab.cmsis.compile_f64
+
+```python
+dsp_lab.cmsis.compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)
+```
+
+Compile four owned external C sources into a NEW local output directory.
+
+source is an explicit CMSIS-DSP checkout. No source is fetched or changed.
+expected_revision optionally requires its exact Git HEAD; selected source,
+headers and licence hashes are always retained. compiler/flags are argv
+sequences, never shell text. HOST-style __GNUC_PYTHON__ removes a CMSIS
+Core dependency. neon is explicit (never inferred from the build machine).
+C/C++ callers must use the returned defines/includes consistently. This
+function neither links nor executes code and does not select CPU targets.
+Failures retain build.json and diagnostics and raise CalledProcessError.
+
 ## dsp_lab.firmware.words.WordFormat
 
 ```python
