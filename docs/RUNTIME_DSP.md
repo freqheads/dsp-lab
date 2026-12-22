@@ -459,3 +459,52 @@ The [double-precision FIR/CMSIS API](api/cmsis_fir.md) provides explicit newest-
 ## Delayed-last block filtering
 
 [`biquadDf1DelayedLastBlock<T>`](CALLBACK_BLOCK_FILTERS.md) retains the explicit direct-form-I arithmetic and caller-owned history while processing a buffer in place. The API guide documents the precision/grouping, independent-lane policy, count/nonaliasing preconditions, reset/ownership, no-allocation behavior and zero added buffering latency.
+
+## Explicit CPU arithmetic policies (1.2.0.dev7)
+
+These four independent headers add no plugin-specific defaults. The caller
+selects the policy, domain, control cadence and reset points. They are MIT-owned
+arithmetic, with no Faust, Signalsmith or CMSIS dependency. Changing rounding
+or pruning histories is an approximation; validate the complete consumer.
+
+| Header / API | Inputs and result | State, errors and timing |
+| --- | --- | --- |
+| `runtime_float_quantize.hpp`: `template<unsigned Drop, bool Nearest> float quantizePositiveFloat(float) noexcept` | IEEE binary32 positive normal input; `0 < Drop < 23` low encoding bits are discarded. `Nearest=true` uses half-up rounding, otherwise truncation. Returns the quantized linear value; callers decide which gains/frequencies are eligible. | Stateless. Signed zeros, negative/subnormal/nonfinite encodings and a rounded overflow pass through unchanged. Unity is exact. No allocation, locks or sample delay. |
+| `runtime_fused_tdf2.hpp`: `double biquadFusedTdf2(double x, double b0, double b1, double b2, double a1, double a2, double& z1, double& z2) noexcept` | Normalized real biquad coefficients; computes `y=b0*x+z1`, updates transposed histories with explicit binary64 `std::fma`, and returns `y`. | Caller exclusively owns two persistent histories; zero both to reset. No clipping or denormal/nonfinite repair. No allocation/locking or buffering; frequency-dependent filter phase remains. |
+| `runtime_reflected_mapped.hpp`: `ReflectedMappedDC` | `bool prepare(const std::array<double,3>& mappedNumerator, double analogDC) noexcept`; `bool valid() const noexcept`; `bool design(double u, double v, Coefficients&) const noexcept`. The normalized coefficient result has `b0,b1,b2,a1,a2` doubles. `u=mapping^2*radius^2`, `v=mapping*radius*(-2*cos(angle))`. All are dimensionless. | `prepare` validates finite positive endpoints/DC and finite bounded numerator terms. It replaces prepared state; unsuccessful preparation invalidates it. `design` returns false for unprepared, singular or exceptional endpoints before assigning the result. Caller retains the original fallback. Cancellation changes rounding. No filter histories, processing allocation, locking or delay. |
+| `runtime_tiny_state.hpp`: `template<class T> bool pruneTinyState(T& state, T threshold) noexcept` | Floating `T`; same units for state/threshold. Finite nonzero magnitudes strictly below a finite positive threshold become same-sign zero. Returns whether state changed. | Existing zeros/nonfinites and invalid thresholds preserve state bits. Caller owns cadence and must invalidate any dependent idle certificate after a change. No hidden global state, allocation, locks or delay. |
+
+`ReflectedMappedDC::designPair(const ReflectedMappedDC&, const ReflectedMappedDC&,
+DoublePair u, DoublePair v, PairCoefficients&) noexcept` applies the same design
+to two independent prepared sections. `PairCoefficients` contains the same five
+names as two-lane values. A failure in either lane leaves the whole result
+unassigned. Inputs must describe valid real mapped sections; the helper does
+not choose poles, frequencies, gain laws, topology or caller fallback.
+Prepared objects can be copied by value; do not mutate them concurrently.
+The range checks use explicit conservative bounds of `1e-150`/`1e150` in the
+header. The numerator/DC scales and dynamic mapped endpoints must remain in
+that documented finite domain.
+
+Example (all setup and state are caller-owned):
+
+```cpp
+#include <dsp_lab/runtime.hpp>
+namespace rt = dsp_lab::runtime;
+float gain = rt::quantizePositiveFloat<7, true>(1.001f);
+double z1 = 0, z2 = 0;
+double sample = rt::biquadFusedTdf2(1., .5, 0., 0., -.5, 0., z1, z2);
+bool changed = rt::pruneTinyState(z1, 1e-16); // Explicit approximate policy.
+rt::ReflectedMappedDC designer;
+rt::ReflectedMappedDC::Coefficients coefficients;
+bool prepared = designer.prepare({3., 0., 1.}, 1.);
+bool designed = prepared && designer.design(1., -1., coefficients);
+// Check designed and run the consumer's original designer on failure.
+```
+
+Run the executable contracts through either `python -m unittest discover -s
+tests -p test_runtime_cpu_policies.py -v` or the CMake `DSP_LAB_BUILD_TESTS=ON`
+targets. They cover encoding boundaries, idempotence/error bounds, invalid
+inputs, analytic filter impulses/reset, scalar/two-lane agreement and failed
+output assignment. These kernel checks alone do not establish a consumer's
+perceptual quality or whole-plugin CPU savings. Retain the consumer's compiler
+contraction/denormal settings and measure actual wrapper workloads separately.

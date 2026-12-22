@@ -10,3 +10,7 @@
 
 #include "runtime_pair.hpp"
 #include "runtime_idle.hpp"
+#include "runtime_float_quantize.hpp"
+#include "runtime_fused_tdf2.hpp"
+#include "runtime_reflected_mapped.hpp"
+#include "runtime_tiny_state.hpp"
