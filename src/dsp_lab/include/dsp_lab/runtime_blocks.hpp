@@ -51,8 +51,16 @@ public:
     using Coefficients = std::array<double, 5>; // b0,b1,b2,a1,a2; a0=1, feedback subtracted
     using State = std::array<double, 2 * Stages>; // DF2T z1,z2 per section
     BiquadCascadeF64() noexcept {
-        for (std::size_t i = 0; i < Stages; ++i)
-            setCoefficients(i, {1., 0., 0., 0., 0.});
+        // Direct initialization avoids GCC 11's failing optimization of the
+        // nested public-setter loop at the 255-stage fused boundary. Retain
+        // the same unity values, including negative-zero feedback signs.
+        for (std::size_t i = 0; i < Stages; ++i) {
+            coefficients_[i * 5] = 1.;
+            if constexpr (Arithmetic == TransposedArithmetic::fused) {
+                coefficients_[i * 5 + 3] = -0.;
+                coefficients_[i * 5 + 4] = -0.;
+            }
+        }
     }
     bool setCoefficients(std::size_t stage, const Coefficients& coefficients) noexcept {
         if (stage >= Stages) return false;

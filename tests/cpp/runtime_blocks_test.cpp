@@ -114,7 +114,9 @@ template<BlockBackend Backend, TransposedArithmetic Arithmetic> void filters() {
     // Both stage-count endpoints are valid without heap allocation.
     BiquadCascadeF64<255, Backend, Arithmetic> maximum;
     double impulse[4] = {1.,0.,0.,0.};
-    check(maximum.process(impulse,impulse,4) && impulse[0] == 1., "255 unity sections");
+    check(maximum.process(impulse,impulse,4), "255 unity sections process");
+    check(impulse[0] == 1. && impulse[1] == 0. && impulse[2] == 0. && impulse[3] == 0.,
+          "255 unity sections preserve the complete impulse");
     std::fputs("block-contract: maximum stage count passed\n", stderr);
 }
 
