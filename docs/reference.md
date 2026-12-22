@@ -785,7 +785,7 @@ headers, allocate native state, or require Python in a compiled plugin.
 ## dsp_lab.cpp.run_mpc_build
 
 ```python
-dsp_lab.cpp.run_mpc_build(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None)
+dsp_lab.cpp.run_mpc_build(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None, target_flags=None)
 ```
 
 Invoke an external MPC SDK builder with installed headers and explicit flags.
@@ -795,6 +795,11 @@ tokens including the plugin path. ``extra_flags`` are compiler argv tokens,
 appended last after the shared include path. The SDK file is never edited.
 Optional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags
 are preserved. The selected release flag is applied after SDK flag assembly.
+target_flags optionally maps native/arm32/arm64 to argv sequences appended
+only inside the corresponding build method. This allows external objects,
+defines and includes to differ by target without changing the SDK checkout.
+Values are copied; flags never leak between sequential builds or failures.
+External source/object paths and container mounts remain the caller's policy.
 Raises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.
 Returns the builder's result; build failures retain the builder's behavior.
 This setup-only API imports the user-selected SDK Python code in process.

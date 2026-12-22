@@ -392,11 +392,18 @@ allocation, mutable-data synchronization and audio shutdown. Read the complete
 `runtime_mounts(mounts)` returns SDK-style host/guest mount pairs including the
 installed headers, sorted longest-host-path first without mutating the input.
 This supports container compilers without copying headers.
-`run_mpc_build(sdk, arguments, extra_flags=())` adapts an external SDK's
+`run_mpc_build(sdk, arguments, extra_flags=(), optimization=None, target_flags=None)` adapts an external SDK's
 `COMMON_FLAGS/main` interface in memory, appends the shared include path and
 caller flags, and leaves its source/configuration unchanged. It rejects known
 fast-math flags rather than changing a product's numerical recipe silently.
 Its in-memory Docker adapter adds the same external header mount.
+`target_flags` maps `native`, `arm32` or `arm64` to compiler/linker argv tokens,
+for example `{'arm64': ['-DENABLE_KERNEL=1', '/build/arm64/kernel.o']}`.
+Only the matching build method receives those copied tokens, appended after
+its assembled flags; they do not persist after the method returns or raises.
+This follows the SDK's sequential build model. The caller owns target policy,
+compatible object architecture and any external paths/container mounts. An
+unknown target, shell string, non-string token or unsafe math flag is rejected.
 Use `python -m dsp_lab.cpp SDK PROJECT [builder arguments]` for the default
 recipe. This executes user-selected SDK code and is a setup-time operation.
 

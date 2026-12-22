@@ -105,3 +105,30 @@ def main(args): return Builder('--debug' in args).common_flags()
             with self.assertRaises(ValueError):run_mpc_build(root,[],optimization='Ofast')
             path.write_text("COMMON_FLAGS=[]\ndef main(args): return 0\n")
             with self.assertRaises(ValueError):run_mpc_build(root,[],optimization='O3')
+
+    def test_target_objects_and_flags_do_not_leak_after_success_or_failure(self):
+        with tempfile.TemporaryDirectory(prefix='sdk target flags ') as d:
+            root=Path(d);(root/'tools').mkdir();path=root/'tools/build.py'
+            source="""COMMON_FLAGS=['-std=c++17']
+class Builder:
+ def common_flags(self): return list(COMMON_FLAGS)
+ def build_native(self, output): return self.common_flags()
+ def build_arm(self, target, output):
+  if output=='fail': raise RuntimeError('fixture build failure')
+  return self.common_flags()
+def main(args):
+ b=Builder();result=[b.build_native('out'),b.build_arm('arm64','out'),b.build_arm('arm32','out')]
+ try: b.build_arm('arm64','fail')
+ except RuntimeError: pass
+ return result+[b.common_flags()]
+"""
+            path.write_text(source)
+            policy={'native':['native kernel.o'],'arm64':['arm64 kernel.o','-DNEON=1']}
+            native,arm64,arm32,after=run_mpc_build(root,[],target_flags=policy)
+            self.assertIn('native kernel.o',native);self.assertNotIn('arm64 kernel.o',native)
+            self.assertIn('arm64 kernel.o',arm64);self.assertNotIn('native kernel.o',arm64)
+            self.assertNotIn('native kernel.o',arm32);self.assertNotIn('arm64 kernel.o',arm32)
+            self.assertEqual(arm32,after);self.assertEqual(policy['native'],['native kernel.o'])
+            self.assertEqual(path.read_text(),source)
+            for bad in [{'armv7':['x']},{'native':'-O2'},{'native':['-ffast-math']},{'native':[1]}]:
+                with self.assertRaises(ValueError):run_mpc_build(root,[],target_flags=bad)

@@ -70,7 +70,7 @@ def runtime_mounts(mounts) -> list:
     return sorted(result, key=lambda item: -len(item[0]))
 
 
-def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimization=None):
+def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimization=None, target_flags=None):
     """Invoke an external MPC SDK builder with installed headers and explicit flags.
 
     ``sdk`` is its checkout directory; ``arguments`` are the builder's argv
@@ -78,6 +78,11 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimizati
     appended last after the shared include path. The SDK file is never edited.
     Optional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags
     are preserved. The selected release flag is applied after SDK flag assembly.
+    target_flags optionally maps native/arm32/arm64 to argv sequences appended
+    only inside the corresponding build method. This allows external objects,
+    defines and includes to differ by target without changing the SDK checkout.
+    Values are copied; flags never leak between sequential builds or failures.
+    External source/object paths and container mounts remain the caller's policy.
     Raises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.
     Returns the builder's result; build failures retain the builder's behavior.
     This setup-only API imports the user-selected SDK Python code in process.
@@ -86,6 +91,14 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimizati
     import sys
     if optimization not in (None,"O1","O2","O3","Os","Oz"):
         raise ValueError("unsupported release optimization")
+    targets = {}
+    for name, values in (target_flags or {}).items():
+        if name not in ('native', 'arm32', 'arm64') or isinstance(values, str):
+            raise ValueError('target_flags requires native/arm32/arm64 argv sequences')
+        values = tuple(values)
+        if not all(isinstance(value, str) for value in values) or any(value in ('-Ofast', '-ffast-math') for value in values):
+            raise ValueError('target_flags requires string tokens without unsafe math flags')
+        targets[name] = values
     source = Path(sdk).resolve() / 'tools/build.py'
     if not source.is_file():
         source = Path(sdk).resolve() / 'scripts/build.py'
@@ -120,6 +133,25 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimizati
                 levels={'-O0','-O1','-O2','-O3','-Os','-Oz','-Og'}
                 return [x for x in assembled if x not in levels]+['-'+optimization]
         module.Builder=OptimizationBuilder
+    if targets:
+        builder = getattr(module, 'Builder', None)
+        if not isinstance(builder, type) or not all(callable(getattr(builder, name, None)) for name in ('common_flags', 'build_native', 'build_arm')):
+            raise ValueError('SDK target build interface changed')
+        class TargetBuilder(builder):
+            def common_flags(self):
+                return super().common_flags() + list(targets.get(getattr(self, '_dsp_lab_target', None), ()))
+            def _for_target(self, target, operation, *args, **kwargs):
+                previous = getattr(self, '_dsp_lab_target', None)
+                self._dsp_lab_target = target
+                try:
+                    return operation(*args, **kwargs)
+                finally:
+                    self._dsp_lab_target = previous
+            def build_native(self, *args, **kwargs):
+                return self._for_target('native', super().build_native, *args, **kwargs)
+            def build_arm(self, target, *args, **kwargs):
+                return self._for_target(target, super().build_arm, target, *args, **kwargs)
+        module.Builder = TargetBuilder
     module.COMMON_FLAGS = flags + include_flags() + list(extra_flags)
     # SDK container builds also need the external installed include directory.
     # Adapt only the loaded module; the SDK and installed headers stay intact.

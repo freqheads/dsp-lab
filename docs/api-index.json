@@ -338,8 +338,8 @@
     {
       "name": "dsp_lab.cpp.run_mpc_build",
       "kind": "function",
-      "signature": "(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None)",
-      "doc": "Invoke an external MPC SDK builder with installed headers and explicit flags.\n\n``sdk`` is its checkout directory; ``arguments`` are the builder's argv\ntokens including the plugin path. ``extra_flags`` are compiler argv tokens,\nappended last after the shared include path. The SDK file is never edited.\nOptional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags\nare preserved. The selected release flag is applied after SDK flag assembly.\nRaises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.\nReturns the builder's result; build failures retain the builder's behavior.\nThis setup-only API imports the user-selected SDK Python code in process."
+      "signature": "(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None, target_flags=None)",
+      "doc": "Invoke an external MPC SDK builder with installed headers and explicit flags.\n\n``sdk`` is its checkout directory; ``arguments`` are the builder's argv\ntokens including the plugin path. ``extra_flags`` are compiler argv tokens,\nappended last after the shared include path. The SDK file is never edited.\nOptional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags\nare preserved. The selected release flag is applied after SDK flag assembly.\ntarget_flags optionally maps native/arm32/arm64 to argv sequences appended\nonly inside the corresponding build method. This allows external objects,\ndefines and includes to differ by target without changing the SDK checkout.\nValues are copied; flags never leak between sequential builds or failures.\nExternal source/object paths and container mounts remain the caller's policy.\nRaises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.\nReturns the builder's result; build failures retain the builder's behavior.\nThis setup-only API imports the user-selected SDK Python code in process."
     },
     {
       "name": "dsp_lab.cpp.runtime_mounts",
