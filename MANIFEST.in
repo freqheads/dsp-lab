@@ -9,3 +9,4 @@ include CMakeLists.txt
 recursive-include cmake *.in
 recursive-include tools *.py
 recursive-include tests *.cpp
+recursive-include tests *.cmake

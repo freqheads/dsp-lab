@@ -182,3 +182,7 @@ does no file I/O, resizing, frame removal or lossy conversion. See the
 ```sh
 python examples/image_frames.py
 ```
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.

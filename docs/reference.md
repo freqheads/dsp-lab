@@ -378,6 +378,22 @@ dsp_lab.hygiene.violations(repo)
 
 Return indexed paths containing audio/sample arrays, inspecting staged Git blobs.
 
+## dsp_lab.profiling.read_profile_zip
+
+```python
+dsp_lab.profiling.read_profile_zip(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)
+```
+
+Read selected schema-1 runtime-profile reports without extracting files.
+
+``prefix`` is an explicit relative POSIX directory in the caller's export.
+Only its direct ``*.json`` members are read. Paths, symlinks, duplicate names,
+duplicate JSON keys, nonfinite numbers and invalid report envelopes fail.
+Bounds are positive integers; compressed streams are read with a byte cap.
+Empty selections fail. Returns source/member SHA-256 hashes and unmodified
+parsed reports; no averaging or timing/overhead correction is applied.
+Caller owns the ZIP and chooses where a resulting report is written.
+
 ## dsp_lab.provenance.bundle_hashes
 
 ```python

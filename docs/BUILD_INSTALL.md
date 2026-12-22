@@ -156,3 +156,7 @@ Python. Build from a wheel with `python -m build`; headers and CMake targets shi
 inside it. See [RUNTIME_DSP.md](RUNTIME_DSP.md) for examples, contracts and tests.
 Rebuild consumers after changing the dependency pin; released plugins embed the
 code and need neither this package nor Python on the user's MPC/DAW machine.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.
