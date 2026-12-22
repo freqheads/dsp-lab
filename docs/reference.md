@@ -431,6 +431,64 @@ function owns each case's settings, files, and validation. Consumers choose
 IDs, output directories, result ordering, retry/resume policy and summaries.
 Keep benchmark timing separate from concurrently executed workloads.
 
+## dsp_lab.benchmark.paired_order
+
+```python
+dsp_lab.benchmark.paired_order(pair_count)
+```
+
+Return sequential A/B, B/A run orders for an explicit positive pair count.
+
+Each two-tuple contains ``reference`` and ``candidate`` exactly once. Across
+two pairs this forms ABBA. The caller executes them serially, recording the
+order and source/build/environment identity. No worker, command, timer or
+random generator is started. Invalid/bool counts raise ``ValueError``.
+
+## dsp_lab.benchmark.summarize_pairs
+
+```python
+dsp_lab.benchmark.summarize_pairs(pairs)
+```
+
+Return raw pairs and unfitted descriptive wall/process-CPU statistics.
+
+``pairs`` is a nonempty iterable of mappings containing ``reference`` and
+``candidate`` timing records accepted by :func:`validate_sample`. Members
+of each pair must have equal iterations and equal declared warmup counts.
+Optional ``order`` must contain both canonical labels once; other finite
+JSON pair metadata is retained. No requirement is imposed on the number of
+pairs or a speedup threshold; those are experiment policy.
+
+Raw elapsed times normalize by the explicit iteration count. Per-pair
+speedup is reference/candidate; reduction percent is
+``100 * (1-candidate/reference)``. Summaries report min/median/max and median
+absolute deviation (MAD), not confidence intervals or a significance claim.
+If either CPU total in any pair is zero, paired CPU ratio/reduction summary
+fields are ``None`` rather than dropping that pair. Every raw record stays
+in ``pairs``. Output/checksum equality, compiler/hardware comparability,
+callback deadlines, listening acceptance and pass/fail remain caller policy.
+No processes, files, fits, retries, exclusions or concurrent jobs are used.
+Invalid/empty inputs and nonfinite derived ratios raise ``ValueError``.
+
+## dsp_lab.benchmark.validate_sample
+
+```python
+dsp_lab.benchmark.validate_sample(sample)
+```
+
+Copy one raw timing record, rejecting malformed/nonfinite measurements.
+
+Required fields: ``wall_seconds`` (positive), ``cpu_seconds`` (nonnegative)
+and ``iterations`` (positive integer, excluding bool). Optional
+``warmup_iterations`` is a nonnegative integer. Times are raw elapsed totals
+for the batch, including timer/call/fence overhead, before normalization.
+Zero CPU time is retained for low-resolution clocks; a paired CPU ratio
+involving zero is undefined. Additional finite JSON metadata/checksums are
+preserved in the detached result. Does not read files, run a command, alter
+controls or assert that workload output/quality is correct. The consumer
+must independently validate/consume output and declare the clock backend.
+Raises ``ValueError`` without mutating the input.
+
 ## dsp_lab.inspection.inspect_binary
 
 ```python

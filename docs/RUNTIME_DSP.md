@@ -151,6 +151,18 @@ can be shared between threads with independent buffers. It adds no audio delay.
 `T=float` and `T=double` select storage/table/processing precision; no input
 sanitization, windowing or overlap/add is implicit.
 
+The fixed plan computes `half=len/2` and `stride=Size/len` once per stage,
+then indexes twiddles as `j*stride`. This simplifies integer indexing while
+preserving twiddle selection, butterfly order and inverse scaling. It does not
+promise division elimination on every compiler or target; some already lower
+the original power-of-two division to shifts. The focused
+`tests/test_runtime_fft.py` regression compares exact scalar output bytes with
+the frozen combined body for float/double, sizes 2/4/32/128/2048, both transform
+directions, signed zero, subnormal and nonperiodic inputs, under compiler-default
+and disabled contraction. This standalone check supplements complete-consumer
+validation; it establishes no CPU improvement by itself. Use the separate
+[native timing and paired-summary API](api/benchmark.md) for measured workloads.
+
 VoxShift uses `Radix2FFT<2048,float>`. Focus retains its existing table preparation
 and uses the raw butterflies instead. These two interfaces retain different
 planning and numerical call boundaries. GCC can lower complex arithmetic

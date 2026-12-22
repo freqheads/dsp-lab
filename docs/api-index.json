@@ -219,6 +219,24 @@
       "doc": "Yield results as bounded independent cases finish, propagating worker errors.\n\nfunction owns each case's settings, files, and validation. Consumers choose\nIDs, output directories, result ordering, retry/resume policy and summaries.\nKeep benchmark timing separate from concurrently executed workloads."
     },
     {
+      "name": "dsp_lab.benchmark.paired_order",
+      "kind": "function",
+      "signature": "(pair_count)",
+      "doc": "Return sequential A/B, B/A run orders for an explicit positive pair count.\n\nEach two-tuple contains ``reference`` and ``candidate`` exactly once. Across\ntwo pairs this forms ABBA. The caller executes them serially, recording the\norder and source/build/environment identity. No worker, command, timer or\nrandom generator is started. Invalid/bool counts raise ``ValueError``."
+    },
+    {
+      "name": "dsp_lab.benchmark.summarize_pairs",
+      "kind": "function",
+      "signature": "(pairs)",
+      "doc": "Return raw pairs and unfitted descriptive wall/process-CPU statistics.\n\n``pairs`` is a nonempty iterable of mappings containing ``reference`` and\n``candidate`` timing records accepted by :func:`validate_sample`. Members\nof each pair must have equal iterations and equal declared warmup counts.\nOptional ``order`` must contain both canonical labels once; other finite\nJSON pair metadata is retained. No requirement is imposed on the number of\npairs or a speedup threshold; those are experiment policy.\n\nRaw elapsed times normalize by the explicit iteration count. Per-pair\nspeedup is reference/candidate; reduction percent is\n``100 * (1-candidate/reference)``. Summaries report min/median/max and median\nabsolute deviation (MAD), not confidence intervals or a significance claim.\nIf either CPU total in any pair is zero, paired CPU ratio/reduction summary\nfields are ``None`` rather than dropping that pair. Every raw record stays\nin ``pairs``. Output/checksum equality, compiler/hardware comparability,\ncallback deadlines, listening acceptance and pass/fail remain caller policy.\nNo processes, files, fits, retries, exclusions or concurrent jobs are used.\nInvalid/empty inputs and nonfinite derived ratios raise ``ValueError``."
+    },
+    {
+      "name": "dsp_lab.benchmark.validate_sample",
+      "kind": "function",
+      "signature": "(sample)",
+      "doc": "Copy one raw timing record, rejecting malformed/nonfinite measurements.\n\nRequired fields: ``wall_seconds`` (positive), ``cpu_seconds`` (nonnegative)\nand ``iterations`` (positive integer, excluding bool). Optional\n``warmup_iterations`` is a nonnegative integer. Times are raw elapsed totals\nfor the batch, including timer/call/fence overhead, before normalization.\nZero CPU time is retained for low-resolution clocks; a paired CPU ratio\ninvolving zero is undefined. Additional finite JSON metadata/checksums are\npreserved in the detached result. Does not read files, run a command, alter\ncontrols or assert that workload output/quality is correct. The consumer\nmust independently validate/consume output and declare the clock backend.\nRaises ``ValueError`` without mutating the input."
+    },
+    {
       "name": "dsp_lab.inspection.inspect_binary",
       "kind": "function",
       "signature": "(path, mode='symbols', tool=None)",

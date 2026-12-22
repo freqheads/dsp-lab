@@ -58,9 +58,12 @@ public:
     // window/overlap/add scheduling remain entirely with the caller.
     void run(std::array<std::complex<T>,Size>& a,bool inverse=false) const noexcept {
         for(int i=0;i<Size;++i)if(i<reverse_[i])std::swap(a[i],a[reverse_[i]]);
-        for(int len=2;len<=Size;len*=2)for(int i=0;i<Size;i+=len)for(int j=0;j<len/2;++j){
-            const auto w=inverse?std::conj(roots_[j*Size/len]):roots_[j*Size/len];
-            const auto u=a[i+j],v=a[i+j+len/2]*w;a[i+j]=u+v;a[i+j+len/2]=u-v;
+        for(int len=2;len<=Size;len*=2){
+            const int half=len/2,stride=Size/len;
+            for(int i=0;i<Size;i+=len)for(int j=0;j<half;++j){
+                const auto w=inverse?std::conj(roots_[j*stride]):roots_[j*stride];
+                const auto u=a[i+j],v=a[i+j+half]*w;a[i+j]=u+v;a[i+j+half]=u-v;
+            }
         }
         if(inverse)for(auto& v:a)v*=T(1)/Size;
     }

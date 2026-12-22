@@ -107,6 +107,8 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 
 ## Guides
 
+- [Paired CPU timing](docs/api/benchmark.md): raw native wall/process-CPU batches,
+  explicit ABBA ordering and unfiltered descriptive statistics.
 - [Browser preview checks](docs/BROWSER_CHECKS.md): reusable Chrome lifecycle,
   interactions, screenshots and reports with plugin-owned assertions.
 - [Browser API](docs/api/browser.md): Python and JavaScript contracts.
