@@ -410,3 +410,7 @@ parameterize by plugin name, silently change approximation libraries, merge
 different detector/transfer laws, or add an unused generic framework in advance
 of a concrete need. Document new arguments, state/reset, bounds, allocation,
 latency and evidence alongside the change.
+
+## Optional FIR kernels
+
+The [double-precision FIR/CMSIS API](api/cmsis_fir.md) provides explicit newest-first and optional CMSIS backends, polyphase interpolation, phase-zero decimation, state-preserving capacity growth and external-source build support. Existing runtime defaults are unchanged. CMSIS is an optional Apache-2.0 C dependency; selecting it does not imply numerical identity or hardware speedup.

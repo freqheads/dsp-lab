@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++ compiler unavailable')
 class RuntimeBlocks(unittest.TestCase):
     def compile(self, source, output):
-        return subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-ffp-contract=off',
+        return subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-ffp-contract=off', '-fstack-usage',
             '-Wall', '-Wextra', '-Werror', '-pedantic', *shlex.split(os.environ.get('CXXFLAGS', '')),
             *include_flags(), str(source), '-o', str(output)], capture_output=True, text=True)
 
@@ -24,7 +24,9 @@ class RuntimeBlocks(unittest.TestCase):
             binary = Path(folder) / 'contracts'
             built = self.compile(ROOT/'tests/cpp/runtime_blocks_test.cpp', binary)
             self.assertEqual(built.returncode, 0, built.stderr)
-            run = subprocess.run([str(binary)], check=True, capture_output=True, text=True, timeout=30)
+            run = subprocess.run([str(binary)], capture_output=True, text=True, timeout=30)
+            stack = '\n'.join(p.read_text() for p in Path(folder).glob('*.su')) if run.returncode else ''
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr + stack)
             self.assertIn('allocation contracts pass', run.stdout)
 
     def test_cmsis_requires_explicit_backend_linkage(self):

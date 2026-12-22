@@ -318,6 +318,12 @@
       "doc": "Return SDK-style (host, guest) mounts including installed runtime headers.\n\nExisting mounts are retained; the explicit header mount maps to\n/dsp-lab-include and longest host paths come first for nested-path\ntranslation. The input iterable is not mutated. No container is started and\nno directory is copied. Intended for builders that mount external include\ndirectories when compiling inside Docker/Podman."
     },
     {
+      "name": "dsp_lab.cmsis.compile_f64",
+      "kind": "function",
+      "signature": "(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)",
+      "doc": "Compile four owned external C sources into a NEW local output directory.\n\nsource is an explicit CMSIS-DSP checkout. No source is fetched or changed.\nexpected_revision optionally requires its exact Git HEAD; selected source,\nheaders and licence hashes are always retained. compiler/flags are argv\nsequences, never shell text. HOST-style __GNUC_PYTHON__ removes a CMSIS\nCore dependency. neon is explicit (never inferred from the build machine).\nC/C++ callers must use the returned defines/includes consistently. This\nfunction neither links nor executes code and does not select CPU targets.\nFailures retain build.json and diagnostics and raise CalledProcessError."
+    },
+    {
       "name": "dsp_lab.firmware.words.WordFormat",
       "kind": "class",
       "signature": "(storage_bytes: int, payload_bits: int, byteorder: str, signed: bool = False, bit_offset: int = 0) -> None",

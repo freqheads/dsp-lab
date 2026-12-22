@@ -88,6 +88,8 @@ template<BlockBackend Backend, TransposedArithmetic Arithmetic> void filters() {
     for (std::size_t block : {std::size_t(0),std::size_t(1),std::size_t(2),std::size_t(3),
                               std::size_t(4),std::size_t(37),std::size_t(128),std::size_t(511)}) {
         for (bool inPlace : {false, true}) {
+            std::fprintf(stderr, "block-contract: backend=%d arithmetic=%d block=%zu inplace=%d\n",
+                int(Backend), int(Arithmetic), block, int(inPlace));
             std::array<double,6> actualState{};
             const auto actual = render<Backend, Arithmetic>(source, block, inPlace, &actualState);
             check(equal(expected, actual), "exact callback/in-place/automation/reset agreement");
@@ -163,9 +165,13 @@ void operator delete(void* p,std::size_t) noexcept { std::free(p); }
 void operator delete[](void* p,std::size_t) noexcept { std::free(p); }
 
 int main() {
+    std::fputs("block-contract: portable reference\n", stderr);
     portableReference();
+    std::fputs("block-contract: separate filters\n", stderr);
     filters<BlockBackend::portable, TransposedArithmetic::separate>();
+    std::fputs("block-contract: fused filters\n", stderr);
     filters<BlockBackend::portable, TransposedArithmetic::fused>();
+    std::fputs("block-contract: multiplication\n", stderr);
     multiply<BlockBackend::portable>();
 #if defined(DSP_LAB_HAS_CMSIS_NEON) && DSP_LAB_HAS_CMSIS_NEON
     filters<BlockBackend::cmsisNeon, TransposedArithmetic::fused>();
