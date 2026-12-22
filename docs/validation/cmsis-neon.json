@@ -1,0 +1,54 @@
+{
+  "status": "local_optional_backend_implemented_not_deployed",
+  "version": "1.2.0.dev5",
+  "base_dsp_lab": "b7ea9983273baff7759c813088a6732733bc302a",
+  "cmsis_dsp_revision": "6c27d38bd524ad829e20b2f95d6e792bea6b9b52",
+  "python_tests_passed": 103,
+  "native_ctests_passed": 10,
+  "portable_only_ctests_passed": 9,
+  "asan_ubsan_block_suites_passed": 2,
+  "installed_static_library_consumer": "passed",
+  "fresh_wheel_portable_api": "passed",
+  "source_archive_resources": "passed",
+  "arm64_cortex_a55": "compiled_and_linked_not_executed",
+  "arm32_cortex_a17_portable": "compiled_and_linked_not_executed",
+  "exactness": "CMSIS output and final state match explicit portable fused reference under tested strict macOS flags; default portable matches existing helper.",
+  "cases": "0/1/2/3/4/37/128/511 and irregular callbacks, coefficient events at fixed positions, reset/restore, in-place, signed zeros, subnormals, tails, bounds, allocation checks",
+  "added_latency_samples": 0,
+  "processing_allocations": 0,
+  "three_section_coefficient_and_state_bytes": 168,
+  "local_benchmarks": {
+    "biquad_separate_vs_cmsis": {
+      "reference_median_seconds": 0.25778962500044145,
+      "cmsis_median_seconds": 0.17869262502063066,
+      "speedup_reference_over_cmsis": 1.4426427781822488
+    },
+    "biquad_fused_vs_cmsis": {
+      "reference_median_seconds": 0.15119254199089482,
+      "cmsis_median_seconds": 0.1869241249805782,
+      "speedup_reference_over_cmsis": 0.8088444549712566
+    },
+    "multiply_inplace": {
+      "reference_median_seconds": 0.02419141700374894,
+      "cmsis_median_seconds": 0.02589399999123998,
+      "speedup_reference_over_cmsis": 0.9342479729641218
+    }
+  },
+  "timing_limits": "Shared Apple ARM workstation, outside processes uncontrolled; five alternating serial pairs; startup included. No universal speedup or MPC performance claim.",
+  "recommendation": "Explicit per-consumer policy/target evaluation; no blanket CMSIS enablement. Portable fused filter and portable multiplication were faster than CMSIS in their paired local screens.",
+  "focus_portable_audio_observer_comparisons_exact": 12,
+  "focus_signal_path_changed": false,
+  "focus_cpu_reduction_claimed": false,
+  "mpc_execution_or_install": false,
+  "release_or_publication": false,
+  "evidence_scope": "Top-level results retain the original b7ea998-based study. main_integration records validation of the narrower current-main publication candidate.",
+  "main_integration": {
+    "base_dsp_lab": "666eb882fc5b8fb989d0d363545da21443c56e02",
+    "python_tests_passed": 94,
+    "native_ctests_passed": 7,
+    "arm64_cortex_a55": "compiled_and_linked_not_executed",
+    "arm32_cortex_a17_portable": "compiled_and_linked_not_executed",
+    "inherited_profiling_or_cpu_optimization_branch_changes": false,
+    "scope": "Optional block API, build support, tests and documentation only; existing portable defaults unchanged."
+  }
+}
