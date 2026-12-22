@@ -73,8 +73,8 @@ changed state and invalidation; they do not qualify every consumer.
 
 `dsp_lab.cpp.benchmark_programs(source, reference_includes, candidate_includes,
 compiler='c++', flags=..., arguments=(), repetitions=5, warmups=1, timeout=120)`
-compiles one finite deterministic workload against two include sets. Only
-include paths differ. It discards warmups, alternates measured run order and
+compiles one finite deterministic workload against two include sets. By default only
+include paths differ; explicit candidate_flags can select another compiler recipe. It discards warmups, alternates measured run order and
 returns every wall duration/order, medians, reference/candidate median speedup,
 stdout hashes, build commands and compiler/source provenance. Counts must be
 integers (at least three repetitions, nonnegative warmups); timeout is positive
@@ -95,3 +95,20 @@ Run without concurrent workloads. Wall time includes process startup, teardown
 and scheduling; it is not per-callback CPU, worst-case deadline, or MPC timing.
 `stdout_equal` only compares the caller's deterministic result stream. Use a
 separate full-output/observer oracle and actual target-device measurements.
+
+## Explicit compiler-policy comparisons
+
+`compare_programs` and `benchmark_programs` accept optional `candidate_flags`.
+Omitting it preserves the existing behavior: identical flags on both builds.
+Supplying it replaces the candidate's entire flag list, and both exact compiler
+argv arrays remain in the report. Preserve the intended floating-point rules in
+both lists. A timing gain is independent of full audio/observer equality.
+
+`run_mpc_build(..., optimization=None)` preserves the SDK's flags. Optional
+`O1`, `O2`, `O3`, `Os` or `Oz` selects release optimization after
+`Builder.common_flags()` assembles its flags, so an SDK-appended `-O2` cannot
+silently override the request. Debug remains the SDK's `-O0` recipe. Unknown
+policies, missing Builder interfaces and unsafe assembled math flags fail.
+Only the freshly imported module is adapted; no SDK file is edited. This is a
+setup-time API with no runtime state, audio delay or native dependency. Measure
+on the target device: larger optimized code can hurt instruction-cache behavior.

@@ -29,3 +29,13 @@ class CppBenchmark(unittest.TestCase):
             source=Path(folder)/'probe.cpp';source.write_text('int main(){return 7;}\n')
             with self.assertRaises(subprocess.CalledProcessError):
                 benchmark_programs(source,[],[],compiler=os.environ.get('CXX','c++'),flags=['-std=c++17',*shlex.split(os.environ.get('CXXFLAGS',''))],repetitions=3,warmups=0)
+
+    def test_distinct_candidate_flags_are_recorded_and_not_ignored(self):
+        with tempfile.TemporaryDirectory(prefix='benchmark flags ') as d:
+            source=Path(d)/'probe.cpp'
+            source.write_text('#include <cstdio>\n#ifndef VALUE\n#define VALUE 1\n#endif\nint main(){std::printf("%d",VALUE);}')
+            flags=['-std=c++17',*shlex.split(os.environ.get('CXXFLAGS',''))]
+            report=benchmark_programs(source,[],[],flags=flags,candidate_flags=flags+['-DVALUE=2'],repetitions=3,warmups=0)
+            self.assertFalse(report['stdout_equal'])
+            self.assertIn('-DVALUE=2',report['variants'][1]['build_argv'])
+            self.assertNotIn('-DVALUE=2',report['variants'][0]['build_argv'])

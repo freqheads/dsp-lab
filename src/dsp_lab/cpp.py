@@ -38,18 +38,22 @@ def runtime_mounts(mounts) -> list:
     return sorted(result, key=lambda item: -len(item[0]))
 
 
-def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
+def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=(), optimization=None):
     """Invoke an external MPC SDK builder with installed headers and explicit flags.
 
     ``sdk`` is its checkout directory; ``arguments`` are the builder's argv
     tokens including the plugin path. ``extra_flags`` are compiler argv tokens,
     appended last after the shared include path. The SDK file is never edited.
-    Raises ValueError if its COMMON_FLAGS/main interface is incompatible.
+    Optional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags
+    are preserved. The selected release flag is applied after SDK flag assembly.
+    Raises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.
     Returns the builder's result; build failures retain the builder's behavior.
     This setup-only API imports the user-selected SDK Python code in process.
     """
     import importlib.util
     import sys
+    if optimization not in (None,"O1","O2","O3","Os","Oz"):
+        raise ValueError("unsupported release optimization")
     source = Path(sdk).resolve() / 'tools/build.py'
     if not source.is_file():
         source = Path(sdk).resolve() / 'scripts/build.py'
@@ -68,6 +72,22 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
         raise ValueError('MPC SDK build interface changed; review the build recipe')
     if '-ffast-math' in flags or '-Ofast' in flags:
         raise ValueError('SDK flags conflict with the reviewed floating-point recipe')
+    if optimization is not None:
+        builder = getattr(module,'Builder',None)
+        if not isinstance(builder,type) or not callable(getattr(builder,'common_flags',None)):
+            raise ValueError('SDK Builder.common_flags interface changed')
+        class OptimizationBuilder(builder):
+            def common_flags(self):
+                assembled=super().common_flags()
+                if not isinstance(assembled,list) or not all(isinstance(x,str) for x in assembled):
+                    raise ValueError('SDK common_flags result changed')
+                if self.args.debug:
+                    return assembled
+                if '-Ofast' in assembled or '-ffast-math' in assembled:
+                    raise ValueError('SDK returned unsafe math flags')
+                levels={'-O0','-O1','-O2','-O3','-Os','-Oz','-Og'}
+                return [x for x in assembled if x not in levels]+['-'+optimization]
+        module.Builder=OptimizationBuilder
     module.COMMON_FLAGS = flags + include_flags() + list(extra_flags)
     # SDK container builds also need the external installed include directory.
     # Adapt only the loaded module; the SDK and installed headers stay intact.
@@ -81,7 +101,7 @@ def run_mpc_build(sdk: Path, arguments: list[str], *, extra_flags=()):
 
 
 def compare_programs(source: Path, reference_includes, candidate_includes, *,
-                     compiler='c++', flags=('-std=c++17', '-O2'), arguments=(),
+                     compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(),
                      timeout=120.0) -> dict:
     """Compile one deterministic probe against two implementations and compare bytes.
 
@@ -90,6 +110,7 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
     are argv tokens passed without shell evaluation. The probe writes its
     deterministic result stream to stdout and diagnostics to stderr. Each
     program runs in an independent scratch directory with identical arguments.
+    Optional candidate_flags replaces flags for the candidate only.
     No gain, latency, polarity or normalization fitting is applied. Stderr is
     returned separately. Raises subprocess.CalledProcessError on compile/run
     failure and subprocess.TimeoutExpired on timeout (seconds per process).
@@ -104,16 +125,17 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
     from .provenance import sha256
     source = Path(source).resolve()
     flags = list(map(str, flags))
+    candidate_flags = flags if candidate_flags is None else list(map(str,candidate_flags))
     version = subprocess.run([str(compiler), '--version'], check=True,
                              capture_output=True, text=True, timeout=timeout).stdout.splitlines()[0]
     records = []
     with audio_workspace() as scratch:
         outputs = []
-        for label, includes in [('reference', reference_includes), ('candidate', candidate_includes)]:
+        for label, includes, variant_flags in [('reference', reference_includes, flags), ('candidate', candidate_includes, candidate_flags)]:
             directory = scratch / label
             directory.mkdir()
             binary, output = directory / 'probe', directory / 'result.bin'
-            command = [str(compiler), *flags, *['-I' + str(Path(p).resolve()) for p in includes],
+            command = [str(compiler), *variant_flags, *['-I' + str(Path(p).resolve()) for p in includes],
                        str(source), '-o', str(binary)]
             built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
             with output.open('wb') as stream:
@@ -220,11 +242,12 @@ if __name__ == '__main__':
 
 
 def benchmark_programs(source: Path, reference_includes, candidate_includes, *,
-                       compiler='c++', flags=('-std=c++17', '-O2'), arguments=(),
+                       compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(),
                        repetitions=5, warmups=1, timeout=120.0) -> dict:
     """Time two builds of one finite deterministic workload in serial pairs.
 
-    Include paths select the implementations; all other build/run inputs match.
+    By default include paths select implementations and compiler flags match.
+    Optional candidate_flags explicitly replaces flags for the candidate only.
     Each process runs the complete caller-defined workload. Warmup runs are
     discarded; measured pair order alternates reference-first/candidate-first.
     Wall seconds include process startup/teardown and OS scheduling. This is
@@ -253,14 +276,15 @@ def benchmark_programs(source: Path, reference_includes, candidate_includes, *,
         raise ValueError('repetitions >= 3, warmups >= 0 and finite positive timeout required')
     source = Path(source).resolve(strict=True)
     flags, arguments = list(map(str, flags)), list(map(str, arguments))
+    candidate_flags = flags if candidate_flags is None else list(map(str,candidate_flags))
     version = subprocess.run([str(compiler), '--version'], check=True, capture_output=True,
                              text=True, timeout=timeout).stdout.splitlines()[0]
     records, runs = [], []
     with audio_workspace() as scratch:
         binaries = []
-        for label, includes in [('reference', reference_includes), ('candidate', candidate_includes)]:
+        for label, includes, variant_flags in [('reference', reference_includes, flags), ('candidate', candidate_includes, candidate_flags)]:
             binary = scratch / label
-            command = [str(compiler), *flags, *['-I' + str(Path(p).resolve()) for p in includes],
+            command = [str(compiler), *variant_flags, *['-I' + str(Path(p).resolve()) for p in includes],
                        str(source), '-o', str(binary)]
             built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
             binaries.append(binary)
