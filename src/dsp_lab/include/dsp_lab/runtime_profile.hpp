@@ -234,7 +234,10 @@ public:
         auto r=readIndex.load(std::memory_order_relaxed);const auto w=writeIndex.load(std::memory_order_acquire);
         while(r!=w){const auto& sample=queue[r&(Capacity-1)];
             add(Role::audioCallback,sample.context,sample.callback,sample.frames,sample.rate,sample.settings);
-            if(sample.hasCore)add(Role::dspCore,sample.context,sample.core,sample.frames,sample.rate,sample.settings);++r;
+            if(sample.hasCore) {
+                add(Role::dspCore,sample.context,sample.core,sample.frames,sample.rate,sample.settings);
+            }
+            ++r;
         }readIndex.store(r,std::memory_order_release);
     }
     void service(bool final=false) noexcept {
@@ -261,7 +264,7 @@ private:
         out<<",\"context_count\":"<<Contexts;
         out<<",\"audio_records_dropped\":"<<droppedRecords()<<",\"invalid_context_records\":"<<invalidRecords();
         out<<",\"report_errors\":"<<reportErrors<<",\"queue_capacity\":"<<Capacity<<",\"queue_bytes\":"<<queueBytes()<<",\"session_bytes\":"<<sizeof(Session);
-        out<<",\"retained_windows\":"<<config.retainedWindows<<",\"clock_reads_per_audio_callback\":8,\"overhead_subtracted\":false";
+        out<<",\"retained_windows\":"<<config.retainedWindows<<",\"clock_reads_per_callback_only\":4,\"clock_reads_per_callback_with_core\":8,\"overhead_subtracted\":false";
         out<<",\"empty_scope_cpu_ns_mean\":";jsonNumber(out,calibrationCpu,calibrationCpuValid);
         out<<",\"empty_scope_wall_ns_mean\":";jsonNumber(out,calibrationWall,calibrationWallValid);
         out<<",\"self_reporting_tail_excluded\":true,\"external_counters\":{";
