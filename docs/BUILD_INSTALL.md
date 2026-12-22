@@ -12,6 +12,10 @@ headers and CMake configuration are included in wheels and source archives;
 see [C++ builds](CPP.md) for standalone use without Python. A plugin's native renderer still needs
 that plugin's documented compiler, SDK, and build process.
 
+The [optional Vital SIMD adapter](VITAL_RUNTIME.md) requires a separately supplied,
+hash-pinned GPL header and explicit CMake opt-in. Normal package installation and
+the default runtime do not fetch, include or enable that dependency.
+
 The optional [CMSIS-DSP AArch64 backend](CMSIS_DSP.md) is built separately from
 source with CMake and an explicit pinned upstream source directory. Pip does
 not download CMSIS or compile an architecture-specific backend automatically.
@@ -160,3 +164,7 @@ Python. Build from a wheel with `python -m build`; headers and CMake targets shi
 inside it. See [RUNTIME_DSP.md](RUNTIME_DSP.md) for examples, contracts and tests.
 Rebuild consumers after changing the dependency pin; released plugins embed the
 code and need neither this package nor Python on the user's MPC/DAW machine.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.

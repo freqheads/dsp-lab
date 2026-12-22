@@ -5,6 +5,10 @@ DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
 projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
+The [optional Vital SIMD adapter](VITAL_RUNTIME.md) has a separate explicit
+opt-in target and an external, hash-verified GPL dependency. It is not enabled
+by `DSPLab::runtime` or included in the default aggregate runtime header.
+
 For the explicitly enabled, compiled AArch64 block-kernel target, see
 [CMSIS-DSP backends](CMSIS_DSP.md). The ordinary analysis/runtime targets remain
 portable and header-only.
@@ -156,3 +160,11 @@ explicit kernel and boundary policy; it does not assume FFT bins, a sample rate,
 display bandwidth, power/dB units, or a temporal response. See the
 [spectrum display contract](UI_SPECTRUM.md). Both UI headers use the existing
 `DSPLab::analysis` include target and are independent of the audio runtime.
+
+## Performance building blocks
+
+[Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.

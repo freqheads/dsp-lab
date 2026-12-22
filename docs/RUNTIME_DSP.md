@@ -36,6 +36,20 @@ denormal modes, target instructions and math-library versions can still affect
 results. Preserve those settings when checking an extraction. `DSPLab::runtime`
 does not silently alter the entire plugin's compiler flags.
 
+## Optional external Vital SIMD API
+
+The separate `<dsp_lab/runtime_vital.hpp>` adapter exposes
+`std::array<float,4> vitalInterpolate4(const std::array<float,4>& from,
+const std::array<float,4>& to, const std::array<float,4>& fraction) noexcept`.
+It performs four independent float32 interpolations, without allocation,
+mutable state, implicit clamping, or added latency. It requires explicit
+`DSP_LAB_ENABLE_VITAL=1` and a separately supplied, hash-pinned GPL Vital header;
+the default runtime does not include it. [The complete contract and runnable
+build](VITAL_RUNTIME.md) document precision, operation order, error behavior,
+external ownership, architecture constraints and distribution licenses.
+
+## Optional CMSIS-DSP NEON API
+
 Optional AArch64 NEON block kernels are documented in
 [CMSIS-DSP backends](CMSIS_DSP.md): `BiquadCascadeF64` and `multiplyF32`.
 The portable paths remain header-only defaults; CMSIS requires an explicitly
@@ -378,11 +392,18 @@ allocation, mutable-data synchronization and audio shutdown. Read the complete
 `runtime_mounts(mounts)` returns SDK-style host/guest mount pairs including the
 installed headers, sorted longest-host-path first without mutating the input.
 This supports container compilers without copying headers.
-`run_mpc_build(sdk, arguments, extra_flags=())` adapts an external SDK's
+`run_mpc_build(sdk, arguments, extra_flags=(), optimization=None, target_flags=None)` adapts an external SDK's
 `COMMON_FLAGS/main` interface in memory, appends the shared include path and
 caller flags, and leaves its source/configuration unchanged. It rejects known
 fast-math flags rather than changing a product's numerical recipe silently.
 Its in-memory Docker adapter adds the same external header mount.
+`target_flags` maps `native`, `arm32` or `arm64` to compiler/linker argv tokens,
+for example `{'arm64': ['-DENABLE_KERNEL=1', '/build/arm64/kernel.o']}`.
+Only the matching build method receives those copied tokens, appended after
+its assembled flags; they do not persist after the method returns or raises.
+This follows the SDK's sequential build model. The caller owns target policy,
+compatible object architecture and any external paths/container mounts. An
+unknown target, shell string, non-string token or unsafe math flag is rejected.
 Use `python -m dsp_lab.cpp SDK PROJECT [builder arguments]` for the default
 recipe. This executes user-selected SDK code and is a setup-time operation.
 
@@ -430,3 +451,11 @@ latency and evidence alongside the change.
 ## Optional FIR kernels
 
 The [double-precision FIR/CMSIS API](api/cmsis_fir.md) provides explicit newest-first and optional CMSIS backends, polyphase interpolation, phase-zero decimation, state-preserving capacity growth and external-source build support. Existing runtime defaults are unchanged. CMSIS is an optional Apache-2.0 C dependency; selecting it does not imply numerical identity or hardware speedup.
+
+## Performance building blocks
+
+[Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.
+
+## Delayed-last block filtering
+
+[`biquadDf1DelayedLastBlock<T>`](CALLBACK_BLOCK_FILTERS.md) retains the explicit direct-form-I arithmetic and caller-owned history while processing a buffer in place. The API guide documents the precision/grouping, independent-lane policy, count/nonaliasing preconditions, reset/ownership, no-allocation behavior and zero added buffering latency.

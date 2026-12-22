@@ -11,3 +11,5 @@ if(NOT TARGET DSPLab::runtime)
   add_library(DSPLab::runtime INTERFACE IMPORTED)
   set_target_properties(DSPLab::runtime PROPERTIES INTERFACE_LINK_LIBRARIES DSPLab::analysis)
 endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/DSPLabVital.cmake")

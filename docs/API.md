@@ -55,6 +55,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Add a chip decoder | `Architecture`, `Instruction`, `DisassemblerBackend`, `BackendRegistry`, `JsonCommandBackend` |
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
+| Evaluate optional four-lane Vital float interpolation | `runtime_vital.hpp`, `vitalInterpolate4`, and explicit `DSPLab::vital_runtime` opt-in; [external pin and GPL contract](VITAL_RUNTIME.md) |
 | Compute scalar meter/bar rectangles | `<dsp_lab/ui_scalar_widgets.hpp>` and `dsp_lab::ui::{scalarMeterCapGeometry,scalarColourBarGeometry}` |
 | Release optional worker-owned storage safely | `<dsp_lab/rt_resource.hpp>` and `dsp_lab::rt::SpscResource<T>` |
 | Compute generic line/fill geometry | `<dsp_lab/ui_plotter.hpp>` and `dsp_lab::ui::scalarPlotterGeometry` (not an MPC scalar model) |
@@ -238,3 +239,11 @@ The output budget is required; the caller owns/closes the detached images and
 keeps export formats, renderer integration and control mappings locally. Read
 the [image API](api/images.md) for source-over semantics, allocation limits and
 a runnable example.
+
+## Finite-workload performance checks
+
+Use `cpp.benchmark_programs` for serial, alternating process timings with retained raw durations and deterministic stdout checks. See [runtime performance](RUNTIME_PERFORMANCE.md) for arguments, cleanup and limits. Process timing is separate from audio equivalence and device deadlines.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.

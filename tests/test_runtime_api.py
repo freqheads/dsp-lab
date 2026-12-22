@@ -74,3 +74,61 @@ class RuntimeAPI(unittest.TestCase):
         self.assertIn((str(get_include().resolve()),'/dsp-lab-include'),mapped)
         self.assertEqual(runtime_mounts(mapped),mapped)
         self.assertEqual([len(p[0]) for p in mapped],sorted((len(p[0]) for p in mapped),reverse=True))
+
+    def test_variant_compile_flags_are_explicit_and_effective(self):
+        with tempfile.TemporaryDirectory(prefix='variant flags ') as d:
+            source=Path(d)/'probe.cpp'
+            source.write_text('#include <cstdio>\n#ifndef VALUE\n#define VALUE 1\n#endif\nint main(){std::printf("%d",VALUE);}')
+            flags=['-std=c++17',*shlex.split(os.environ.get('CXXFLAGS',''))]
+            result=compare_programs(source,[],[],flags=flags,candidate_flags=flags+['-DVALUE=2'])
+            self.assertFalse(result['equal'])
+            self.assertNotIn('-DVALUE=2',result['variants'][0]['build_argv'])
+            self.assertIn('-DVALUE=2',result['variants'][1]['build_argv'])
+
+    def test_release_optimization_is_applied_last_without_mutating_sdk(self):
+        with tempfile.TemporaryDirectory(prefix='sdk optimization ') as d:
+            root=Path(d);(root/'tools').mkdir();path=root/'tools/build.py'
+            source="""from types import SimpleNamespace
+COMMON_FLAGS=['-std=c++17']
+class Builder:
+ def __init__(self,debug=False): self.args=SimpleNamespace(debug=debug)
+ def common_flags(self): return COMMON_FLAGS+['-O0' if self.args.debug else '-O2']
+def main(args): return Builder('--debug' in args).common_flags()
+"""
+            path.write_text(source)
+            self.assertEqual(run_mpc_build(root,[])[-1],'-O2')
+            flags=run_mpc_build(root,[],optimization='O3',extra_flags=['-ffp-contract=off'])
+            self.assertEqual(flags[-1],'-O3');self.assertNotIn('-O2',flags)
+            self.assertIn('-ffp-contract=off',flags)
+            self.assertEqual(run_mpc_build(root,['--debug'],optimization='O3')[-1],'-O0')
+            self.assertEqual(path.read_text(),source)
+            with self.assertRaises(ValueError):run_mpc_build(root,[],optimization='Ofast')
+            path.write_text("COMMON_FLAGS=[]\ndef main(args): return 0\n")
+            with self.assertRaises(ValueError):run_mpc_build(root,[],optimization='O3')
+
+    def test_target_objects_and_flags_do_not_leak_after_success_or_failure(self):
+        with tempfile.TemporaryDirectory(prefix='sdk target flags ') as d:
+            root=Path(d);(root/'tools').mkdir();path=root/'tools/build.py'
+            source="""COMMON_FLAGS=['-std=c++17']
+class Builder:
+ def common_flags(self): return list(COMMON_FLAGS)
+ def build_native(self, output): return self.common_flags()
+ def build_arm(self, target, output):
+  if output=='fail': raise RuntimeError('fixture build failure')
+  return self.common_flags()
+def main(args):
+ b=Builder();result=[b.build_native('out'),b.build_arm('arm64','out'),b.build_arm('arm32','out')]
+ try: b.build_arm('arm64','fail')
+ except RuntimeError: pass
+ return result+[b.common_flags()]
+"""
+            path.write_text(source)
+            policy={'native':['native kernel.o'],'arm64':['arm64 kernel.o','-DNEON=1']}
+            native,arm64,arm32,after=run_mpc_build(root,[],target_flags=policy)
+            self.assertIn('native kernel.o',native);self.assertNotIn('arm64 kernel.o',native)
+            self.assertIn('arm64 kernel.o',arm64);self.assertNotIn('native kernel.o',arm64)
+            self.assertNotIn('native kernel.o',arm32);self.assertNotIn('arm64 kernel.o',arm32)
+            self.assertEqual(arm32,after);self.assertEqual(policy['native'],['native kernel.o'])
+            self.assertEqual(path.read_text(),source)
+            for bad in [{'armv7':['x']},{'native':'-O2'},{'native':['-ffast-math']},{'native':[1]}]:
+                with self.assertRaises(ValueError):run_mpc_build(root,[],target_flags=bad)

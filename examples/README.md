@@ -11,6 +11,7 @@ Output directories must be new.
 | [Custom chip backend](custom_chip.py) | `python examples/custom_chip.py` | Four 16-bit words decoded into three instructions at addresses 0x100, 0x102, 0x106 |
 | [Image-frame reuse](image_frames.py) | `python examples/image_frames.py` | 64 exact synthetic RGBA frames represented by a base, one shared patch and 63 placements; no file I/O |
 | [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
+| [Optional Vital SIMD interpolation](cpp_vital_runtime.cpp) | [Explicit external-dependency build](../docs/VITAL_RUNTIME.md) | `0 3 0 -4`; optional GPL dependency remains outside the default runtime |
 
 The audio example needs the `analysis` extra; the image example needs `images`.
 Python firmware examples use the
@@ -103,6 +104,8 @@ Expected output: `0.0625 0.25 0.375 0.25 0.0625`. CMake builds
 `dsp-lab-ui-spectrum-example`, or `cpp-ui-spectrum` in the installed-package
 consumer. The [API contract](../docs/UI_SPECTRUM.md) separates spatial averaging
 from temporal smoothing and leaves the display policy to the consumer.
+
+`cpp_runtime_performance.cpp` demonstrates independent double lanes and an exact zero-input fixed-point certificate; see [the API contracts](../docs/RUNTIME_PERFORMANCE.md).
 
 ## Optional external DSP performance studies
 

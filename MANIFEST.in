@@ -11,3 +11,5 @@ recursive-include cmake *.cmake
 recursive-include src/dsp_lab/native *.cpp
 recursive-include tools *.py
 recursive-include tests *.cpp
+recursive-include src/dsp_lab/cmake *.json
+recursive-include tests *.cmake
