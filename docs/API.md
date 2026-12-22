@@ -43,6 +43,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Call a native renderer | `hosts.render_float32` |
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |
 | Schedule cases | `campaign.completed_cases` |
+| Evaluate optional Faust/Signalsmith candidates | [Runnable external DSP studies and preservation gates](api/faust.md) |
 | Measure CPU work serially | `<dsp_lab/benchmark.hpp>` and `benchmark.paired_order`, `validate_sample`, `summarize_pairs`; [timing contract](api/benchmark.md) |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |

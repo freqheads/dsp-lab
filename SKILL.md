@@ -189,3 +189,21 @@ Preserve numerical call boundaries when extracting inlined DSP. A standalone
 kernel can match while the complete engine differs under another compiler;
 compare both levels with production flags. A fixed-size shared plan can retain
 the original combined algorithm boundary when smaller helper calls cannot.
+
+## Evaluate generated and external DSP backends
+
+Faust and Signalsmith are optional candidates, not automatic upgrades. Start
+with [the external DSP study guide](docs/api/faust.md) and reuse benchmark,
+include-discovery and provenance APIs. Pin generator/library sources and record
+code-generation argv, generated/native source and binary hashes, arithmetic
+flags, reset/control cadence, normalization and adapter/copy costs. Keep setup
+outside measured processing. Arrange serial quiet measurements after builds.
+
+Prefer parameterized existing kernels before adding another backend. Keep new
+backends opt-in until kernel and complete-consumer checks pass the declared
+production numerical and latency gates. Similar formulas or small sample errors
+do not establish exact preservation. Retain rejected candidates and raw timing
+pairs; do not relax thresholds, change defaults or claim whole-plugin CPU gains
+from a microbenchmark. Review compiler/library/generated-code licenses before
+shipping generated artifacts. The study examples introduce no mandatory Faust
+or Signalsmith dependency.
