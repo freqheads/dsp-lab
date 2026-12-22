@@ -4,6 +4,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++ compiler unavailable')
 class RuntimeBlocks(unittest.TestCase):
     def compile(self, source, output):
-        return subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-ffp-contract=off', '-fstack-usage',
+        return subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-g', '-ffp-contract=off', '-fstack-usage',
             '-Wall', '-Wextra', '-Werror', '-pedantic', *shlex.split(os.environ.get('CXXFLAGS', '')),
             *include_flags(), str(source), '-o', str(output)], capture_output=True, text=True)
 
@@ -26,7 +27,12 @@ class RuntimeBlocks(unittest.TestCase):
             self.assertEqual(built.returncode, 0, built.stderr)
             run = subprocess.run([str(binary)], capture_output=True, text=True, timeout=30)
             stack = '\n'.join(p.read_text() for p in Path(folder).glob('*.su')) if run.returncode else ''
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr + stack)
+            trace = ''
+            if run.returncode < 0 and sys.platform.startswith('linux') and shutil.which('gdb'):
+                debug = subprocess.run(['gdb', '--batch', '-nx', '-ex', 'run', '-ex', 'bt',
+                    '-ex', 'x/4i $pc', '--args', str(binary)], capture_output=True, text=True, timeout=30)
+                trace = debug.stdout + debug.stderr
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr + stack + trace)
             self.assertIn('allocation contracts pass', run.stdout)
 
     def test_cmsis_requires_explicit_backend_linkage(self):

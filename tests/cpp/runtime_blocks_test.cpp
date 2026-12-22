@@ -97,6 +97,7 @@ template<BlockBackend Backend, TransposedArithmetic Arithmetic> void filters() {
         }
     }
     BiquadCascadeF64<3, Backend, Arithmetic> filter;
+    std::fputs("block-contract: invalid arguments\n", stderr);
     Audio result{};
     result.fill(.75);
     const auto before = result;
@@ -109,10 +110,12 @@ template<BlockBackend Backend, TransposedArithmetic Arithmetic> void filters() {
         check(!filter.process(source.data(), result.data(),
               std::size_t(std::numeric_limits<std::uint32_t>::max()) + 1), "reject count overflow");
     check(equal(saved, filter.state()) && equal(before, result), "invalid calls preserve state and output");
+    std::fputs("block-contract: maximum stage count\n", stderr);
     // Both stage-count endpoints are valid without heap allocation.
     BiquadCascadeF64<255, Backend, Arithmetic> maximum;
     double impulse[4] = {1.,0.,0.,0.};
     check(maximum.process(impulse,impulse,4) && impulse[0] == 1., "255 unity sections");
+    std::fputs("block-contract: maximum stage count passed\n", stderr);
 }
 
 template<BlockBackend Backend> void multiply() {
