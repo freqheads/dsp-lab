@@ -6,6 +6,10 @@ C++ interfaces. DSP Lab works independently of any plugin project or organizatio
 FATSTACK, Focus DX, Virion and VoxShift are examples of its consumers. Installing a
 released plugin on your MPC or in a DAW does not require DSP Lab.
 
+For an explicit optional SIMD experiment, the [Vital adapter](docs/VITAL_RUNTIME.md)
+adds four-lane float interpolation using an externally supplied, pinned GPL
+header. Default runtime builds retain their existing dependency and license scope.
+
 ## Install
 
 Use Python 3.9 or newer and Git. The Python package needs no C++ build; native helpers are optional.

@@ -36,6 +36,18 @@ denormal modes, target instructions and math-library versions can still affect
 results. Preserve those settings when checking an extraction. `DSPLab::runtime`
 does not silently alter the entire plugin's compiler flags.
 
+## Optional external Vital SIMD API
+
+The separate `<dsp_lab/runtime_vital.hpp>` adapter exposes
+`std::array<float,4> vitalInterpolate4(const std::array<float,4>& from,
+const std::array<float,4>& to, const std::array<float,4>& fraction) noexcept`.
+It performs four independent float32 interpolations, without allocation,
+mutable state, implicit clamping, or added latency. It requires explicit
+`DSP_LAB_ENABLE_VITAL=1` and a separately supplied, hash-pinned GPL Vital header;
+the default runtime does not include it. [The complete contract and runnable
+build](VITAL_RUNTIME.md) document precision, operation order, error behavior,
+external ownership, architecture constraints and distribution licenses.
+
 ## Common contracts
 
 All runtime names are in `dsp_lab::runtime`. Template sample types are `float`

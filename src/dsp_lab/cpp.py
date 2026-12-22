@@ -22,6 +22,38 @@ def include_flags() -> list[str]:
     return ['-I' + str(get_include())]
 
 
+def vital_include_flags(framework_dir: Path) -> list[str]:
+    """Validate an explicit external Vital pin and return compiler argv tokens.
+
+    ``framework_dir`` contains upstream ``poly_values.h``. The installed source
+    lock fixes its origin/revision and SHA256; missing or different bytes raise
+    ValueError before compilation. No file is downloaded, copied or modified.
+    The returned opt-in, exact-header and system-include tokens are passed as a
+    list to a compiler; use shlex.join only when a shell recipe is unavoidable.
+    They add the optional GPL-3.0-or-later dependency to the consuming binary;
+    see docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This
+    setup-only check neither selects a processing stage nor alters FP flags.
+    """
+    import hashlib
+    import json
+    framework = Path(framework_dir).resolve()
+    header = framework / 'poly_values.h'
+    if not header.is_file():
+        raise ValueError('Vital framework directory must contain poly_values.h')
+    lock = json.loads((cmake_dir()/'vital-source-lock.json').read_text())
+    if hashlib.sha256(header.read_bytes()).hexdigest() != lock['poly_values_sha256']:
+        raise ValueError('Vital poly_values.h SHA256 mismatch; use the pinned external source')
+    # A quoted #include macro names the checked file, even if another include
+    # directory contains an unrelated poly_values.h. C++ accepts forward slashes
+    # on Windows; reject characters that cannot form a safe header-name token.
+    name = header.as_posix()
+    if any(character in name for character in ('"', '\n', '\r')):
+        raise ValueError('Vital header path cannot contain quotes or newlines')
+    return ['-DDSP_LAB_ENABLE_VITAL=1',
+            '-DDSP_LAB_VITAL_HEADER_PATH="' + name + '"',
+            '-isystem', str(framework)]
+
+
 def runtime_mounts(mounts) -> list:
     """Return SDK-style (host, guest) mounts including installed runtime headers.
 

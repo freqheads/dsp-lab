@@ -617,6 +617,23 @@ translation. The input iterable is not mutated. No container is started and
 no directory is copied. Intended for builders that mount external include
 directories when compiling inside Docker/Podman.
 
+## dsp_lab.cpp.vital_include_flags
+
+```python
+dsp_lab.cpp.vital_include_flags(framework_dir: pathlib._local.Path) -> list[str]
+```
+
+Validate an explicit external Vital pin and return compiler argv tokens.
+
+``framework_dir`` contains upstream ``poly_values.h``. The installed source
+lock fixes its origin/revision and SHA256; missing or different bytes raise
+ValueError before compilation. No file is downloaded, copied or modified.
+The returned opt-in, exact-header and system-include tokens are passed as a
+list to a compiler; use shlex.join only when a shell recipe is unavoidable.
+They add the optional GPL-3.0-or-later dependency to the consuming binary;
+see docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This
+setup-only check neither selects a processing stage nor alters FP flags.
+
 ## dsp_lab.firmware.words.WordFormat
 
 ```python

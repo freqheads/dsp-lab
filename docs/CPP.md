@@ -5,6 +5,10 @@ DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
 projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
+The [optional Vital SIMD adapter](VITAL_RUNTIME.md) has a separate explicit
+opt-in target and an external, hash-verified GPL dependency. It is not enabled
+by `DSPLab::runtime` or included in the default aggregate runtime header.
+
 ## Use headers from a Python installation
 
 ```sh

@@ -1,0 +1,11 @@
+{
+  "schema": "dsp-lab-optional-vital-source-v1",
+  "repository": "https://github.com/mtytel/vital",
+  "commit": "636ca0ef517a4db087a6a08a6a8a5e704e21f836",
+  "path": "src/synthesis/framework/poly_values.h",
+  "poly_values_sha256": "e31805d35e0c8fe5ba5277f7e6a8ce38dbea1d5c0876f15bf55eca9cb4d4671a",
+  "license": "GPL-3.0-or-later",
+  "copyright": "Copyright 2013-2019 Matt Tytel",
+  "vendored": false,
+  "default_enabled": false
+}
