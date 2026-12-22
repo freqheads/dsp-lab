@@ -223,6 +223,10 @@ filtering, smoothing, delay, compression, saturation and limiting blocks.
 The Python `cpp` module supplies installed-header discovery, immutable-source
 comparison and SDK build adapters; see the generated reference for signatures.
 
+For double-precision block FIR, polyphase interpolation and explicit optional
+CMSIS-DSP kernel builds, read the [FIR API](api/cmsis_fir.md). CMSIS is an
+external, opt-in dependency; ordinary DSP Lab runtime users do not need it.
+
 ## Build-time image-frame reuse
 
 Use `images.factor_opaque_frames(frames, max_output_pixels=..., base=...)` to

@@ -182,3 +182,5 @@ does no file I/O, resizing, frame removal or lossy conversion. See the
 ```sh
 python examples/image_frames.py
 ```
+
+For compiled FIR/oversampling experiments, see the [optional FIR/CMSIS API](api/cmsis_fir.md), including strict-FP source builds and the non-real-time timing helper. The consumer owns its coefficients, workload and acceptance criteria.
