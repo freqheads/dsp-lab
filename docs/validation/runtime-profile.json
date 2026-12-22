@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "capability": "opt-in runtime CPU profiler and bounded exported ZIP reader",
+  "local_validation": {
+    "python_tests": 95,
+    "cpp_tests": 8,
+    "asan_ubsan_runtime_profile": true,
+    "tsan_runtime_profile": true,
+    "strict_audio_allocations": 0,
+    "strict_audio_deallocations": 0,
+    "wheel_and_sdist_built": true
+  },
+  "not_claimed": [
+    "hardware performance",
+    "hard-real-time clock calls",
+    "zero instrumentation overhead",
+    "universal compiler coverage"
+  ],
+  "consumer_boundary": "consumer owns labels, scopes, settings and test recipes; all clocks/telemetry/stats/report transport shared"
+}

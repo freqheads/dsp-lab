@@ -378,6 +378,22 @@ dsp_lab.hygiene.violations(repo)
 
 Return indexed paths containing audio/sample arrays, inspecting staged Git blobs.
 
+## dsp_lab.profiling.read_profile_zip
+
+```python
+dsp_lab.profiling.read_profile_zip(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)
+```
+
+Read selected schema-1 runtime-profile reports without extracting files.
+
+``prefix`` is an explicit relative POSIX directory in the caller's export.
+Only its direct ``*.json`` members are read. Paths, symlinks, duplicate names,
+duplicate JSON keys, nonfinite numbers and invalid report envelopes fail.
+Bounds are positive integers; compressed streams are read with a byte cap.
+Empty selections fail. Returns source/member SHA-256 hashes and unmodified
+parsed reports; no averaging or timing/overhead correction is applied.
+Caller owns the ZIP and chooses where a resulting report is written.
+
 ## dsp_lab.provenance.bundle_hashes
 
 ```python
@@ -671,6 +687,32 @@ Raises TypeError for non-FrameLayers input or a non-Python-int/bool index,
 IndexError for an index outside ``0..frame_count-1``, and Pillow's ValueError
 for closed images. Failed composition closes its new result before raising.
 
+## dsp_lab.cpp.benchmark_programs
+
+```python
+dsp_lab.cpp.benchmark_programs(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), repetitions=5, warmups=1, timeout=120.0) -> dict
+```
+
+Time two builds of one finite deterministic workload in serial pairs.
+
+By default include paths select implementations and compiler flags match.
+Optional candidate_flags explicitly replaces flags for the candidate only.
+Each process runs the complete caller-defined workload. Warmup runs are
+discarded; measured pair order alternates reference-first/candidate-first.
+Wall seconds include process startup/teardown and OS scheduling. This is
+neither per-callback deadline evidence nor target-device CPU utilization.
+Do not run concurrent workloads while collecting a benchmark. A positive
+speedup does not assert output equivalence: check ``stdout_equal`` and use
+an independent functional/audio oracle as well.
+
+Return every measured wall duration/order, per-variant median, relative
+median speedup (reference/candidate), stdout hashes, compiler/build/run
+provenance. Stdout must be deterministic across all runs of each build;
+otherwise raise ValueError. Nonzero exits raise CalledProcessError, and
+timeout is seconds per compilation or process. Repetitions must be >=3,
+warmups >=0, timeout positive. Scratch binaries/outputs are always removed;
+caller source and include trees are never modified. No persistent audio.
+
 ## dsp_lab.cpp.cmake_dir
 
 ```python
@@ -701,7 +743,7 @@ recipe; it is not a vendor-reference or device qualification API.
 ## dsp_lab.cpp.compare_programs
 
 ```python
-dsp_lab.cpp.compare_programs(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), arguments=(), timeout=120.0) -> dict
+dsp_lab.cpp.compare_programs(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), timeout=120.0) -> dict
 ```
 
 Compile one deterministic probe against two implementations and compare bytes.
@@ -711,6 +753,7 @@ supplies include directories in priority order. ``flags`` and ``arguments``
 are argv tokens passed without shell evaluation. The probe writes its
 deterministic result stream to stdout and diagnostics to stderr. Each
 program runs in an independent scratch directory with identical arguments.
+Optional candidate_flags replaces flags for the candidate only.
 No gain, latency, polarity or normalization fitting is applied. Stderr is
 returned separately. Raises subprocess.CalledProcessError on compile/run
 failure and subprocess.TimeoutExpired on timeout (seconds per process).
@@ -742,7 +785,7 @@ headers, allocate native state, or require Python in a compiled plugin.
 ## dsp_lab.cpp.run_mpc_build
 
 ```python
-dsp_lab.cpp.run_mpc_build(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=())
+dsp_lab.cpp.run_mpc_build(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None)
 ```
 
 Invoke an external MPC SDK builder with installed headers and explicit flags.
@@ -750,7 +793,9 @@ Invoke an external MPC SDK builder with installed headers and explicit flags.
 ``sdk`` is its checkout directory; ``arguments`` are the builder's argv
 tokens including the plugin path. ``extra_flags`` are compiler argv tokens,
 appended last after the shared include path. The SDK file is never edited.
-Raises ValueError if its COMMON_FLAGS/main interface is incompatible.
+Optional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags
+are preserved. The selected release flag is applied after SDK flag assembly.
+Raises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.
 Returns the builder's result; build failures retain the builder's behavior.
 This setup-only API imports the user-selected SDK Python code in process.
 

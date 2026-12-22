@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev5",
+  "version": "1.2.0.dev6",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -189,6 +189,12 @@
       "doc": "Return indexed paths containing audio/sample arrays, inspecting staged Git blobs."
     },
     {
+      "name": "dsp_lab.profiling.read_profile_zip",
+      "kind": "function",
+      "signature": "(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)",
+      "doc": "Read selected schema-1 runtime-profile reports without extracting files.\n\n``prefix`` is an explicit relative POSIX directory in the caller's export.\nOnly its direct ``*.json`` members are read. Paths, symlinks, duplicate names,\nduplicate JSON keys, nonfinite numbers and invalid report envelopes fail.\nBounds are positive integers; compressed streams are read with a byte cap.\nEmpty selections fail. Returns source/member SHA-256 hashes and unmodified\nparsed reports; no averaging or timing/overhead correction is applied.\nCaller owns the ZIP and chooses where a resulting report is written."
+    },
+    {
       "name": "dsp_lab.provenance.bundle_hashes",
       "kind": "function",
       "signature": "(path)",
@@ -294,6 +300,12 @@
       "doc": "Return an owned Pillow RGBA reconstruction at zero-based ``index``.\n\n``layers`` must be an unmodified, open result of ``factor_opaque_frames``.\nActive inclusive-range patches are composited source-over onto a detached\nbase copy. Patch alpha is only 0 or 255, so each output channel is exactly\nthe base byte or original patch byte; integer alpha rounding is irrelevant.\nNo files are accessed. The caller must close the returned image.\n\nRaises TypeError for non-FrameLayers input or a non-Python-int/bool index,\nIndexError for an index outside ``0..frame_count-1``, and Pillow's ValueError\nfor closed images. Failed composition closes its new result before raising."
     },
     {
+      "name": "dsp_lab.cpp.benchmark_programs",
+      "kind": "function",
+      "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), repetitions=5, warmups=1, timeout=120.0) -> dict",
+      "doc": "Time two builds of one finite deterministic workload in serial pairs.\n\nBy default include paths select implementations and compiler flags match.\nOptional candidate_flags explicitly replaces flags for the candidate only.\nEach process runs the complete caller-defined workload. Warmup runs are\ndiscarded; measured pair order alternates reference-first/candidate-first.\nWall seconds include process startup/teardown and OS scheduling. This is\nneither per-callback deadline evidence nor target-device CPU utilization.\nDo not run concurrent workloads while collecting a benchmark. A positive\nspeedup does not assert output equivalence: check ``stdout_equal`` and use\nan independent functional/audio oracle as well.\n\nReturn every measured wall duration/order, per-variant median, relative\nmedian speedup (reference/candidate), stdout hashes, compiler/build/run\nprovenance. Stdout must be deterministic across all runs of each build;\notherwise raise ValueError. Nonzero exits raise CalledProcessError, and\ntimeout is seconds per compilation or process. Repetitions must be >=3,\nwarmups >=0, timeout positive. Scratch binaries/outputs are always removed;\ncaller source and include trees are never modified. No persistent audio."
+    },
+    {
       "name": "dsp_lab.cpp.cmake_dir",
       "kind": "function",
       "signature": "() -> pathlib._local.Path",
@@ -308,8 +320,8 @@
     {
       "name": "dsp_lab.cpp.compare_programs",
       "kind": "function",
-      "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), arguments=(), timeout=120.0) -> dict",
-      "doc": "Compile one deterministic probe against two implementations and compare bytes.\n\n``source`` is an absolute/relative C++ source file; each includes iterable\nsupplies include directories in priority order. ``flags`` and ``arguments``\nare argv tokens passed without shell evaluation. The probe writes its\ndeterministic result stream to stdout and diagnostics to stderr. Each\nprogram runs in an independent scratch directory with identical arguments.\nNo gain, latency, polarity or normalization fitting is applied. Stderr is\nreturned separately. Raises subprocess.CalledProcessError on compile/run\nfailure and subprocess.TimeoutExpired on timeout (seconds per process).\nTemporary sources/binaries/results are removed on success and failure.\nReturns equality, byte counts, SHA256s, first differing byte, compiler\nversion, source hash and build argv. This verifies the supplied probe and\nplatform, not listening acceptance or arbitrary host/device behavior."
+      "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), timeout=120.0) -> dict",
+      "doc": "Compile one deterministic probe against two implementations and compare bytes.\n\n``source`` is an absolute/relative C++ source file; each includes iterable\nsupplies include directories in priority order. ``flags`` and ``arguments``\nare argv tokens passed without shell evaluation. The probe writes its\ndeterministic result stream to stdout and diagnostics to stderr. Each\nprogram runs in an independent scratch directory with identical arguments.\nOptional candidate_flags replaces flags for the candidate only.\nNo gain, latency, polarity or normalization fitting is applied. Stderr is\nreturned separately. Raises subprocess.CalledProcessError on compile/run\nfailure and subprocess.TimeoutExpired on timeout (seconds per process).\nTemporary sources/binaries/results are removed on success and failure.\nReturns equality, byte counts, SHA256s, first differing byte, compiler\nversion, source hash and build argv. This verifies the supplied probe and\nplatform, not listening acceptance or arbitrary host/device behavior."
     },
     {
       "name": "dsp_lab.cpp.get_include",
@@ -326,8 +338,8 @@
     {
       "name": "dsp_lab.cpp.run_mpc_build",
       "kind": "function",
-      "signature": "(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=())",
-      "doc": "Invoke an external MPC SDK builder with installed headers and explicit flags.\n\n``sdk`` is its checkout directory; ``arguments`` are the builder's argv\ntokens including the plugin path. ``extra_flags`` are compiler argv tokens,\nappended last after the shared include path. The SDK file is never edited.\nRaises ValueError if its COMMON_FLAGS/main interface is incompatible.\nReturns the builder's result; build failures retain the builder's behavior.\nThis setup-only API imports the user-selected SDK Python code in process."
+      "signature": "(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None)",
+      "doc": "Invoke an external MPC SDK builder with installed headers and explicit flags.\n\n``sdk`` is its checkout directory; ``arguments`` are the builder's argv\ntokens including the plugin path. ``extra_flags`` are compiler argv tokens,\nappended last after the shared include path. The SDK file is never edited.\nOptional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags\nare preserved. The selected release flag is applied after SDK flag assembly.\nRaises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.\nReturns the builder's result; build failures retain the builder's behavior.\nThis setup-only API imports the user-selected SDK Python code in process."
     },
     {
       "name": "dsp_lab.cpp.runtime_mounts",

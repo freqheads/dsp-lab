@@ -7,3 +7,6 @@
 #include "runtime_blocks.hpp"
 #include "runtime_limiter.hpp"
 #include "runtime_smoothing.hpp"
+
+#include "runtime_pair.hpp"
+#include "runtime_idle.hpp"

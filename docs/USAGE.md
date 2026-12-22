@@ -184,3 +184,7 @@ python examples/image_frames.py
 ```
 
 For compiled FIR/oversampling experiments, see the [optional FIR/CMSIS API](api/cmsis_fir.md), including strict-FP source builds and the non-real-time timing helper. The consumer owns its coefficients, workload and acceptance criteria.
+
+See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
+bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
+include overhead and require separate target-device qualification.
