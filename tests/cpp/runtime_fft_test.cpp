@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: MIT
 // Emit deterministic scalar bytes. Reference and candidate are built separately
 // to keep the frozen combined FFT body out of the candidate's numerical context.
-#include <dsp_lab/runtime_fft.hpp>
 #include <array>
 #include <cmath>
 #include <complex>
+#include <cstddef>
 #include <cstdio>
 #include <limits>
 #include <utility>
 
 #if defined(DSP_LAB_FFT_FROZEN_REFERENCE)
-namespace frozen {
+namespace dsp_lab::runtime {
 // Frozen pre-stride Radix2FFT from DSP Lab 65cfb0854fab84ebabdca8ff998e928bbd2d1494,
 // also captured by VoxShift cpu20-agent04. Keep setup and combined run unchanged;
 // this is a regression oracle, not a second maintained runtime implementation.
@@ -38,10 +38,10 @@ public:
     }
 };
 }
-namespace selected = frozen;
 #else
-namespace selected = dsp_lab::runtime;
+#include <dsp_lab/runtime_fft.hpp>
 #endif
+namespace selected = dsp_lab::runtime;
 
 template<int N,class T>
 bool emit(const std::array<std::complex<T>,N>& values) {

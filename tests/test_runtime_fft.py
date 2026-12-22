@@ -11,6 +11,27 @@ import unittest
 from dsp_lab.cpp import include_flags
 
 
+def _output_location(offset):
+    """Describe a byte in the probe's fixed scalar stream for failure output."""
+    fixtures=('signed-zero','impulse','nonperiodic-sine-cosine',
+              'normal-subnormal','rational-nonperiodic')
+    paths=('forward','inverse-from-input','inverse-of-forward')
+    for precision,width in (('float',4),('double',8)):
+        for size in (2,4,32,128,2048):
+            for fixture in fixtures:
+                for path in paths:
+                    count=size*2*width
+                    if offset<count:
+                        scalar,byte=divmod(offset,width)
+                        sample,component=divmod(scalar,2)
+                        return ('precision=%s size=%d fixture=%s path=%s '
+                                'sample=%d component=%s scalar-byte=%d')%(
+                            precision,size,fixture,path,sample,
+                            ('real','imaginary')[component],byte)
+                    offset-=count
+    return 'outside expected output stream'
+
+
 @unittest.skipUnless(shutil.which(os.environ.get('CXX','c++')), 'C++17 compiler unavailable')
 class RuntimeFFT(unittest.TestCase):
     def test_stride_preserves_frozen_combined_fft_bytes(self):
@@ -36,10 +57,13 @@ class RuntimeFFT(unittest.TestCase):
                     self.assertEqual(result.returncode,0,result.stderr.decode(errors='replace'))
                     self.assertEqual(len(result.stdout),expected_bytes)
                     outputs.append(result.stdout)
-                # Compare bytes directly; SHA256 is only a concise failure aid.
-                self.assertTrue(outputs[0]==outputs[1],
-                    'FFT output differs: frozen=%s candidate=%s'%tuple(
-                        hashlib.sha256(output).hexdigest() for output in outputs))
+                # No tolerance or fitting: diagnostics identify the first exact
+                # scalar-byte difference without dumping the entire stream.
+                if outputs[0]!=outputs[1]:
+                    first=next(index for index,(a,b) in enumerate(zip(*outputs)) if a!=b)
+                    self.fail('FFT output differs at byte %d (%s): frozen=%s candidate=%s'%(
+                        first,_output_location(first),
+                        *(hashlib.sha256(output).hexdigest() for output in outputs)))
 
 
 if __name__=='__main__':unittest.main()

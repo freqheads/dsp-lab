@@ -151,11 +151,15 @@ can be shared between threads with independent buffers. It adds no audio delay.
 `T=float` and `T=double` select storage/table/processing precision; no input
 sanitization, windowing or overlap/add is implicit.
 
-The fixed plan computes `half=len/2` and `stride=Size/len` once per stage,
-then indexes twiddles as `j*stride`. This simplifies integer indexing while
-preserving twiddle selection, butterfly order and inverse scaling. It does not
-promise division elimination on every compiler or target; some already lower
-the original power-of-two division to shifts. The focused
+Clang builds of the fixed plan compute `half=len/2` and `stride=Size/len` once
+per stage, then index twiddles as `j*stride`. This simplifies integer indexing
+while preserving twiddle selection, butterfly order and inverse scaling in the
+qualified Clang cohorts. GCC and other compilers retain the original combined
+`j*Size/len` loop: a hosted GCC default-contraction preservation check differed
+with the rewritten path, so its original numerical context is preserved without
+changing floating-point flags or acceptance thresholds. This policy
+does not promise division elimination on every compiler or target; some already
+lower the original power-of-two division to shifts. The focused
 `tests/test_runtime_fft.py` regression compares exact scalar output bytes with
 the frozen combined body for float/double, sizes 2/4/32/128/2048, both transform
 directions, signed zero, subnormal and nonperiodic inputs, under compiler-default
