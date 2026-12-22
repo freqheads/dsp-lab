@@ -15,6 +15,10 @@ binary-reader, comparison, or experiment infrastructure.
 - [Runnable examples](../examples/README.md): audio, firmware, chip backends and C++.
 - [Firmware and backend guide](FIRMWARE.md): format choices and architecture extensions.
 - [C++ API/build guide](CPP.md): headers, CMake and optional decoder driver.
+- [Scalar UI widgets](UI_SCALAR_WIDGETS.md): meter-cap and ColourBar reference rectangles.
+- [Generic line/fill geometry](UI_PLOTTER.md): compatibility helper, not an MPC scalar Plotter model.
+- [Spectrum display smoothing](UI_SPECTRUM.md): stateless adjacent-value kernels with explicit edges.
+- [Worker-owned real-time resources](RT_RESOURCE.md): bounded leases and deferred reclamation.
 
 ## Install and choose an API
 
@@ -25,6 +29,7 @@ python -m pip install 'freqheads-dsp-lab[analysis,midi] @ git+https://github.com
 The base package is standard-library-only. Firmware analysis and the optional
 C++ headers work with the base installation. Audio analysis needs `analysis`,
 MIDI encoding needs `midi`, and real VST3/AU hosting additionally needs `host`.
+Exact build-time image-frame factoring needs `images` (Pillow and NumPy).
 See [installation](BUILD_INSTALL.md) for a virtual environment and offline builds.
 
 | Task | Reuse these APIs |
@@ -40,6 +45,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Schedule cases | `campaign.completed_cases` |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
+| Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |
 | Read binary words | `firmware.WordFormat`, `WordReader`, `decode_words`, `encode_words`, `sign_extend` |
 | Read containers/records | `firmware.ChunkSpec`, `iter_chunks`, `iter_record_payloads` |
 | Reconstruct/diff memory | `firmware.SparseMemory` |
@@ -48,6 +54,10 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
 | Evaluate optional four-lane Vital float interpolation | `runtime_vital.hpp`, `vitalInterpolate4`, and explicit `DSPLab::vital_runtime` opt-in; [external pin and GPL contract](VITAL_RUNTIME.md) |
+| Compute scalar meter/bar rectangles | `<dsp_lab/ui_scalar_widgets.hpp>` and `dsp_lab::ui::{scalarMeterCapGeometry,scalarColourBarGeometry}` |
+| Release optional worker-owned storage safely | `<dsp_lab/rt_resource.hpp>` and `dsp_lab::rt::SpscResource<T>` |
+| Compute generic line/fill geometry | `<dsp_lab/ui_plotter.hpp>` and `dsp_lab::ui::scalarPlotterGeometry` (not an MPC scalar model) |
+| Smooth neighboring display values | `<dsp_lab/ui_spectrum.hpp>` and `dsp_lab::ui::smoothSpectrumNeighbors` |
 
 ## Audio arrays, units and timing
 
@@ -213,3 +223,13 @@ filtering, smoothing, delay, compression, saturation and limiting blocks.
 `DSPLab::runtime` is header-only and independent of the Python analysis engine.
 The Python `cpp` module supplies installed-header discovery, immutable-source
 comparison and SDK build adapters; see the generated reference for signatures.
+
+## Build-time image-frame reuse
+
+Use `images.factor_opaque_frames(frames, max_output_pixels=..., base=...)` to
+reuse identical opaque RGBA pixel runs as deduplicated transparent patches and
+inclusive frame ranges. Dimensions, frame count and pixel bytes are preserved.
+The output budget is required; the caller owns/closes the detached images and
+keeps export formats, renderer integration and control mappings locally. Read
+the [image API](api/images.md) for source-over semantics, allocation limits and
+a runnable example.

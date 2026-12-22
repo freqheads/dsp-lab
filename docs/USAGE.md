@@ -168,3 +168,17 @@ The [examples](../examples/README.md) are runnable end-to-end workflows.
 `dsp-lab firmware --help` covers generic word decoding, bounded chunk inspection
 and pluggable disassembly; [FIRMWARE.md](FIRMWARE.md) documents their formats.
 `dsp-lab cpp --include-dir` and `--cmake-dir` locate the optional native API.
+
+## Reuse build-time animation pixels
+
+Install the `images` extra and use `dsp_lab.images.factor_opaque_frames` with
+equal-size opaque Pillow RGBA frames and an explicit `max_output_pixels` budget.
+The result owns a detached base, shared transparent patches and inclusive frame
+ranges. `reconstruct_frame` restores each original frame exactly. Keep export
+formats and renderer/control integration in the consuming project. The helper
+does no file I/O, resizing, frame removal or lossy conversion. See the
+[pixel and ownership contract](api/images.md), or run the synthetic example:
+
+```sh
+python examples/image_frames.py
+```

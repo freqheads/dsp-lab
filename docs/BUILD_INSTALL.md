@@ -46,9 +46,10 @@ that interpreter too. Existing release downloads need none of these packages.
 | --- | --- |
 | `pip install .` | CLI help/version, temporary workspaces, Git audio checks, hashing/reporting, scheduling, binary inspection |
 | `pip install '.[analysis]'` | NumPy/SciPy audio I/O, parameterized signals, metrics, PCM export |
+| `pip install '.[images]'` | Pillow/NumPy exact build-time RGBA frame factoring and reconstruction |
 | `pip install '.[midi]'` | Mido event encoding |
 | `pip install '.[host]'` | Pedalboard 0.9.26 and NumPy; combine with `analysis` for capture commands |
-| `pip install '.[analysis,midi,host,dev]'` | All functionality and distribution build tools |
+| `pip install '.[analysis,images,midi,host,dev]'` | All functionality and distribution build tools |
 
 `dsp_lab.pitch.yin_f0` needs the `analysis` extra and no host/plugin dependency.
 It is a development API after commit `ca4c8fa5`; use the exact reviewed source
@@ -115,7 +116,7 @@ environment you created solely for these tools.
 
 - **`No module named dsp_lab`**: activate the environment and install the plugin's
   requirements with the same `python` used by the failing command.
-- **Missing `numpy`, `scipy`, `mido`, or `pedalboard`**: install the corresponding
+- **Missing `numpy`, `scipy`, `PIL` (Pillow), `mido`, or `pedalboard`**: install the corresponding
   extra above. Hosting is optional for WAV-only comparisons.
 - **`dsp-lab` is not found**: use `python -m dsp_lab` or activate the environment.
 - **Float32 WAV rejected**: the `compare` command defaults to integer PCM. Use

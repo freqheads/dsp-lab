@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install '.[analysis,midi,dev]'
+      - run: python -m pip install '.[analysis,images,midi,dev]'
       - run: python -m unittest discover -s tests -v
       - run: python -m build
       - name: Build standalone C++ example

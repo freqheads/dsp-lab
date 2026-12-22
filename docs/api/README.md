@@ -2,6 +2,8 @@
 
 - [Archived captures](archive.md): read-only identity and explicit policy checks
   before reusing reference audio.
+- [Image-frame reuse](images.md): opaque RGBA pixels, bounded deduplicated patches,
+  inclusive frame ranges and exact source-over reconstruction.
 - [Browser checks](browser.md): Python lifecycle/CLI contract and JavaScript
   `BrowserPage` helpers for plugin-owned preview suites.
 

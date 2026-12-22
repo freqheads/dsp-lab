@@ -9,10 +9,12 @@ Output directories must be new.
 | [Audio workflow](audio_workflow.py) | `python examples/audio_workflow.py --output /tmp/dsp-lab-audio-demo` | A tone WAV and JSON report measuring approximately -6.0206 dB level change |
 | [Firmware workflow](firmware_workflow.py) | `python examples/firmware_workflow.py --output /tmp/dsp-lab-firmware-demo` | A synthetic container, memory/listing/trace report under the chosen directory |
 | [Custom chip backend](custom_chip.py) | `python examples/custom_chip.py` | Four 16-bit words decoded into three instructions at addresses 0x100, 0x102, 0x106 |
+| [Image-frame reuse](image_frames.py) | `python examples/image_frames.py` | 64 exact synthetic RGBA frames represented by a base, one shared patch and 63 placements; no file I/O |
 | [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
 | [Optional Vital SIMD interpolation](cpp_vital_runtime.cpp) | [Explicit external-dependency build](../docs/VITAL_RUNTIME.md) | `0 3 0 -4`; optional GPL dependency remains outside the default runtime |
 
-The audio example needs the `analysis` extra. Python firmware examples use the
+The audio example needs the `analysis` extra; the image example needs `images`.
+Python firmware examples use the
 standard-library-only base package. The C++ example needs a C++17 compiler:
 
 ```sh
@@ -48,3 +50,57 @@ c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime.cpp -o /tmp
 Expected latency fields are `32 128`. CMake builds this as
 `dsp-lab-runtime-example` with `DSP_LAB_BUILD_EXAMPLES=ON`, or `cpp-runtime` in
 the installed-package consumer example. See [the complete API](../docs/RUNTIME_DSP.md).
+
+## Scalar UI Plotter geometry (C++17)
+
+This generic compatibility example does not model native MPC scalar Plotter
+binding; that interpretation is superseded. Use the scalar widgets below.
+
+[`cpp_ui_plotter.cpp`](cpp_ui_plotter.cpp) maps a scalar value of 0.25 into an
+upward 12x100-pixel plot, filling from 0. It uses no drawing library or host:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_ui_plotter.cpp -o /tmp/dsp-lab-ui-plotter
+/tmp/dsp-lab-ui-plotter
+```
+
+Expected output:
+
+```text
+line 0 75 12 75
+fill 0 75 12 25
+```
+
+CMake builds `dsp-lab-ui-plotter-example` with `DSP_LAB_BUILD_EXAMPLES=ON`, or
+`cpp-ui-plotter` in the installed-package consumer example. See the
+[UI geometry contract and host limitations](../docs/UI_PLOTTER.md).
+
+## Scalar meter caps and ColourBars (C++17)
+
+[`cpp_ui_scalar_widgets.cpp`](cpp_ui_scalar_widgets.cpp) computes an upward
+3-pixel cap and a bottom-up bar without graphics or images:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_ui_scalar_widgets.cpp -o /tmp/dsp-lab-ui-scalar-widgets
+/tmp/dsp-lab-ui-scalar-widgets
+```
+
+It prints `cap 0 74 5 3` and `bar 2 77 5 25`. CMake targets are
+`dsp-lab-ui-scalar-widgets-example` and the installed consumer's
+`cpp-ui-scalar-widgets`. See the [API contract](../docs/UI_SCALAR_WIDGETS.md)
+for integer layout rounding, minimum fill and caller-owned clipping.
+
+## Spatial spectrum-display smoothing (C++17)
+
+[`cpp_ui_spectrum.cpp`](cpp_ui_spectrum.cpp) applies a caller-selected five-tap
+binomial kernel to a synthetic power impulse. It performs no FFT or dB conversion:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_ui_spectrum.cpp -o /tmp/dsp-lab-ui-spectrum
+/tmp/dsp-lab-ui-spectrum
+```
+
+Expected output: `0.0625 0.25 0.375 0.25 0.0625`. CMake builds
+`dsp-lab-ui-spectrum-example`, or `cpp-ui-spectrum` in the installed-package
+consumer. The [API contract](../docs/UI_SPECTRUM.md) separates spatial averaging
+from temporal smoothing and leaves the display policy to the consumer.

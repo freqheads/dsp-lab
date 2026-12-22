@@ -10,7 +10,7 @@ git clone https://github.com/freqheads/dsp-lab.git
 cd dsp-lab
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[analysis,midi,dev]'
+python -m pip install -e '.[analysis,images,midi,dev]'
 python -m unittest discover -s tests -v
 python -m build
 ```
@@ -35,6 +35,7 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | `archive` | Read-only capture identity and consumer-declared policy checks before reuse |
 | `inspection`, `cli` | Read-only tool wrappers and user commands |
 | `browser`, `browser_runtime` | Owned browser lifecycle, DevTools transport, UI interactions and screenshots |
+| `images` | Exact build-time opaque RGBA frame factoring, bounded patch output and reconstruction |
 
 New public browser APIs are documented in [the API reference](api/browser.md).
 Update their docstrings, the browser guide and failure-path tests together.
