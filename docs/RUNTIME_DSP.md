@@ -86,6 +86,10 @@ there is no audio output, automatic input filter or audio-latency guarantee.
 Existing runtime blocks and consumer defaults are unchanged. A one-sample
 estimate cadence does not imply one-sample fundamental acquisition or remove a
 consumer's audio buffering.
+The incremental update visits the available lag prefixes separately and loads
+the oldest window sample once. Each lag retains its rounded newest-add then
+oldest-remove order and compensated accumulator. This changes neither history,
+cadence, precision nor the selected estimate; it does not add a SIMD backend.
 
 ## Crossing period evidence (opt-in)
 
@@ -404,6 +408,13 @@ template<class T = double> class DelayLine {
   void prepare(std::size_t capacity);
   void reset();
   T read(T delaySamples) const noexcept;
+  class IntegralWindow {
+   public:
+    bool readNext(T& output) noexcept;
+  };
+  std::size_t capacity() const noexcept;
+  bool integralWindow(std::size_t firstAge, std::size_t count,
+                      IntegralWindow& output) const noexcept;
   void write(T sample) noexcept;
 };
 template<class Buffer, class T>
@@ -425,6 +436,40 @@ been checked, avoiding an integer remainder per read. The interpolation
 expression, clamping, reset, allocation behavior and sample timing are
 unchanged. This also applies when a sinc reader performs many history taps;
 complete-consumer timing is required before claiming a plugin CPU improvement.
+
+`capacity()` reports existing storage and is zero before preparation.
+`integralWindow` is available for floating-point `T`. It validates a nonempty
+window of integer sample ages, increasing by one from `firstAge >= 1` through
+at most `capacity()-2`. Capacity must be exactly representable by `T`. Invalid
+setup returns false without modifying the supplied cursor. A default or
+exhausted cursor returns false from `readNext` without changing its sample
+output. An accepted read reports availability, not sample finiteness.
+
+The cursor borrows existing storage. Do not write, reset, prepare, move or
+destroy that delay, or change the floating-point environment, until cursor use
+finishes. Copies have independent read positions over the same immutable
+history. Setup and reads allocate nothing, throw no exceptions, acquire no
+locks and add no audio queue or latency. Each read retains the original
+`a + fraction*(b-a)` interpolation with the integer-position fraction prepared
+once; replacing it with a raw sample would change nonfinite and signed-zero
+behavior. Ordinary fractional reads retain their original API and arithmetic.
+
+```cpp
+#include <dsp_lab/runtime_delay.hpp>
+dsp_lab::runtime::DelayLine<double> history(0.);
+history.prepare(128);
+for (int i=0; i<128; ++i) history.write(double(i)/128.);
+decltype(history)::IntegralWindow cursor;
+if (history.integralWindow(32, 64, cursor)) {
+    double value=0.;
+    while (cursor.readNext(value)) { /* consume value without mutating history */ }
+}
+```
+
+`WindowedSincReader::readHistory` uses this checked traversal only when declared
+and actual capacities match and the complete window is valid. Other calls
+retain the fractional-read fallback. Coefficient/phase lookup, finite checks,
+accumulation order and transactional final assignment remain unchanged.
 
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.

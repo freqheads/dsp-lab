@@ -167,23 +167,32 @@ class RollingYin {
         }
         if (nonzeroEnergy_ == 0) energy_.clear();
 
-        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {
-            if (count_ >= lag) {
-                const double delta = sample - ago(lag);
-                const double newest = roundedSquare(delta);
-                differences_[lag].add(newest);
-                if (newest != 0.) ++nonzeroPairs_[lag];
-            }
-            if (count_ >= window + lag) {
-                const double delta = ago(window) - ago(window + lag);
-                const double oldest = roundedSquare(delta);
-                differences_[lag].add(-oldest);
-                if (oldest != 0.) --nonzeroPairs_[lag];
-            }
-            // Exact cancellation policy for a genuinely all-zero current
-            // difference window, not a tolerance on normalized pitch evidence.
+        // Complete removal pairs form a prefix of all available newest pairs.
+        // Keep each lag's rounded newest-add/oldest-remove order unchanged.
+        const auto available = std::min(count_, maximumLag_ + 1);
+        const auto removable = count_ >= window
+            ? std::min(count_ - window, maximumLag_ + 1) : std::size_t(0);
+        const double oldestSample = removable ? ago(window) : 0.;
+        for (std::size_t lag = 1; lag <= removable; ++lag) {
+            const double delta = sample - ago(lag);
+            const double newest = roundedSquare(delta);
+            differences_[lag].add(newest);
+            if (newest != 0.) ++nonzeroPairs_[lag];
+            const double oldDelta = oldestSample - ago(window + lag);
+            const double oldest = roundedSquare(oldDelta);
+            differences_[lag].add(-oldest);
+            if (oldest != 0.) --nonzeroPairs_[lag];
             if (nonzeroPairs_[lag] == 0) differences_[lag].clear();
         }
+        for (std::size_t lag = removable + 1; lag <= available; ++lag) {
+            const double delta = sample - ago(lag);
+            const double newest = roundedSquare(delta);
+            differences_[lag].add(newest);
+            if (newest != 0.) ++nonzeroPairs_[lag];
+            if (nonzeroPairs_[lag] == 0) differences_[lag].clear();
+        }
+        // Larger lags have never received a pair since prepare/reset; their
+        // cleared sums and counters already equal the original inactive path.
 
         if (++write_ == history_.size()) write_ = 0;
         if (count_ < history_.size()) ++count_;

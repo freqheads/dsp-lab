@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
+#include <type_traits>
 #include <vector>
 namespace dsp_lab::runtime {
 // Owning fractional delay. Only prepare allocates. Delays use samples and
@@ -41,6 +43,48 @@ template <class T = double> class DelayLine {
         const auto second = first + 1 == samples_.size() ? std::size_t(0) : first + 1;
         return samples_[first] +
                (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);
+    }
+    // Borrowed, forward-in-age integer window. No history mutation may occur
+    // until consumption finishes; invalid/exhausted cursors preserve output.
+    class IntegralWindow {
+      public:
+        bool readNext(T& output) noexcept {
+            if (!remaining_) return false;
+            const auto second = index_ + 1 == capacity_ ? std::size_t(0) : index_ + 1;
+            output = samples_[index_] + fraction_ * (samples_[second] - samples_[index_]);
+            if (index_ == 0) index_ = capacity_ - 1; else --index_;
+            --remaining_;
+            return true;
+        }
+      private:
+        friend class DelayLine;
+        const T* samples_ = nullptr;
+        std::size_t capacity_ = 0, index_ = 0, remaining_ = 0;
+        T fraction_ = T(0);
+    };
+    std::size_t capacity() const noexcept { return samples_.size(); }
+    // Checked once, before any output/cursor write. Ages increase by one.
+    // The capacity must be exactly representable by T; interpolation retains
+    // the legacy zero-fraction arithmetic, including NaN/signed-zero behavior.
+    bool integralWindow(std::size_t firstAge, std::size_t count,
+                        IntegralWindow& output) const noexcept {
+        static_assert(std::is_floating_point<T>::value,
+                      "IntegralWindow requires a floating-point sample type");
+        const auto capacity = samples_.size();
+        if (capacity < 4 || count == 0 || firstAge < 1 || firstAge > capacity - 2 ||
+            count - 1 > capacity - 2 - firstAge) return false;
+        if constexpr (std::numeric_limits<T>::digits < std::numeric_limits<std::size_t>::digits) {
+            if (capacity > (std::size_t(1) << std::numeric_limits<T>::digits)) return false;
+        }
+        T position = static_cast<T>(position_) - static_cast<T>(firstAge);
+        if (position < T(0)) position += static_cast<T>(capacity);
+        if (position >= static_cast<T>(capacity)) position = T(0);
+        IntegralWindow next;
+        next.samples_ = samples_.data(); next.capacity_ = capacity;
+        next.index_ = static_cast<std::size_t>(position); next.remaining_ = count;
+        next.fraction_ = position - static_cast<T>(next.index_);
+        output = next;
+        return true;
     }
     // Write at the current cursor, then advance modulo capacity.
     void write(T sample) noexcept {

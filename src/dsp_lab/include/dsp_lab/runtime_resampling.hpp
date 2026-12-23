@@ -69,10 +69,18 @@ class WindowedSincReader {
             base > static_cast<double>(preparedCapacity - 2 - rightSupport)) return false;
         std::size_t phase = 0;double mix = 0.;
         selectPhase(age - base, phase, mix);
+        typename DelayLine<T>::IntegralWindow window;
+        const bool useWindow = preparedCapacity == history.capacity() &&
+            history.integralWindow(static_cast<std::size_t>(base) - leftSupport, Taps, window);
         double value = 0.;
         for (std::size_t tap = 0; tap < Taps; ++tap) {
-            const T sample = history.read(static_cast<T>(base - static_cast<double>(leftSupport) +
-                                                         static_cast<double>(tap)));
+            T sample;
+            if (useWindow) {
+                if (!window.readNext(sample)) return false;
+            } else {
+                sample = history.read(static_cast<T>(base - static_cast<double>(leftSupport) +
+                                                     static_cast<double>(tap)));
+            }
             if (!std::isfinite(sample)) return false;
             value += coefficient(phase, tap, mix) * static_cast<double>(sample);
         }

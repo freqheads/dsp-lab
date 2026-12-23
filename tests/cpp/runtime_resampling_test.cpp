@@ -5,6 +5,7 @@
 #include <array>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
 #include <limits>
 #include <new>
@@ -99,6 +100,33 @@ void failures(){
     std::array<double,128> huge{};for(std::size_t i=0;i<huge.size();++i)huge[i]=(i%2?1.:-1.)*std::numeric_limits<double>::max();
     value=173;check(!reader.readPeriodic(huge.data(),huge.size(),40.5,value)&&value==173,"overflowing accumulation rejected transactionally");
 }
+template<class T> bool sameBits(T a,T b){return std::memcmp(&a,&b,sizeof(T))==0;}
+template<class T> void integralWindows(){
+    DelayLine<T> history(T(0));typename DelayLine<T>::IntegralWindow cursor;
+    T output=T(173);check(!history.integralWindow(1,1,cursor)&&!cursor.readNext(output)&&output==T(173),"unprepared cursor preserves output");
+    history.prepare(17);check(history.capacity()==17,"capacity reports prepared storage");
+    const std::array<T,8> inputs={T(0),-T(0),T(.25),T(-.5),std::numeric_limits<T>::max(),std::numeric_limits<T>::infinity(),std::numeric_limits<T>::quiet_NaN(),std::numeric_limits<T>::denorm_min()};
+    for(std::size_t n=0;n<40;++n){
+        history.write(inputs[n%inputs.size()]);
+        for(std::size_t first=1;first<=15;++first){
+            const auto count=std::min<std::size_t>(4,16-first);
+            check(history.integralWindow(first,count,cursor),"checked integral window accepts complete support");
+            for(std::size_t k=0;k<count;++k){output=T(173);check(cursor.readNext(output)&&sameBits(output,history.read(T(first+k))),"integral cursor retains exact fractional-read arithmetic");}
+            output=-T(0);check(!cursor.readNext(output)&&sameBits(output,-T(0)),"exhausted cursor preserves signed sentinel");
+        }
+    }
+    check(history.integralWindow(1,1,cursor),"transaction control window");
+    for(std::size_t first:{std::size_t(0),std::size_t(16),std::numeric_limits<std::size_t>::max()})check(!history.integralWindow(first,1,cursor),"invalid first age rejected");
+    check(!history.integralWindow(1,0,cursor)&&!history.integralWindow(1,std::numeric_limits<std::size_t>::max(),cursor),"invalid count rejected without overflow");
+    check(cursor.readNext(output)&&sameBits(output,history.read(T(1))),"failed setup preserves old cursor");
+    history.reset();history.write(std::numeric_limits<T>::infinity());
+    check(history.integralWindow(1,1,cursor)&&cursor.readNext(output)&&std::isnan(output),"integer window does not silently replace legacy nonfinite arithmetic with raw sample");
+    history.reset();for(int n=0;n<34;++n)history.write(T(.2));
+    WindowedSincReader<T,4,8> reader;check(reader.prepare(1.,SincPhaseInterpolation::linear),"small bank for capacity fallback");
+    T fast=T(173),fallback=T(173);
+    const bool a=reader.readHistory(history,17,3.125,fast),b=reader.readHistory(history,18,3.125,fallback);
+    check(a&&b&&sameBits(fast,fallback),"mismatched declared capacity keeps equivalent legacy fallback");
+}
 void allocation(){
     WindowedSincReader<> reader;DelayLine<double> history(0);history.prepare(256);for(int i=0;i<512;++i)history.write(.2);std::array<double,256> table{};table.fill(.2);
     track=true;void* positive=::operator new(8);track=false;::operator delete(positive);check(allocations==1,"allocation hook positive control");allocations=0;
@@ -118,4 +146,4 @@ SINC_NOINLINE void operator delete(void* p)noexcept{std::free(p);}
 SINC_NOINLINE void operator delete[](void* p)noexcept{std::free(p);}
 SINC_NOINLINE void operator delete(void* p,std::size_t)noexcept{std::free(p);}
 SINC_NOINLINE void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
-int main(){analytic();dcAndCutoff();wideband();failures();allocation();std::puts("Windowed sinc reader contracts passed");}
+int main(){analytic();dcAndCutoff();wideband();failures();integralWindows<float>();integralWindows<double>();allocation();std::puts("Windowed sinc reader contracts passed");}

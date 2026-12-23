@@ -1,0 +1,121 @@
+{
+  "schema": "dsp-lab-history-tracker097-validation-v1",
+  "status": "passed-local-awaiting-published-pin-and-hosted-ci",
+  "version": "1.2.0.dev14",
+  "base_commit": "4a96611a72a6c5970996d374b3ceb47dae5c351d",
+  "objective": "Combine checked integral history traversal with exact lag-prefix update; exact whole output/stems/observations, no timing or quality claim",
+  "source_freeze_sha256": "f302b4a1cce7e65788ed2bf3db1e610531da3cd321bf4ce5ae67aecd289fa6b5",
+  "header_count": 32,
+  "changed_runtime_headers": [
+    "runtime_delay.hpp",
+    "runtime_pitch.hpp",
+    "runtime_resampling.hpp"
+  ],
+  "runtime_header_sha256": {
+    "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+    "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+    "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+    "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+    "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+    "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+    "runtime_delay.hpp": "78762a0a106ce5ee1911b4c9c9bfa20b563b55d463558e34d2ccec737cf0b9a2",
+    "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+    "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+    "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+    "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+    "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+    "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+    "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+    "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+    "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+    "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+    "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+    "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+    "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+    "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+    "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+    "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+    "runtime_resampling.hpp": "c0d7a7dc9a10165d974568fda4f1bbcf2c35d6634a2a398f7b3b1c3fea894e31",
+    "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+    "runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+    "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+    "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+    "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+    "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+    "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+    "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+  },
+  "behavior_policy": {
+    "thresholds_relaxed": false,
+    "float_flags_changed": false,
+    "precision_changed": false,
+    "normalization": "none",
+    "alignment": "none",
+    "newest_add_oldest_remove_order": "preserved",
+    "ordinary_DelayLine_int": "compiled and executed without calling floating-only new method"
+  },
+  "checks": {
+    "combined_consumer_cases": 70,
+    "compiler_policies": [
+      "production",
+      "off"
+    ],
+    "sample_rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "full_output_exact": true,
+    "all_ten_stems_exact": true,
+    "full_aggregate_reference_both_lane_snapshots_and_schedules_exact": true,
+    "object_size_exact": true,
+    "archived_baselines_repeated": false,
+    "repository_tests": 165,
+    "repository_skipped": 6,
+    "repository_executed_pass": 159,
+    "focused_new_API_in_existing_resampling_test": true,
+    "full_suite_resampling_policies": [
+      "off",
+      "fast"
+    ],
+    "packaged_headers": 32,
+    "fresh_wheel_installed_headers": 32,
+    "cmake_prefix_headers": 32,
+    "installed_functional_binaries": 2,
+    "cmake_find_package_consumer": "passed; newcursor plus RollingYin plus ordinary DelayLine<int>",
+    "api_reference_symbols": 83
+  },
+  "reports": {
+    "consumer": {
+      "local_path": "/private/tmp/voxshift-rolling100-097/renderer001/summary.json",
+      "sha256": "96dce9170721c6287732fd530f20e68a813a84c24b9e9633040f940a4e397f9c"
+    },
+    "full_suite": {
+      "local_path": "/private/tmp/voxshift-rolling100-097/full-suite.log",
+      "sha256": "a508af5583de25f488d82503ee3162483b70e00d834842c7fd33798fbba2c247"
+    },
+    "functional_package_validation": {
+      "local_path": "/private/tmp/voxshift-rolling100-097/package-validation.json",
+      "sha256": "30444024b1db8521eea1c1cab4d3711ca07bb9e3ed6364523667efc0bc7d88f4"
+    }
+  },
+  "tested_package_artifacts_before_this_evidence_file": {
+    "freqheads_dsp_lab-1.2.0.dev14-py3-none-any.whl": {
+      "sha256": "8797c6e36198626a0cd271ff6579a7517ec03bdb7d916fda0eeaddb95e1fead9",
+      "bytes": 144867
+    },
+    "freqheads_dsp_lab-1.2.0.dev14.tar.gz": {
+      "sha256": "101c411b4f03eaa0c42cbc460dbeb47e0287a662eef159f139a962ff40f195cf",
+      "bytes": 440962
+    }
+  },
+  "limits": [
+    "No CPU timing or speedup claim.",
+    "No native SDK, exported VST3, MPC execution or real-vocal/listening execution in this study.",
+    "Fresh published-Git pin installation and complete consumer/device qualification remain root follow-up.",
+    "Hosted GCC/Linux and macOS CI have not run on these uncommitted changes."
+  ],
+  "historical_reports_and_environments_unchanged": true
+}
