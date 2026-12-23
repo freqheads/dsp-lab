@@ -11,6 +11,21 @@ from dsp_lab.cpp import get_include, cmake_dir
 
 @unittest.skipUnless(shutil.which(os.environ.get('CXX','c++')), 'Optional C++17 compiler unavailable')
 class CppApi(unittest.TestCase):
+    def test_floor_shift_contracts(self):
+        source = Path(__file__).parent / 'cpp/words_test.cpp'
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / 'words-test'
+            compiled = subprocess.run(
+                [os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-Wall',
+                 '-Wextra', '-Werror', '-pedantic',
+                 *shlex.split(os.environ.get('CXXFLAGS', '')),
+                 '-I' + str(get_include()), str(source), '-o', str(binary)],
+                capture_output=True, text=True)
+            self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+            result = subprocess.run([str(binary)], check=True, capture_output=True, text=True)
+            self.assertIn('portable floor-shift contracts passed', result.stdout)
+            self.assertIn('negative_control=detected', result.stdout)
+
     def test_fixed_width_signs_padding_and_read_bounds(self):
         code=r'''
 #include <dsp_lab/words.hpp>

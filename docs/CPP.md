@@ -75,6 +75,9 @@ struct WordFormat {
 void validate(WordFormat format);
 std::uint64_t payload_mask(unsigned bits);
 std::int64_t sign_extend(std::uint64_t value, unsigned bits);
+constexpr std::int64_t floor_shift_right(std::int64_t value, unsigned shift) noexcept;
+template<unsigned Shift>
+constexpr std::int64_t floor_shift_right(std::int64_t value) noexcept;
 std::uint64_t read_unsigned_word(const std::uint8_t* data, std::size_t size,
                                  std::size_t index, WordFormat format);
 std::int64_t read_signed_word(const std::uint8_t* data, std::size_t size,
@@ -100,6 +103,36 @@ auto sample = dsp_lab::read_signed_word(bytes, sizeof(bytes), 0, format);
 
 The [compilable example](../examples/cpp_words.cpp) and generic C++ API test
 exercise this API independently of any device firmware.
+
+### Integer floor shift
+
+`floor_shift_right` returns the mathematical integer `floor(value / 2^shift)`
+for every `std::int64_t` input and every unsigned shift count. Both overloads
+are C++17 `constexpr`, `noexcept` and stateless: they allocate no memory, mutate
+no storage and add no sample delay. Shift zero returns `value` unchanged;
+shift 63 or greater returns -1 for a negative input and zero otherwise. This
+includes 64 and `std::numeric_limits<unsigned>::max()`; no exception or masked
+hardware-count behavior is implicit. Counts are exponents, not bit masks.
+
+```cpp
+static_assert(dsp_lab::floor_shift_right<1>(-3) == -2, "floor, not truncation");
+auto result = dsp_lab::floor_shift_right(std::int64_t{-3}, 1); // -2
+auto beyond = dsp_lab::floor_shift_right(std::int64_t{-3}, 64); // -1
+```
+
+The implementation shifts only nonnegative unsigned magnitudes. For a negative
+`value`, `-(value+1)` is representable even at `INT64_MIN`; after its unsigned
+shift, `-1-result` stays in range. It uses no negative signed shift,
+out-of-range unsigned-to-signed cast, signed overflow, or representation copy.
+An optimizer may lower the expression to an arithmetic right-shift instruction;
+the public contract does not promise a particular instruction count or speedup.
+This is not general signed division or saturation to a caller-selected width.
+
+`tests/cpp/words_test.cpp` compares dynamic and template forms with an independent
+division/remainder oracle over edges, power-of-two residues, an exhaustive small
+range and deterministic full-width random inputs. It includes a truncation
+negative control and is built by `DSP_LAB_BUILD_TESTS=ON` and the Python C++ API
+suite. Both source/CMake and wheel installations expose the same header.
 
 ## Optional DSP56300 driver
 

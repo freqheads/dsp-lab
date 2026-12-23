@@ -1,5 +1,15 @@
 # Runtime DSP API (C++17)
 
+For exact signed integer division by powers of two, use
+`dsp_lab::floor_shift_right<Shift>(value)` or
+`dsp_lab::floor_shift_right(value, shift)` from `<dsp_lab/words.hpp>`.
+These stateless C++17 primitives specify floor rounding for every `int64_t`,
+including `INT64_MIN`, identity at shift zero, and sign saturation at shifts
+63 and above. They do not rely on implementation-defined negative signed shifts.
+See the [integer contract and runnable example](CPP.md#integer-floor-shift).
+They require no runtime setup, allocation or latency, and change no existing
+floating-point block or compiler arithmetic policy.
+
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
 filters, smoothing, delays, compression, clipping, and lookahead limiting.
 FATSTACK, Focus DX, Virion and VoxShift compose these primitives while retaining
