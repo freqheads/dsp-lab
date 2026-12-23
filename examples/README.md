@@ -1,5 +1,8 @@
 # Runnable DSP Lab examples
 
+- [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis
+  and zero-warp inverse/synthesis reconstruction; [API and build](../docs/api/lpc.md).
+
 These examples use public APIs and synthetic inputs. They require no FreqHeads
 plugin or firmware image. Run them from this checkout after installing DSP Lab.
 Output directories must be new.

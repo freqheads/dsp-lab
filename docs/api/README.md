@@ -1,5 +1,8 @@
 # API reference
 
+- [Causal LPC source/filter](lpc.md): bounded native analysis, inverse filtering,
+  warped all-pole synthesis and explicit state/numerical/phase contracts.
+
 - [Archived captures](archive.md): read-only identity and explicit policy checks
   before reusing reference audio.
 - [Image-frame reuse](images.md): opaque RGBA pixels, bounded deduplicated patches,

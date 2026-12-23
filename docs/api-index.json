@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev7",
+  "version": "1.2.0.dev8",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
