@@ -1,5 +1,11 @@
 # Runnable DSP Lab examples
 
+The optional [prepared prefix FFT example](cpp_prepared_fft.cpp) prepares a
+4096-entry plan once, then transforms 64/128/256/512/1024/2048/4096-entry prefixes
+and checks that suffix values survive. Build it with `DSP_LAB_BUILD_EXAMPLES=ON`
+as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
+`cpp-prepared-fft`. See [its API and standalone command](../docs/api/prepared-fft.md).
+
 - [Prepared fractional readers](cpp_resampling.cpp): synthetic periodic
   multisine interpolation and checked DC history reads;
   [API and build](../docs/api/resampling.md).

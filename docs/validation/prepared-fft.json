@@ -1,0 +1,451 @@
+{
+  "schema": "dsp-lab-prepared-prefix-fft-validation-v1",
+  "status": "passed-local-synthetic",
+  "base_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+  "api": "PreparedRadix2FFT<MaxSize,T>",
+  "scope": "Optional complex prefix FFT correctness and ownership only; no consumer upgrade, audio quality/latency, CPU, hardware or listening claim.",
+  "source_sha256": {
+    "src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+    "tests/cpp/runtime_prepared_fft_test.cpp": "d066a63d08038c7af797d2ab6015d3c92bc597992790bac322be1b1b9e77eeb4",
+    "tests/test_runtime_prepared_fft.py": "88d2105ffa46fe4062f58beef5585fc159629bc596e75bb22e0c29aed36401a1",
+    "examples/cpp_prepared_fft.cpp": "556aa55270ca60312cb8ca19b343085e47ab37147c558a0c2b7bdb3d1d8cff3d"
+  },
+  "existing_tracked_headers_preserved": 27,
+  "existing_tracked_header_changes": [],
+  "contract": {
+    "prepare": "Fixed-capacity setup; accepted power-of-two size 2..MaxSize. Invalid preparation preserves prior state/tables.",
+    "prefix": "One prepare(4096/8192), then any power-of-two prefix 2..prepared size without allocation or transcendental work; suffix untouched.",
+    "normalization": "Natural order; forward unnormalized; inverse 1/logicalN.",
+    "reset": "Invalidates preparation; subsequent calls reject without mutation until prepare.",
+    "processing": "No allocations, locks, I/O or lazy setup; combined permutation/butterfly/scaling boundary."
+  },
+  "checks": {
+    "repository_unittest": {
+      "tests": 155,
+      "skipped": 6,
+      "status": "passed",
+      "log": "/private/tmp/voxshift-rolling100-023/unittest.log"
+    },
+    "focused_python_contraction": [
+      "default",
+      "off",
+      "fast"
+    ],
+    "focused_python_flags": "C++17 -O2 -Wall -Wextra -Werror -pedantic -fno-fast-math; explicit contraction flags for off/fast",
+    "cmake_ctest": {
+      "status": "passed",
+      "targets": [
+        "dsp-lab-prepared-fft-off",
+        "dsp-lab-prepared-fft-fast"
+      ],
+      "optimization": "Release -O3 -DNDEBUG, -fno-fast-math; respective contraction flag",
+      "log": "/private/tmp/voxshift-rolling100-023/cmake/Testing/Temporary/LastTest.log"
+    },
+    "address_and_undefined_behavior_sanitizers": {
+      "status": "passed",
+      "flags": "-O1 -g -fno-fast-math -ffp-contract=off -fsanitize=address,undefined -fno-omit-frame-pointer",
+      "log": "/private/tmp/voxshift-rolling100-023/sanitized.log"
+    },
+    "new_cpp_allocations": 0,
+    "allocation_hook_positive_control": "passed",
+    "invalid_prepare_run_reset_strong_guarantees": "passed",
+    "prefix_sentinel_and_actual_shorter_pointer_buffers": "passed",
+    "max8192_owned_storage_compile_time_bound": "passed",
+    "wheel_and_sdist": "built without build isolation; packaged header bytes checked against source",
+    "separate_local_wheel_installation_example": "CMake find_package against output/installed package, built and ran cpp-prepared-fft",
+    "api_drift": "83 public Python symbols checked",
+    "git_diff_check": "passed"
+  },
+  "numeric_tests": {
+    "sample_types": [
+      "float",
+      "double"
+    ],
+    "one_prepared4096_logical_sizes": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "one_prepared8192_logical_sizes": [
+      4096,
+      8192
+    ],
+    "additional_prefix_sizes": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "fixtures": [
+      "complex impulse",
+      "complex bin7 tone",
+      "deterministic complex random"
+    ],
+    "directions": [
+      "forward from fresh input",
+      "inverse from fresh input",
+      "inverse of forward"
+    ],
+    "oracle": "Selected direct DFT bins use exact integer phase reduction and compensated long-double summation; on macOS AArch64 long double equals double.",
+    "declared_absolute_bounds": {
+      "fresh": "32*epsilon(T)*log2(N)*max(1,input_L1), divided by N for inverse",
+      "round_trip": "64*epsilon(T)*log2(N)*max(1,input_L1)/N"
+    },
+    "fixed_plan_comparison": "Every output checked numerically; each row additionally counts bitwise-equal full output cases. All 216 CMake comparison cases were exact locally. This is not a complete-consumer preservation claim.",
+    "cmake_rows_off_then_fast": [
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 64,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 3.97703488059e-06,
+        "roundtrip_max_abs": 1.20137002294e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 128,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 8.74586086236e-06,
+        "roundtrip_max_abs": 1.81280449936e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 256,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.73422743589e-05,
+        "roundtrip_max_abs": 1.90827972812e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 512,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 3.74590788125e-05,
+        "roundtrip_max_abs": 2.74763836184e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 1024,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 7.57334438435e-05,
+        "roundtrip_max_abs": 2.26967725332e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 2048,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000158845000642,
+        "roundtrip_max_abs": 2.546311541e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000312846043835,
+        "roundtrip_max_abs": 2.74763836184e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 8192,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000312846043835,
+        "roundtrip_max_abs": 2.74763836184e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 8192,
+        "N": 8192,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000612252304137,
+        "roundtrip_max_abs": 2.99509633217e-07
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 64,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.47715717226e-15,
+        "roundtrip_max_abs": 2.08166817117e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 128,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 3.13208336834e-15,
+        "roundtrip_max_abs": 2.49800180541e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 256,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 6.36907737451e-15,
+        "roundtrip_max_abs": 3.14018491737e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 512,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.29879147971e-14,
+        "roundtrip_max_abs": 4.22760332623e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 1024,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 2.35432734675e-14,
+        "roundtrip_max_abs": 4.33555950913e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 2048,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 3.24573668893e-14,
+        "roundtrip_max_abs": 4.57756679852e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 7.30689781854e-14,
+        "roundtrip_max_abs": 5.00370755311e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 8192,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 7.30689781854e-14,
+        "roundtrip_max_abs": 5.00370755311e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 8192,
+        "N": 8192,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.61932085596e-13,
+        "roundtrip_max_abs": 5.57880165459e-16
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 64,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 3.88519638913e-06,
+        "roundtrip_max_abs": 1.22878123093e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 128,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 8.42863712755e-06,
+        "roundtrip_max_abs": 1.37381918092e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 256,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.96381480357e-05,
+        "roundtrip_max_abs": 1.80205503441e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 512,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 4.13327868086e-05,
+        "roundtrip_max_abs": 2.14907602993e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 1024,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 8.31747517855e-05,
+        "roundtrip_max_abs": 2.3132822955e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 2048,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000171064338623,
+        "roundtrip_max_abs": 2.42573329748e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 4096,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000299803765089,
+        "roundtrip_max_abs": 3.20980835386e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 8192,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000299803765089,
+        "roundtrip_max_abs": 3.20980835386e-07
+      },
+      {
+        "precision": "float",
+        "capacity": 8192,
+        "N": 8192,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 0.000595697193989,
+        "roundtrip_max_abs": 3.0392524681e-07
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 64,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 2.95660920014e-15,
+        "roundtrip_max_abs": 2.48253415325e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 128,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 4.88116969743e-15,
+        "roundtrip_max_abs": 2.61845576667e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 256,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 7.91696845678e-15,
+        "roundtrip_max_abs": 3.16462252264e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 512,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.48224068036e-14,
+        "roundtrip_max_abs": 4.51828035988e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 1024,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 2.59313750134e-14,
+        "roundtrip_max_abs": 3.92523114671e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 2048,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 4.47146910276e-14,
+        "roundtrip_max_abs": 4.30882404652e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 4096,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 8.51338795845e-14,
+        "roundtrip_max_abs": 4.99600361081e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 8192,
+        "N": 4096,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 8.51338795845e-14,
+        "roundtrip_max_abs": 4.99600361081e-16
+      },
+      {
+        "precision": "double",
+        "capacity": 8192,
+        "N": 8192,
+        "fixed_exact_cases": "6/6",
+        "fixed_max_abs": 0.0,
+        "dft_max_abs": 1.61938523454e-13,
+        "roundtrip_max_abs": 6.08727296332e-16
+      }
+    ]
+  },
+  "environment": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "python": "/private/tmp/voxshift-rolling100-dev-env/bin/python",
+    "libcxx_include": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "cmake": "/private/tmp/fatstack-memory-tools-venv/bin/cmake"
+  },
+  "development_failures_resolved": [
+    "Initial compiler invocation lacked the supplied libc++ SDK include path.",
+    "cmake/ctest absent from PATH; reused existing offline tool installation.",
+    "Build environment initially lacked setuptools; coordinator supplied setuptools/wheel.",
+    "At8192, plain direct-DFT summation accumulated excess oracle error on ARM64 double-precision long double; reduced phase and compensated sum corrected oracle without changing acceptance bounds."
+  ],
+  "not_qualified": [
+    "Linux/other compiler execution",
+    "complete consumer integration",
+    "native plugin wrapper",
+    "CPU timing",
+    "MPC/target hardware",
+    "listening",
+    "private or natural audio"
+  ],
+  "output_directory": "/private/tmp/voxshift-rolling100-023"
+}

@@ -87,6 +87,19 @@ Existing runtime blocks and consumer defaults are unchanged. A one-sample
 estimate cadence does not imply one-sample fundamental acquisition or remove a
 consumer's audio buffering.
 
+## Crossing period evidence (opt-in)
+
+Include `<dsp_lab/runtime_period_hints.hpp>` explicitly. `CrossingPeriodHints`
+retains caller-bounded, same-polarity Schmitt crossings with fractional center
+timing, interval consistency and optional past-waveform comparison. Each
+candidate's comparison support adapts to its observed period, within explicit
+pair/history caps. Integer period multiples remain observable: neither a raw
+crossing nor a low waveform error establishes a fundamental or octave family.
+The [complete API and synthetic example](api/period-hints.md) specify units,
+history/readiness, confidence definitions, reset, bounds and allocation. It
+adds no input shaping, audio output or audio buffering. Rolling YIN and all
+existing runtime APIs retain their previous behavior.
+
 ## Causal LPC source/filter primitives
 
 Include `<dsp_lab/runtime_lpc.hpp>` explicitly. `LpcModel`, `analyzeLpc`,
@@ -228,6 +241,25 @@ differently after splitting a complete FFT method into separate calls, even
 when an isolated transform test passes. The fixed plan therefore keeps its
 combined permutation/butterfly/scaling method intact. Verify the complete
 consumer under its production compiler flags, as well as standalone kernels.
+
+### Prepared prefix plan (explicit opt-in)
+
+Include `<dsp_lab/runtime_prepared_fft.hpp>` explicitly for
+`PreparedRadix2FFT<MaxSize,T>`. One setup-time `prepare(MaxSize)` supports every
+power-of-two prefix size from 2 through `MaxSize` during processing; logical
+length changes do not regenerate tables. The plan owns fixed-capacity tables,
+accepts a real complex pointer plus its available object count or a
+`std::array<Complex,MaxSize>&`, and preserves every sample beyond the selected
+prefix. It never reinterprets one `std::array` specialization as another.
+
+Forward transforms are unnormalized and inverse transforms scale by the logical
+prefix's `1/N`. Invalid preparation retains the previous valid plan; invalid or
+unprepared transforms return `false` without changing the buffer. `reset()`
+invalidates preparation. Setup and processing allocate no memory, and processing
+performs no transcendental work. The [complete prefix-plan API and example](api/prepared-fft.md)
+specify bounds, ownership, arithmetic, concurrency and validation. This separate
+combined numerical boundary has no universal exact-parity or consumer-promotion
+claim; existing FFT entry points retain their implementation.
 
 ## Filter API
 

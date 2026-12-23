@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev8",
+  "version": "1.2.0.dev9",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -51,6 +51,13 @@
       "doc": "Return a sine at frequency Hz and linear peak amplitude for supplied timestamps."
     },
     {
+      "name": "dsp_lab.metrics.HarmonicTrajectoryProjection",
+      "kind": "class",
+      "signature": "(harmonic_indices: Tuple[int, ...], complex_sums: Tuple[complex, ...], components: Tuple[complex, ...], magnitudes: Tuple[float, ...], powers: Tuple[float, ...], sample_rate: float, start_frame: int, stop_frame: int, frames: int, channel: int, window: str, window_sum: float, window_sum_squares: float, coherent_gain: float, effective_frames: float, component_scale: float, phase_span_cycles: float, step_frequency_range_hz: Tuple[float, float], signed_harmonics: Tuple[int, ...], basis_gram: Tuple[Tuple[complex, ...], ...], basis_rank: int, condition_number: Optional[float], max_basis_leakage: float, image_leakage: Tuple[float, ...]) -> None",
+      "doc": "Detached immutable values from a supplied-phase harmonic projection.\n\nTuple fields ``harmonic_indices``, ``complex_sums``, ``components``,\n``magnitudes``, ``powers`` and ``image_leakage`` have H entries in caller\norder. Complex sums are raw weighted sample sums; components are complex\npeak-amplitude coefficients, magnitudes their absolute values, and powers\nare magnitude squared / 2 in squared sample units. Powers are sinusoidal\nmean-square proxies, not an additive decomposition of signal energy.\n\nSupport is [start_frame, stop_frame), ``frames`` samples, and one channel.\n``window_sum``, ``window_sum_squares``, ``coherent_gain`` (sum / frames),\n``effective_frames`` (sum squared / sum of squares), and ``component_scale``\n(2 / sum) record the gain convention. ``phase_span_cycles`` spans the first\nthrough last selected sample centers; ``step_frequency_range_hz`` bounds\nsample-to-sample phase increments times sample_rate, not a continuous-time\ninstantaneous-frequency estimate.\n\n``signed_harmonics`` orders the diagnostic basis as DC, +H, -H.\n``basis_gram[i][j]`` is mean_window(exp(2j*pi*(k_j-k_i)*phase_cycles)).\nIts off-diagonals quantify finite-window coupling; ``image_leakage`` is\nabs(Gram[+h,-h]), and ``max_basis_leakage`` includes DC and every other\nsigned basis. ``basis_rank`` uses B*float64_epsilon*largest singular value\nfor B=2*H+1. ``condition_number`` is the Gram's singular-value ratio, or\nNone when numerically rank deficient. These diagnostics neither correct\nprojections nor bound contamination by unmodeled signals. No conditioning\nthreshold or pass/fail policy is imposed. Complex values require explicit\nreal/imaginary encoding for JSON. No audio, mutable arrays, or reset state\nare retained or owned by this result.",
+      "methods": []
+    },
+    {
       "name": "dsp_lab.metrics.aligned_by_correlation",
       "kind": "function",
       "signature": "(reference, candidate, *, maxlag, channel=0)",
@@ -79,6 +86,12 @@
       "kind": "function",
       "signature": "(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, min_frames=0, channel=0)",
       "doc": "Measure windowed harmonic amplitudes in dB for a caller-selected region.\n\nfrequency/sample_rate are Hz; start_frame/stop_frame are sample indices.\nThe channel, minimum region length, and harmonic count are caller policy.\nHarmonics at or above Nyquist are omitted; short regions return an empty list."
+    },
+    {
+      "name": "dsp_lab.metrics.harmonic_trajectory_projection",
+      "kind": "function",
+      "signature": "(audio: object, phase_cycles: object, sample_rate: float, *, harmonic_indices: Sequence[int], start_frame: int = 0, stop_frame: Optional[int] = None, channel: int = 0, window: str = 'hann') -> dsp_lab.metrics.HarmonicTrajectoryProjection",
+      "doc": "Project real audio onto explicitly supplied harmonic phase trajectories.\n\n``audio`` is finite real (frames, channels); ``phase_cycles`` is a finite\nreal (frames,) unwrapped fundamental phase in cycles, supplied independently\nby the caller for every audio frame. Phase is never reset at start_frame.\n``sample_rate`` is positive Hz; bounds select [start_frame, stop_frame),\nat least three frames. ``harmonic_indices`` is a nonempty sequence of unique\npositive integers; its order is preserved. Over the selected region every\nphase increment must be positive and, multiplied by the largest requested\nharmonic, strictly below 0.5 cycles/sample. This sampled Nyquist check cannot\nexclude between-sample modulation or aliasing already present in the audio.\n``window`` is 'hann' (symmetric numpy.hanning, as in harmonic_levels) or\n'rectangular'. No harmonic is silently omitted and no channel is mixed.\n\nIn float64/complex128 arithmetic, P_h=sum(w*x*exp(-2j*pi*h*phase_cycles)),\nC_h=2*P_h/sum(w), magnitude=abs(C_h), power=abs(C_h)**2/2. These are raw\nunfitted projections: no gain, phase, polarity, delay, DC removal, basis\ninversion, resampling or audio alteration is performed. For a stationary\ntrajectory, Hann magnitudes agree with harmonic_levels up to floating-point\nexpression ordering. Finite support couples positive/negative harmonics\nand DC; inspect the returned signed-basis Gram, rank, image leakage and\nconditioning before interpreting a coefficient as a sinusoid's amplitude.\nLeakage from arbitrary unmodeled content has no universal bound here.\n\nA projection onto an expected trajectory is NOT independent F0 selection,\ntracking, voicing, pitch-correctness, sonic or latency evidence. A known\nsynthetic glide/vibrato can qualify the source's expected bands; consumers\nretain separate independent-pitch and complete-renderer acceptance tests.\nNo expected pitch is communicated to any renderer by this analysis API.\n\nReturns detached immutable scalar/tuple values; caller owns inputs and\noutput lifetime. There is no state, reset, file I/O or plugin interaction.\nNumPy is imported only on use. Invalid shape, phase/Hz range, bounds,\nchannel, harmonics, window, nonfinite/complex input, or arithmetic overflow\nraises ValueError. Working storage is O(frames*(2*H+1)+(2*H+1)**2)."
     },
     {
       "name": "dsp_lab.metrics.rms",

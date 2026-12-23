@@ -61,6 +61,11 @@ revision containing it when reproducing a new pitch experiment. An older
 consumer pin remains unchanged until that consumer explicitly upgrades. See
 the [pitch contract](api/pitch.md) for limits and a synthetic installation check.
 
+`dsp_lab.metrics.harmonic_trajectory_projection` uses the same `analysis` extra
+and no host/plugin dependency. The [harmonic contract](api/harmonics.md) includes
+a runnable synthetic vibrato source check and the distinction between supplied
+expected-band projection and independent pitch measurement.
+
 A plugin installation may require a matching OS and CPU architecture. DSP Lab
 uses the installed host; it does not bridge VST2 into Pedalboard. Use the MPC SDK
 host or external WAV exports for VST2. Plugin licensing and startup services

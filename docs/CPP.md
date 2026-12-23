@@ -5,6 +5,10 @@ DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
 projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
+For bounded, past-only crossing and waveform-repeat evidence, include the
+opt-in [period-hints API](api/period-hints.md). It reports period support and
+ambiguity without selecting a fundamental, shaping input or producing audio.
+
 The [optional Vital SIMD adapter](VITAL_RUNTIME.md) has a separate explicit
 opt-in target and an external, hash-verified GPL dependency. It is not enabled
 by `DSPLab::runtime` or included in the default aggregate runtime header.
@@ -142,7 +146,13 @@ wheel installations ship identical headers; no Python runtime or decoder library
 is linked into a plugin. `DSP_LAB_BUILD_TESTS=ON` builds the portable C++ contract
 suite; run it with `ctest --test-dir build/cpp --output-on-failure`.
 
+For a setup-prepared FFT whose active power-of-two prefix can change while
+processing, explicitly include `<dsp_lab/runtime_prepared_fft.hpp>` and link
+`DSPLab::runtime`. See [the prepared prefix plan](api/prepared-fft.md) for its
+pointer/available-count contract, fixed-capacity ownership and runnable example.
+
 ## Scalar UI preview geometry
+
 
 Include `<dsp_lab/ui_scalar_widgets.hpp>` and link `DSPLab::analysis` for
 `scalarMeterCapGeometry` and `scalarColourBarGeometry`. They return unclipped

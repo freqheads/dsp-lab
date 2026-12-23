@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(DSPLabConsumerExample LANGUAGES CXX)
 find_package(DSPLab 1.2 CONFIG REQUIRED)
+add_executable(cpp-prepared-fft cpp_prepared_fft.cpp)
+target_link_libraries(cpp-prepared-fft PRIVATE DSPLab::runtime)
 add_executable(cpp-lpc cpp_lpc.cpp)
 target_link_libraries(cpp-lpc PRIVATE DSPLab::runtime)
 add_executable(cpp-resampling cpp_resampling.cpp)

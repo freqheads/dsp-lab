@@ -37,7 +37,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Generate input | `signals.generate`, or compose `time_axis`, `tone`, `normal_noise`, `linear_fade`, `level_window`, `stereo` |
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
-| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `aligned_by_correlation` |
+| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
@@ -216,8 +216,17 @@ guide](LISTENING.md) for API contracts and the limits of discrimination evidence
 For exact complex harmonic projections with recording-time phase, see the
 [harmonic API contract](api/harmonics.md). This complements the existing Hann-window
 `harmonic_levels` measurement without changing historical metrics.
+`metrics.harmonic_trajectory_projection` accepts independently supplied phase in
+cycles for nonstationary source-band projections, and retains raw components,
+normalization, signed-basis conditioning and leakage. Expected-band projection
+does not select or certify an independent F0.
 
 ## Native runtime audio processing
+
+The [prepared prefix FFT API](api/prepared-fft.md) documents
+`runtime_prepared_fft.hpp`: fixed-capacity setup-owned tables reused by every
+smaller power-of-two prefix, with checked pointer/count execution and explicit
+normalization, reset and numerical-boundary contracts.
 
 The [causal LPC API](api/lpc.md) documents `runtime_lpc.hpp`: bounded order-24
 sample/supplied-basis analysis, all-pass lag bases, current-model inverse

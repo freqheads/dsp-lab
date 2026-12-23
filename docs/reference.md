@@ -75,6 +75,41 @@ dsp_lab.signals.tone(time, frequency, amplitude=1.0)
 
 Return a sine at frequency Hz and linear peak amplitude for supplied timestamps.
 
+## dsp_lab.metrics.HarmonicTrajectoryProjection
+
+```python
+dsp_lab.metrics.HarmonicTrajectoryProjection(harmonic_indices: Tuple[int, ...], complex_sums: Tuple[complex, ...], components: Tuple[complex, ...], magnitudes: Tuple[float, ...], powers: Tuple[float, ...], sample_rate: float, start_frame: int, stop_frame: int, frames: int, channel: int, window: str, window_sum: float, window_sum_squares: float, coherent_gain: float, effective_frames: float, component_scale: float, phase_span_cycles: float, step_frequency_range_hz: Tuple[float, float], signed_harmonics: Tuple[int, ...], basis_gram: Tuple[Tuple[complex, ...], ...], basis_rank: int, condition_number: Optional[float], max_basis_leakage: float, image_leakage: Tuple[float, ...]) -> None
+```
+
+Detached immutable values from a supplied-phase harmonic projection.
+
+Tuple fields ``harmonic_indices``, ``complex_sums``, ``components``,
+``magnitudes``, ``powers`` and ``image_leakage`` have H entries in caller
+order. Complex sums are raw weighted sample sums; components are complex
+peak-amplitude coefficients, magnitudes their absolute values, and powers
+are magnitude squared / 2 in squared sample units. Powers are sinusoidal
+mean-square proxies, not an additive decomposition of signal energy.
+
+Support is [start_frame, stop_frame), ``frames`` samples, and one channel.
+``window_sum``, ``window_sum_squares``, ``coherent_gain`` (sum / frames),
+``effective_frames`` (sum squared / sum of squares), and ``component_scale``
+(2 / sum) record the gain convention. ``phase_span_cycles`` spans the first
+through last selected sample centers; ``step_frequency_range_hz`` bounds
+sample-to-sample phase increments times sample_rate, not a continuous-time
+instantaneous-frequency estimate.
+
+``signed_harmonics`` orders the diagnostic basis as DC, +H, -H.
+``basis_gram[i][j]`` is mean_window(exp(2j*pi*(k_j-k_i)*phase_cycles)).
+Its off-diagonals quantify finite-window coupling; ``image_leakage`` is
+abs(Gram[+h,-h]), and ``max_basis_leakage`` includes DC and every other
+signed basis. ``basis_rank`` uses B*float64_epsilon*largest singular value
+for B=2*H+1. ``condition_number`` is the Gram's singular-value ratio, or
+None when numerically rank deficient. These diagnostics neither correct
+projections nor bound contamination by unmodeled signals. No conditioning
+threshold or pass/fail policy is imposed. Complex values require explicit
+real/imaginary encoding for JSON. No audio, mutable arrays, or reset state
+are retained or owned by this result.
+
 ## dsp_lab.metrics.aligned_by_correlation
 
 ```python
@@ -137,6 +172,48 @@ Measure windowed harmonic amplitudes in dB for a caller-selected region.
 frequency/sample_rate are Hz; start_frame/stop_frame are sample indices.
 The channel, minimum region length, and harmonic count are caller policy.
 Harmonics at or above Nyquist are omitted; short regions return an empty list.
+
+## dsp_lab.metrics.harmonic_trajectory_projection
+
+```python
+dsp_lab.metrics.harmonic_trajectory_projection(audio: object, phase_cycles: object, sample_rate: float, *, harmonic_indices: Sequence[int], start_frame: int = 0, stop_frame: Optional[int] = None, channel: int = 0, window: str = 'hann') -> dsp_lab.metrics.HarmonicTrajectoryProjection
+```
+
+Project real audio onto explicitly supplied harmonic phase trajectories.
+
+``audio`` is finite real (frames, channels); ``phase_cycles`` is a finite
+real (frames,) unwrapped fundamental phase in cycles, supplied independently
+by the caller for every audio frame. Phase is never reset at start_frame.
+``sample_rate`` is positive Hz; bounds select [start_frame, stop_frame),
+at least three frames. ``harmonic_indices`` is a nonempty sequence of unique
+positive integers; its order is preserved. Over the selected region every
+phase increment must be positive and, multiplied by the largest requested
+harmonic, strictly below 0.5 cycles/sample. This sampled Nyquist check cannot
+exclude between-sample modulation or aliasing already present in the audio.
+``window`` is 'hann' (symmetric numpy.hanning, as in harmonic_levels) or
+'rectangular'. No harmonic is silently omitted and no channel is mixed.
+
+In float64/complex128 arithmetic, P_h=sum(w*x*exp(-2j*pi*h*phase_cycles)),
+C_h=2*P_h/sum(w), magnitude=abs(C_h), power=abs(C_h)**2/2. These are raw
+unfitted projections: no gain, phase, polarity, delay, DC removal, basis
+inversion, resampling or audio alteration is performed. For a stationary
+trajectory, Hann magnitudes agree with harmonic_levels up to floating-point
+expression ordering. Finite support couples positive/negative harmonics
+and DC; inspect the returned signed-basis Gram, rank, image leakage and
+conditioning before interpreting a coefficient as a sinusoid's amplitude.
+Leakage from arbitrary unmodeled content has no universal bound here.
+
+A projection onto an expected trajectory is NOT independent F0 selection,
+tracking, voicing, pitch-correctness, sonic or latency evidence. A known
+synthetic glide/vibrato can qualify the source's expected bands; consumers
+retain separate independent-pitch and complete-renderer acceptance tests.
+No expected pitch is communicated to any renderer by this analysis API.
+
+Returns detached immutable scalar/tuple values; caller owns inputs and
+output lifetime. There is no state, reset, file I/O or plugin interaction.
+NumPy is imported only on use. Invalid shape, phase/Hz range, bounds,
+channel, harmonics, window, nonfinite/complex input, or arithmetic overflow
+raises ValueError. Working storage is O(frames*(2*H+1)+(2*H+1)**2).
 
 ## dsp_lab.metrics.rms
 

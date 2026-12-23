@@ -155,11 +155,19 @@ command arguments and control/calibration encoding remain in the adapter.
 ## Compose measurements without moving plugin policy
 
 `dsp_lab.metrics` supplies `rms`, `db`, `aligned_by_correlation`,
-`harmonic_levels`, and `band_energy_db`. Callers supply the desired numeric dtype,
+`harmonic_levels`, `harmonic_trajectory_projection`, and `band_energy_db`. Callers supply the desired numeric dtype,
 maximum lag, harmonic analysis region/count, spectral band edges, FFT/overlap,
 and energy floor. Plugin adapters keep their named report fields, thresholds,
 reference recipes and expected results locally. For MIDI, `encode_event` requires
 an explicit `bend_range_semitones`; the consumer owns that mapping policy.
+
+For known nonstationary synthetic sources, `harmonic_trajectory_projection`
+accepts an independent per-frame phase in cycles, explicit harmonic indices and
+a finite region/window. It retains complex/magnitude/power projections and
+support/conditioning/leakage diagnostics. See the runnable
+[harmonic source example](api/harmonics.md#supplied-phase-trajectories-for-nonstationary-sources).
+An expected-band projection does not establish independent F0, voicing, sonic
+or latency correctness; it never supplies an expected F0 to a renderer.
 
 ## Reuse the APIs, firmware tools and C++ helpers
 
