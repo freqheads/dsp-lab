@@ -19,6 +19,20 @@ struct LpcModel {
 bool analyzeLpc(const double* chronologicalSamples, std::size_t count,
                 std::size_t order, double relativeDiagonalLoad,
                 double reflectionLimit, LpcModel& output) noexcept;
+bool evaluateLpcInverse(const double* newestFirstSamples, std::size_t count,
+                        const LpcModel&, double& output) noexcept;
+bool evaluateLpcBasis(const double* basis, std::size_t count,
+                      const LpcModel&, double& output) noexcept;
+bool analyzeLpcBasis(const double* chronologicalRows, std::size_t count,
+                     std::size_t rowStride, std::size_t order,
+                     double relativeDiagonalLoad, double reflectionLimit,
+                     LpcModel& output) noexcept;
+class AllpassDelayBasis {
+public:
+    void reset() noexcept;
+    bool process(double input, double alpha,
+                 std::array<double, 25>& basis) noexcept;
+};
 class LpcInverse {
 public:
     void reset() noexcept;
@@ -71,7 +85,70 @@ error return `false` and leave the entire previous model unchanged. Very small
 energy can underflow and be rejected. No tolerance silently turns a negative
 variance into valid evidence.
 
+## Supplied lag bases and warped analysis
+
+`AllpassDelayBasis::process` produces all 25 entries of a caller-owned array:
+`basis[0]=input`, then `basis[k]=D_alpha^k(input)` for a fixed finite
+`|alpha|<1`, where `D_alpha=(z^-1-alpha)/(1-alpha*z^-1)`. At `alpha=0`, these
+are ordinary sample delays with zero prehistory. The instance owns 24 persistent
+all-pass states and updates all of them on every accepted sample, independent
+of any model order. Each stage computes `value=oldState-alpha*upstream`, then
+`nextState=upstream+alpha*value`. Construction and `reset()` clear every state.
+There is no allocation, audio queue, gain or implicit analysis window. Work and
+storage are bounded by 24 stages. Nonfinite input, invalid alpha or a nonfinite
+intermediate returns false with the **entire array and every state unchanged**.
+Changing alpha retains this state representation without transforming it;
+time-varying coefficients can cause transients and require consumer validation.
+
+`analyzeLpcBasis` reads `count` chronological row-major basis rows with a stride
+in **double elements**, not bytes. Require `count>order`, `order` 1–24 and
+`rowStride>=order+1`. Each row's active entries `v0..v_order` must be finite;
+padding above the order is ignored and may be nonfinite. The caller supplies
+a valid storage span through `(count-1)*rowStride+order`; an overflowing index
+calculation is rejected before reading it. The input is never modified.
+
+The supplied moments replace the ordinary autocorrelation:
+
+```text
+r[k] = sum(row=0..count-1, rows[row*rowStride] * rows[row*rowStride+k]) / count
+```
+
+The function then applies the same loading, Levinson recursion, reflection
+limit and transactional output policy as `analyzeLpc`. This is a Toeplitz fit
+to these moments; it is not a general least-squares solve of arbitrary basis
+columns. Caller-provided or finite-history warped moments need not form a
+positive-definite covariance sequence. The explicit reflection limit still
+applies, and `predictionError` remains the loaded, limited recursion variance.
+Silence or unrepresentable/nonpositive final variance fails. Work is
+`O(count*order+order²)` with bounded stack storage and no allocation.
+
+There is no implicit basis construction or preprocessing. The caller chooses
+zero versus warmed prehistory, acquisition window, mean removal, and the order
+of windowing and basis construction. Windowing raw samples before constructing
+an all-pass basis differs from multiplying already constructed basis rows by
+a window. Record the chosen policy. With ordinary zero-prehistory lag rows,
+the formula equals plain biased autocorrelation mathematically; compiler
+contraction of the different loops can change the final bits.
+
+`evaluateLpcBasis` evaluates `v0+sum(a[k]*vk)` without owning or advancing a
+basis. It has the same validation, sequential double arithmetic and failure
+contract as `evaluateLpcInverse`, including checking **all supplied count
+entries** for finiteness. Pass `order+1` when unused columns need not be checked.
+The caller can retain raw or all-pass basis history and reevaluate it using a
+new model; cached residuals from old coefficients are not reinterpreted.
+
 ## Causal filters, state and failures
+
+`evaluateLpcInverse` is a stateless inverse-model evaluation on caller-owned raw
+history: `samples[0]=x[n]`, `samples[1]=x[n-1]`, and so on. Require
+`count >= model.order+1`; every supplied sample must be finite, even when count
+is larger than the active dot. Only the first `order+1` samples enter
+`sum(a[k]*samples[k])`, including `a[0]=1`. Pass exactly `order+1` for work bounded
+by order. It neither reads hidden filter history nor changes the source buffer.
+This permits reevaluating cached raw samples with the **current** model instead
+of reusing residuals produced by older coefficients. Invalid model/span/input
+or overflowing output returns false and leaves the output argument unchanged.
+It has no gain, window, state, allocation or implicit sample delay.
 
 `LpcInverse` retains the last 24 accepted input samples, including when the
 current model order is smaller. `WarpedAllPole` retains all 24 all-pass states.
@@ -89,7 +166,10 @@ D_lambda(z) = (z^-1-lambda)/(1-lambda*z^-1)
 ```
 
 For fixed coefficients and `lambda=0`, this is ordinary all-pole synthesis and
-the algebraic inverse of `LpcInverse`. Nonzero finite `|lambda|<1` warps the
+the algebraic inverse of `LpcInverse`. Evaluating an `AllpassDelayBasis` with
+`evaluateLpcBasis` and synthesizing with the same model and `lambda=alpha`
+likewise reconstructs the input when both paths have coherent zero/reset state,
+up to floating-point error. Nonzero finite `|lambda|<1` warps the
 frequency response. The affine solve uses the old all-pass states, including
 its nonzero direct feedthrough; it does not approximate the recursion by
 inserting a unit delay. A denominator whose magnitude is at most
@@ -102,7 +182,7 @@ argument and every filter state unchanged.** There is no implicit reset, clamp,
 silence substitution or fallback. Output can alias the input scalar. Callers
 own fallback, counters, amplitude bounds and denormal handling.
 
-Use models produced by `analyzeLpc`, or independently verify stable coefficients
+Use models produced by `analyzeLpc`/`analyzeLpcBasis`, or independently verify stable coefficients
 before marking a manually constructed model valid. Per-sample processing checks
 representation and finiteness; it does not run a Schur stability proof. Fixed
 stable all-pole models composed with a stable all-pass mapping remain stable,
@@ -130,7 +210,8 @@ promised.
 
 [`examples/cpp_lpc.cpp`](../../examples/cpp_lpc.cpp) estimates a model from
 synthetic past samples, inverse-filters a live continuation, and reconstructs it
-with `lambda=0`:
+with `lambda=0`. It also builds a warped basis, fits its supplied moments and
+reconstructs through the matching basis/synthesis pair:
 
 ```sh
 c++ -std=c++17 -O2 -I "$(python -c 'from dsp_lab.cpp import get_include; print(get_include())')" \
@@ -142,6 +223,11 @@ python -m unittest discover -s tests -p test_runtime_lpc.py -v
 Independent tests compare Levinson coefficients against a dense pivoted Toeplitz
 solve, check analytic first-order/clipped models, compare the warped filter to
 an independently expanded rational transfer, and test zero-warp reconstruction,
-order changes, resets, failures/overflow and zero allocations. These are
+order changes, stateless/stateful inverse equivalence, resets, failures/overflow
+and zero allocations. Separate witnesses compare all 24 basis stages against
+direct-form-I all-pass recurrences, warped moment fits against dense equations,
+ordinary basis analysis against biased autocorrelation, and coherent warped
+inverse/synthesis reconstruction. Stride, ignored padding, transactional
+array/state failures and index overflow are exercised. These are
 mathematical/API contracts; they do not qualify any plugin, natural voice,
 pitch/formant mapping, listening result or physical audio latency.

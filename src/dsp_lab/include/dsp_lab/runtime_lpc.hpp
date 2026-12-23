@@ -25,34 +25,11 @@ inline bool usable(const LpcModel& model) noexcept {
         if (!std::isfinite(model.a[i])) return false;
     return true;
 }
-} // namespace lpc_detail
 
-// Chronological caller-prewindowed samples. r[k]=sum(x[i]*x[i-k])/count;
-// no mean removal, window, amplitude normalization or implicit sample delay.
-// Diagonal loading multiplies r[0] by 1+relativeDiagonalLoad. Levinson reflection
-// coefficients are clipped to +/-reflectionLimit. The final positive recursion
-// error is reported in amplitude squared (loaded/stabilized, not measured MSE).
-// Cost O(count*order+order^2), stack-only storage bounded by maxOrder. Caller
-// supplies a valid count-sample span and chooses a bounded count/update cadence.
-// Invalid settings, silence, overflow or nonpositive error return false; output
-// is unchanged. Long-double intermediates use the platform's actual precision.
-inline bool analyzeLpc(const double* chronologicalSamples, std::size_t count,
-                       std::size_t order, double relativeDiagonalLoad,
-                       double reflectionLimit, LpcModel& output) noexcept {
-    if (!chronologicalSamples || order == 0 || order > LpcModel::maxOrder || count <= order ||
-        !std::isfinite(relativeDiagonalLoad) || relativeDiagonalLoad < 0. ||
-        !std::isfinite(reflectionLimit) || !(reflectionLimit > 0. && reflectionLimit < 1.))
-        return false;
-    for (std::size_t i = 0; i < count; ++i)
-        if (!std::isfinite(chronologicalSamples[i])) return false;
-    std::array<long double, LpcModel::maxOrder + 1> correlation{}, a{}, next{};
-    for (std::size_t lag = 0; lag <= order; ++lag) {
-        long double sum = 0.;
-        for (std::size_t i = lag; i < count; ++i)
-            sum += static_cast<long double>(chronologicalSamples[i]) * chronologicalSamples[i - lag];
-        correlation[lag] = sum / static_cast<long double>(count);
-        if (!std::isfinite(correlation[lag])) return false;
-    }
+inline bool fit(std::array<long double, LpcModel::maxOrder + 1> correlation,
+                std::size_t order, double relativeDiagonalLoad,
+                double reflectionLimit, LpcModel& output) noexcept {
+    std::array<long double, LpcModel::maxOrder + 1> a{}, next{};
     correlation[0] *= 1.L + static_cast<long double>(relativeDiagonalLoad);
     long double error = correlation[0];
     if (!(error > 0.) || !std::isfinite(error)) return false;
@@ -84,6 +61,118 @@ inline bool analyzeLpc(const double* chronologicalSamples, std::size_t count,
     output = result;
     return true;
 }
+} // namespace lpc_detail
+
+// Evaluate the current inverse model on caller-owned raw history, newest first:
+// samples[0]=x[n], samples[1]=x[n-1], ... . Count must cover order+1;
+// all count samples must be finite, though only the first order+1 enter the dot
+// product. No state, allocation, window, normalization or implicit gain.
+// False leaves output unchanged. Pass exactly order+1 for bounded O(order) work.
+inline bool evaluateLpcInverse(const double* newestFirstSamples, std::size_t count,
+                               const LpcModel& model, double& output) noexcept {
+    if (!newestFirstSamples || !lpc_detail::usable(model) || count <= model.order)
+        return false;
+    for (std::size_t i = 0; i < count; ++i)
+        if (!std::isfinite(newestFirstSamples[i])) return false;
+    double value = newestFirstSamples[0];
+    for (std::size_t k = 1; k <= model.order; ++k)
+        value += model.a[k] * newestFirstSamples[k];
+    if (!std::isfinite(value)) return false;
+    output = value;
+    return true;
+}
+
+// Generic lag-basis polynomial evaluation. Basis[0] is the current input;
+// remaining entries can be unit delays or a caller-defined all-pass lag basis.
+// Validation, arithmetic and failure semantics match evaluateLpcInverse.
+inline bool evaluateLpcBasis(const double* basis, std::size_t count,
+                             const LpcModel& model, double& output) noexcept {
+    return evaluateLpcInverse(basis, count, model, output);
+}
+
+// Chronological caller-prewindowed samples. r[k]=sum(x[i]*x[i-k])/count;
+// no mean removal, window, amplitude normalization or implicit sample delay.
+// Diagonal loading multiplies r[0] by 1+relativeDiagonalLoad. Levinson reflection
+// coefficients are clipped to +/-reflectionLimit. The final positive recursion
+// error is reported in amplitude squared (loaded/stabilized, not measured MSE).
+// Cost O(count*order+order^2), stack-only storage bounded by maxOrder. Caller
+// supplies a valid count-sample span and chooses a bounded count/update cadence.
+// Invalid settings, silence, overflow or nonpositive error return false; output
+// is unchanged. Long-double intermediates use the platform's actual precision.
+inline bool analyzeLpc(const double* chronologicalSamples, std::size_t count,
+                       std::size_t order, double relativeDiagonalLoad,
+                       double reflectionLimit, LpcModel& output) noexcept {
+    if (!chronologicalSamples || order == 0 || order > LpcModel::maxOrder || count <= order ||
+        !std::isfinite(relativeDiagonalLoad) || relativeDiagonalLoad < 0. ||
+        !std::isfinite(reflectionLimit) || !(reflectionLimit > 0. && reflectionLimit < 1.))
+        return false;
+    for (std::size_t i = 0; i < count; ++i)
+        if (!std::isfinite(chronologicalSamples[i])) return false;
+    std::array<long double, LpcModel::maxOrder + 1> correlation{};
+    for (std::size_t lag = 0; lag <= order; ++lag) {
+        long double sum = 0.;
+        for (std::size_t i = lag; i < count; ++i)
+            sum += static_cast<long double>(chronologicalSamples[i]) * chronologicalSamples[i - lag];
+        correlation[lag] = sum / static_cast<long double>(count);
+        if (!std::isfinite(correlation[lag])) return false;
+    }
+    return lpc_detail::fit(correlation, order, relativeDiagonalLoad, reflectionLimit, output);
+}
+
+// Caller-owned chronological row-major lag-basis samples. Active row entries
+// are v0..v_order; padding above order is ignored. r[k]=mean(v0*vk).
+// No implicit basis construction/window/mean removal. Count>order,
+// rowStride>=order+1; invalid spans/settings/energy return false transactionally.
+inline bool analyzeLpcBasis(const double* chronologicalRows, std::size_t count,
+                            std::size_t rowStride, std::size_t order,
+                            double relativeDiagonalLoad, double reflectionLimit,
+                            LpcModel& output) noexcept {
+    if (!chronologicalRows || order == 0 || order > LpcModel::maxOrder ||
+        count <= order || rowStride <= order ||
+        !std::isfinite(relativeDiagonalLoad) || relativeDiagonalLoad < 0. ||
+        !std::isfinite(reflectionLimit) || !(reflectionLimit > 0. && reflectionLimit < 1.) ||
+        count - 1 > (std::numeric_limits<std::size_t>::max() - order) / rowStride)
+        return false;
+    for (std::size_t row = 0; row < count; ++row)
+        for (std::size_t k = 0; k <= order; ++k)
+            if (!std::isfinite(chronologicalRows[row * rowStride + k])) return false;
+    std::array<long double, LpcModel::maxOrder + 1> correlation{};
+    for (std::size_t lag = 0; lag <= order; ++lag) {
+        long double sum = 0.;
+        for (std::size_t row = 0; row < count; ++row)
+            sum += static_cast<long double>(chronologicalRows[row * rowStride]) *
+                chronologicalRows[row * rowStride + lag];
+        correlation[lag] = sum / static_cast<long double>(count);
+        if (!std::isfinite(correlation[lag])) return false;
+    }
+    return lpc_detail::fit(correlation, order, relativeDiagonalLoad, reflectionLimit, output);
+}
+
+// Emits v0=input and vk=D_alpha(v[k-1]) for all24 stages. State is fixed
+// instance-owned storage. Each call updates the complete chain, so subsequent
+// model-order changes do not activate stale stages. No allocation or queue.
+class AllpassDelayBasis {
+  public:
+    void reset() noexcept { states_.fill(0.); }
+    // False leaves both the entire basis output and all states unchanged.
+    bool process(double input, double alpha,
+                 std::array<double, LpcModel::maxOrder + 1>& basis) noexcept {
+        if (!std::isfinite(input) || !std::isfinite(alpha) || std::abs(alpha) >= 1.) return false;
+        std::array<double, LpcModel::maxOrder + 1> values{};
+        auto next = states_;
+        values[0] = input;
+        for (std::size_t k = 0; k < states_.size(); ++k) {
+            values[k + 1] = states_[k] - alpha * values[k];
+            next[k] = values[k] + alpha * values[k + 1];
+            if (!std::isfinite(values[k + 1]) || !std::isfinite(next[k])) return false;
+        }
+        states_ = next;
+        basis = values;
+        return true;
+    }
+  private:
+    std::array<double, LpcModel::maxOrder> states_{};
+};
 
 // e[n]=x[n]+sum(k=1..order,a[k]*x[n-k]). Retains the last24 accepted
 // inputs even when order is smaller. No allocation, locks, IO, lookahead or

@@ -1,6 +1,6 @@
 # API reference
 
-- [Causal LPC source/filter](lpc.md): bounded native analysis, inverse filtering,
+- [Causal LPC source/filter](lpc.md): bounded native sample/basis analysis, inverse filtering,
   warped all-pole synthesis and explicit state/numerical/phase contracts.
 
 - [Archived captures](archive.md): read-only identity and explicit policy checks

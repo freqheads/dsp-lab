@@ -220,7 +220,8 @@ For exact complex harmonic projections with recording-time phase, see the
 ## Native runtime audio processing
 
 The [causal LPC API](api/lpc.md) documents `runtime_lpc.hpp`: bounded order-24
-analysis, inverse filtering and warped all-pole synthesis, with explicit state,
+sample/supplied-basis analysis, all-pass lag bases, current-model inverse
+evaluation and warped all-pole synthesis, with explicit state,
 numerical, failure and phase contracts and a runnable example.
 
 Use the [C++ runtime API reference](RUNTIME_DSP.md) for the complete signatures,

@@ -90,9 +90,11 @@ consumer's audio buffering.
 ## Causal LPC source/filter primitives
 
 Include `<dsp_lab/runtime_lpc.hpp>` explicitly. `LpcModel`, `analyzeLpc`,
-`LpcInverse` and `WarpedAllPole` provide bounded order-24 autocorrelation/Levinson
-analysis and sample-online inverse/warped all-pole filtering. They allocate no
-memory or audio queue. The [complete LPC API](api/lpc.md) specifies coefficient
+`evaluateLpcInverse`, `LpcInverse` and `WarpedAllPole` provide bounded order-24
+autocorrelation/Levinson analysis and sample-online inverse/warped all-pole
+filtering. `AllpassDelayBasis`, `analyzeLpcBasis` and `evaluateLpcBasis` support
+caller-owned lag-basis analysis and current-model evaluation of retained basis
+history. They allocate no memory or audio queue. The [complete LPC API](api/lpc.md) specifies coefficient
 signs, loading/reflection limits, failure transactions, state ownership, IIR
 phase/stability limits and a runnable C++ example. Voice models, warp mappings,
 update cadence and quality/latency acceptance stay with consuming applications.
