@@ -112,6 +112,17 @@ signs, loading/reflection limits, failure transactions, state ownership, IIR
 phase/stability limits and a runnable C++ example. Voice models, warp mappings,
 update cadence and quality/latency acceptance stay with consuming applications.
 
+`<dsp_lab/runtime_burg_lpc.hpp>` is a separate opt-in estimator.
+`BurgLpcScratch<Capacity>` owns two fixed residual arrays; `analyzeBurgLpc`
+returns the existing `LpcModel` using classical forward/backward recurrences
+and an explicit reflection limit. `BurgLpcDiagnostics` optionally reports
+input mean square, stage reflections and clipping. Analysis performs no heap
+allocation, mean removal, windowing or amplitude normalization. The
+[complete Burg API](api/burg-lpc.md) specifies capacity, energy/failure bounds,
+recurrences, scratch ownership and the meaning of its recursion variance.
+This alternative fit does not establish short-window formant preservation or
+qualify a consumer. Existing autocorrelation/Levinson functions are unchanged.
+
 ## Prepared fractional readers
 
 Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`

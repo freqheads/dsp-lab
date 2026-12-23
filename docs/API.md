@@ -233,6 +233,12 @@ sample/supplied-basis analysis, all-pass lag bases, current-model inverse
 evaluation and warped all-pole synthesis, with explicit state,
 numerical, failure and phase contracts and a runnable example.
 
+The [optional Burg LPC API](api/burg-lpc.md) documents `runtime_burg_lpc.hpp`:
+classical forward/backward-error analysis returning the same `LpcModel`, with
+fixed caller-owned scratch, explicit reflection clipping and transactional
+model/diagnostics output. It is a separate estimator; choosing it requires
+consumer qualification.
+
 The [prepared fractional-reader API](api/resampling.md) documents
 `runtime_resampling.hpp`: a shared DC-normalized Lanczos phase bank for checked
 past-history reads and cyclic-table interpolation, with explicit support,

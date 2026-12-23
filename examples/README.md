@@ -12,6 +12,9 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
 - [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis,
   supplied all-pass lag bases, and matching inverse/synthesis reconstruction;
   [API and build](../docs/api/lpc.md).
+- [Optional Burg LPC analysis](cpp_burg_lpc.cpp): chronological sample fitting
+  with caller-owned fixed scratch and explicit reflection clipping;
+  [API and build](../docs/api/burg-lpc.md).
 
 These examples use public APIs and synthetic inputs. They require no FreqHeads
 plugin or firmware image. Run them from this checkout after installing DSP Lab.

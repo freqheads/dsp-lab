@@ -7,6 +7,11 @@ storage, acquire no locks, perform no I/O, allocate no memory and throw no
 exceptions, including during analysis and reset. Callers serialize mutable
 instances; independent channels need separate filters.
 
+An alternative [Burg analyzer](burg-lpc.md) is available through the separate
+opt-in `runtime_burg_lpc.hpp` header and returns this same `LpcModel`. It uses
+forward/backward prediction errors and fixed caller-owned sample scratch;
+the autocorrelation/Levinson functions documented here retain their behavior.
+
 ```cpp
 namespace rt = dsp_lab::runtime;
 struct LpcModel {

@@ -9,6 +9,10 @@ For bounded, past-only crossing and waveform-repeat evidence, include the
 opt-in [period-hints API](api/period-hints.md). It reports period support and
 ambiguity without selecting a fundamental, shaping input or producing audio.
 
+For an optional order-24 Burg predictor fit using caller-owned fixed scratch,
+include the [Burg LPC API](api/burg-lpc.md). It returns the existing `LpcModel`
+and adds no default runtime dependency or change to the autocorrelation fit.
+
 The [optional Vital SIMD adapter](VITAL_RUNTIME.md) has a separate explicit
 opt-in target and an external, hash-verified GPL dependency. It is not enabled
 by `DSPLab::runtime` or included in the default aggregate runtime header.
