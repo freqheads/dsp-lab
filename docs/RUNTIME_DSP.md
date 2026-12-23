@@ -123,6 +123,15 @@ recurrences, scratch ownership and the meaning of its recursion variance.
 This alternative fit does not establish short-window formant preservation or
 qualify a consumer. Existing autocorrelation/Levinson functions are unchanged.
 
+`<dsp_lab/runtime_lpc_conditioning.hpp>` separately provides
+`expandLpcBandwidth(input, poleRadiusScale, output)`. It scales coefficient `k`
+by the caller's dimensionless scale to power `k`, preserving original fit-error
+metadata and replacing output transactionally. It has no allocation, audio
+history or implicit gain. The [complete API](api/lpc-conditioning.md) specifies
+active-model validation, in-place use, arithmetic/underflow, complexity and a
+runnable example. Radial pole movement in exact arithmetic is not a guarantee
+of rounded-polynomial stability, bounded output gain or consumer quality.
+
 ## Prepared fractional readers
 
 Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`

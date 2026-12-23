@@ -196,3 +196,11 @@ For compiled FIR/oversampling experiments, see the [optional FIR/CMSIS API](api/
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+For explicit LPC coefficient conditioning, include the optional
+`<dsp_lab/runtime_lpc_conditioning.hpp>` header and call
+`expandLpcBandwidth(source, dimensionlessScale, output)` at a model-update
+boundary. It preserves original fit-error metadata and supports in-place use
+without allocating or buffering audio. See the [API and runnable C++
+example](api/lpc-conditioning.md) for bounds and numerical limits; conditioning
+alone does not establish stable, bounded or sonically acceptable consumer output.

@@ -1,0 +1,33 @@
+{
+  "schema": "dsp-lab-lpc-conditioning-validation-v1",
+  "base_commit": "08e6f0a53e0aeff956e5cfc98a2dee27fa943d75",
+  "version": "1.2.0.dev11",
+  "source_sha256": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+  "suite": {
+    "tests": 161,
+    "skips": 6,
+    "passed": true
+  },
+  "existing_headers_preserved": 30,
+  "checks": [
+    "known independently factored conjugate-pole transfer/radial-angle oracles",
+    "80-digit Decimal coefficient powers including extreme finite coefficients",
+    "contraction off/fast",
+    "inplace and invalid transactional output",
+    "fit-error and inactive-field preservation",
+    "C++ allocation hook with positive control",
+    "ASan+UBSan",
+    "root CMake tests and example",
+    "wheel/sdist header bytes exact",
+    "fresh installed-wheel direct and CMake consumers",
+    "CMake-installed header bytes exact"
+  ],
+  "all_14_additional_validation_commands_passed": true,
+  "artifact_sha256": {
+    "freqheads_dsp_lab-1.2.0.dev11-py3-none-any.whl": "a10dce2a25e190f0af19b020e8f6bec133910ad918ea3d98d16608371a03856a",
+    "freqheads_dsp_lab-1.2.0.dev11.tar.gz": "3a2282d3f578efb1ba2bc9313c51a6cffff949c6a6b8c29b71eee2de514c24d3"
+  },
+  "initial_pre_measurement_failure": "One include-line typo caused the first focused compile to fail; corrected before all listed passed runs. No failed behavioral result suppressed.",
+  "raw_evidence_directory": "/private/tmp/dsp-lab-lpc-conditioning-validation",
+  "limits": "Generic mathematical/API and package contracts only. No consumer output-gain bound, formant preservation, pitch, transformed-response, CPU, listening or hardware qualification. Existing runtime headers and consumer pins untouched."
+}

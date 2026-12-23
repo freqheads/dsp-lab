@@ -162,6 +162,15 @@ pin. Install the consuming plugin's `requirements-dsp-lab.txt` separately.
 
 ## Build plugins using the runtime headers
 
+Version `1.2.0.dev11` adds the optional
+`<dsp_lab/runtime_lpc_conditioning.hpp>` header. Wheel/sdist and CMake installs
+include it without a new dependency. Include it explicitly and link the existing
+`DSPLab::runtime` target; run `examples/cpp_lpc_conditioning.cpp` or the CMake
+`dsp-lab-lpc-conditioning-example` target to check a source build. The installed
+examples project provides `cpp-lpc-conditioning`. Its [API guide](api/lpc-conditioning.md)
+describes coefficient and fit-metadata semantics. Existing runtime headers and
+consumer pins retain their previous implementations.
+
 Runtime consumers install their immutable `requirements-dsp-lab.txt` pin before
 compiling. Header discovery uses `dsp_lab.cpp.get_include()` / `cmake_dir()`.
 Pure C++ consumers can install with CMake and link `DSPLab::runtime` without
