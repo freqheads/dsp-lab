@@ -76,6 +76,17 @@ Invalid-input behavior is specified per API. Low-level FFT/filter/smoothing
 kernels assume valid arguments rather than silently imposing plugin-specific
 clamps. Nonfinite containment and reset policy remain explicit in the adapter.
 
+## Rolling pitch analysis (opt-in prototype)
+
+Header: `<dsp_lab/runtime_pitch.hpp>`; include it explicitly. The
+[rolling YIN API guide](api/rolling-pitch.md) documents prepared instance-owned
+history, incremental add/remove differences, sample-online estimates, acquisition,
+numerical drift, moves/reset and allocation-free processing. It is analysis only:
+there is no audio output, automatic input filter or audio-latency guarantee.
+Existing runtime blocks and consumer defaults are unchanged. A one-sample
+estimate cadence does not imply one-sample fundamental acquisition or remove a
+consumer's audio buffering.
+
 ## Smoothing and envelope API
 
 Header: `<dsp_lab/runtime_smoothing.hpp>`.
