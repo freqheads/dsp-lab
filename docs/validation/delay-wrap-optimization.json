@@ -1,0 +1,245 @@
+{
+  "schema": "dsp-lab-delay-wrap-optimization-validation-v1",
+  "status": "passed-local-review-packaging-awaiting-publication-and-complete-consumer-pin-gates",
+  "version": "1.2.0.dev13",
+  "base_published_commit": "1430082b1ec0241530fe189cbeacf2235abc0384",
+  "historical_consumer_pin": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "review": {
+    "runtime_code_edited_by_worker088": false,
+    "argument": "For each originally valid first index in [0,capacity), first+1 is at most capacity. A single equality wrap therefore selects exactly (first+1)%capacity without integer division. Empty history exits earlier; existing position/clamp/nonfinite rules and fractional interpolation expression remain unchanged.",
+    "public_api_or_arithmetic_flags_changed": false,
+    "new_allocation_or_queue": false,
+    "new_generic_infrastructure_or_plugin_local_copy": false
+  },
+  "runtime_header_delta": {
+    "total_headers": 32,
+    "unchanged_headers": 31,
+    "changed_headers": [
+      "src/dsp_lab/include/dsp_lab/runtime_delay.hpp"
+    ],
+    "headers": {
+      "src/dsp_lab/include/dsp_lab/benchmark.hpp": {
+        "before_sha256": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "after_sha256": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b"
+      },
+      "src/dsp_lab/include/dsp_lab/rt_resource.hpp": {
+        "before_sha256": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "after_sha256": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime.hpp": {
+        "before_sha256": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "after_sha256": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_blocks.hpp": {
+        "before_sha256": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "after_sha256": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp": {
+        "before_sha256": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+        "after_sha256": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp": {
+        "before_sha256": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "after_sha256": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_delay.hpp": {
+        "before_sha256": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+        "after_sha256": "fbd2aac054b8fffa9a9ce6f102c6b546288ee400210fd54f0ae4fc4f9d1e6e85"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_dynamics.hpp": {
+        "before_sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "after_sha256": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_fft.hpp": {
+        "before_sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "after_sha256": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_filters.hpp": {
+        "before_sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "after_sha256": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_fir.hpp": {
+        "before_sha256": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "after_sha256": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_float_quantize.hpp": {
+        "before_sha256": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "after_sha256": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp": {
+        "before_sha256": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "after_sha256": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_idle.hpp": {
+        "before_sha256": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "after_sha256": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_limiter.hpp": {
+        "before_sha256": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "after_sha256": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_lpc.hpp": {
+        "before_sha256": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "after_sha256": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp": {
+        "before_sha256": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+        "after_sha256": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_pair.hpp": {
+        "before_sha256": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "after_sha256": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": {
+        "before_sha256": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+        "after_sha256": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_pitch.hpp": {
+        "before_sha256": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+        "after_sha256": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": {
+        "before_sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "after_sha256": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_profile.hpp": {
+        "before_sha256": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "after_sha256": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp": {
+        "before_sha256": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "after_sha256": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_resampling.hpp": {
+        "before_sha256": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+        "after_sha256": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_smoothing.hpp": {
+        "before_sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "after_sha256": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_spline.hpp": {
+        "before_sha256": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+        "after_sha256": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_tiny_state.hpp": {
+        "before_sha256": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "after_sha256": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee"
+      },
+      "src/dsp_lab/include/dsp_lab/runtime_vital.hpp": {
+        "before_sha256": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "after_sha256": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d"
+      },
+      "src/dsp_lab/include/dsp_lab/ui_plotter.hpp": {
+        "before_sha256": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "after_sha256": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf"
+      },
+      "src/dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp": {
+        "before_sha256": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "after_sha256": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2"
+      },
+      "src/dsp_lab/include/dsp_lab/ui_spectrum.hpp": {
+        "before_sha256": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "after_sha256": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4"
+      },
+      "src/dsp_lab/include/dsp_lab/words.hpp": {
+        "before_sha256": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433",
+        "after_sha256": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      }
+    }
+  },
+  "checks": {
+    "root_repository_suite": {
+      "reviewed_existing_log": "/private/tmp/dsp-lab-delay-wrap-dev13-root-tests.log",
+      "log_sha256": "3cfc30ce6cd574d40759fab1fb22db61b8526d7b5afe735d317a313791130789",
+      "tests_run": 165,
+      "executed_passes": 159,
+      "skipped": 6,
+      "passed": true,
+      "worker088_repeated_full_suite": false
+    },
+    "api_generation": {
+      "command": "python tools/build_api_docs.py --output docs",
+      "check": "python tools/build_api_docs.py --output docs --check",
+      "public_symbols": 83,
+      "passed": true,
+      "updated_file": "docs/api-index.json"
+    },
+    "package_build": {
+      "command": "python -m build --no-isolation --outdir /private/tmp/voxshift-rolling100-088/dist",
+      "network_access": false,
+      "log": "/private/tmp/voxshift-rolling100-088-build.log",
+      "log_sha256": "16f48753d793baa354dc0030070c4e0cb5c0d29a5ba8f70addb976d8e62bcbb5",
+      "artifacts": {
+        "freqheads_dsp_lab-1.2.0.dev13-py3-none-any.whl": {
+          "sha256": "213830168c8e69704be0cca73a4d1eede02a650f0c35b2863c50d38632ca0a87",
+          "bytes": 143947
+        },
+        "freqheads_dsp_lab-1.2.0.dev13.tar.gz": {
+          "sha256": "b7ac9c551cd3c3eb8962a21ab0d6cf689cbfe8724dd1f7374a0e8a74efcb2a53",
+          "bytes": 435836
+        }
+      },
+      "wheel_and_sdist_headers_exact": 32
+    },
+    "fresh_wheel_install": {
+      "command": "python -m pip install --no-index --no-deps DIST.whl",
+      "isolated_python": "/private/tmp/voxshift-rolling100-088/wheel-env/bin/python",
+      "module_path": "/private/tmp/voxshift-rolling100-088/wheel-env/lib/python3.13/site-packages/dsp_lab/__init__.py",
+      "version": "1.2.0.dev13",
+      "metadata_version": "1.2.0.dev13",
+      "headers_exact": 32,
+      "generic_reads_bit_exact_against_original": 3350688,
+      "policies": [
+        "production",
+        "off"
+      ],
+      "existing_installed_runtime_and_resampling_contracts": "passed",
+      "report": "/private/tmp/voxshift-rolling100-088/wheel-validation.json",
+      "report_sha256": "e887390d51aac2a02f624b221c78cefbc898360c117433a18365ba059e13f49f"
+    },
+    "cmake_prefix_install": {
+      "headers_exact": 32,
+      "consumer": "find_package(DSPLab 1.2 CONFIG REQUIRED), target DSPLab::runtime, existing runtime contracts",
+      "passed": true,
+      "report": "/private/tmp/voxshift-rolling100-088/cmake-validation.json",
+      "report_sha256": "255127ffc56ccd873b2b889a7d6888349b60d904baefac6494aa0ff614959160"
+    },
+    "historical_pinned_header_untouched": {
+      "path": "/private/tmp/voxshift-rolling100-spline-pin-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_delay.hpp",
+      "sha256": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a"
+    },
+    "external_worker085_private_candidate_evidence": {
+      "source_report": "/private/tmp/voxshift-rolling100-085/cohort001/summary.json",
+      "source_report_sha256": "ba0af8bd94ff61f666b68f00ca1271830a761f8c38538a8a2cb02477160e536e",
+      "delay_only_complete_consumer_comparisons": 70,
+      "rates": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "policies": [
+        "production",
+        "off"
+      ],
+      "output_stems_and_snapshots_exact": true,
+      "qualification": "Private branch-wrap spelling has a different source hash; the installed maintained header is independently covered by the raw-read checks above. Final published-pin complete-consumer/native/ARM gates still belong to VoxShift integration."
+    }
+  },
+  "historical_reports_modified": false,
+  "no_claims": [
+    "CPU speedup or callback deadline acceptance",
+    "installed MPC application or device execution",
+    "natural-vocal or listening acceptance",
+    "final published-Git installation",
+    "all other consumers upgraded",
+    "production default promotion"
+  ],
+  "next_steps": [
+    "Root review, commit and publish immutable dev13 source.",
+    "Root install that published full Git commit into a fresh consumer environment.",
+    "Run source-bound complete VoxShift native/VST3/ARM output and CPU gates for the selected rolling profile."
+  ]
+}

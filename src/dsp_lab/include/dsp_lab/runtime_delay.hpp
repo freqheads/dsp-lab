@@ -35,8 +35,10 @@ template <class T = double> class DelayLine {
             position += static_cast<T>(samples_.size());
         if (position >= static_cast<T>(samples_.size()))
             position = T(0);
-        const auto first = static_cast<std::size_t>(position),
-                   second = (first + 1) % samples_.size();
+        const auto first = static_cast<std::size_t>(position);
+        // first is in [0, capacity); one bounded wrap avoids integer division.
+        // Keep the fractional interpolation expression and its order unchanged.
+        const auto second = first + 1 == samples_.size() ? std::size_t(0) : first + 1;
         return samples_[first] +
                (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);
     }

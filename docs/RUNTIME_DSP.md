@@ -420,6 +420,11 @@ unprepared writes do nothing. Writes flush magnitudes strictly below the
 constructor's nonnegative `zeroBelow`; zero preserves all finite magnitudes.
 Nonfinite sample writes are not implicitly sanitized. Virion selects double
 precision and `1e-20` flushing; each effect chooses capacity and modulation.
+The successor index uses a bounded wrap comparison after the first index has
+been checked, avoiding an integer remainder per read. The interpolation
+expression, clamping, reset, allocation behavior and sample timing are
+unchanged. This also applies when a sinc reader performs many history taps;
+complete-consumer timing is required before claiming a plugin CPU improvement.
 
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.
