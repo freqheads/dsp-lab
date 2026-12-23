@@ -13,6 +13,12 @@
 #include <new>
 #include <type_traits>
 
+#if defined(__GNUC__) || defined(__clang__)
+#define PREPARED_FFT_NOINLINE __attribute__((noinline))
+#else
+#define PREPARED_FFT_NOINLINE
+#endif
+
 namespace {
 bool trackAllocations = false;
 std::size_t allocations = 0;
@@ -166,8 +172,26 @@ template<class T> void allSizes() {
     check(larger.prepare(8192), "8192-capacity plan prepares once");
     transforms<T, 4096>(larger); transforms<T, 8192>(larger);
 }
+using FailurePlan = dsp_lab::runtime::PreparedRadix2FFT<4096, double>;
+using FailureValues = std::array<FailurePlan::Complex, 4096>;
+// A before/after state witness must use the same numerical call boundary.
+// Separate inlined FFT calls can receive different legal complex-arithmetic
+// contraction under default/fast policies, even when every table bit is equal.
+// Keep the exact-output assertion; do not globally disable contraction.
+PREPARED_FFT_NOINLINE bool failureForward(const FailurePlan& plan,
+                                         FailureValues& values,
+                                         std::size_t logicalSize) {
+    return plan.forward(values, logicalSize);
+}
+template<class T> auto objectBytes(const T& value) {
+    static_assert(std::is_trivially_copyable<T>::value,
+                  "object-representation witness requires trivially copyable state");
+    std::array<unsigned char, sizeof(T)> result{};
+    std::memcpy(result.data(), &value, sizeof(T));
+    return result;
+}
 void failures() {
-    using Plan = dsp_lab::runtime::PreparedRadix2FFT<4096, double>;
+    using Plan = FailurePlan;
     using Complex = Plan::Complex;
     static_assert(Plan::capacity() == 4096, "capacity is constexpr");
     Plan plan;
@@ -181,12 +205,17 @@ void failures() {
         check(!plan.prepare(n) && !plan.prepared(), "invalid first preparation preserves unprepared state");
     }
     check(plan.prepare(4096) && plan.prepared() && plan.size() == 4096, "plan prepares maximum");
+    const auto preparedBytes = objectBytes(plan);
+    auto changedPlan = plan;
+    check(changedPlan.prepare(128) && objectBytes(changedPlan) != preparedBytes,
+          "plan object-representation witness detects a real setup change");
     auto control = values;
-    check(plan.forward(control, 128), "failure control transform runs");
+    check(failureForward(plan, control, 128), "failure control transform runs");
     for (std::size_t n : {0U, 1U, 3U, 63U, 4095U, 4097U, 8192U}) {
         check(!plan.prepare(n) && plan.size() == 4096, "invalid preparation keeps previous size");
+        check(objectBytes(plan) == preparedBytes, "invalid preparation preserves every plan representation bit");
         auto candidate = saved;
-        check(plan.forward(candidate, 128) && sameBuffer(candidate, control), "invalid preparation keeps previous tables exactly");
+        check(failureForward(plan, candidate, 128) && sameBuffer(candidate, control), "invalid preparation keeps previous tables exactly");
         check(!plan.runPrefix(values, n) && !plan.runPrefix(values, n, true) && sameBuffer(values, saved),
               "invalid prefix forward/inverse preserve every buffer bit");
     }
@@ -232,11 +261,6 @@ void noAllocation() {
     check(ok && allocations == 0, "prepare/reset/default/prefix runs allocate no memory");
 }
 }
-#if defined(__GNUC__) || defined(__clang__)
-#define PREPARED_FFT_NOINLINE __attribute__((noinline))
-#else
-#define PREPARED_FFT_NOINLINE
-#endif
 PREPARED_FFT_NOINLINE void* operator new(std::size_t n) {
     if (trackAllocations) ++allocations;
     if (void* p = std::malloc(n ? n : 1)) return p;
