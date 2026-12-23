@@ -204,3 +204,12 @@ boundary. It preserves original fit-error metadata and supports in-place use
 without allocating or buffering audio. See the [API and runnable C++
 example](api/lpc-conditioning.md) for bounds and numerical limits; conditioning
 alone does not establish stable, bounded or sonically acceptable consumer output.
+
+For a uniformly sampled scalar curve, include the optional
+`<dsp_lab/runtime_spline.hpp>` and prepare a bounded
+`UniformNaturalCubicSpline<Capacity>` with explicit knots, origin and spacing.
+Value and derivative queries allocate nothing and reject extrapolation. Setup
+failure invalidates that instance; prepare an inactive instance when retaining
+a published model matters. The [API and C++ example](api/spline.md) specify
+natural boundaries, overshoot and numerical limits. The caller supplies all
+signal and model-update policies.

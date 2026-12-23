@@ -132,6 +132,19 @@ active-model validation, in-place use, arithmetic/underflow, complexity and a
 runnable example. Radial pole movement in exact arithmetic is not a guarantee
 of rounded-polynomial stability, bounded output gain or consumer quality.
 
+## Uniform-grid cubic interpolation
+
+The optional `<dsp_lab/runtime_spline.hpp>` header provides
+`UniformNaturalCubicSpline<Capacity,Float>`, with owned bounded storage,
+`O(count)` preparation and `O(1)` value/first/second-derivative queries. The caller
+supplies explicit origin, positive spacing and finite scalar knots; natural
+endpoint second derivatives are zero. Queries reject extrapolation and preserve
+output on failure. Every preparation attempt invalidates the old model, so
+callers retaining a live model prepare an inactive instance. See the
+[complete API](api/spline.md) for units, arithmetic, overshoot, failure/reset,
+ownership and a runnable example. This mechanism adds no audio queue or consumer
+gain, envelope, smoothing or quality policy.
+
 ## Prepared fractional readers
 
 Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`

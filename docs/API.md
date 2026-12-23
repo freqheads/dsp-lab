@@ -239,6 +239,11 @@ fixed caller-owned scratch, explicit reflection clipping and transactional
 model/diagnostics output. It is a separate estimator; choosing it requires
 consumer qualification.
 
+The [uniform natural-spline API](api/spline.md) documents
+`runtime_spline.hpp`: bounded uniform-grid scalar curves with explicit origin,
+spacing, natural boundaries, setup invalidation, value/derivative queries and
+no extrapolation or implicit consumer envelope/gain policy.
+
 The [prepared fractional-reader API](api/resampling.md) documents
 `runtime_resampling.hpp`: a shared DC-normalized Lanczos phase bank for checked
 past-history reads and cyclic-table interpolation, with explicit support,

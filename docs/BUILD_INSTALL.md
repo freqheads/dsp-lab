@@ -162,6 +162,13 @@ pin. Install the consuming plugin's `requirements-dsp-lab.txt` separately.
 
 ## Build plugins using the runtime headers
 
+Version `1.2.0.dev12` adds optional `<dsp_lab/runtime_spline.hpp>`. Wheel/sdist
+and CMake installs include it without another dependency. Link `DSPLab::runtime`
+and run `examples/cpp_spline.cpp`, the root `dsp-lab-spline-example` target or
+installed `cpp-spline` target. The [API](api/spline.md) specifies capacity,
+natural boundaries, setup invalidation and query-domain contracts. Previous
+runtime headers and existing consumer pins are unchanged.
+
 Version `1.2.0.dev11` adds the optional
 `<dsp_lab/runtime_lpc_conditioning.hpp>` header. Wheel/sdist and CMake installs
 include it without a new dependency. Include it explicitly and link the existing
