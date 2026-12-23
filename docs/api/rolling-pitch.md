@@ -243,3 +243,6 @@ existing STFT, PSOLA, dry-path or host buffer; measure actual audio timing in
 the complete consuming plugin separately.
 
 Return to [runtime APIs](../RUNTIME_DSP.md).
+
+The [validation record](../validation/rolling-pitch.json) identifies the tested
+source, arithmetic policies, package checks and remaining qualification limits.
