@@ -7,6 +7,9 @@ target_link_libraries(cpp-words PRIVATE DSPLab::analysis)
 add_executable(cpp-runtime cpp_runtime.cpp)
 target_link_libraries(cpp-runtime PRIVATE DSPLab::runtime)
 
+add_executable(cpp-runtime-integer cpp_runtime_integer.cpp)
+target_link_libraries(cpp-runtime-integer PRIVATE DSPLab::runtime)
+
 add_executable(cpp-ui-plotter cpp_ui_plotter.cpp)
 target_link_libraries(cpp-ui-plotter PRIVATE DSPLab::analysis)
 

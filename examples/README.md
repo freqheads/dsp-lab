@@ -51,6 +51,22 @@ Expected latency fields are `32 128`. CMake builds this as
 `dsp-lab-runtime-example` with `DSP_LAB_BUILD_EXAMPLES=ON`, or `cpp-runtime` in
 the installed-package consumer example. See [the complete API](../docs/RUNTIME_DSP.md).
 
+## Exact two-lane integer dot product (C++17)
+
+[`cpp_runtime_integer.cpp`](cpp_runtime_integer.cpp) computes five widening
+signed32 products per lane using the same five coefficients. It prints raw
+signed64 sums, without rounding, shifting or saturation:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_integer.cpp -o /tmp/dsp-lab-runtime-integer
+/tmp/dsp-lab-runtime-integer
+```
+
+Expected output: `4194304 -4194312`. CMake builds
+`dsp-lab-runtime-integer-example`, or the installed consumer's
+`cpp-runtime-integer`. The [runtime contract](../docs/RUNTIME_DSP.md#integer-dot-product-api)
+specifies overflow preconditions and portable/AArch64 NEON backend selection.
+
 ## Scalar UI Plotter geometry (C++17)
 
 This generic compatibility example does not model native MPC scalar Plotter

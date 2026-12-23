@@ -57,8 +57,9 @@ built static target and, for biquads, an explicit fused-arithmetic policy.
 
 ## Common contracts
 
-All runtime names are in `dsp_lab::runtime`. Template sample types are `float`
-or `double`. Ordinary values are linear amplitudes or gain ratios unless stated
+All runtime names are in `dsp_lab::runtime`. Floating-point template sample types
+are `float` or `double`; the integer dot product uses explicit signed32 operands
+and signed64 sums. Ordinary values are linear amplitudes or gain ratios unless stated
 otherwise. No block automatically changes sample rate, normalizes audio, links
 channels or adds latency beyond its documented state/algorithm. Callers own
 coefficient design and control cadence (sample, hop or callback), and must
@@ -218,6 +219,53 @@ preserved; neither adds a separate lookahead buffer.
 histories, and returns the result. A usual stable rejection pole is `[0,1)`.
 Reset both histories to zero. VoxShift retains its own 10 Hz pole design and
 its conditional mixing with the drive signal.
+
+## Integer dot product API
+
+Header: `<dsp_lab/runtime_integer.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+enum class IntegerDotBackend { portable, native };
+template<IntegerDotBackend Backend = IntegerDotBackend::native>
+std::array<std::int64_t, 2> dot5I32x2(
+    const std::array<std::int32_t, 5>& coefficients,
+    const std::array<std::array<std::int32_t, 2>, 5>& values) noexcept;
+```
+
+The return value at `lane` is `sum(coefficients[term] * values[term][lane])`
+for `term=0..4`, accumulated in term order with signed64 precision. The two lanes
+use the **same** five coefficients and remain independent; values are term-major
+`values[term][lane]`. Products are signed32 by signed32 widened to signed64.
+There is no per-product rounding, fixed-point interpretation, shift, saturation,
+horizontal reduction, coefficient sign convention, or history commit. Consumers
+retain coefficient design, feedback signs, transfer rounding and filter topology.
+
+**Precondition:** every ordered partial sum for each lane fits `std::int64_t`.
+This is unchecked. A sufficient, stronger condition is
+`sum(abs(coefficients[term] * values[term][lane])) <= INT64_MAX`, interpreted in
+mathematical integers. Signed24 coefficients and inputs (`-8388608..8388607`)
+always satisfy that condition: each absolute product is at most `2^46`, and
+five products sum to less than `2^49`. Full signed32 endpoints are also valid
+when the caller establishes the partial-sum bound. An overflow violates the API
+contract; callers must not rely on native-instruction wrapping.
+
+`portable` uses ordinary widening scalar multiplication and addition. `native`
+selects AArch64 NEON `vmull_n_s32` and four `vmlal_n_s32` operations when both
+`__aarch64__` and `__ARM_NEON` are defined, otherwise it uses the portable path.
+Selection is compile-time and needs no external backend library or runtime
+dispatch. Both have the same valid-input result; NEON does not saturate or shift.
+Inputs remain caller-owned and unchanged; the stateless function has no reset,
+heap allocation, locks, exceptions, I/O or added sample latency. Concurrent calls
+may share immutable coefficient/input arrays. It imposes no sample rate or block
+size. Instruction selection alone establishes no consumer performance advantage.
+
+The [runnable example](../examples/cpp_runtime_integer.cpp) prints
+`4194304 -4194312`; [example build instructions](../examples/README.md#exact-two-lane-integer-dot-product-c17)
+use either installed headers or `DSPLab::runtime`. Native behavioral checks
+compare both backends to an independent signed-magnitude integer oracle across
+full signed32 multiplication endpoints, exact `INT64_MIN`/`INT64_MAX` sums,
+cancellation and deterministic signed24 random cases. Run them, including UBSan,
+with `python -m unittest discover -s tests -p test_runtime_integer.py -v`.
 
 ## Dynamics and saturation API
 
