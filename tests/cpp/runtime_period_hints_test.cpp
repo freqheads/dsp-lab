@@ -307,6 +307,14 @@ void allocation() {
     CrossingPeriodConfig config; config.maxPeriodMultiple = 8;
     CrossingPeriodHints hints; hints.prepare(config);
     const auto capacity = hints.historyCapacity();
+    // Exercise the replacement hook through an observable call before using
+    // its zero count as a processing contract.
+    void* (*volatile allocate)(std::size_t) = &::operator new;
+    allocations = 0; trackAllocations = true;
+    void* positive = allocate(8);
+    trackAllocations = false;
+    ::operator delete(positive);
+    check(allocations == 1, "allocation hook positive control");
     allocations = 0; trackAllocations = true;
     for (int n = 0; n < 15000; ++n) {
         hints.push(.2 * std::sin(2 * pi * (n < 6000 ? 1000. : 65.) * n / 48000.));
@@ -319,16 +327,24 @@ void allocation() {
 }
 }
 
-void* operator new(std::size_t size) {
+// GCC11 otherwise inlines the replacement free into std::vector's delete and
+// diagnoses a spurious new/free mismatch. Keep the warning enabled and retain
+// real, exercised replacement functions (as in the prepared-FFT/Burg tests).
+#if defined(__GNUC__) || defined(__clang__)
+#define PERIOD_HINTS_NOINLINE __attribute__((noinline))
+#else
+#define PERIOD_HINTS_NOINLINE
+#endif
+PERIOD_HINTS_NOINLINE void* operator new(std::size_t size) {
     if (trackAllocations) ++allocations;
     if (void* p = std::malloc(size == 0 ? 1 : size)) return p;
     throw std::bad_alloc();
 }
-void* operator new[](std::size_t size) { return ::operator new(size); }
-void operator delete(void* p) noexcept { std::free(p); }
-void operator delete[](void* p) noexcept { std::free(p); }
-void operator delete(void* p, std::size_t) noexcept { std::free(p); }
-void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+PERIOD_HINTS_NOINLINE void* operator new[](std::size_t size) { return ::operator new(size); }
+PERIOD_HINTS_NOINLINE void operator delete(void* p) noexcept { std::free(p); }
+PERIOD_HINTS_NOINLINE void operator delete[](void* p) noexcept { std::free(p); }
+PERIOD_HINTS_NOINLINE void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+PERIOD_HINTS_NOINLINE void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
 
 int main(int argc, char** argv) {
     const char* name = argc > 1 ? argv[1] : "all";

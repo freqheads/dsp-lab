@@ -116,14 +116,23 @@ int fromInput() {
     std::puts(""); return 0;
 }
 } // namespace
-void* operator new(std::size_t size) {
+#if defined(__GNUC__) || defined(__clang__)
+#define LPC_CONDITIONING_NOINLINE __attribute__((noinline))
+#else
+#define LPC_CONDITIONING_NOINLINE
+#endif
+LPC_CONDITIONING_NOINLINE void* operator new(std::size_t size) {
     if (track) ++allocations;
     if (void* pointer = std::malloc(size ? size : 1)) return pointer;
     throw std::bad_alloc();
 }
-void operator delete(void* pointer) noexcept { std::free(pointer); }
-void* operator new[](std::size_t size) { return ::operator new(size); }
-void operator delete[](void* pointer) noexcept { ::operator delete(pointer); }
+LPC_CONDITIONING_NOINLINE void operator delete(void* pointer) noexcept { std::free(pointer); }
+LPC_CONDITIONING_NOINLINE void* operator new[](std::size_t size) { return ::operator new(size); }
+LPC_CONDITIONING_NOINLINE void operator delete[](void* pointer) noexcept { ::operator delete(pointer); }
+#if defined(__cpp_sized_deallocation)
+LPC_CONDITIONING_NOINLINE void operator delete(void* pointer, std::size_t) noexcept { ::operator delete(pointer); }
+LPC_CONDITIONING_NOINLINE void operator delete[](void* pointer, std::size_t) noexcept { ::operator delete(pointer); }
+#endif
 int main(int argc, char**) {
     if (argc > 1) return fromInput();
     contracts(); failures(); allocation();
