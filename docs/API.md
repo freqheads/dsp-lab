@@ -224,6 +224,11 @@ sample/supplied-basis analysis, all-pass lag bases, current-model inverse
 evaluation and warped all-pole synthesis, with explicit state,
 numerical, failure and phase contracts and a runnable example.
 
+The [prepared fractional-reader API](api/resampling.md) documents
+`runtime_resampling.hpp`: a shared DC-normalized Lanczos phase bank for checked
+past-history reads and cyclic-table interpolation, with explicit support,
+capacity, cutoff and phase policies.
+
 Use the [C++ runtime API reference](RUNTIME_DSP.md) for the complete signatures,
 parameter contracts, arithmetic policies, examples and validation of FFT,
 filtering, smoothing, delay, compression, saturation and limiting blocks.

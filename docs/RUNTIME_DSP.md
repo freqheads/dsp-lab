@@ -99,6 +99,18 @@ signs, loading/reflection limits, failure transactions, state ownership, IIR
 phase/stability limits and a runnable C++ example. Voice models, warp mappings,
 update cadence and quality/latency acceptance stay with consuming applications.
 
+## Prepared fractional readers
+
+Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`
+prepares a fixed owned, DC-normalized Lanczos phase bank and reuses it for
+checked `DelayLine` history reads and periodic-table reads. Default support is
+64 taps with 1024 phase intervals; cutoff and nearest/linear phase policy are
+explicit. All reads validate their full support and fail without changing the
+output. The caller declares the true prepared ring capacity and tracks valid
+history; no source pointer, audio queue or playback-rate policy is owned by the
+reader. See the [API and runnable example](api/resampling.md) for coordinate
+bounds, arithmetic, allocation, timing and finite-kernel quality limits.
+
 ## Smoothing and envelope API
 
 Header: `<dsp_lab/runtime_smoothing.hpp>`.
