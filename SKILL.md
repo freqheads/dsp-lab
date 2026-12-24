@@ -24,6 +24,38 @@ skill can contain only these instructions and references; do not mistake its
 folder for a buildable source checkout. Use the consuming repo's full commit pin
 and its `docs/DSP_LAB.md` when choosing the implementation to run.
 
+## Clean up completed runs
+
+Disk cleanup is part of completing every test, measurement and experiment.
+Remove owned temporary artifacts as soon as the corresponding case or batch
+finishes, including failed or interrupted attempts after saving their useful
+failure evidence. Do not leave cleanup for another conversation or keep scratch
+indefinitely for possible future reuse.
+
+Before deleting scratch, save concise durable findings, including failures,
+small scalar metrics/raw timing pairs needed to support claims, commands,
+settings, seeds and source/input/artifact hashes. Preserve unique source changes
+as maintained code or reproducible patches; reusable changes belong in DSP Lab.
+Consolidate redundant logs and worker dumps instead of keeping entire scratch
+trees. Reports must distinguish retained evidence from deleted temporary paths.
+
+Use DSP Lab-owned workspaces and existing cleanup mechanisms; clean one case at
+a time and use context managers or finally blocks so failures also release
+files. Remove generated renders/audio, reference captures, sample arrays,
+intermediates, disposable test hosts/binaries, object files, build/compiler
+caches and experiment copies/worktrees once no active job needs them and unique
+changes are saved. Recreate disposable artifacts from the retained recipe when
+needed again. Do not add plugin-local generic cleanup infrastructure.
+
+Delete only verified, owned scratch. Preserve Git stores, maintained source and
+fixtures, user-provided originals, licensed/private source resources, active
+work and explicitly retained release/rollback packages. Keep generated bulk data
+only when the user requests retention or an established regression fixture
+requires it; identify that reason and path. Never sweep shared temporary roots,
+other agents' work, installed plugins or device files outside the existing
+authorized scope. Verify cleanup actually completed and report any leftovers
+and their reason instead of silently treating them as removed.
+
 ## Choose the relevant guide
 
 - Before implementing new infrastructure, consult [docs/API.md](docs/API.md),
