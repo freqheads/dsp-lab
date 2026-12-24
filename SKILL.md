@@ -172,6 +172,20 @@ use the complete declared fallback after failed validation. Do not publish
 partial results or retain sessions across mutations. Neither mechanism adds
 permission to change model history, update cadence or sound-quality thresholds.
 
+`CertifiedFloatPeriodicTable` collects nonzero-normal eligibility during the
+producer's existing stores and supports shared periodic reads across channels.
+Preserve owner lifetime, nonwrapping epochs, complete publication and each
+channel's original checked fallback. Zero remains outside this certificate.
+Floating-point status evidence is specific to the compiler recipe: the retained
+non-power-of-two tap experiment fails under `-frounding-math` even though the
+declared production recipes pass. Consult the API's qualified scopes.
+
+`PreparedBinaryScaleProduct` can retain a rounded product before a separate
+offset within its explicit normal domain. Verify the actual target instruction
+boundary and full-expression fallback. Fewer divisions did not improve the
+measured VoxShift callback; require complete paired timings before claiming a
+consumer speedup.
+
 Before adding or changing runtime audio code, inspect DSP Lab's
 [runtime DSP API](docs/RUNTIME_DSP.md).
 Reuse a maintained block with explicit arguments for sample type, coefficients,

@@ -155,3 +155,17 @@ Run `python -m unittest discover -s tests -p test_runtime_paired_real_fft.py -v`
 ### Cache session contracts
 
 Run `python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`. Preserve failed-prepare transactions and permanently disable only optional sessions on nonwrapping-token exhaustion. A tentative query is not permission to publish; test raw-only writes, successful cache mutation, reset/reprepare and final full owner validation. Keep consumer source-coordinate/reader-fallback/commit policy local. Require source-bound complete-consumer quality and actual target callbacks before making throughput or deadline claims.
+
+
+### Qualify prepared binary arithmetic
+
+Run `python -m unittest discover -s tests -p test_runtime_binary_scale_product.py -v` for normal-domain rounded-product/offset and complete-example checks. Preserve explicit product rounding before offset addition; a fused offset is an intentional negative control. Retain failed prepare state, unsupported-domain full fallback and ordinary rounding/FTZ/flag evidence. Inspect the complete consumer's target assembly under actual production and alternate contraction flags, then run full unfitted output and whole-callback gates. A local exponent proof or removed divide does not establish complete-consumer sound, latency or CPU admission.
+
+
+For producer-certified periodic storage, preserve exact nonzero-normal bounds,
+nonwrapping owner/address/size epochs, complete publications and independent
+per-channel fallback arithmetic. Invalid preparations preserve state; exhaustion
+disables certification while data stays usable. Test resets, partial writers,
+stale tokens, quiet/zero stereo and raw output transactions. Do not infer FP
+status equivalence under `-frounding-math` from the production Clang O2 recipe;
+the non-power-of-two threshold-conversion exception scope needs qualification.

@@ -239,3 +239,14 @@ latency and target callback budget before adopting it.
 ### Batched reads from unchanged cached histories
 
 `CachedChebyshevHistory::beginReadSession` can amortize owner/configuration checks across a caller-staged batch. Each query is tentative; validate the full scope before publishing any result, and recompute the whole original batch if validation fails. See [runtime sessions](RUNTIME_DSP.md#cached-history-read-sessions) and the complete `examples/cpp_cached_read_session.cpp`. This adds no queue or automatic CPU guarantee.
+
+
+### Prepared normal-domain binary scaling
+
+`<dsp_lab/runtime_binary_scale_product.hpp>` provides `PreparedBinaryScaleProduct<float/double>` for explicit positive-normal `period`, power-of-two divisor and bounded integer indices. Prepare once, then query rounded products and add any offset separately. Failed setup retains old state; callers own the complete fallback for new unsupported parameters. Read [the arithmetic contract](RUNTIME_DSP.md#normal-domain-prepared-binary-scale-products) and run `examples/cpp_binary_scale_product.cpp`; reduced division counts are not a CPU measurement.
+
+
+Optional fixed-capacity producer-certified periodic float tables can share
+coordinate/weight work across channels. See `CertifiedFloatPeriodicTable` in
+[RUNTIME_DSP.md](RUNTIME_DSP.md) and `examples/cpp_certified_periodic.cpp`.
+Use complete original per-channel mixed fallbacks for ineligible data.

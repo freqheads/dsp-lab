@@ -2,6 +2,7 @@
 #pragma once
 #include <dsp_lab/runtime_resampling.hpp>
 #include <dsp_lab/runtime_certified_history.hpp>
+#include <dsp_lab/runtime_certified_periodic.hpp>
 #include <dsp_lab/runtime_resampling_coordinates.hpp>
 #include <algorithm>
 #include <array>
@@ -261,6 +262,19 @@ public:
     }
 
 
+    // Optional producer-certified periodic batch. A failed batch preserves all
+    // outputs. Ineligible tables/cancellation retain the original independently
+    // checked mixed policy for EACH channel, including mixed-vs-double routing.
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,
+             std::size_t Channels,std::size_t Capacity,class Epoch>
+    bool readCertifiedFloatPeriodicsWithPolicy(
+            const std::array<const CertifiedFloatPeriodicTable<Capacity,Epoch>*,Channels>& tables,
+            double position,std::array<T,Channels>& output)const noexcept{
+        return withCoordinatePolicies<SincGeometryPolicy::legacyLongDouble,
+            SincPeriodicWrapPolicy::legacyFmod>().template
+            readCertifiedFloatPeriodicsWithPolicy<Precision,Backend,Channels>(tables,position,output);
+    }
+
     // Optional write-certified FLOAT history. Owns no samples, cache or token;
     // a scoped const borrow protects the sole CertifiedDelayHistory storage.
     // Unsafe/wide-domain histories use the original checked mixed policy.
@@ -510,6 +524,64 @@ public:
         output=next[0];return true;
     }
 
+
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,
+             std::size_t Channels,std::size_t Capacity,class Epoch>
+    bool readCertifiedFloatPeriodicsWithPolicy(
+            const std::array<const CertifiedFloatPeriodicTable<Capacity,Epoch>*,Channels>& tables,
+            double position,std::array<T,Channels>& output)const noexcept{
+        validatePolicies<Precision,Backend>();
+        static_assert(Channels>0,"At least one periodic table required");
+        using Table=CertifiedFloatPeriodicTable<Capacity,Epoch>;
+        std::array<typename Table::ReadBorrow,Channels> borrows;
+        std::array<const float*,Channels> raw{};
+        std::size_t size=0;
+        bool certified=owner_.mixedReady_;
+        const float upper=static_cast<float>(sampleUpper);
+        std::uint32_t high;std::memcpy(&high,&upper,sizeof(high));
+        if(double(upper)>sampleUpper)--high;
+        for(std::size_t c=0;c<Channels;++c){
+            if(!tables[c])return false;
+            borrows[c]=tables[c]->borrow();
+            if(!borrows[c].valid())return false;
+            if(c==0)size=borrows[c].size();
+            else if(size!=borrows[c].size())return false;
+            raw[c]=borrows[c].data();
+            certified=certified&&borrows[c].nonzeroNormal()&&
+                borrows[c].maximumMagnitudeBits()<=high;
+        }
+        const auto valid=[&]()noexcept{
+            for(const auto& b:borrows)if(!b.valid())return false;
+            return true;
+        };
+        const auto fallback=[&]()noexcept{
+            if(!valid())return false;
+            std::array<T,Channels> next;
+            for(std::size_t c=0;c<Channels;++c)
+                if(!readPeriodicWithPolicy<Precision,Backend>(raw[c],size,position,next[c]))return false;
+            if(!valid())return false;
+            output=next;return true;
+        };
+        if(!certified)return fallback();
+        if(!owner_.legacy_.ready_||size==0||!std::isfinite(position)||
+            (Geometry==SincGeometryPolicy::exactIntegerWhenAvailable&&detail::sincHasExactSizeLongDouble?
+                detail::sincIntegerSizeExceedsBinaryPower<53>(size):
+                static_cast<long double>(size)>std::ldexp(1.L,53)))return false;
+        double wrapped=(Wrap==SincPeriodicWrapPolicy::skipWrappedNormal&&
+            periodicCoordinateAlreadyWrapped(position,double(size))?position:std::fmod(position,double(size)));
+        if(wrapped<0.)wrapped+=double(size);
+        if(wrapped>=double(size))wrapped=0.;
+        const double base=std::floor(wrapped);
+        std::size_t phase=0;double mix=0.;owner_.selectPreparedPhase(wrapped-base,phase,mix);
+        const auto integer=std::size_t(base),left=leftSupport%size;
+        const auto index=integer>=left?integer-left:size-(left-integer);
+        std::array<FloatPeriodicCursor,Channels> cursors;
+        for(std::size_t c=0;c<Channels;++c)cursors[c]={raw[c],size,index};
+        std::array<T,Channels> next;
+        if(!owner_.template convolve<Backend,true>(cursors,phase,float(mix),next))return fallback();
+        if(!valid())return false;
+        output=next;return true;
+    }
 
     // Optional write-certified FLOAT history. Owns no samples, cache or token;
     // a scoped const borrow protects the sole CertifiedDelayHistory storage.

@@ -1201,3 +1201,134 @@ allocation, tiny-token exhaustion, quiet/subnormal/stereo/generic channels,
 processing allocation and lifetime compile guards. The complete example is
 `examples/cpp_cached_read_session.cpp`. Complete-consumer quality, actual target
 execution and whole-callback deadline/headroom/tails remain separate gates.
+
+
+## Normal-domain prepared binary scale products
+
+`<dsp_lab/runtime_binary_scale_product.hpp>` defines the optional
+`PreparedBinaryScaleProduct<T>` for IEEE binary32 `float` or binary64 `double`
+with `FLT_EVAL_METHOD==0`. It computes the normally rounded product `P*i/N`
+using one exact prepared binary scale and one explicitly rounded multiplication.
+It owns no audio, history, coefficient table, pointer borrow or queue.
+
+`bool prepare(T period, std::size_t divisor) noexcept` accepts a positive normal
+period `P`, a power-of-two divisor `N>=2`, and a divisor no larger than `2^digits(T)`
+so all indices `[0,N)` convert exactly to `T`. If `N=2^k` and `e` is the period's
+unbiased binary exponent, the conservative domain is
+`min_exponent(T)-1+k <= e <= max_exponent(T)-2-k`. It ensures every nonzero
+original product and scaled result is normal and finite with overflow margin.
+Period and result retain caller-defined units; the divisor and index are counts.
+The stored factor has units `period/divisor`. Unsupported platforms or inputs
+return false. Eligibility uses integer inspection of the IEEE representation;
+successful setup performs one exact normal division and bounded integer work.
+There is no allocation, table preparation, lock, I/O or transcendental setup.
+
+**A failed prepare preserves the complete prior prepared state.** An old valid
+preparation remains usable for its old period/divisor, but a false result never
+certifies the newly requested arguments. The consumer owns the full original
+expression or other declared fallback for those new arguments. `reset()` only
+invalidates preparation; it does not erase the last factor. `prepared()` and
+`divisor()` expose validity/count, and `factor()` returns the last stored factor
+which should only be used with a valid preparation.
+
+`bool tryProduct(std::size_t index,T& output) const noexcept` requires
+`index<divisor()` and valid preparation. It returns false without writing output
+otherwise, including after reset. A valid call uses
+`std::fma(factor,T(index),T(0))` to retain the product rounding boundary. Index0
+returns positive zero. No allocation, lock or I/O occurs in the block. The caller
+keeps the object alive and serializes mutation against queries; const reads may
+share an immutable object. There is no borrowed external memory or fixed ABI/
+`sizeof` promise.
+
+Within this normal domain, correct rounding commutes with exact power-of-two
+scaling: `round(round(P*i)/N)==round((P/N)*i)`. The original division is exact.
+Any offset must still be added as a **separate rounded operation** after the
+product. Do not replace this with `fma(factor,i,offset)`, which changes results.
+No global floating-point settings are changed. A target must preserve the
+explicit FMA-with-zero followed by separate addition, including under its chosen
+contraction policy. Ordinary compiler transformations, libc FMA implementations,
+rounding/trap environments and excess-precision choices require qualification.
+The current contract tests compare bits, signed zero, errno, standard flags and
+host ARM raw FPSR under four roundings and FZ0/1 for their declared compiler
+recipes; this does not establish universal trap/flag timing or a CPU gain.
+
+`examples/cpp_binary_scale_product.cpp` is a complete setup/process example.
+The generic kernel and runner are `tests/cpp/runtime_binary_scale_product_test.cpp`
+and `tests/test_runtime_binary_scale_product.py`. They cover normal/exponent/
+index boundaries, invalid transactional setup, reset, full literal fallback,
+nonfinite/subnormal inputs, contraction negative controls and tested C++
+processing allocations. Consumer geometry, fallback and acceptance remain local.
+Complete-consumer output and callback execution time remain separate gates;
+removing a per-point divide does not establish a throughput result.
+
+
+## Producer-certified periodic float tables
+
+`CertifiedFloatPeriodicTable<Capacity, Epoch=uint64_t>` owns fixed IEEE binary32
+storage. It allocates nothing and cannot be copied or moved. Owners must outlive
+borrows and const data views. Producer/read access is serialized by the caller;
+this API supplies no thread synchronization. No mutable raw reference escapes.
+
+`beginWrite(n)` accepts 1 through Capacity. Invalid sizes preserve all state.
+Successful begin invalidates old borrows before mutation. Each `append(float)`
+stores the supplied float and aggregates its absolute IEEE bits in the same
+pass. Exactly n appends publish the table. Incomplete sequences cannot borrow.
+Zeros of either sign, subnormals, NaNs and infinities make the normal-domain
+certificate ineligible while preserving their supplied stored bits.
+
+`borrow() const &` returns an opaque owner/address/size/epoch-bound read token.
+Its `data`, size and observed magnitude are available only while valid. There
+is no rvalue borrow. Mutation and reset invalidate tokens. Epochs never wrap;
+exhaustion permanently disables borrowing/certification while complete new
+tables remain available through const `data()` and the original checked reader.
+`reset()` invalidates tokens/publication without clearing or allocating storage.
+
+`FloatStoredSincReader::readCertifiedFloatPeriodicsWithPolicy<Precision,Backend,
+Channels>(array<const Table*,Channels>, positionSamples, output)` and its
+coordinate-policy view require equal complete table sizes. They share wrapping,
+phase and prepared weights across channels through the existing convolution.
+The reader verifies that every supplied value is nonzero normal and the table's
+observed maximum is within its precise downward-rounded old float threshold.
+This is deliberately stricter than finite or normal-or-zero. Tables outside
+that domain use the complete original mixed policy independently per channel.
+Final zero, subnormal/cancellation and exceptional float results also restart
+those complete old calls. No channel's independent arithmetic choice changes
+because another channel is quiet or zero. All outputs are staged and tokens are
+validated again before publication; false preserves every caller output.
+
+No sample/rate/history/phase/interpolation/FFT normalization policy is introduced.
+The caller retains the production floating-point recipe. The API changes no FP
+mode and adds no queue or algorithmic lookahead. Raw const compatibility views
+retain ordinary C++ lifetime/serialized-mutation obligations; they are never
+accepted as an eligibility certificate.
+
+Floating-point status qualification uses the production compiler recipe and
+declared contraction modes. Native ARM Clang O2 production/off/fast probes pass
+for portable/NEON backends, tap counts 30/46/62/64/66/78, four rounding modes and
+FZ0/1. A separate `-frounding-math` experiment with non-power-of-two tap counts
+sets additional status flags during the reader's threshold conversion; it is
+retained as a failed qualification scope. Do not claim status-flag equivalence
+for that compiler mode, other untested recipes or enabled traps. The production
+VoxShift reader is 64 taps and retains its existing compiler flags.
+
+```cpp
+// SPDX-License-Identifier: MIT
+#include <dsp_lab/runtime_resampling_float.hpp>
+#include <array>
+#include <memory>
+int main(){
+    using namespace dsp_lab::runtime;
+    using Table=CertifiedFloatPeriodicTable<128>;
+    Table left,right;
+    if(!left.beginWrite(128)||!right.beginWrite(128))return 1;
+    for(int i=0;i<128;++i){if(!left.append(.25f)||!right.append(-.5f))return 2;}
+    auto reader=std::make_unique<FloatStoredSincReader<double,64,1024,128>>();
+    if(!reader->prepare(.45,SincPhaseInterpolation::linear))return 3;
+    std::array<double,2> output{};
+    const std::array<const Table*,2> tables{&left,&right};
+    if(!reader->readCertifiedFloatPeriodicsWithPolicy<SincMixedPrecision::float32Fma,
+            SincMixedBackend::neon4,2>(tables,127.25,output))return 4;
+    auto borrow=left.borrow();left.reset();
+    return borrow.valid()?5:0;
+}
+```
