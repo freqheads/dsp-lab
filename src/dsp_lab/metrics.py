@@ -1,6 +1,8 @@
 """Generic scalar, alignment, harmonic and band-energy measurements."""
 import numpy as np
 
+from .spectral import band_power_dbfs
+
 
 def rms(audio, *, dtype=None):
     """Measure linear RMS; dtype lets the caller explicitly choose accumulation precision."""
