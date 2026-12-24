@@ -461,7 +461,9 @@ distinct from `compressorReduction`.
 Header: `<dsp_lab/runtime_delay.hpp>`.
 
 ```cpp
-template<class T = double, class Storage = T> class DelayLine {
+enum class DelayReset { physical, logical };
+template<class T = double, class Storage = T,
+         DelayReset Reset = DelayReset::physical> class DelayLine {
  public:
   explicit DelayLine(T zeroBelow = T(1e-20));
   void prepare(std::size_t capacity);
@@ -502,6 +504,25 @@ and cache behavior can offset any processing benefit. There is no allocation,
 resizing or additional latency in read/write/reset. This is a lossy opt-in;
 whole-consumer audio, long feedback tails, automation and CPU require separate
 qualification. No universal inaudibility or performance claim is implied.
+
+The third template argument selects reset cost, without changing the sample
+precision or interpolation. The default `DelayReset::physical` retains the
+full zero fill. `DelayReset::logical` resets only the cursor and an initialized
+span, in constant time with no allocation or sample writes. Fractional reads
+mask each stale interpolation tap with positive zero until sequential writes
+replace it; both taps use the same arithmetic as a physically cleared ring.
+After the first full wrap, reads use the normal unmasked path. Prepare still
+allocates and clears storage. Reprepare, reset before prepare, repeated resets,
+and reset after wrap have the same read-before-write latency as the default.
+
+For example, an effect that deliberately discards its tail when bypassed can
+use `DelayLine<double,double,DelayReset::logical>` and call `reset()` once on
+the transition to bypass. It can then skip its wet processing until enabled.
+The effect owns that audible bypass/re-enable policy; this block does not
+decide whether a tail should remain live. Copy/move and capacity ownership
+follow the owning vector. Logical reset retains inaccessible old sample bytes
+and is not a secure erasure mechanism. It trades a validity check during refill
+for bounded reset work; a full-consumer benchmark must establish any CPU gain.
 
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.
