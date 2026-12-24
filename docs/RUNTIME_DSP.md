@@ -1130,3 +1130,74 @@ target/environment properties. No portable exception-flag identity is claimed.
 No fast-math flag is introduced.
 
 This identity is independently derived from DFT linearity and conjugate symmetry; no third-party paper implementation or performance result is claimed. Existing fixed/prepared complex FFT entry points remain unchanged. Tests cover active-size churn, DC/Nyquist, coherent/antiphase/unequal/zero/quiet channels, rejection transactions, in-place/crossed aliasing, reset and zero processing allocations. Exact Hermitian reconstruction and the declared tests currently use the ordinary round-to-nearest environment. Other rounding/trap/FTZ settings require separate consumer qualification. This optional API has no ABI/sizeof promise. See `examples/cpp_paired_real_fft.cpp` for a complete runnable setup/process example and `tests/test_runtime_paired_real_fft.py` for the contract runner. Whole-consumer sound/ARM/callback/headroom/listening gates remain separate.
+
+
+### Cached-history read sessions
+
+`CachedChebyshevHistory` adds an optional final template argument
+`class SessionEpoch=std::uint64_t`, independent of its raw-history `Epoch`.
+Both are unsigned integral counter types other than bool. A small session epoch
+exists for practical exhaustion tests, not audio quantization. Existing cache
+precision/backend/tap/phase/degree settings and `tryRead` arithmetic remain.
+
+```cpp
+auto session=cache.beginReadSession(histories); // const lvalue cache only
+const bool started=bool(session);
+// Keep all results in caller-owned PRIVATE staging storage.
+bool hit=session.tryReadTentative(ageSamples,stagedValues);
+// Use the original complete reader for a miss; do not publish a partial batch.
+if(started && !session.validate()) {
+    // Discard the entire tentative batch and recompute with the original path.
+}
+```
+
+`beginReadSession(const Histories&) const & noexcept` returns a copyable,
+nonowning `ReadSession`; calling it on an rvalue cache is deleted. Default or
+ineligible sessions fail queries and validation without changing caller output.
+The cache and every raw history must stay alive at stable addresses. Serialized
+use is mandatory; no concurrent mutation/destruction is supported. Sessions own
+no samples, frame pointers, locks or allocation. They cannot extend owner life.
+
+Beginning checks the complete existing owner array, preparation, certification,
+raw epochs, discontinuities, capacities and maximum-magnitude configuration.
+`tryReadTentative(double ageSamples, Values& output) const noexcept` uses the
+existing age1/newest-sample convention and support limits. It checks a cache
+mutation token before touching live frame storage, then retains the original
+age/floor/index/frame-valid/frame-epoch guards, double Clenshaw/FMA expressions,
+normal-or-zero result policy and transactional false return. It introduces no
+new phase, scale, interpolation, support, queue or precision choice.
+
+A true query yields a TENTATIVE value. `validate() const noexcept` must succeed
+after the entire batch and before any staged value is used or published. It
+checks the token and the FULL current raw-owner/configuration/epoch state.
+Raw-only writes without a cache push are detected here. The cheap explicit
+bool conversion checks only session eligibility/cache token, so it is not a
+substitute for final validation. Save the initial `started` value or validate
+unconditionally; do not skip final validation because a later bool became false.
+The caller owns all staging and its complete original fallback. If final
+validation fails, discard/recompute the WHOLE batch rather than a prefix.
+
+Successful cache preparation/reset and any mutating `pushAfterWrite` invalidate
+existing sessions. Failed preparation, including allocation failure, preserves
+the previous complete cache, token and still-valid sessions. A failed reset or
+push that makes no cache mutation likewise preserves the token; changed raw
+owners/epochs/configuration can still make final validation false. Tokens never
+wrap: saturation permanently disables NEW sessions for that cache object's
+remaining lifetime. Legacy `tryRead`, reset, preparation and push remain usable,
+and reset/reprepare never revives a token held by an old session.
+
+Session begin/query/validation allocate nothing, use no I/O/locks/transcendentals
+other than the original floor operation and add no audio delay. Setup still owns
+cache allocation. There is no cache/session ABI or sizeof promise. The tested
+64-bit host cache and consuming engine grow by8 bytes; the frame layout and
+stored coefficient/sample sizes do not change. Each target must record its own
+layout. No global floating-point flags or thresholds change. Host tests include
+four rounding modes and ARM64 FZ0/1 for declared probes; no universal trap,
+exception-timing, different-compiler or target-equivalence claim follows.
+
+`tests/test_runtime_cached_read_session.py` runs exact legacy/session query
+comparisons, transactions, raw-only/missed pushes, reset/reprepare, failed
+allocation, tiny-token exhaustion, quiet/subnormal/stereo/generic channels,
+processing allocation and lifetime compile guards. The complete example is
+`examples/cpp_cached_read_session.cpp`. Complete-consumer quality, actual target
+execution and whole-callback deadline/headroom/tails remain separate gates.

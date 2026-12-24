@@ -164,6 +164,14 @@ behavior alongside kernels, and bind actual compiled headers and policies to
 device callback measurements. Exact output buffering, pitch acquisition,
 transformed response and callback execution are separate evidence.
 
+Use `PairedRealFFT` for eligible real/Hermitian stereo transforms with an
+explicit magnitude-ratio bound and the original independent-transform fallback.
+For repeated cache reads, inspect `beginReadSession`: its values are tentative
+until the complete owner/epoch validation succeeds. Stage the full batch and
+use the complete declared fallback after failed validation. Do not publish
+partial results or retain sessions across mutations. Neither mechanism adds
+permission to change model history, update cadence or sound-quality thresholds.
+
 Before adding or changing runtime audio code, inspect DSP Lab's
 [runtime DSP API](docs/RUNTIME_DSP.md).
 Reuse a maintained block with explicit arguments for sample type, coefficients,

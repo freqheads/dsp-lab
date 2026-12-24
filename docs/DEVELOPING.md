@@ -150,3 +150,8 @@ expressions. No kernel measurement transfers to a whole-plugin CPU claim.
 ### Qualifying optional paired real transforms
 
 Run `python -m unittest discover -s tests -p test_runtime_paired_real_fft.py -v` for the two-real helper and complete example. This adds an optional numerical boundary and never replaces the strict complex FFT automatically. Keep the consumer's original transform lengths, scaling, audio/history support and cadence explicit. Retain quiet-channel dynamic-range/fallback failures, nonfinite/alias/transaction/reset/allocation evidence and actual source/compiler flags. Kernel DFT identities and lower transform counts do not establish complete-consumer quality or callback admission; run those gates on the target.
+
+
+### Cache session contracts
+
+Run `python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`. Preserve failed-prepare transactions and permanently disable only optional sessions on nonwrapping-token exhaustion. A tentative query is not permission to publish; test raw-only writes, successful cache mutation, reset/reprepare and final full owner validation. Keep consumer source-coordinate/reader-fallback/commit policy local. Require source-bound complete-consumer quality and actual target callbacks before making throughput or deadline claims.

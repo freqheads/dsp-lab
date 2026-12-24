@@ -93,13 +93,15 @@ private:Coefficients coefficients_{};double l1_=0.;bool ready_=false;
 // unsafe inputs, unsupported/stale support and nonnormal results all return false.
 template<std::size_t Degree,CachedChebyshevPrecision Precision,CachedChebyshevBackend Backend,
          std::size_t Channels=2,std::size_t Taps=64,std::size_t Phases=1024,
-         std::size_t ProjectionNodes=1024,class Epoch=std::uint64_t>
+         std::size_t ProjectionNodes=1024,class Epoch=std::uint64_t,class SessionEpoch=std::uint64_t>
 class CachedChebyshevHistory {
     static_assert(Channels>0 && Taps>=4 && Taps%2==0);
     static_assert(Precision==CachedChebyshevPrecision::doubleFma ||
                   Precision==CachedChebyshevPrecision::float32Fma,"Unsupported precision");
     static_assert(Backend==CachedChebyshevBackend::portableFma ||
                   Backend==CachedChebyshevBackend::neon,"Unsupported backend");
+    static_assert(std::is_integral_v<SessionEpoch> && std::is_unsigned_v<SessionEpoch> &&
+                  !std::is_same_v<SessionEpoch,bool>,"Unsigned session epoch required");
     static constexpr bool Float32Basis=Precision==CachedChebyshevPrecision::float32Fma;
 public:
     using History=CertifiedDelayHistory<float,Epoch>;
@@ -156,6 +158,7 @@ public:
     }
     bool reset(const Histories& histories)noexcept{
         if(!prepared_||!sameOwners(histories))return false;
+        invalidateReadSessions();
         for(auto& f:frames_)f.valid=false;
         next_=0;
         for(std::size_t c=0;c<Channels;++c){lastEpoch_[c]=histories[c]->epoch();discontinuity_[c]=histories[c]->discontinuityEpoch();}
@@ -171,6 +174,7 @@ public:
                 lastEpoch_[c]!=std::numeric_limits<Epoch>::max() && h->epoch()==lastEpoch_[c]+1;
             eligible=eligible&&h->certified();
         }
+        invalidateReadSessions();
         if(!continuous){for(auto& f:frames_)f.valid=false;next_=0;}
         Frame& target=frames_[next_];target.valid=false;
         for(std::size_t c=0;c<Channels;++c){lastEpoch_[c]=histories[c]->epoch();discontinuity_[c]=histories[c]->discontinuityEpoch();target.epoch[c]=lastEpoch_[c];}
@@ -261,15 +265,83 @@ public:
         for(double v:next)if(!normalOrZero(v))return false;
         output=next;return true;
     }
+    // A serial, nonowning tentative-read scope. Results MUST remain private
+    // until validate() succeeds. Destroying owners ends the borrow lifetime.
+    class ReadSession {
+    public:
+        ReadSession()=default;
+        explicit operator bool()const noexcept{return owner_&&owner_->sessionCurrent(token_);}
+        bool validate()const noexcept{
+            return owner_&&owner_->sessionCurrent(token_)&&owner_->sessionOwnersCurrent(histories_);
+        }
+        bool tryReadTentative(double age,Values& output)const noexcept{
+            // The token check precedes access to live frame storage: a serial
+            // reset/reprepare/push invalidates this scope without stale views.
+            if(!owner_||!owner_->sessionCurrent(token_)||!std::isfinite(age)||age<0.)return false;
+            const double base=std::floor(age);
+            if(base<double(leftSupport+1)||base>double(owner_->capacity_-2-rightSupport))return false;
+        const auto q=std::size_t(base)-leftSupport;
+        const auto index=owner_->next_>=q?owner_->next_-q:owner_->capacity_-(q-owner_->next_);
+        const auto& frame=owner_->frames_[index];if(!frame.valid)return false;
+        for(std::size_t c=0;c<Channels;++c)
+            if(owner_->lastEpoch_[c]<q-1||frame.epoch[c]!=owner_->lastEpoch_[c]-(q-1))return false;
+        const double x=2.*(age-base)-1.;Values next{},b1{},b2{};
+        [[maybe_unused]] const auto basis=[&](std::size_t k){Values v{};for(std::size_t c=0;c<Channels;++c)v[c]=double(frame.basis[k][c]);return v;};
+#if defined(__aarch64__)
+        if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
+            auto p1=vdupq_n_f64(0.),p2=p1;
+            for(std::size_t k=Degree;k>0;--k){
+                const auto p=vsubq_f64(vfmaq_n_f64(vld1q_f64(basis(k).data()),p1,2.*x),p2);p2=p1;p1=p;
+            }
+            vst1q_f64(next.data(),vsubq_f64(vfmaq_n_f64(vld1q_f64(basis(0).data()),p1,x),p2));
+        }else
+#endif
+        for(std::size_t c=0;c<Channels;++c){
+            for(std::size_t k=Degree;k>0;--k){const double b=std::fma(2.*x,b1[c],frame.basis[k][c])-b2[c];b2[c]=b1[c];b1[c]=b;}
+            next[c]=std::fma(x,b1[c],frame.basis[0][c])-b2[c];
+        }
+        for(double v:next)if(!CachedChebyshevHistory::normalOrZero(v))return false;
+        output=next;return true;
+        }
+    private:
+        friend class CachedChebyshevHistory;
+        ReadSession(const CachedChebyshevHistory* owner,const Histories& histories,SessionEpoch token)noexcept
+            :owner_(owner),histories_(histories),token_(token){}
+        const CachedChebyshevHistory* owner_=nullptr;
+        Histories histories_{};SessionEpoch token_=0;
+    };
+    ReadSession beginReadSession(const Histories& histories)const & noexcept{
+        if(sessionExhausted_||!sessionOwnersCurrent(histories))return {};
+        return ReadSession(this,histories,sessionEpoch_);
+    }
+    ReadSession beginReadSession(const Histories&)const &&=delete;
     std::size_t derivedBytes()const noexcept{return frames_.size()*sizeof(Frame);}
     const Plan& plan()const noexcept{return plan_;}
 private:
+    // Saturation disables only the optional session for this object's
+    // remaining lifetime; no reset/prepare can revive an old token by wrapping.
+    void invalidateReadSessions()noexcept{
+        if(sessionExhausted_)return;
+        if(sessionEpoch_==std::numeric_limits<SessionEpoch>::max())sessionExhausted_=true;
+        else ++sessionEpoch_;
+    }
+    bool sessionCurrent(SessionEpoch token)const noexcept{
+        return !sessionExhausted_&&sessionEpoch_==token;
+    }
+    bool sessionOwnersCurrent(const Histories& histories)const noexcept{
+        if(!prepared_||!sameOwners(histories))return false;
+        for(std::size_t c=0;c<Channels;++c)if(histories[c]->epoch()!=lastEpoch_[c]||
+            histories[c]->discontinuityEpoch()!=discontinuity_[c]||!histories[c]->certified()||
+            histories[c]->capacity()!=capacity_||histories[c]->maximumMagnitude()!=bound_)return false;
+        return true;
+    }
     struct Frame{std::array<BasisValues,Degree+1> basis{};std::array<Epoch,Channels> epoch{};bool valid=false;};
     static bool normalOrZero(double value)noexcept{return value==0.||std::isnormal(value);}
     bool sameOwners(const Histories& h)const noexcept{return h==histories_;}
     std::vector<Frame> frames_;Plan plan_;Histories histories_{};
     std::conditional_t<Float32Basis,FloatCoefficients,std::array<float,0>> floatCoefficients_{};
     std::array<Epoch,Channels> lastEpoch_{},discontinuity_{};
-    std::size_t capacity_=0,next_=0;float bound_=0.f;bool prepared_=false;
+    SessionEpoch sessionEpoch_=0;
+    std::size_t capacity_=0,next_=0;float bound_=0.f;bool prepared_=false,sessionExhausted_=false;
 };
 } // namespace dsp_lab::runtime

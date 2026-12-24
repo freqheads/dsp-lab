@@ -234,3 +234,8 @@ latency and target callback budget before adopting it.
 ### Optional paired real transforms
 
 `<dsp_lab/runtime_paired_real_fft.hpp>` provides `PairedRealFFT<Capacity,T>` with explicit prepared plan, caller-owned workspace, sizes, numerical range ratio and inverse coefficient scale. It uses one complex transform for two real channels, with transactional output and exact-zero channel handling. This transform count does not establish CPU savings. Read the numerical/ownership contract in [runtime DSP](RUNTIME_DSP.md#optional-two-real-transform-composition); build `examples/cpp_paired_real_fft.cpp` with the shared include path or CMake's `DSP_LAB_BUILD_EXAMPLES`.
+
+
+### Batched reads from unchanged cached histories
+
+`CachedChebyshevHistory::beginReadSession` can amortize owner/configuration checks across a caller-staged batch. Each query is tentative; validate the full scope before publishing any result, and recompute the whole original batch if validation fails. See [runtime sessions](RUNTIME_DSP.md#cached-history-read-sessions) and the complete `examples/cpp_cached_read_session.cpp`. This adds no queue or automatic CPU guarantee.
