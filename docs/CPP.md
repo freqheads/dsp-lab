@@ -188,3 +188,5 @@ include overhead and require separate target-device qualification.
 The [compact RNE spline API](api/spline-compact.md) adds an explicit fixed-storage factor owner to `runtime_spline.hpp`. Use [cpp_spline_compact.cpp](../examples/cpp_spline_compact.cpp) for a standalone example. No target flag, external library or automatic replacement is introduced; ordinary spline defaults remain unchanged.
 
 The optional [bounded normal-input exponential](api/bounded-exp.md) is a separate experimental header. It requires native binary64, explicit failure fallback and reviewed FP settings; it is not included as a default math backend.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).

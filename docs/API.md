@@ -284,3 +284,5 @@ For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurem
 The [optional compact RNE spline factors](api/spline-compact.md) document explicit owner/preparation APIs, independent factor oracles and FP lifetime/exception-timing limits.
 
 The [experimental bounded exponential API](api/bounded-exp.md) describes optional normal-input attempts, FP environment rejection, retained original APIs and Decimal sample gates.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).

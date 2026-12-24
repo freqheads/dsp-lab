@@ -76,6 +76,17 @@ Invalid-input behavior is specified per API. Low-level FFT/filter/smoothing
 kernels assume valid arguments rather than silently imposing plugin-specific
 clamps. Nonfinite containment and reset policy remain explicit in the adapter.
 
+## Optional exact unary value cache
+
+`ExactUnaryCache<Float>` in `<dsp_lab/runtime_exact_unary_cache.hpp>` reuses the
+exact finite result bits of one pure unary function when its complete input
+bits repeat. Signed zeros are distinct. It never caches nonfinite input/output.
+The caller dedicates each instance to an unchanged function/context and stable
+floating-point environment, and explicitly resets it when any of those change.
+It skips function side effects on hits and adds no audio queue. See the
+[API, lifecycle, example and validation limits](api/exact-unary-cache.md).
+No whole-consumer CPU improvement or default change is implied.
+
 ## Rolling pitch analysis (opt-in prototype)
 
 Header: `<dsp_lab/runtime_pitch.hpp>`; include it explicitly. The

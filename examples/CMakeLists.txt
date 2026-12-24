@@ -35,3 +35,6 @@ target_link_libraries(cpp-spline-compact PRIVATE DSPLab::runtime)
 
 add_executable(cpp-bounded-exp cpp_bounded_exp.cpp)
 target_link_libraries(cpp-bounded-exp PRIVATE DSPLab::runtime)
+
+add_executable(cpp-exact-unary-cache cpp_exact_unary_cache.cpp)
+target_link_libraries(cpp-exact-unary-cache PRIVATE DSPLab::runtime)
