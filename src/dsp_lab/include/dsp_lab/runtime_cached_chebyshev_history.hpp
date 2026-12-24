@@ -15,6 +15,58 @@ namespace dsp_lab::runtime {
 enum class CachedChebyshevPrecision { doubleFma, float32Fma };
 enum class CachedChebyshevBackend { portableFma, neon };
 
+namespace detail {
+// Explicit alternate evaluation only: the caller supplies the SAME cached
+// double-basis frame used by the ordinary Clenshaw reader. No history, fitting,
+// cadence or storage is introduced here. This changes rounding deliberately.
+// Actual cache callers have |x|<=1 and sum(abs(basis)) bounded by prepare().
+template<std::size_t Degree,std::size_t Channels,CachedChebyshevBackend Backend>
+bool tryPairedCachedChebyshevEvaluate(
+        const std::array<std::array<double,Channels>,Degree+1>& a,double x,
+        std::array<double,Channels>& output)noexcept{
+    static_assert(Degree>=1&&Degree<=16&&Channels>0);
+    if(!std::isfinite(x)||x < -1.||x > 1.)return false;
+    const double q=2.*x,r=std::fma(q,q,-1.);
+    std::array<double,Channels> next{},b1{},b2{};
+#if defined(__aarch64__)
+    if constexpr(Backend==CachedChebyshevBackend::neon&&Channels==2){
+        auto p1=vdupq_n_f64(0.),p2=p1;
+        std::size_t k=Degree;
+        for(;k>1;k-=2){
+            const auto ak=vld1q_f64(a[k].data());
+            const auto e=vfmaq_n_f64(vld1q_f64(a[k-1].data()),ak,q);
+            const auto upper=vsubq_f64(vfmaq_n_f64(ak,p1,q),p2);
+            const auto lower=vfmaq_n_f64(vfmaq_n_f64(e,p1,r),p2,-q);
+            p1=lower;p2=upper;
+        }
+        if(k==1){
+            const auto p=vsubq_f64(vfmaq_n_f64(vld1q_f64(a[1].data()),p1,q),p2);
+            p2=p1;p1=p;
+        }
+        vst1q_f64(next.data(),vsubq_f64(vfmaq_n_f64(vld1q_f64(a[0].data()),p1,x),p2));
+    }else
+#endif
+    {
+        std::size_t k=Degree;
+        for(;k>1;k-=2)for(std::size_t c=0;c<Channels;++c){
+            const double e=std::fma(q,a[k][c],a[k-1][c]);
+            const double upper=std::fma(q,b1[c],a[k][c])-b2[c];
+            const double lower=std::fma(-q,b2[c],std::fma(r,b1[c],e));
+            b1[c]=lower;b2[c]=upper;
+        }
+        if(k==1)for(std::size_t c=0;c<Channels;++c){
+            const double b=std::fma(q,b1[c],a[1][c])-b2[c];
+            b2[c]=b1[c];b1[c]=b;
+        }
+        for(std::size_t c=0;c<Channels;++c)
+            next[c]=std::fma(x,b1[c],a[0][c])-b2[c];
+    }
+    for(double value:next)if(!(value==0.||std::isnormal(value)))return false;
+    output=next;return true;
+}
+} // namespace detail
+
+
 // Setup-only projection of an EXISTING normalized linear-interpolated phase
 // bank. This fits kernel coefficients, never signal data or measured errors.
 // Coefficient ordering is c0 + sum(k=1..Degree) ck*T_k(2*fraction-1).
@@ -319,6 +371,50 @@ public:
         return ReadSession(this,histories,sessionEpoch_);
     }
     ReadSession beginReadSession(const Histories&)const &&=delete;
+    // Explicit double-basis alternate. This borrowed view retains the ordinary
+    // ReadSession token/owner checks; its results are TENTATIVE until validate().
+    // Destroying the cache or raw owners ends the lifetime. Serialized use only.
+    // Creating/copying a view neither owns samples nor changes cache state.
+    class PairedEvaluationView {
+    public:
+        PairedEvaluationView()=default;
+        explicit operator bool()const noexcept{return owner_&&bool(session_);}
+        bool validate()const noexcept{return owner_&&session_.validate();}
+        bool tryReadTentative(double age,Values& output)const noexcept{
+            if constexpr(Float32Basis)return false;
+            else{
+                // ReadSession's token check MUST precede live frame access.
+                // Raw-only writes, like the ordinary session, require the
+                // final validate() before any tentative output is published.
+                if(!owner_||!session_||!std::isfinite(age)||age<0.)return false;
+                const double base=std::floor(age);
+                if(base<double(leftSupport+1)||base>double(owner_->capacity_-2-rightSupport))return false;
+                const auto q=std::size_t(base)-leftSupport;
+                const auto index=owner_->next_>=q?owner_->next_-q:owner_->capacity_-(q-owner_->next_);
+                const auto& frame=owner_->frames_[index];if(!frame.valid)return false;
+                for(std::size_t c=0;c<Channels;++c)
+                    if(owner_->lastEpoch_[c]<q-1||frame.epoch[c]!=owner_->lastEpoch_[c]-(q-1))return false;
+                const double x=2.*(age-base)-1.;
+                return detail::tryPairedCachedChebyshevEvaluate<Degree,Channels,Backend>(frame.basis,x,output);
+            }
+        }
+    private:
+        friend class CachedChebyshevHistory;
+        PairedEvaluationView(const CachedChebyshevHistory* owner,const ReadSession& session)noexcept
+            :owner_(owner),session_(session){}
+        const CachedChebyshevHistory* owner_=nullptr;
+        ReadSession session_{};
+    };
+    PairedEvaluationView beginPairedEvaluationView(const Histories& histories)const & noexcept{
+        if constexpr(Float32Basis)return {};
+        else{
+            const auto session=beginReadSession(histories);
+            if(!session)return {};
+            return PairedEvaluationView(this,session);
+        }
+    }
+    PairedEvaluationView beginPairedEvaluationView(const Histories&)const &&=delete;
+
     std::size_t derivedBytes()const noexcept{return frames_.size()*sizeof(Frame);}
     const Plan& plan()const noexcept{return plan_;}
 private:

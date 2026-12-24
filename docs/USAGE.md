@@ -240,6 +240,13 @@ latency and target callback budget before adopting it.
 
 `CachedChebyshevHistory::beginReadSession` can amortize owner/configuration checks across a caller-staged batch. Each query is tentative; validate the full scope before publishing any result, and recompute the whole original batch if validation fails. See [runtime sessions](RUNTIME_DSP.md#cached-history-read-sessions) and the complete `examples/cpp_cached_read_session.cpp`. This adds no queue or automatic CPU guarantee.
 
+For explicit alternate paired-step arithmetic, run
+[`examples/cpp_paired_cache_view.cpp`](../examples/cpp_paired_cache_view.cpp) or
+CMake target `dsp-lab-paired-cache-view-example`. The example covers private
+staging, final owner validation, complete original fallback and failed-batch
+publication. Read the [paired-view numerical and lifetime contract](RUNTIME_DSP.md#explicit-paired-step-cached-history-evaluation-view)
+before opting in; no throughput or callback claim follows from the example.
+
 
 ### Prepared normal-domain binary scaling
 

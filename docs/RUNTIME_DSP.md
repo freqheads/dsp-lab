@@ -1320,6 +1320,57 @@ processing allocation and lifetime compile guards. The complete example is
 execution and whole-callback deadline/headroom/tails remain separate gates.
 
 
+### Explicit paired-step cached-history evaluation view
+
+```cpp
+// Explicit alternate arithmetic; the ordinary reader remains the default.
+auto view=doubleCache.beginPairedEvaluationView(histories); // const lvalue only
+bool hit=view.tryReadTentative(ageSamples,privateStaging);
+// A miss uses the consumer's original complete reader.
+// Publish the whole private batch only after view.validate() succeeds;
+// otherwise discard it and recompute through the original complete path.
+```
+
+`PairedEvaluationView` is a copyable, nonowning view for `doubleFma` caches.
+`float32Fma`, unavailable sessions and wrong owners return an empty view;
+false queries preserve the complete output. The cache and every raw owner must
+remain alive at stable addresses, with serialized access. The view wraps the
+existing `ReadSession` token and validation. Successful push/reset/reprepare
+invalidates it; raw-only mutations require the final owner/epoch validation
+even when a tentative query succeeds. Token exhaustion remains permanent for
+the cache lifetime. Failed setup/reset retains the existing session semantics.
+
+The alternate reads the same cached basis frame, support and phase coordinate.
+It combines pairs of adjacent Clenshaw recurrence steps, using explicit double FMA and the
+selected portable/two-channel ARM64 NEON backend (other channel counts fall
+back to portable arithmetic). It deliberately changes rounding; the final
+normal-or-zero gate remains transactional. No projection, raw/derived storage,
+cadence, setup work or output queue is added. Only the caller's small borrowed
+view is new. Existing class template arguments, owner layout, ordinary `tryRead`
+and `ReadSession` methods remain unchanged by this addition.
+
+This opt-in arithmetic requires independent compiler/default-API, complete
+consumer quality and actual-target callback qualification. The degree9
+double-basis kernel screen alone establishes neither integrated cache quality
+nor throughput. No float-basis, arbitrary rounding/FZ/trap, deadline, response
+or device-performance claim follows from this API.
+The finite numerical review covers the declared 64-tap, 1,024-phase/projection,
+round-to-nearest and FZ0 configuration. The template surface alone does not
+extend that error bound to arbitrary tap/projection sizes or floating-point
+environments. Nonfinite or subnormal final values reject transactionally;
+consumers must retain their complete original fallback.
+
+The runnable [paired-view example](../examples/cpp_paired_cache_view.cpp) keeps
+raw/cache owners stable, stages a whole private batch, validates before publishing
+and recomputes every original paired read after a raw-only invalidation. It also
+checks that an original-reader failure leaves the published batch unchanged.
+Build CMake target `dsp-lab-paired-cache-view-example` with
+`DSP_LAB_BUILD_EXAMPLES=ON`, or run
+`python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`
+for the maintained view contracts and example under contraction off/fast.
+These synthetic checks establish no consumer quality, response or CPU admission.
+
+
 ## Normal-domain prepared binary scale products
 
 `<dsp_lab/runtime_binary_scale_product.hpp>` defines the optional

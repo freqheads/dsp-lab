@@ -1,0 +1,29 @@
+{
+  "schema": "dsp-lab-paired-cache-view-validation-v1",
+  "version": "1.2.0.dev19",
+  "base_commit": "96a079d6a44cf8f7ab1cf1f8482159eacf6bd0eb",
+  "cache_header_sha256": "944a93d202e4f36653220975c7807f0026bd39d15755dad93ad71a66bbca8f85",
+  "worker_receipt_sha256": "54388f6d5dfd893ddb07128a1871ddedf35bacbee6b8715e85d25bcca9ab1e94",
+  "suite": {
+    "total": 203,
+    "executed_passes": 200,
+    "expected_external_skips": 3
+  },
+  "cmake_tests_passed": 41,
+  "runtime_resource_hashes_checked": 47,
+  "python_api_symbols": 84,
+  "checks": [
+    "off/fast numerical, cancellation, degree1/9/16, scalar/NEON, history/session/token/allocation contracts",
+    "runnable private-batch/final-validation/whole-original-fallback example",
+    "wheel/sdist resources and example/test/docs/CMake content hashes",
+    "fresh wheel paired-view, ordinary-session, example and repair contract builds",
+    "CMake all-target build,41 CTests, examples and installed header hashes"
+  ],
+  "independent_default_check": {
+    "worker034_result_sha256": "d7df94957257de55e2f40d78928cc0217079159245fc6bdc463f996e176f1cf8",
+    "default_numeric_layout_trait_bytes_exact_per_contraction": 609490,
+    "successful_executions": 30,
+    "expected_compile_rejections": 10
+  },
+  "finite_scope": "Declared64tap/1024phase+projection/RNE/FZ0 configuration; source-only template availability does not extend the numerical bound to arbitrary configurations. Explicit alternate changes rounding. Complete consumer/device/host/response/listening qualification remains separate; no throughput or default promotion claim."
+}
