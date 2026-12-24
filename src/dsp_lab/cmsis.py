@@ -1,4 +1,4 @@
-"""Explicit-source optional CMSIS-DSP f64 kernel build support (no downloads)."""
+"""Explicit-source optional CMSIS-DSP f32/f64 kernel build support (no downloads)."""
 from pathlib import Path
 import subprocess
 from .provenance import sha256, write_json
@@ -10,9 +10,11 @@ F64_SOURCES = (
     'Source/FilteringFunctions/arm_fir_decimate_init_f64.c',
 )
 
+F32_SOURCES = tuple(path.replace("f64", "f32") for path in F64_SOURCES)
 
-def compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'),
-                neon=False, loop_unroll=True, expected_revision=None, timeout=120):
+
+def _compile_fir(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'),
+                neon=False, loop_unroll=True, expected_revision=None, timeout=120, sample_type="f64"):
     """Compile four owned external C sources into a NEW local output directory.
 
     source is an explicit CMSIS-DSP checkout. No source is fetched or changed.
@@ -27,10 +29,10 @@ def compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contrac
     source=Path(source).resolve();output=Path(output).resolve()
     if isinstance(compiler,str) or isinstance(flags,str) or not compiler:
         raise ValueError('compiler and flags must be argv sequences')
-    files=[source/p for p in F64_SOURCES]
+    files=[source/p for p in (F32_SOURCES if sample_type == "f32" else F64_SOURCES)]
     headers=[p for name in ('Include','PrivateInclude','ComputeLibrary/Include') for p in sorted((source/name).rglob('*.h'))]
     if not all(p.is_file() for p in [*files,source/'LICENSE']) or not headers:
-        raise ValueError('Missing CMSIS-DSP f64 sources, headers or licence')
+        raise ValueError('Missing CMSIS-DSP '+sample_type+' sources, headers or licence')
     revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=source,text=True).strip()
     if expected_revision and revision!=expected_revision:
         raise ValueError('CMSIS-DSP HEAD differs from expected immutable revision')
@@ -43,7 +45,8 @@ def compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contrac
     includes=['-I'+str(source/p) for p in ('Include','PrivateInclude','ComputeLibrary/Include')]
     report={'cmsis_revision':revision,'source_files_sha256':before,'compiler':list(compiler),'flags':list(flags),
             'defines':defines,'include_flags':includes,'neon_requested':bool(neon),'loop_unroll':bool(loop_unroll),
-            'scope':'f64 FIR has AArch64 Neon; f64 decimator at this revision uses scalar/unrolled C.',
+            'scope':('f64 FIR has AArch64 Neon; f64 decimator at this revision uses scalar/unrolled C.' if sample_type == 'f64' else 'f32 FIR and decimator use NEON when explicitly enabled.'),
+            'sample_type':sample_type,
             'commands':[],'objects':[],'status':'building'}
     failure=None
     try:
@@ -66,3 +69,27 @@ def compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contrac
     write_json(output/'build.json',report)
     if failure:raise failure
     return report
+
+
+def compile_f64(source, output, **kwargs):
+    """Compile the f64 FIR kernels; see compile_fir for build policies."""
+    return _compile_fir(source, output, sample_type='f64', **kwargs)
+
+
+def compile_f32(source, output, **kwargs):
+    """Compile the f32 FIR kernels; see compile_fir for build policies."""
+    return _compile_fir(source, output, sample_type='f32', **kwargs)
+
+
+def compile_fir(source, output, *, sample_type='f64', **kwargs):
+    """Compile explicit pinned sources, never fetch or modify them.
+
+    sample_type is f32 or f64. compiler and flags are argv sequences; neon and
+    loop_unroll are explicit booleans. expected_revision verifies Git HEAD.
+    The returned defines/includes must also be used by the C++ consumer.
+    Output must be fresh. Diagnostics/source/object hashes remain in build.json
+    on success or failure; caller owns eventual artifact cleanup.
+    """
+    if sample_type not in ('f32', 'f64'):
+        raise ValueError('sample_type must be f32 or f64')
+    return _compile_fir(source, output, sample_type=sample_type, **kwargs)

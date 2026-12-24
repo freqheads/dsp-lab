@@ -1337,3 +1337,10 @@ int main(){
     return borrow.valid()?5:0;
 }
 ```
+
+
+## Optional adaptive limiter mechanisms
+
+See [adaptive runtime contracts](ADAPTIVE_RUNTIME.md) for Float FIR, exact-plan
+history handover, finite-difference models, lived extrema and nonowning output
+views. These additions do not alter existing runtime defaults.

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "suite": {
+    "run": 198,
+    "passed": 192,
+    "skipped": 6
+  },
+  "command": "PYTHONPATH=src CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 python -m unittest discover -s tests",
+  "headers": {
+    "runtime_cmsis_fir_f32.hpp": "3a277b5f00541ef01e6de126ae171e5dbbc0da55c1459a09220a8cd6641fd308",
+    "runtime_fir_f32.hpp": "3c1a1c2deac742eb0f8a5704d8998f445a480a4d12915bc46687cd63b9450937",
+    "runtime_hermite_tanh_block.hpp": "d664ed8aa209219b811b7ca8f3f6316d2c0815c7cb427443bb9e66103bf9c666",
+    "runtime_lived_unsafe_extrema.hpp": "f9d31f9861cff460a635671632aba34210fca43057a473952ac60cce6b705015",
+    "runtime_lti_variation_guard.hpp": "3ba3c40fad42c763ad752bfdae39c34b454845e92d358047b981e92844f4e969",
+    "runtime_monotonic_window.hpp": "8dc6eeedf929a907227ea2cc0dae56e1ddc14f78b379c0fb80c161eebcdbe4b5",
+    "runtime_planar_output_view.hpp": "b47b86da0d25bdc8f6b8d04b3cf35f97b70602dbd9413d5c950815086e89f5ba",
+    "runtime_softclip_block.hpp": "be378d34fb370b526b4d5f639d63ab8a97f9d689af2226d27b5525eb95cada7d",
+    "runtime_tanh_lut.hpp": "c1515d259326c8b6d03d5af561101c98fd5c538adb4cd09cd6c9cf72826ff565",
+    "runtime_tanh_reduced.hpp": "e0b384c84fec05d0e3aed768a41af23b2204bb2ef6d868667e4bc886ffc950a8"
+  },
+  "scope": "Frozen additive helpers from measured Fatstack eligibility-first candidate; no existing runtime defaults changed. Full consumer build/render qualification is retained in Fatstack. No new hardware/CPU/listening claim. Test-owned temporary outputs were cleaned."
+}

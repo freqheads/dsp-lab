@@ -5,14 +5,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from dsp_lab.cmsis import compile_f64,F64_SOURCES
+from dsp_lab.cmsis import compile_f64,compile_f32,compile_fir,F64_SOURCES,F32_SOURCES
 
 
 @unittest.skipUnless(shutil.which('cc') and shutil.which('git'),'C compiler and Git required')
 class CmsisBuild(unittest.TestCase):
-    def fixture(self,base):
+    def fixture(self,base,sources=F64_SOURCES):
         root=base/'fixture source';root.mkdir()
-        for name in F64_SOURCES:
+        for name in sources:
             p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('int '+p.stem+'(void){return 0;}\n')
         p=root/'Include/dsp/fixture.h';p.parent.mkdir(parents=True);p.write_text('/* fixture, not CMSIS */\n')
         (root/'LICENSE').write_text('test fixture\n')
@@ -58,3 +58,15 @@ class CmsisBuild(unittest.TestCase):
             self.assertEqual(report['status'],'FAIL')
             self.assertTrue(report['commands'][0]['timed_out'])
             self.assertFalse(report['objects'])
+
+    def test_f32_and_invalid_precision(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);root,rev=self.fixture(base,F32_SOURCES)
+            result=compile_f32(root,base/'f32',expected_revision=rev)
+            self.assertEqual(result['sample_type'],'f32')
+            self.assertEqual(len(result['objects']),4)
+            self.assertTrue(all('f32' in obj['path'] for obj in result['objects']))
+            with self.assertRaises(ValueError):
+                compile_fir(root,base/'bad',sample_type='f16')
+            with self.assertRaises(ValueError):
+                compile_f32(root,base/'bad-revision',expected_revision='0'*40)
