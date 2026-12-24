@@ -1093,8 +1093,13 @@ channels or four float lanes across adjacent basis values and two channels.
 Other platforms/channel counts use portable FMA; `compiledBackend()` reports
 that fallback. Portable `std::fma` can call a library, with no x86 speed claim.
 
-`ChebyshevSincBasisPlan<Degree,Taps,Phases,ProjectionNodes>` exports/project the
-existing double normalized linear bank from either public reader. Its double
+`ChebyshevSincBasisPlan<Degree,Taps,Phases,ProjectionNodes>` exports/projects the
+existing double normalized linear bank through typed `prepare` overloads for
+`WindowedSincReader<double,Taps,Phases>`,
+`FloatStoredSincReader<double,Taps,Phases,PreparedPhases>` and
+`PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>`. The last
+overload lets `CachedChebyshevHistory::prepare` accept the separate prepared
+difference owner without a second reader or a narrowed coefficient export. Its double
 projection and coefficient convention remain `c0 + sum(ck*T_k(2*fraction-1))`.
 `coefficients()`, `absoluteCoefficientSum()`, `ready()` and
 `coefficient(tap,fraction)` are available; the latter requires a ready plan,
@@ -1102,7 +1107,7 @@ tap below Taps and finite fraction in [0,1]. No signal/error fitting occurs.
 An extreme projection grid that rounds a node to an endpoint refuses setup
 before indexing phase+1. The standard frozen1024 projection is unchanged.
 
-Both public readers expose
+All three public readers expose
 `bool exportLinearCoefficientBank(array<double,(Phases+1)*Taps>&) const noexcept`.
 It copies the retained FULL double bank, even when the float prepared grid is
 smaller. Unprepared/nearest mode returns false without touching output. Export

@@ -1,0 +1,50 @@
+{
+  "schema": "dsp-lab-prepared-cache-owner-validation-v1",
+  "base_published_commit": "6b8ce838d70f778b199b5d9168aedbceba05933c",
+  "version": "1.2.0.dev18",
+  "header_sha256": {
+    "runtime_pitch_neumaier.hpp": "f011ce724ab83467b63759a6d5ec122a7c2ee2116b03942c6499eb82157c6959",
+    "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+    "runtime_cached_chebyshev_history.hpp": "b9e3f78522a04484cf6d919c93614adc21c2e07a1b23069c2f89e2010d5187f9"
+  },
+  "focused_cache_module": {
+    "tests_run": 2,
+    "result": "passed",
+    "contractions": [
+      "off",
+      "fast"
+    ],
+    "checks": [
+      "cold and nearest-mode plan rejection preserve accepted coefficients",
+      "prepared and ordinary full-bank projections and absolute sums are bit-exact",
+      "prepared-owner portable-double/portable-float/NEON-float cache outputs match ordinary owners",
+      "reset and stale cache rejection preserve output"
+    ]
+  },
+  "suite": {
+    "tests_run": 201,
+    "skipped": 3,
+    "result": "passed",
+    "log_sha256": "58d0393612228413a075cc92545403d6be029d8fac8dc836d322c664d7a8c92f"
+  },
+  "packaging_stages": {
+    "build001": {
+      "status": "passed",
+      "receipt_sha256": "704744e0c5ae75b20ab9ed41a4a266024951443a211aad408161a5c576a71f81"
+    },
+    "wheel001": {
+      "status": "passed",
+      "receipt_sha256": "c4ef898f48078e3eb5a7d98fed3ba5c4a88212df6eba4b53b3c55dc5fc86e249"
+    },
+    "cmake001": {
+      "status": "passed",
+      "receipt_sha256": "16ce19730bff3228074e6f997d71616aa179b4b67df0b12d557f752ec36bc176"
+    }
+  },
+  "installed_wheel_cache_tests": {
+    "tests_run": 2,
+    "result": "passed",
+    "log_sha256": "db97986b21ea4d6f0005eebfc3ac2c452b3ad7522b882cd83c8a52e278406511"
+  },
+  "scope": "Additive setup-only typed overload; old methods/layout/arity and runtime arithmetic remain literal. Complete consumer/ARM timing and host rounding lifetime require separate qualification."
+}

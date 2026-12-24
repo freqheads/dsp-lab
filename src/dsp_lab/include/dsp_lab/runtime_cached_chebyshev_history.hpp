@@ -33,6 +33,10 @@ public:
     bool prepare(const FloatStoredSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
         return prepareReference(reference);
     }
+    template<std::size_t PreparedPhases>
+    bool prepare(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
+        return prepareReference(reference);
+    }
 private:
     template<class Reference>
     bool prepareReference(const Reference& reference) noexcept {
