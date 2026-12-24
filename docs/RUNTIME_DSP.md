@@ -58,8 +58,8 @@ built static target and, for biquads, an explicit fused-arithmetic policy.
 ## Common contracts
 
 All runtime names are in `dsp_lab::runtime`. Floating-point template sample types
-are `float` or `double`; the integer dot product uses explicit signed32 operands
-and signed64 sums. Ordinary values are linear amplitudes or gain ratios unless stated
+are `float` or `double`; the integer APIs use explicit signed32/signed64 operands
+and sums. Ordinary values are linear amplitudes or gain ratios unless stated
 otherwise. No block automatically changes sample rate, normalizes audio, links
 channels or adds latency beyond its documented state/algorithm. Callers own
 coefficient design and control cadence (sample, hop or callback), and must
@@ -266,6 +266,64 @@ compare both backends to an independent signed-magnitude integer oracle across
 full signed32 multiplication endpoints, exact `INT64_MIN`/`INT64_MAX` sums,
 cancellation and deterministic signed24 random cases. Run them, including UBSan,
 with `python -m unittest discover -s tests -p test_runtime_integer.py -v`.
+
+## Paired integer rounding and clamp API
+
+Header: `<dsp_lab/runtime_integer.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+enum class IntegerTransferBackend { portable, native };
+template<unsigned RightShift, unsigned OutputBits,
+         IntegerTransferBackend Backend = IntegerTransferBackend::native>
+std::array<std::int32_t, 2> roundShiftEvenClampI64x2(
+    const std::array<std::int64_t, 2>& input) noexcept;
+```
+
+Each independent lane returns `clamp(roundEven(input / 2^RightShift),
+-2^(OutputBits-1), 2^(OutputBits-1)-1)`, with the expression interpreted in
+mathematical integers. `roundEven` rounds to nearest, choosing the even integer
+at an exact half: `6/4 -> 2`, `10/4 -> 2`, `-6/4 -> -2`, `-10/4 -> -2`.
+`RightShift` and `OutputBits` are both compile-time integers in **1..32**;
+other values fail a `static_assert`. Output width includes the sign bit, so
+one bit yields `[-1, 0]`, and 32 bits yields the complete signed32 range.
+Callers choose fixed-point units and rounding cadence; this function assigns
+no format to its input and never rounds individual products of a dot product.
+
+**Unchecked precondition, for both backends:** each input is in
+`[INT64_MIN, INT64_MAX - 2^(RightShift-1)]`. The positive headroom guarantees
+that the native rounding prebias cannot overflow signed64. `INT64_MIN` itself
+is valid. Inputs above the upper bound violate the API contract even if a
+particular portable execution would produce a saturated result. There is no
+runtime validation, exception or implicit wider accumulator.
+
+`portable` derives a floor quotient and nonnegative remainder through unsigned
+arithmetic, then applies the tie/parity test and requested clamp. It uses no
+negative signed right shift, overflowing signed addition, negation of
+`INT64_MIN`, or out-of-range unsigned-to-signed conversion. `native` selects
+AArch64 NEON when both `__aarch64__` and `__ARM_NEON` are defined; otherwise it
+uses the portable path. NEON applies a parity-dependent prebias, then uses
+**saturating signed64-to-signed32 narrowing** (`vqshrn_n_s64`) before the
+requested-width clamp. Non-saturating narrowing would wrap some large valid
+inputs and is not interchangeable. Native saturation may set the architecture's
+cumulative **FPSR.QC** flag; the function neither clears nor restores that flag.
+Portable execution does not access it. Output values are identical for valid
+inputs regardless of backend.
+
+The function is stateless, leaves caller-owned inputs unchanged and introduces
+no allocation, locks, exceptions, I/O or sample latency. It needs no preparation
+or reset and imposes no rate, callback size, sample history or shared mutable DSP
+state. Immutable inputs may be shared by concurrent calls. It does not establish
+filter topology or consumer audio/performance equivalence.
+
+The [runnable example](../examples/cpp_runtime_integer_transfer.cpp) prints
+`2 -2` then `32767 -32768`; [build instructions](../examples/README.md#paired-integer-rounding-and-clamp-c17)
+work with installed headers or CMake. Tests compare native, portable and default
+backends against an independent signed-division/remainder oracle at all 1,024
+shift/width combinations, including negative ties, both lanes, `INT64_MIN`,
+maximum valid inputs and values outside signed32 after shifting. Optimized
+UBSan, scalar-fallback and invalid-template checks run with
+`python -m unittest discover -s tests -p test_runtime_integer_transfer.py -v`.
+The test compiler explicitly includes the source checkout's headers.
 
 ## Dynamics and saturation API
 

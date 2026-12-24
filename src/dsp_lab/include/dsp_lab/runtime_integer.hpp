@@ -14,6 +14,9 @@ namespace dsp_lab::runtime {
 // the portable implementation. Neither backend adds rounding or saturation.
 enum class IntegerDotBackend { portable, native };
 
+// native selects AArch64 NEON when available, otherwise the portable path.
+enum class IntegerTransferBackend { portable, native };
+
 // Return sum(coefficients[term] * values[term][lane]), term=0..4, lane=0..1.
 // Every product is a signed32 x signed32 -> signed64 widening multiplication.
 // PRECONDITION: every ordered partial sum fits int64_t. A sufficient condition
@@ -43,6 +46,61 @@ inline std::array<std::int64_t, 2> dot5I32x2(
         result[1] += std::int64_t(coefficients[term]) * values[term][1];
     }
     return result;
+}
+
+// Divide each independent lane by 2^RightShift, round to nearest with ties to
+// even, then clamp to signed OutputBits. No per-term rounding is implied.
+// PRECONDITION: input[lane] <= INT64_MAX - 2^(RightShift-1); INT64_MIN is valid.
+// This positive headroom permits the native prebias without signed overflow.
+// Bounds are unchecked. Inputs remain unchanged; no owned state, allocation,
+// exceptions, or sample latency. Native saturation may set AArch64 FPSR.QC.
+template <unsigned RightShift, unsigned OutputBits,
+          IntegerTransferBackend Backend = IntegerTransferBackend::native>
+inline std::array<std::int32_t, 2> roundShiftEvenClampI64x2(
+    const std::array<std::int64_t, 2>& input) noexcept {
+    static_assert(RightShift >= 1 && RightShift <= 32,
+                  "RightShift must be in [1, 32]");
+    static_assert(OutputBits >= 1 && OutputBits <= 32,
+                  "OutputBits must be in [1, 32]");
+    if constexpr (RightShift >= 1 && RightShift <= 32 &&
+                  OutputBits >= 1 && OutputBits <= 32) {
+        constexpr auto half = std::uint64_t{1} << (RightShift - 1);
+        constexpr auto mask = (std::uint64_t{1} << RightShift) - 1;
+        constexpr auto low = -(std::int64_t{1} << (OutputBits - 1));
+        constexpr auto high = (std::int64_t{1} << (OutputBits - 1)) - 1;
+#if defined(__aarch64__) && defined(__ARM_NEON)
+        if constexpr (Backend == IntegerTransferBackend::native) {
+            const auto values = vld1q_s64(input.data());
+            const auto odd = vandq_s64(vshrq_n_s64(values, RightShift), vdupq_n_s64(1));
+            const auto bias = vaddq_s64(vdupq_n_s64(static_cast<std::int64_t>(half - 1)), odd);
+            // Saturating narrowing is essential even when OutputBits < 32:
+            // valid int64 inputs can shift to values far outside signed32.
+            const auto narrowed = vqshrn_n_s64(vaddq_s64(values, bias), RightShift);
+            const auto clamped = vmax_s32(vdup_n_s32(static_cast<std::int32_t>(low)),
+                vmin_s32(vdup_n_s32(static_cast<std::int32_t>(high)), narrowed));
+            std::array<std::int32_t, 2> result{};
+            vst1_s32(result.data(), clamped);
+            return result;
+        }
+#endif
+        std::array<std::int32_t, 2> result{};
+        for (std::size_t lane = 0; lane < result.size(); ++lane) {
+            // Signed-to-unsigned conversion is modulo 2^64. For negatives,
+            // ~bits fits int64; -1-floor(~bits/2^shift) is the signed floor.
+            // No negative signed shift or out-of-range signed cast is used.
+            const auto bits = static_cast<std::uint64_t>(input[lane]);
+            auto rounded = input[lane] < 0
+                ? -1 - static_cast<std::int64_t>((~bits) >> RightShift)
+                : static_cast<std::int64_t>(bits >> RightShift);
+            const auto remainder = bits & mask;
+            if (remainder > half ||
+                (remainder == half && (static_cast<std::uint64_t>(rounded) & 1)))
+                ++rounded;
+            result[lane] = static_cast<std::int32_t>(
+                rounded < low ? low : (rounded > high ? high : rounded));
+        }
+        return result;
+    }
 }
 
 } // namespace dsp_lab::runtime

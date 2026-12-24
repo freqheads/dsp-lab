@@ -142,6 +142,14 @@ wheel installations ship identical headers; no Python runtime or decoder library
 is linked into a plugin. `DSP_LAB_BUILD_TESTS=ON` builds the portable C++ contract
 suite; run it with `ctest --test-dir build/cpp --output-on-failure`.
 
+`<dsp_lab/runtime_integer.hpp>` supplies independent-lane widening dot products
+and `roundShiftEvenClampI64x2<RightShift, OutputBits>` for bounded signed64
+ties-to-even rounding and signed-width saturation. The latter has explicit
+positive headroom and compile-time width requirements; see its
+[complete contract](RUNTIME_DSP.md#paired-integer-rounding-and-clamp-api) before
+composing it with an accumulator. CMake builds its standalone example and
+portable/native oracle tests with the same options above.
+
 ## Scalar UI preview geometry
 
 Include `<dsp_lab/ui_scalar_widgets.hpp>` and link `DSPLab::analysis` for
