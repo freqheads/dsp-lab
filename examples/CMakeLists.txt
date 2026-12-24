@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(DSPLabConsumerExample LANGUAGES CXX)
 find_package(DSPLab 1.2 CONFIG REQUIRED)
+add_executable(cpp-lpc cpp_lpc.cpp)
+target_link_libraries(cpp-lpc PRIVATE DSPLab::runtime)
+add_executable(cpp-resampling cpp_resampling.cpp)
+target_link_libraries(cpp-resampling PRIVATE DSPLab::runtime)
 add_executable(cpp-words cpp_words.cpp)
 target_link_libraries(cpp-words PRIVATE DSPLab::analysis)
 

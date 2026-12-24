@@ -76,6 +76,41 @@ Invalid-input behavior is specified per API. Low-level FFT/filter/smoothing
 kernels assume valid arguments rather than silently imposing plugin-specific
 clamps. Nonfinite containment and reset policy remain explicit in the adapter.
 
+## Rolling pitch analysis (opt-in prototype)
+
+Header: `<dsp_lab/runtime_pitch.hpp>`; include it explicitly. The
+[rolling YIN API guide](api/rolling-pitch.md) documents prepared instance-owned
+history, incremental add/remove differences, sample-online estimates, acquisition,
+numerical drift, moves/reset and allocation-free processing. It is analysis only:
+there is no audio output, automatic input filter or audio-latency guarantee.
+Existing runtime blocks and consumer defaults are unchanged. A one-sample
+estimate cadence does not imply one-sample fundamental acquisition or remove a
+consumer's audio buffering.
+
+## Causal LPC source/filter primitives
+
+Include `<dsp_lab/runtime_lpc.hpp>` explicitly. `LpcModel`, `analyzeLpc`,
+`evaluateLpcInverse`, `LpcInverse` and `WarpedAllPole` provide bounded order-24
+autocorrelation/Levinson analysis and sample-online inverse/warped all-pole
+filtering. `AllpassDelayBasis`, `analyzeLpcBasis` and `evaluateLpcBasis` support
+caller-owned lag-basis analysis and current-model evaluation of retained basis
+history. They allocate no memory or audio queue. The [complete LPC API](api/lpc.md) specifies coefficient
+signs, loading/reflection limits, failure transactions, state ownership, IIR
+phase/stability limits and a runnable C++ example. Voice models, warp mappings,
+update cadence and quality/latency acceptance stay with consuming applications.
+
+## Prepared fractional readers
+
+Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`
+prepares a fixed owned, DC-normalized Lanczos phase bank and reuses it for
+checked `DelayLine` history reads and periodic-table reads. Default support is
+64 taps with 1024 phase intervals; cutoff and nearest/linear phase policy are
+explicit. All reads validate their full support and fail without changing the
+output. The caller declares the true prepared ring capacity and tracks valid
+history; no source pointer, audio queue or playback-rate policy is owned by the
+reader. See the [API and runnable example](api/resampling.md) for coordinate
+bounds, arithmetic, allocation, timing and finite-kernel quality limits.
+
 ## Smoothing and envelope API
 
 Header: `<dsp_lab/runtime_smoothing.hpp>`.

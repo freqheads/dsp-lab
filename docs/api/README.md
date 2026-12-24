@@ -1,5 +1,10 @@
 # API reference
 
+- [Prepared fractional readers](resampling.md): one owned Lanczos phase bank
+  for checked past-history and cyclic-table interpolation.
+- [Causal LPC source/filter](lpc.md): bounded native sample/basis analysis, inverse filtering,
+  warped all-pole synthesis and explicit state/numerical/phase contracts.
+
 - [Archived captures](archive.md): read-only identity and explicit policy checks
   before reusing reference audio.
 - [Image-frame reuse](images.md): opaque RGBA pixels, bounded deduplicated patches,
