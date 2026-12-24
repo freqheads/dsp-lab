@@ -67,6 +67,31 @@ Expected output: `4194304 -4194312`. CMake builds
 `cpp-runtime-integer`. The [runtime contract](../docs/RUNTIME_DSP.md#integer-dot-product-api)
 specifies overflow preconditions and portable/AArch64 NEON backend selection.
 
+## Checked integer-rate frame mapping (C++17)
+
+[`cpp_runtime_clock.cpp`](cpp_runtime_clock.cpp) maps an integer event and a
+source-frame offset from 44100 to 48000 frames per second:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_clock.cpp -o /tmp/dsp-lab-runtime-clock
+/tmp/dsp-lab-runtime-clock
+```
+
+Expected output:
+
+```text
+event 160
+location -131 0.387755102041
+```
+
+Use an installed revision that contains `runtime_clock.hpp`. To test this source
+checkout before installing a revision, replace the include argument with
+`-Isrc/dsp_lab/include`. CMake builds `dsp-lab-runtime-clock-example` with
+`DSP_LAB_BUILD_EXAMPLES=ON`; the installed consumer builds `cpp-runtime-clock`.
+The [API contract](../docs/RUNTIME_DSP.md#checked-integer-rate-frame-coordinates)
+defines checked integer bounds, fraction rounding and invalid configuration.
+No audio converter or interpolation policy is part of this example.
+
 ## Scalar UI Plotter geometry (C++17)
 
 This generic compatibility example does not model native MPC scalar Plotter
