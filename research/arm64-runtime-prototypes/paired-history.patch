@@ -1,0 +1,58 @@
+--- a/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp
+@@ -87,6 +87,55 @@
+         return assign(value, output);
+     }
+ 
++    // Independent same-coordinate histories share phase/coefficient lookup.
++    // All inputs are read-only; failure leaves every output element unchanged.
++    template<std::size_t Channels>
++    bool readHistories(const std::array<const DelayLine<T>*, Channels>& histories,
++                       const std::array<std::size_t, Channels>& preparedCapacities,
++                       double age, std::array<T, Channels>& output) const noexcept {
++        static_assert(Channels > 0, "At least one independent history is required");
++        if (!ready_ || !std::isfinite(age) || age < 0.) return false;
++        const double base = std::floor(age);
++        for (std::size_t channel = 0; channel < Channels; ++channel) {
++            const auto capacity = preparedCapacities[channel];
++            if (!histories[channel] || capacity < Taps + 2 ||
++                static_cast<long double>(capacity) > std::ldexp(1.L, historyDigits) ||
++                base < static_cast<double>(leftSupport + 1) ||
++                base > static_cast<double>(capacity - 2 - rightSupport)) return false;
++        }
++        std::size_t phase = 0; double mix = 0.;
++        selectPhase(age - base, phase, mix);
++        std::array<typename DelayLine<T>::IntegralWindow, Channels> windows;
++        std::array<bool, Channels> useWindow{};
++        for (std::size_t channel = 0; channel < Channels; ++channel) {
++            const auto& history = *histories[channel];
++            useWindow[channel] = preparedCapacities[channel] == history.capacity() &&
++                history.integralWindow(static_cast<std::size_t>(base) - leftSupport,
++                                       Taps, windows[channel]);
++        }
++        std::array<double, Channels> values{};
++        for (std::size_t tap = 0; tap < Taps; ++tap) {
++            std::array<T, Channels> samples;
++            for (std::size_t channel = 0; channel < Channels; ++channel) {
++                if (useWindow[channel]) {
++                    if (!windows[channel].readNext(samples[channel])) return false;
++                } else {
++                    samples[channel] = histories[channel]->read(static_cast<T>(
++                        base - static_cast<double>(leftSupport) + static_cast<double>(tap)));
++                }
++                if (!std::isfinite(samples[channel])) return false;
++            }
++            const double weight = coefficient(phase, tap, mix);
++            for (std::size_t channel = 0; channel < Channels; ++channel)
++                values[channel] += weight * static_cast<double>(samples[channel]);
++        }
++        std::array<T, Channels> next;
++        for (std::size_t channel = 0; channel < Channels; ++channel)
++            if (!assign(values[channel], next[channel])) return false;
++        output = next;
++        return true;
++    }
++
+     // Finite positions wrap cyclically in a caller-owned table. The table may
+     // be shorter than the support; repeated indices are intentional.
+     bool readPeriodic(const T* table, std::size_t size, double position, T& output) const noexcept {

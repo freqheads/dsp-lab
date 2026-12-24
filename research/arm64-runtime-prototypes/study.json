@@ -1,0 +1,2217 @@
+{
+  "schema": "dsp-lab-arm64-runtime-prototype-archive-v1",
+  "status": "research_only_deadline_unqualified",
+  "base_pin": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644",
+  "sample_rate": 48000,
+  "callback_frames": 128,
+  "callback_deadline_seconds": 0.0026666666666666666,
+  "workload": "harmonic110,syntheticonly",
+  "all_five_untimed_preflights_match_bound_9f_before_timing": true,
+  "all_timed_outputs_match_own_untimed_preflight": true,
+  "comparisons": {
+    "48000-128-harmonic110-common14": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.000287004166015625,
+            "median": 0.0002995266655273438,
+            "maximum": 0.0003120491650390625,
+            "mad": 1.2522499511718744e-05
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.00427481860546875,
+            "median": 0.004473493158203125,
+            "maximum": 0.0046721677109375,
+            "mad": 0.000198674552734375
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.06142848111889284,
+            "median": 0.06721276761271833,
+            "maximum": 0.07299705410654381,
+            "mad": 0.005784286493825484
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1527.909370027451,
+            "median": -1398.9138331873196,
+            "maximum": -1269.918296347188,
+            "mad": 128.99553684013142
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.00028031358398437564,
+            "median": 0.00028065082763671845,
+            "maximum": 0.00028098807128906127,
+            "mad": 3.372436523428157e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.003996138949218738,
+            "median": 0.004010297868164062,
+            "maximum": 0.0040244567871093855,
+            "mad": 1.4158918945323708e-05
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.06982012384605187,
+            "median": 0.06998311463046221,
+            "maximum": 0.07014610541487255,
+            "mad": 0.00016299078441034398
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1332.251827861155,
+            "median": -1328.92386193182,
+            "maximum": -1325.595896002485,
+            "mad": 3.3279659293350505
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.319538345,
+            "cpu_seconds": 0.28704111000000065,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-common14-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.377414252,
+            "cpu_seconds": 4.092046283999988,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-common14-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.358103625,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  5
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002439865,
+                  "p95": 0.0008501881999999999,
+                  "p99": 0.0009319,
+                  "max": 0.000954943
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024456250000000346,
+                  "p95": 0.0006305830000000179,
+                  "p99": 0.0006375837699999754,
+                  "max": 0.0006445829999999764
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 2.228139375,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  7
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.004596063500000001,
+                  "p95": 0.00564148355,
+                  "p99": 0.00573571561,
+                  "max": 0.005941705
+                },
+                "cpu_seconds": {
+                  "p50": 0.004255270999999894,
+                  "p95": 0.0052410744000000115,
+                  "p99": 0.005303174749999977,
+                  "max": 0.0053459580000001505
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0003120491650390625,
+              "candidate_seconds_per_iteration": 0.00427481860546875,
+              "speedup": 0.07299705410654381,
+              "reduction_percent": -1269.918296347188
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.00028031358398437564,
+              "candidate_seconds_per_iteration": 0.003996138949218738,
+              "speedup": 0.07014610541487255,
+              "reduction_percent": -1325.595896002485
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.293892266,
+            "cpu_seconds": 0.28773178499999874,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-common14-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.784299736,
+            "cpu_seconds": 4.121043750000011,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-common14-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 724,
+                "maximum_wall_deadline_fraction": 2.427426,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  6
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.00505443,
+                  "p95": 0.00616304135,
+                  "p99": 0.0063470215,
+                  "max": 0.006473136
+                },
+                "cpu_seconds": {
+                  "p50": 0.004284437500000071,
+                  "p95": 0.005277911799999957,
+                  "p99": 0.005343197679999934,
+                  "max": 0.005381835999999751
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.269288625,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002445695,
+                  "p95": 0.000632934,
+                  "p99": 0.00071002598,
+                  "max": 0.000718103
+                },
+                "cpu_seconds": {
+                  "p50": 0.0002451459999999739,
+                  "p95": 0.0006326249999999978,
+                  "p99": 0.0006383910699999989,
+                  "max": 0.0006480839999999932
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.000287004166015625,
+              "candidate_seconds_per_iteration": 0.0046721677109375,
+              "speedup": 0.06142848111889284,
+              "reduction_percent": -1527.909370027451
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.00028098807128906127,
+              "candidate_seconds_per_iteration": 0.0040244567871093855,
+              "speedup": 0.06982012384605187,
+              "reduction_percent": -1332.251827861155
+            }
+          }
+        }
+      ],
+      "candidate_deadline_misses": 1436,
+      "candidate_timed_callbacks": 2048,
+      "candidate_max_wall_seconds": 0.006473136,
+      "candidate_core_ids": [
+        6,
+        7
+      ]
+    },
+    "48000-128-harmonic110-neon14": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002866122275390625,
+            "median": 0.00028683780322265627,
+            "maximum": 0.00028706337890625,
+            "mad": 2.255756835937506e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0036629089130859375,
+            "median": 0.0039084120625,
+            "maximum": 0.004153915211914063,
+            "mad": 0.0002455031494140627
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.06910670157226811,
+            "median": 0.07367693184422767,
+            "maximum": 0.07824716211618724,
+            "mad": 0.0045702302719595606
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1347.0376638570328,
+            "median": -1262.5196422806703,
+            "maximum": -1178.0016207043077,
+            "mad": 84.51802157636257
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002800569394531255,
+            "median": 0.00028022841992187536,
+            "maximum": 0.0002803999003906252,
+            "mad": 1.7148046874983745e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.003558916395507806,
+            "median": 0.0035699541118164096,
+            "maximum": 0.0035809918281250134,
+            "mad": 1.1037716308603777e-05
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.07830230110785842,
+            "median": 0.07849696657346589,
+            "maximum": 0.07869163203907335,
+            "mad": 0.0001946654656074659
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1177.101676261772,
+            "median": -1173.9424128687579,
+            "maximum": -1170.7831494757438,
+            "mad": 3.1592633930140437
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.293490921,
+            "cpu_seconds": 0.28677830600000054,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-neon14-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 3.750818727,
+            "cpu_seconds": 3.644330388999993,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-neon14-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.2689605,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.00028000750000000004,
+                  "p95": 0.00063172335,
+                  "p99": 0.0007060778400000001,
+                  "max": 0.000717228
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024222900000001046,
+                  "p95": 0.000631166999999988,
+                  "p99": 0.0006366408399999829,
+                  "max": 0.000642833999999981
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 1.882285875,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0039255035,
+                  "p95": 0.0049257135499999995,
+                  "p99": 0.00499533334,
+                  "max": 0.005019429
+                },
+                "cpu_seconds": {
+                  "p50": 0.0037887500000000074,
+                  "p95": 0.0047689973500002255,
+                  "p99": 0.004821611999999786,
+                  "max": 0.004846625000000104
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002866122275390625,
+              "candidate_seconds_per_iteration": 0.0036629089130859375,
+              "speedup": 0.07824716211618724,
+              "reduction_percent": -1178.0016207043077
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002800569394531255,
+              "candidate_seconds_per_iteration": 0.003558916395507806,
+              "speedup": 0.07869163203907335,
+              "reduction_percent": -1170.7831494757438
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.2939529,
+            "cpu_seconds": 0.2871294980000002,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-neon14-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.253609177,
+            "cpu_seconds": 3.6669356320000137,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-neon14-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 2.239077,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  6
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0045718545,
+                  "p95": 0.0056281102,
+                  "p99": 0.00581799634,
+                  "max": 0.005970872
+                },
+                "cpu_seconds": {
+                  "p50": 0.0038182079999997676,
+                  "p95": 0.004801081500000115,
+                  "p99": 0.004849208500000008,
+                  "max": 0.004884832999999977
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.26994487500000003,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002802995,
+                  "p95": 0.000632934,
+                  "p99": 0.00070769298,
+                  "max": 0.000719853
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024266700000000196,
+                  "p95": 0.0006314152000000031,
+                  "p99": 0.0006371579100000118,
+                  "max": 0.0006410839999999585
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.00028706337890625,
+              "candidate_seconds_per_iteration": 0.004153915211914063,
+              "speedup": 0.06910670157226811,
+              "reduction_percent": -1347.0376638570328
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002803999003906252,
+              "candidate_seconds_per_iteration": 0.0035809918281250134,
+              "speedup": 0.07830230110785842,
+              "reduction_percent": -1177.101676261772
+            }
+          }
+        }
+      ],
+      "candidate_deadline_misses": 1424,
+      "candidate_timed_callbacks": 2048,
+      "candidate_max_wall_seconds": 0.005970872,
+      "candidate_core_ids": [
+        4,
+        6
+      ]
+    },
+    "48000-128-harmonic110-batch14": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002863754833984375,
+            "median": 0.0002865874072265625,
+            "maximum": 0.0002867993310546875,
+            "mad": 2.1192382812498995e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.004150633669921875,
+            "median": 0.0043340806640625,
+            "maximum": 0.004517527658203125,
+            "mad": 0.00018344699414062516
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.06348590484751204,
+            "median": 0.06624075518983677,
+            "maximum": 0.0689956055321615,
+            "mad": 0.0027548503423247273
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1475.1527876966052,
+            "median": -1412.2602286280855,
+            "maximum": -1349.367669559566,
+            "mad": 62.89255906851963
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.00027993111035156315,
+            "median": 0.0002801174956054694,
+            "maximum": 0.0002803038808593757,
+            "mad": 1.8638525390627888e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.003876745053710937,
+            "median": 0.0038862625258789096,
+            "maximum": 0.0038957799980468824,
+            "mad": 9.517472167972591e-06
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.07195064428687035,
+            "median": 0.07207920651978908,
+            "maximum": 0.0722077687527078,
+            "mad": 0.0001285622329187247
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1289.8416197816887,
+            "median": -1287.3670779819768,
+            "maximum": -1284.8925361822648,
+            "mad": 2.474541799711915
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.293682515,
+            "cpu_seconds": 0.2870311740000007,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-batch14-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.625948322,
+            "cpu_seconds": 3.9892787180000076,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-batch14-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.267648,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.00024456900000000004,
+                  "p95": 0.000632059,
+                  "p99": 0.000704686,
+                  "max": 0.000713728
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024529149999999444,
+                  "p95": 0.0006314580000000208,
+                  "p99": 0.0006362826800000071,
+                  "max": 0.0006402090000000027
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 723,
+                "maximum_wall_deadline_fraction": 2.3544705,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  6
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.00489853,
+                  "p95": 0.00592012,
+                  "p99": 0.00605885218,
+                  "max": 0.006278588
+                },
+                "cpu_seconds": {
+                  "p50": 0.004148082500000205,
+                  "p95": 0.005077024299999788,
+                  "p99": 0.005137732589999955,
+                  "max": 0.005184666999999976
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002867993310546875,
+              "candidate_seconds_per_iteration": 0.004517527658203125,
+              "speedup": 0.06348590484751204,
+              "reduction_percent": -1475.1527876966052
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002803038808593757,
+              "candidate_seconds_per_iteration": 0.0038957799980468824,
+              "speedup": 0.07195064428687035,
+              "reduction_percent": -1289.8416197816887
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.293248495,
+            "cpu_seconds": 0.28664945700000066,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-batch14-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.250248878,
+            "cpu_seconds": 3.9697869349999997,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-batch14-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 2.1218235,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  7
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0044742885,
+                  "p95": 0.0054485115,
+                  "p99": 0.005526720999999999,
+                  "max": 0.005658196
+                },
+                "cpu_seconds": {
+                  "p50": 0.00412868749999995,
+                  "p95": 0.00505061779999969,
+                  "p99": 0.005114425020000115,
+                  "max": 0.005148791999999958
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.27202312500000003,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002781115,
+                  "p95": 0.0006323072,
+                  "p99": 0.0007063924299999999,
+                  "max": 0.000725395
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024208300000001792,
+                  "p95": 0.0006308749999999752,
+                  "p99": 0.0006362829100000005,
+                  "max": 0.0006460409999999861
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002863754833984375,
+              "candidate_seconds_per_iteration": 0.004150633669921875,
+              "speedup": 0.0689956055321615,
+              "reduction_percent": -1349.367669559566
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.00027993111035156315,
+              "candidate_seconds_per_iteration": 0.003876745053710937,
+              "speedup": 0.0722077687527078,
+              "reduction_percent": -1284.8925361822648
+            }
+          }
+        }
+      ],
+      "candidate_deadline_misses": 1435,
+      "candidate_timed_callbacks": 2048,
+      "candidate_max_wall_seconds": 0.006278588,
+      "candidate_core_ids": [
+        6,
+        7
+      ]
+    },
+    "48000-128-harmonic110-combined14": {
+      "schema": "dsp-lab-paired-timing-v1",
+      "pair_count": 2,
+      "normalization": "raw batch totals divided only by explicit iterations",
+      "filtering": "none",
+      "statistics": {
+        "wall": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002860248662109375,
+            "median": 0.00028666774560546875,
+            "maximum": 0.000287310625,
+            "mad": 6.428793945312326e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.003537282220703125,
+            "median": 0.003762014841796875,
+            "maximum": 0.003986747462890625,
+            "mad": 0.00022473262109374984
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.07174391377264533,
+            "median": 0.07648373268956768,
+            "maximum": 0.08122355160649004,
+            "mad": 0.004739818916922357
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1293.846456675022,
+            "median": -1212.508228144449,
+            "maximum": -1131.1699996138761,
+            "mad": 81.3382285305729
+          }
+        },
+        "cpu": {
+          "reference_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0002800364423828129,
+            "median": 0.00028037825097656285,
+            "maximum": 0.0002807200595703128,
+            "mad": 3.418085937499562e-07
+          },
+          "candidate_seconds_per_iteration": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.0034396637431640537,
+            "median": 0.003439944998535149,
+            "maximum": 0.0034402262539062448,
+            "mad": 2.812553710955599e-07
+          },
+          "speedup": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": 0.08141390068705232,
+            "median": 0.08150660112980307,
+            "maximum": 0.08159930157255382,
+            "mad": 9.270044275075384e-05
+          },
+          "reduction_percent": {
+            "count": 2,
+            "undefined_count": 0,
+            "minimum": -1128.2914730297837,
+            "median": -1126.8960791822567,
+            "maximum": -1125.5006853347297,
+            "mad": 1.3953938475269752
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair_index": 0,
+          "reference": {
+            "wall_seconds": 0.292889463,
+            "cpu_seconds": 0.2867573170000004,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-combined14-pair0-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 4.082429402,
+            "cpu_seconds": 3.522215672999991,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-combined14-pair0-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "reference",
+              "candidate"
+            ],
+            "callback_summary": {
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.270710625,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002802995,
+                  "p95": 0.0006317232,
+                  "p99": 0.00070309314,
+                  "max": 0.000721895
+                },
+                "cpu_seconds": {
+                  "p50": 0.0002433955000000071,
+                  "p95": 0.0006308750000000266,
+                  "p99": 0.0006364170000000002,
+                  "max": 0.0006419590000000253
+                }
+              },
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 2.158137,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  6
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0043657855,
+                  "p95": 0.0053587916,
+                  "p99": 0.0054186205000000005,
+                  "max": 0.005755032
+                },
+                "cpu_seconds": {
+                  "p50": 0.0036624580000000906,
+                  "p95": 0.004576949949999964,
+                  "p99": 0.004625637280000046,
+                  "max": 0.004651207999999851
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.0002860248662109375,
+              "candidate_seconds_per_iteration": 0.003986747462890625,
+              "speedup": 0.07174391377264533,
+              "reduction_percent": -1293.846456675022
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002800364423828129,
+              "candidate_seconds_per_iteration": 0.0034396637431640537,
+              "speedup": 0.08141390068705232,
+              "reduction_percent": -1128.2914730297837
+            }
+          }
+        },
+        {
+          "pair_index": 1,
+          "reference": {
+            "wall_seconds": 0.29420608,
+            "cpu_seconds": 0.2874573410000003,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-combined14-pair1-reference.json",
+            "output_sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557"
+          },
+          "candidate": {
+            "wall_seconds": 3.622176994,
+            "cpu_seconds": 3.5227916839999946,
+            "iterations": 1024,
+            "warmup_iterations": 263,
+            "raw_record": "48000-128-harmonic110-combined14-pair1-candidate.json",
+            "output_sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1"
+          },
+          "metadata": {
+            "order": [
+              "candidate",
+              "reference"
+            ],
+            "callback_summary": {
+              "candidate": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 712,
+                "maximum_wall_deadline_fraction": 1.810315125,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0037964365,
+                  "p95": 0.0047271271999999994,
+                  "p99": 0.00477527702,
+                  "max": 0.004827507
+                },
+                "cpu_seconds": {
+                  "p50": 0.0036634789999999695,
+                  "p95": 0.004574500849999996,
+                  "p99": 0.004623297750000028,
+                  "max": 0.004655875000000087
+                }
+              },
+              "reference": {
+                "deadline_seconds": 0.0026666666666666666,
+                "observed_wall_deadline_exceedances": 0,
+                "maximum_wall_deadline_fraction": 0.270054,
+                "cpu_migrations": 0,
+                "cpu_ids": [
+                  4
+                ],
+                "filtering": "none",
+                "wall_seconds": {
+                  "p50": 0.0002821955,
+                  "p95": 0.000632351,
+                  "p99": 0.00070695184,
+                  "max": 0.000720144
+                },
+                "cpu_seconds": {
+                  "p50": 0.00024616649999999185,
+                  "p95": 0.0006323330000000321,
+                  "p99": 0.0006380998399999771,
+                  "max": 0.0006428330000000093
+                }
+              }
+            }
+          },
+          "derived": {
+            "wall": {
+              "reference_seconds_per_iteration": 0.000287310625,
+              "candidate_seconds_per_iteration": 0.003537282220703125,
+              "speedup": 0.08122355160649004,
+              "reduction_percent": -1131.1699996138761
+            },
+            "cpu": {
+              "reference_seconds_per_iteration": 0.0002807200595703128,
+              "candidate_seconds_per_iteration": 0.0034402262539062448,
+              "speedup": 0.08159930157255382,
+              "reduction_percent": -1125.5006853347297
+            }
+          }
+        }
+      ],
+      "candidate_deadline_misses": 1424,
+      "candidate_timed_callbacks": 2048,
+      "candidate_max_wall_seconds": 0.005755032,
+      "candidate_core_ids": [
+        4,
+        6
+      ]
+    }
+  },
+  "source_bindings": {
+    "base_published_package": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev14",
+      "source_commit": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644"
+    },
+    "source_semantics": "Published9f package plus explicit generic/plugin source overlays and privateSDKincludeorder; these are not plain immutable-package binaries.",
+    "plan_sha256": "8d65747adf26548ac33576754335899c6abe7bd37fe9094307afa20e23bb55f4",
+    "build_sha256": "6b1a87d7e1c5c59de72aee26c21638e5ef50276aafd05f7a6665fe639e3e645d",
+    "freeze_sha256": "3782ea9785357efa7db69b7e019e36b1a75d69c8cedae26377a5859424790666",
+    "measured_driver_sha256": "9219dec374251ddc27775cb6480b2613cb9609d6caf7412ed6b07a5a39650ab0",
+    "measured_sdk_builder_sha256": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39",
+    "raw_private_summary_sha256": "8ede5818fa4369e08f75b01794227719a2a279bac4ebfe31a44013f412ed3780",
+    "raw_private_summary_location": "/private/tmp/voxshift-rolling100-prototype-cpu001/mpc-smoke001/summary.json",
+    "temporary_cleanup": "owned test binaries and synthetic payloads removed",
+    "shared_base_header_sha256": {
+      "dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "dsp_lab/runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "dsp_lab/runtime_delay.hpp": "78762a0a106ce5ee1911b4c9c9bfa20b563b55d463558e34d2ccec737cf0b9a2",
+      "dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "dsp_lab/runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "dsp_lab/runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "dsp_lab/runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+      "dsp_lab/runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+      "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "dsp_lab/runtime_resampling.hpp": "c0d7a7dc9a10165d974568fda4f1bbcf2c35d6634a2a398f7b3b1c3fea894e31",
+      "dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "dsp_lab/runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+      "dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    },
+    "variant_source_sha256": {
+      "studio14": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081"
+      },
+      "common14": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081"
+      },
+      "neon14": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "0f98563c5576017191911d2df8e0501689dd05a86ff75c09b201d55f95d62207",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "1a6d62a93feddf9b9c6333acd2d0af10108274b942473e62147a1c685a26a767",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+        "dsp_lab/runtime_pitch.hpp": "afd20adc2f8cc9acba423cfb1d5fe89d392c7ac9e66f48d72e86d796be554b8d"
+      },
+      "batch14": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "a88f5fc5bf579d179fd75f487de5f761e717a1ecadbb40bc7754a52df64baa77",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "fb6bcaa1684e6c576197c3e26675cc5869de1b5a501b2052f36e094cdee31dc9",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+        "dsp_lab/runtime_resampling.hpp": "6d56ff13f9c7e98df7ca4b539cc60faf8dbf7326f70d318652ba3c12591fcc07"
+      },
+      "combined14": {
+        "AdaptiveVoiceTracker.h": "05162c289977ced2fc538cf34b02fc6d8990fa2f5db00973515fc68679d4eade",
+        "CycleEnvelopePolicy.h": "1b78840e9f33961cd7efe160d979eff67ab733d2f1593b7a948f92d2349e6e41",
+        "CyclePhasePolicy.h": "5cfc1ec51d326f80acb1513ee095e704572b121ac467e24fb2a63569f35cd639",
+        "CycleResidualPhasePolicy.h": "824c85b1e440c78fb11121e10917734e864d3e6c1c7f6c42e45be9ab4bc29f77",
+        "CycleTransformPolicy.h": "7a638f757639281cc87f5ff95af4bac7a416e74cc054987b6ad6d8195ae30a53",
+        "GuidedStereoRealtimeEngine.h": "f8930510c1b776ef73cfa6e2c1f47b15b9dee766832357b4d8a9a81fb9ff8dd5",
+        "InnovationFormantPolicy.h": "6891a454742a6e1839c7f3703004a814237007cd0e44f7116f2c536edabda033",
+        "LowLatencyVoiceEngine.h": "a88f5fc5bf579d179fd75f487de5f761e717a1ecadbb40bc7754a52df64baa77",
+        "PitchCorrectionGuard.h": "d5cf0c7c272bc4a8669cd634a5b02131d2daa555ad011c0126994732b667fcb1",
+        "VoiceAnalysisReference.h": "d1b75a7060bb8aea00e400711b677968791e0133ed6bf6dca497135ab615eed4",
+        "VoiceEngine.h": "fb7d542cfa2fe3ea9c6cf437b2a0a2a2c02079d84c32db24006c5d0aa6c1b788",
+        "VoxShift.cpp": "1a6d62a93feddf9b9c6333acd2d0af10108274b942473e62147a1c685a26a767",
+        "VoxShiftRenderer.h": "58039f23d3d6d3c4d70ebecfd6397237fea0fc2f0646c74ce3a06c1c37a6c081",
+        "dsp_lab/runtime_pitch.hpp": "afd20adc2f8cc9acba423cfb1d5fe89d392c7ac9e66f48d72e86d796be554b8d",
+        "dsp_lab/runtime_resampling.hpp": "6d56ff13f9c7e98df7ca4b539cc60faf8dbf7326f70d318652ba3c12591fcc07"
+      }
+    },
+    "arm64_libraries": {
+      "studio14": {
+        "sha256": "2a79d86c43746ac2bd7176060f0f11a51c3fd8ec92af7b0dabb98d283372d070",
+        "kind": "ELF64aarch64sharedobject"
+      },
+      "common14": {
+        "sha256": "30878b126fdb9f00143f7bb8eeb75ff4c642a48c1822d02533fe50af0640f046",
+        "kind": "ELF64aarch64sharedobject"
+      },
+      "neon14": {
+        "sha256": "298c7aebb471c379136e12a97981137aa8491ebcd0baefd6f773fdbf3392ef5d",
+        "kind": "ELF64aarch64sharedobject"
+      },
+      "batch14": {
+        "sha256": "c04e5b91307d525ff4ffd72750221cc2c851aa4a4d8de9fca6b1b8eab2080d05",
+        "kind": "ELF64aarch64sharedobject"
+      },
+      "combined14": {
+        "sha256": "9203858c7199fa9d8087ba4aa1b48290734c0e8cf836302daeb225eddf789924",
+        "kind": "ELF64aarch64sharedobject"
+      }
+    },
+    "callback_runner_sha256": "ff9d846c2524a0087437d411b0530264cbd10c1e8eba107df79683a42267f3ff",
+    "settings": {
+      "maxCaptureIntervalMs": 1,
+      "modelGainTimeSeconds": 0.00035,
+      "minimumPitchWindowPeriods": 1,
+      "maximumFormantSemitones": 24,
+      "initializePitchFromFirstEstimate": true,
+      "invalidateModelOnUnvoiced": true,
+      "adaptivePitchAnalysis": true,
+      "allowProvisionalPitch": true,
+      "analysisReference": "stableEnergyChannel",
+      "stabilizeTargetPhase": false,
+      "scaleSourcePhaseResiduals": false,
+      "envelopeProfile": "sourceLineNaturalCubic",
+      "cycleTransformMode": "adaptiveSourceOversampled",
+      "preferStableYinOnCrossingConflict": true
+    },
+    "synthetic_fixture_policy": "Frozen ARM064 harmonic source fixture:0.7s with silence[0,.1)/[.6,.7),5ms body fades, analytic fixed-18dB RMS scale, source envelope800/1600/3200Hz; padded to whole callbacks and repeated. Sources65/110/220/800Hz. No output normalization or signal fitting.",
+    "controls": "Output0dB, Pitch+7st, Formant-3st, Link0, ModeTranspose, Drive0%, Mix100%, Bypass0 except explicitly stated. Controls/readback/event setters outside callback clocks; control smoothing executes inside real callback.",
+    "cases": [
+      {
+        "id": "48000-128-harmonic110",
+        "rate": 48000,
+        "block": 128,
+        "case": "harmonic110",
+        "warmup": 263,
+        "iterations": 1024
+      }
+    ],
+    "warmup_and_state": "Fresh plugin process per sample. SDK load/program/control/prepare, warmup one0.7s input cycle rounded upward; no reset between warmup and measurement. At least1024 measured callbacks and1.4s simulated input. Whole warmup and measured outputs retained for hashes.",
+    "reported_latency_samples": {
+      "studio14": 2048,
+      "common14": 0,
+      "neon14": 0,
+      "batch14": 0,
+      "combined14": 0
+    },
+    "historical_preparation_manifest": {
+      "schema": "voxshift-private-overlay-cpu-study-v1",
+      "purpose": "Pre-publication prototype CPU study; base9f plus explicit source overlays, not plain published-pin semantics",
+      "base_published_package": {
+        "package": "freqheads-dsp-lab",
+        "version": "1.2.0.dev14",
+        "source_commit": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644"
+      },
+      "base_source_path": "/private/tmp/voxshift-rolling100-root-common-history001/source",
+      "shared_global_headers": {
+        "benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+        "rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+        "runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+        "runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+        "runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+        "runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+        "runtime_delay.hpp": "78762a0a106ce5ee1911b4c9c9bfa20b563b55d463558e34d2ccec737cf0b9a2",
+        "runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+        "runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+        "runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+        "runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+        "runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+        "runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+        "runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+        "runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+        "runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+        "runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+        "runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+        "runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+        "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+        "runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+        "runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+        "runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+        "runtime_resampling.hpp": "c0d7a7dc9a10165d974568fda4f1bbcf2c35d6634a2a398f7b3b1c3fea894e31",
+        "runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+        "runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+        "runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+        "runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+        "ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+        "ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+        "ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+        "words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+      },
+      "variants": [
+        {
+          "id": "studio14",
+          "kind": "studio",
+          "source": "/private/tmp/voxshift-rolling100-prototype-cpu001/variant-source/studio14",
+          "research_overlays": {},
+          "neon_macro": "absent/scalar"
+        },
+        {
+          "id": "common14",
+          "kind": "rolling",
+          "source": "/private/tmp/voxshift-rolling100-prototype-cpu001/variant-source/common14",
+          "research_overlays": {},
+          "neon_macro": "absent/scalar",
+          "settings": "/private/tmp/voxshift-rolling100-root-common-history001/settings.json",
+          "channel_policy": "shared"
+        },
+        {
+          "id": "neon14",
+          "kind": "rolling",
+          "source": "/private/tmp/voxshift-rolling100-prototype-cpu001/variant-source/neon14",
+          "research_overlays": {
+            "dsp_lab/runtime_pitch.hpp": "afd20adc2f8cc9acba423cfb1d5fe89d392c7ac9e66f48d72e86d796be554b8d"
+          },
+          "neon_macro": 1,
+          "settings": "/private/tmp/voxshift-rolling100-root-common-history001/settings.json",
+          "channel_policy": "shared"
+        },
+        {
+          "id": "batch14",
+          "kind": "rolling",
+          "source": "/private/tmp/voxshift-rolling100-prototype-cpu001/variant-source/batch14",
+          "research_overlays": {
+            "LowLatencyVoiceEngine.h": "a88f5fc5bf579d179fd75f487de5f761e717a1ecadbb40bc7754a52df64baa77",
+            "dsp_lab/runtime_resampling.hpp": "6d56ff13f9c7e98df7ca4b539cc60faf8dbf7326f70d318652ba3c12591fcc07"
+          },
+          "neon_macro": "absent/scalar",
+          "settings": "/private/tmp/voxshift-rolling100-root-common-history001/settings.json",
+          "channel_policy": "shared"
+        },
+        {
+          "id": "combined14",
+          "kind": "rolling",
+          "source": "/private/tmp/voxshift-rolling100-prototype-cpu001/variant-source/combined14",
+          "research_overlays": {
+            "LowLatencyVoiceEngine.h": "a88f5fc5bf579d179fd75f487de5f761e717a1ecadbb40bc7754a52df64baa77",
+            "dsp_lab/runtime_pitch.hpp": "afd20adc2f8cc9acba423cfb1d5fe89d392c7ac9e66f48d72e86d796be554b8d",
+            "dsp_lab/runtime_resampling.hpp": "6d56ff13f9c7e98df7ca4b539cc60faf8dbf7326f70d318652ba3c12591fcc07"
+          },
+          "neon_macro": 1,
+          "settings": "/private/tmp/voxshift-rolling100-root-common-history001/settings.json",
+          "channel_policy": "shared"
+        }
+      ],
+      "private_sdk_include_order": {
+        "original_sha256": "ba835f434a348e5438f9cea57622ce9b928617941dd93ff1fbbff4f98de32389",
+        "private_sha256": "91ab80beadb45f2eb6310ad4014da6f90e0c51252a38ac25c8865bbca4517f39",
+        "patch_sha256": "d542ebd6e7675a9e1a84e8d2534048c6680b518100033dd61386f1fa32b8d76a",
+        "policy": "Same framework,project/src,global-shared include order for ALLvariants; no maintained SDK edits"
+      },
+      "expected_9f_preflight": {
+        "48000-128-harmonic110": {
+          "studio14": {
+            "files": {
+              "input": {
+                "sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+                "bytes": 269312,
+                "layout": "little-endian planarfloat32; all left then all right"
+              },
+              "output": {
+                "sha256": "79577dfdf5fd7e7d9f1ab265427aefb966d01304b79f3d19596930e681fb4557",
+                "bytes": 1317888,
+                "layout": "little-endian planarfloat32; all left then all right"
+              }
+            },
+            "observer": null,
+            "audio_parameters_normalized": [
+              0.666666687,
+              0.791666687,
+              0.375,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "reported_latency_samples": 2048,
+            "peak": 0.16638413071632385,
+            "energy": 345.5924687141496
+          },
+          "common14": {
+            "files": {
+              "input": {
+                "sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+                "bytes": 269312,
+                "layout": "little-endian planarfloat32; all left then all right"
+              },
+              "output": {
+                "sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1",
+                "bytes": 1317888,
+                "layout": "little-endian planarfloat32; all left then all right"
+              }
+            },
+            "observer": {
+              "schema": "voxshift-realtime-observer-v2",
+              "observation": {
+                "samples": 164736,
+                "modelUpdates": 4760,
+                "modelFailures": 0,
+                "pitchUpdates": 5101,
+                "voicedSamples": 113760,
+                "unmodelledSamples": 50976,
+                "templateUpdates": 2380,
+                "futureReadAttempts": 0,
+                "staleReadAttempts": 0,
+                "filterFailures": 0,
+                "tableGeneration": 2380,
+                "targetTableUpdates": 4760,
+                "targetPhaseAlignments": 0,
+                "targetPhaseUnqualified": 0,
+                "sourcePhaseSeeds": 0,
+                "sourcePhaseAdvances": 0,
+                "sourcePhaseReseeds": 0,
+                "sourcePhaseFailures": 0,
+                "sourcePhaseFallbacks": 0,
+                "sourcePhaseTargetFailures": 0,
+                "sourcePhaseGapFailures": 0,
+                "sourcePhaseIncrementFailures": 0,
+                "sourcePhaseClockFailures": 0,
+                "sourcePhaseMissingFundamental": 0,
+                "sourcePhaseIncoherent": 0,
+                "sourcePhaseUnvoicedBreaks": 0,
+                "sourcePhaseCappedSamples": 0,
+                "sourcePhaseCaptureSample": 0,
+                "sourcePhaseIntervalSamples": 0,
+                "pitchEvidenceAgeSamples": 0,
+                "analysisReferenceSwitches": 0,
+                "analysisReferenceInvalidFrames": 0,
+                "pitchConflictOverrides": 0,
+                "sourceHz": 110.00013976199801,
+                "confidence": 0,
+                "pitchRatio": 1.498307118144845,
+                "formantRatio": 0.8408964152537145,
+                "warp": 0,
+                "analysisAlpha": 0,
+                "templateAgeSamples": 0,
+                "maximumTemplateAgeSamples": 517.3625126616098,
+                "coefficientAgeSamples": 1307,
+                "analysisWindowEvidenceAgeSamples": 1809,
+                "periodicExcitationL": -3.648084076960709e-47,
+                "periodicExcitationR": -2.553658740372889e-47,
+                "innovationExcitationL": -2.1858377563249975e-47,
+                "innovationExcitationR": -1.5300863583444147e-47,
+                "analysisModelErrorL": 0,
+                "analysisModelErrorR": 0,
+                "modelGainL": 1.5982325374724892e-34,
+                "modelGainR": 1.5982324817921444e-34,
+                "sourcePhaseOffset": 0,
+                "sourcePhaseTargetOffset": 0,
+                "sourcePhaseLogicalKappaCycles": 0,
+                "sourcePhaseDeltaBetaCycles": 0,
+                "sourcePhaseIntervalMeanScale": 0,
+                "sourcePhaseCoherence": 0,
+                "sourceTableAgeSamples": 1307,
+                "targetTableAgeSamples": 1307,
+                "controlTableAgeSamples": 1307,
+                "sourceSupportOldestAgeSamples": 1809,
+                "sourceSupportNewestAgeSamples": 1310,
+                "tableBlendWeight": 1,
+                "pitchEvidenceOldestAgeSamples": 0,
+                "pitchEvidenceNewestAgeSamples": 0,
+                "pitchYinConfidence": 0,
+                "pitchCrossingConsistency": 0,
+                "pitchWaveformAgreement": 0,
+                "sourcePhaseEnabled": false,
+                "sourcePhaseQualified": false,
+                "sourcePhaseRecoveryRequired": false,
+                "sourcePhaseTargetQualified": false,
+                "sourcePhaseClockUncapped": true,
+                "pitchProvisional": false,
+                "pitchIntegerMultipleAmbiguity": false,
+                "pitchLowerFundamentalUnexcluded": false,
+                "pitchProvisionalAvailable": false,
+                "pitchConfirmedAvailable": false,
+                "pitchCrossingYinConflict": false,
+                "pitchReady": true,
+                "voiced": false,
+                "modelValid": false,
+                "templateValid": false,
+                "pitchConfirmedDespiteCrossingConflict": false,
+                "sourcePhaseContributingChannels": 0,
+                "latencySamples": 0,
+                "modelOrder": 0,
+                "modelWindow": 0,
+                "pitchWindow": 768,
+                "phaseTableSize": 1024,
+                "sourcePhaseStatus": 1,
+                "pitchSource": 0,
+                "analysisReferenceChannel": 1
+              },
+              "settings": {
+                "maxCaptureIntervalMs": 1,
+                "modelGainTimeSeconds": 0.00035,
+                "minimumPitchWindowPeriods": 1,
+                "maximumFormantSemitones": 24,
+                "initializePitchFromFirstEstimate": true,
+                "invalidateModelOnUnvoiced": true,
+                "stabilizeTargetPhase": false,
+                "scaleSourcePhaseResiduals": false,
+                "adaptivePitchAnalysis": true,
+                "allowProvisionalPitch": true,
+                "preferStableYinOnCrossingConflict": true,
+                "envelopeProfile": "sourceLineNaturalCubic",
+                "analysisReference": "stableEnergyChannel",
+                "cycleTransformMode": "adaptiveSourceOversampled"
+              },
+              "sourcePhaseC1": {
+                "coefficient": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "peakMagnitude": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "audio_parameters_normalized": [
+              0.666666687,
+              0.791666687,
+              0.375,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "reported_latency_samples": 0,
+            "peak": 0.9488732218742371,
+            "energy": 1607.789395477246
+          },
+          "neon14": {
+            "files": {
+              "input": {
+                "sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+                "bytes": 269312,
+                "layout": "little-endian planarfloat32; all left then all right"
+              },
+              "output": {
+                "sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1",
+                "bytes": 1317888,
+                "layout": "little-endian planarfloat32; all left then all right"
+              }
+            },
+            "observer": {
+              "schema": "voxshift-realtime-observer-v2",
+              "observation": {
+                "samples": 164736,
+                "modelUpdates": 4760,
+                "modelFailures": 0,
+                "pitchUpdates": 5101,
+                "voicedSamples": 113760,
+                "unmodelledSamples": 50976,
+                "templateUpdates": 2380,
+                "futureReadAttempts": 0,
+                "staleReadAttempts": 0,
+                "filterFailures": 0,
+                "tableGeneration": 2380,
+                "targetTableUpdates": 4760,
+                "targetPhaseAlignments": 0,
+                "targetPhaseUnqualified": 0,
+                "sourcePhaseSeeds": 0,
+                "sourcePhaseAdvances": 0,
+                "sourcePhaseReseeds": 0,
+                "sourcePhaseFailures": 0,
+                "sourcePhaseFallbacks": 0,
+                "sourcePhaseTargetFailures": 0,
+                "sourcePhaseGapFailures": 0,
+                "sourcePhaseIncrementFailures": 0,
+                "sourcePhaseClockFailures": 0,
+                "sourcePhaseMissingFundamental": 0,
+                "sourcePhaseIncoherent": 0,
+                "sourcePhaseUnvoicedBreaks": 0,
+                "sourcePhaseCappedSamples": 0,
+                "sourcePhaseCaptureSample": 0,
+                "sourcePhaseIntervalSamples": 0,
+                "pitchEvidenceAgeSamples": 0,
+                "analysisReferenceSwitches": 0,
+                "analysisReferenceInvalidFrames": 0,
+                "pitchConflictOverrides": 0,
+                "sourceHz": 110.00013976199801,
+                "confidence": 0,
+                "pitchRatio": 1.498307118144845,
+                "formantRatio": 0.8408964152537145,
+                "warp": 0,
+                "analysisAlpha": 0,
+                "templateAgeSamples": 0,
+                "maximumTemplateAgeSamples": 517.3625126616098,
+                "coefficientAgeSamples": 1307,
+                "analysisWindowEvidenceAgeSamples": 1809,
+                "periodicExcitationL": -3.648084076960709e-47,
+                "periodicExcitationR": -2.553658740372889e-47,
+                "innovationExcitationL": -2.1858377563249975e-47,
+                "innovationExcitationR": -1.5300863583444147e-47,
+                "analysisModelErrorL": 0,
+                "analysisModelErrorR": 0,
+                "modelGainL": 1.5982325374724892e-34,
+                "modelGainR": 1.5982324817921444e-34,
+                "sourcePhaseOffset": 0,
+                "sourcePhaseTargetOffset": 0,
+                "sourcePhaseLogicalKappaCycles": 0,
+                "sourcePhaseDeltaBetaCycles": 0,
+                "sourcePhaseIntervalMeanScale": 0,
+                "sourcePhaseCoherence": 0,
+                "sourceTableAgeSamples": 1307,
+                "targetTableAgeSamples": 1307,
+                "controlTableAgeSamples": 1307,
+                "sourceSupportOldestAgeSamples": 1809,
+                "sourceSupportNewestAgeSamples": 1310,
+                "tableBlendWeight": 1,
+                "pitchEvidenceOldestAgeSamples": 0,
+                "pitchEvidenceNewestAgeSamples": 0,
+                "pitchYinConfidence": 0,
+                "pitchCrossingConsistency": 0,
+                "pitchWaveformAgreement": 0,
+                "sourcePhaseEnabled": false,
+                "sourcePhaseQualified": false,
+                "sourcePhaseRecoveryRequired": false,
+                "sourcePhaseTargetQualified": false,
+                "sourcePhaseClockUncapped": true,
+                "pitchProvisional": false,
+                "pitchIntegerMultipleAmbiguity": false,
+                "pitchLowerFundamentalUnexcluded": false,
+                "pitchProvisionalAvailable": false,
+                "pitchConfirmedAvailable": false,
+                "pitchCrossingYinConflict": false,
+                "pitchReady": true,
+                "voiced": false,
+                "modelValid": false,
+                "templateValid": false,
+                "pitchConfirmedDespiteCrossingConflict": false,
+                "sourcePhaseContributingChannels": 0,
+                "latencySamples": 0,
+                "modelOrder": 0,
+                "modelWindow": 0,
+                "pitchWindow": 768,
+                "phaseTableSize": 1024,
+                "sourcePhaseStatus": 1,
+                "pitchSource": 0,
+                "analysisReferenceChannel": 1
+              },
+              "settings": {
+                "maxCaptureIntervalMs": 1,
+                "modelGainTimeSeconds": 0.00035,
+                "minimumPitchWindowPeriods": 1,
+                "maximumFormantSemitones": 24,
+                "initializePitchFromFirstEstimate": true,
+                "invalidateModelOnUnvoiced": true,
+                "stabilizeTargetPhase": false,
+                "scaleSourcePhaseResiduals": false,
+                "adaptivePitchAnalysis": true,
+                "allowProvisionalPitch": true,
+                "preferStableYinOnCrossingConflict": true,
+                "envelopeProfile": "sourceLineNaturalCubic",
+                "analysisReference": "stableEnergyChannel",
+                "cycleTransformMode": "adaptiveSourceOversampled"
+              },
+              "sourcePhaseC1": {
+                "coefficient": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "peakMagnitude": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "audio_parameters_normalized": [
+              0.666666687,
+              0.791666687,
+              0.375,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "reported_latency_samples": 0,
+            "peak": 0.9488732218742371,
+            "energy": 1607.789395477246
+          },
+          "batch14": {
+            "files": {
+              "input": {
+                "sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+                "bytes": 269312,
+                "layout": "little-endian planarfloat32; all left then all right"
+              },
+              "output": {
+                "sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1",
+                "bytes": 1317888,
+                "layout": "little-endian planarfloat32; all left then all right"
+              }
+            },
+            "observer": {
+              "schema": "voxshift-realtime-observer-v2",
+              "observation": {
+                "samples": 164736,
+                "modelUpdates": 4760,
+                "modelFailures": 0,
+                "pitchUpdates": 5101,
+                "voicedSamples": 113760,
+                "unmodelledSamples": 50976,
+                "templateUpdates": 2380,
+                "futureReadAttempts": 0,
+                "staleReadAttempts": 0,
+                "filterFailures": 0,
+                "tableGeneration": 2380,
+                "targetTableUpdates": 4760,
+                "targetPhaseAlignments": 0,
+                "targetPhaseUnqualified": 0,
+                "sourcePhaseSeeds": 0,
+                "sourcePhaseAdvances": 0,
+                "sourcePhaseReseeds": 0,
+                "sourcePhaseFailures": 0,
+                "sourcePhaseFallbacks": 0,
+                "sourcePhaseTargetFailures": 0,
+                "sourcePhaseGapFailures": 0,
+                "sourcePhaseIncrementFailures": 0,
+                "sourcePhaseClockFailures": 0,
+                "sourcePhaseMissingFundamental": 0,
+                "sourcePhaseIncoherent": 0,
+                "sourcePhaseUnvoicedBreaks": 0,
+                "sourcePhaseCappedSamples": 0,
+                "sourcePhaseCaptureSample": 0,
+                "sourcePhaseIntervalSamples": 0,
+                "pitchEvidenceAgeSamples": 0,
+                "analysisReferenceSwitches": 0,
+                "analysisReferenceInvalidFrames": 0,
+                "pitchConflictOverrides": 0,
+                "sourceHz": 110.00013976199801,
+                "confidence": 0,
+                "pitchRatio": 1.498307118144845,
+                "formantRatio": 0.8408964152537145,
+                "warp": 0,
+                "analysisAlpha": 0,
+                "templateAgeSamples": 0,
+                "maximumTemplateAgeSamples": 517.3625126616098,
+                "coefficientAgeSamples": 1307,
+                "analysisWindowEvidenceAgeSamples": 1809,
+                "periodicExcitationL": -3.648084076960709e-47,
+                "periodicExcitationR": -2.553658740372889e-47,
+                "innovationExcitationL": -2.1858377563249975e-47,
+                "innovationExcitationR": -1.5300863583444147e-47,
+                "analysisModelErrorL": 0,
+                "analysisModelErrorR": 0,
+                "modelGainL": 1.5982325374724892e-34,
+                "modelGainR": 1.5982324817921444e-34,
+                "sourcePhaseOffset": 0,
+                "sourcePhaseTargetOffset": 0,
+                "sourcePhaseLogicalKappaCycles": 0,
+                "sourcePhaseDeltaBetaCycles": 0,
+                "sourcePhaseIntervalMeanScale": 0,
+                "sourcePhaseCoherence": 0,
+                "sourceTableAgeSamples": 1307,
+                "targetTableAgeSamples": 1307,
+                "controlTableAgeSamples": 1307,
+                "sourceSupportOldestAgeSamples": 1809,
+                "sourceSupportNewestAgeSamples": 1310,
+                "tableBlendWeight": 1,
+                "pitchEvidenceOldestAgeSamples": 0,
+                "pitchEvidenceNewestAgeSamples": 0,
+                "pitchYinConfidence": 0,
+                "pitchCrossingConsistency": 0,
+                "pitchWaveformAgreement": 0,
+                "sourcePhaseEnabled": false,
+                "sourcePhaseQualified": false,
+                "sourcePhaseRecoveryRequired": false,
+                "sourcePhaseTargetQualified": false,
+                "sourcePhaseClockUncapped": true,
+                "pitchProvisional": false,
+                "pitchIntegerMultipleAmbiguity": false,
+                "pitchLowerFundamentalUnexcluded": false,
+                "pitchProvisionalAvailable": false,
+                "pitchConfirmedAvailable": false,
+                "pitchCrossingYinConflict": false,
+                "pitchReady": true,
+                "voiced": false,
+                "modelValid": false,
+                "templateValid": false,
+                "pitchConfirmedDespiteCrossingConflict": false,
+                "sourcePhaseContributingChannels": 0,
+                "latencySamples": 0,
+                "modelOrder": 0,
+                "modelWindow": 0,
+                "pitchWindow": 768,
+                "phaseTableSize": 1024,
+                "sourcePhaseStatus": 1,
+                "pitchSource": 0,
+                "analysisReferenceChannel": 1
+              },
+              "settings": {
+                "maxCaptureIntervalMs": 1,
+                "modelGainTimeSeconds": 0.00035,
+                "minimumPitchWindowPeriods": 1,
+                "maximumFormantSemitones": 24,
+                "initializePitchFromFirstEstimate": true,
+                "invalidateModelOnUnvoiced": true,
+                "stabilizeTargetPhase": false,
+                "scaleSourcePhaseResiduals": false,
+                "adaptivePitchAnalysis": true,
+                "allowProvisionalPitch": true,
+                "preferStableYinOnCrossingConflict": true,
+                "envelopeProfile": "sourceLineNaturalCubic",
+                "analysisReference": "stableEnergyChannel",
+                "cycleTransformMode": "adaptiveSourceOversampled"
+              },
+              "sourcePhaseC1": {
+                "coefficient": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "peakMagnitude": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "audio_parameters_normalized": [
+              0.666666687,
+              0.791666687,
+              0.375,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "reported_latency_samples": 0,
+            "peak": 0.9488732218742371,
+            "energy": 1607.789395477246
+          },
+          "combined14": {
+            "files": {
+              "input": {
+                "sha256": "00fa44bf5852d44a5dd3236a15437113dac236e6e2fb2581275077ecd6af9217",
+                "bytes": 269312,
+                "layout": "little-endian planarfloat32; all left then all right"
+              },
+              "output": {
+                "sha256": "b8cbdc8380faeb924d554ff9a2cf176309195d8a97440f90000b5e280da9f1c1",
+                "bytes": 1317888,
+                "layout": "little-endian planarfloat32; all left then all right"
+              }
+            },
+            "observer": {
+              "schema": "voxshift-realtime-observer-v2",
+              "observation": {
+                "samples": 164736,
+                "modelUpdates": 4760,
+                "modelFailures": 0,
+                "pitchUpdates": 5101,
+                "voicedSamples": 113760,
+                "unmodelledSamples": 50976,
+                "templateUpdates": 2380,
+                "futureReadAttempts": 0,
+                "staleReadAttempts": 0,
+                "filterFailures": 0,
+                "tableGeneration": 2380,
+                "targetTableUpdates": 4760,
+                "targetPhaseAlignments": 0,
+                "targetPhaseUnqualified": 0,
+                "sourcePhaseSeeds": 0,
+                "sourcePhaseAdvances": 0,
+                "sourcePhaseReseeds": 0,
+                "sourcePhaseFailures": 0,
+                "sourcePhaseFallbacks": 0,
+                "sourcePhaseTargetFailures": 0,
+                "sourcePhaseGapFailures": 0,
+                "sourcePhaseIncrementFailures": 0,
+                "sourcePhaseClockFailures": 0,
+                "sourcePhaseMissingFundamental": 0,
+                "sourcePhaseIncoherent": 0,
+                "sourcePhaseUnvoicedBreaks": 0,
+                "sourcePhaseCappedSamples": 0,
+                "sourcePhaseCaptureSample": 0,
+                "sourcePhaseIntervalSamples": 0,
+                "pitchEvidenceAgeSamples": 0,
+                "analysisReferenceSwitches": 0,
+                "analysisReferenceInvalidFrames": 0,
+                "pitchConflictOverrides": 0,
+                "sourceHz": 110.00013976199801,
+                "confidence": 0,
+                "pitchRatio": 1.498307118144845,
+                "formantRatio": 0.8408964152537145,
+                "warp": 0,
+                "analysisAlpha": 0,
+                "templateAgeSamples": 0,
+                "maximumTemplateAgeSamples": 517.3625126616098,
+                "coefficientAgeSamples": 1307,
+                "analysisWindowEvidenceAgeSamples": 1809,
+                "periodicExcitationL": -3.648084076960709e-47,
+                "periodicExcitationR": -2.553658740372889e-47,
+                "innovationExcitationL": -2.1858377563249975e-47,
+                "innovationExcitationR": -1.5300863583444147e-47,
+                "analysisModelErrorL": 0,
+                "analysisModelErrorR": 0,
+                "modelGainL": 1.5982325374724892e-34,
+                "modelGainR": 1.5982324817921444e-34,
+                "sourcePhaseOffset": 0,
+                "sourcePhaseTargetOffset": 0,
+                "sourcePhaseLogicalKappaCycles": 0,
+                "sourcePhaseDeltaBetaCycles": 0,
+                "sourcePhaseIntervalMeanScale": 0,
+                "sourcePhaseCoherence": 0,
+                "sourceTableAgeSamples": 1307,
+                "targetTableAgeSamples": 1307,
+                "controlTableAgeSamples": 1307,
+                "sourceSupportOldestAgeSamples": 1809,
+                "sourceSupportNewestAgeSamples": 1310,
+                "tableBlendWeight": 1,
+                "pitchEvidenceOldestAgeSamples": 0,
+                "pitchEvidenceNewestAgeSamples": 0,
+                "pitchYinConfidence": 0,
+                "pitchCrossingConsistency": 0,
+                "pitchWaveformAgreement": 0,
+                "sourcePhaseEnabled": false,
+                "sourcePhaseQualified": false,
+                "sourcePhaseRecoveryRequired": false,
+                "sourcePhaseTargetQualified": false,
+                "sourcePhaseClockUncapped": true,
+                "pitchProvisional": false,
+                "pitchIntegerMultipleAmbiguity": false,
+                "pitchLowerFundamentalUnexcluded": false,
+                "pitchProvisionalAvailable": false,
+                "pitchConfirmedAvailable": false,
+                "pitchCrossingYinConflict": false,
+                "pitchReady": true,
+                "voiced": false,
+                "modelValid": false,
+                "templateValid": false,
+                "pitchConfirmedDespiteCrossingConflict": false,
+                "sourcePhaseContributingChannels": 0,
+                "latencySamples": 0,
+                "modelOrder": 0,
+                "modelWindow": 0,
+                "pitchWindow": 768,
+                "phaseTableSize": 1024,
+                "sourcePhaseStatus": 1,
+                "pitchSource": 0,
+                "analysisReferenceChannel": 1
+              },
+              "settings": {
+                "maxCaptureIntervalMs": 1,
+                "modelGainTimeSeconds": 0.00035,
+                "minimumPitchWindowPeriods": 1,
+                "maximumFormantSemitones": 24,
+                "initializePitchFromFirstEstimate": true,
+                "invalidateModelOnUnvoiced": true,
+                "stabilizeTargetPhase": false,
+                "scaleSourcePhaseResiduals": false,
+                "adaptivePitchAnalysis": true,
+                "allowProvisionalPitch": true,
+                "preferStableYinOnCrossingConflict": true,
+                "envelopeProfile": "sourceLineNaturalCubic",
+                "analysisReference": "stableEnergyChannel",
+                "cycleTransformMode": "adaptiveSourceOversampled"
+              },
+              "sourcePhaseC1": {
+                "coefficient": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "peakMagnitude": [
+                  0,
+                  0
+                ]
+              }
+            },
+            "audio_parameters_normalized": [
+              0.666666687,
+              0.791666687,
+              0.375,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "reported_latency_samples": 0,
+            "peak": 0.9488732218742371,
+            "energy": 1607.789395477246
+          }
+        }
+      },
+      "expected_preflight_origin": {
+        "path": "/private/tmp/voxshift-rolling100-root-common-history001/mpc-smoke001/summary.json",
+        "sha256": "48bccdb2c239ba8451fc0a8669667a12f2938a7abe49a555c3998b9de44e24ee"
+      },
+      "combined_gate": {
+        "freeze_sha256": "73793ed8a7f64669552ac3d29ef675f168e8afad8d81f9f7792e1b62737e1416",
+        "results_sha256": "3d59ba3dd4e2b61fc588d4ddc831b6005bca1ac2b53982b91252944e7c7fc020",
+        "passed": true,
+        "cases": 70
+      },
+      "no_audio_transfers_or_install_or_scheduler_changes": true
+    },
+    "paired_summary_scope": "Each variant compared withStudio in2alternatingAB/BApairs. Cross-candidate figures are NOTpaired comparisons; no candidate-vs-candidate causal speedup is claimed.",
+    "no_recordings_process_dump_or_raw_timing_arrays_in_archive": true,
+    "compiler_toolchains": {
+      "zig_argv": [
+        "/private/tmp/voxshift-formant-env/bin/python",
+        "-m",
+        "ziglang"
+      ],
+      "zig_version": "0.13.0",
+      "native_compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+    },
+    "compile_commands": [
+      {
+        "kind": "plugin",
+        "target": "arm64",
+        "variant": "studio14",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/framework",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/studio14/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "-Wl,--gc-sections",
+          "-Wl,-s",
+          "-Wl,--version-script=/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/scripts/exports.map",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/studio14.so",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/studio14/src/VoxShift.cpp"
+        ]
+      },
+      {
+        "kind": "plugin",
+        "target": "arm64",
+        "variant": "common14",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/framework",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/common14/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "-Wl,--gc-sections",
+          "-Wl,-s",
+          "-Wl,--version-script=/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/scripts/exports.map",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/common14.so",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/common14/src/VoxShift.cpp"
+        ]
+      },
+      {
+        "kind": "plugin",
+        "target": "arm64",
+        "variant": "neon14",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/framework",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/neon14/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "-Wl,--gc-sections",
+          "-Wl,-s",
+          "-Wl,--version-script=/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/scripts/exports.map",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/neon14.so",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/neon14/src/VoxShift.cpp"
+        ]
+      },
+      {
+        "kind": "plugin",
+        "target": "arm64",
+        "variant": "batch14",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/framework",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/batch14/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "-Wl,--gc-sections",
+          "-Wl,-s",
+          "-Wl,--version-script=/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/scripts/exports.map",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/batch14.so",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/batch14/src/VoxShift.cpp"
+        ]
+      },
+      {
+        "kind": "plugin",
+        "target": "arm64",
+        "variant": "combined14",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-shared",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/framework",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/combined14/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "-Wl,--gc-sections",
+          "-Wl,-s",
+          "-Wl,--version-script=/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/sdk/scripts/exports.map",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/combined14.so",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/projects/combined14/src/VoxShift.cpp"
+        ]
+      },
+      {
+        "kind": "probe",
+        "target": "arm64",
+        "argv": [
+          "/private/tmp/voxshift-formant-env/bin/python",
+          "-m",
+          "ziglang",
+          "c++",
+          "-std=c++17",
+          "-fPIC",
+          "-fvisibility=hidden",
+          "-fvisibility-inlines-hidden",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-Wall",
+          "-Wextra",
+          "-O2",
+          "-target",
+          "aarch64-linux-gnu.2.31",
+          "-mcpu=cortex_a55",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002",
+          "-I/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/parents/studio14/plugins/VoxShift/src",
+          "-I/private/tmp/voxshift-rolling100-history-pin-env/lib/python3.13/site-packages/dsp_lab/include",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/freeze002/probe.cpp",
+          "-o",
+          "/private/tmp/voxshift-rolling100-prototype-cpu001/build001/arm64/callback-probe",
+          "-ldl",
+          "-pthread"
+        ],
+        "returncode": 0
+      }
+    ]
+  },
+  "policy": {
+    "maintained_headers_api_version_defaults_and_skills_changed": false,
+    "production_promotion": false,
+    "crosscandidate_pairing": false,
+    "normalization_gain_delay_phase_fitting": "none",
+    "timing_outliers_filtered": false,
+    "raw_records": "Retained privately; public paired summaries include maxima and all pairs, no process/app dump.",
+    "new_optimization_or_measurement_in_archive_task": false,
+    "latency": "CPUcallbackwork andzeroqueue aredistinctfrompitchacquisition,transformedresponseandphysicalmonitoringlatency."
+  }
+}

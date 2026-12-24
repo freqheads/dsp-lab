@@ -1,0 +1,219 @@
+{
+  "schema": "dsp-lab-arm64-prototype-exactness-archive-v1",
+  "base_pin": "9f0ef1e3e25f8ff4f285fbb8b0792a1737a77644",
+  "neon": {
+    "original_report_sha256": "afc5e127efb99ef50ab37634462c3a943e7eb869c702931760cabc2f0ff85428",
+    "kernel": {
+      "contracts": 24,
+      "policies": [
+        "production",
+        "off",
+        "fast"
+      ],
+      "differential": [
+        {
+          "policy": "production",
+          "variants": {
+            "scalar": {
+              "trace_sha256": "5ed0d4a5539b4d0c7b6de73f88e273fad51cc07298fdb123083533282a4cd094",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            },
+            "neon": {
+              "trace_sha256": "5ed0d4a5539b4d0c7b6de73f88e273fad51cc07298fdb123083533282a4cd094",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            }
+          },
+          "exact": true
+        },
+        {
+          "policy": "off",
+          "variants": {
+            "scalar": {
+              "trace_sha256": "626f77184670f83aef1d21aeaf38d10fa14f0085870270c325e18f213b9b024b",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            },
+            "neon": {
+              "trace_sha256": "626f77184670f83aef1d21aeaf38d10fa14f0085870270c325e18f213b9b024b",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            }
+          },
+          "exact": true
+        },
+        {
+          "policy": "fast",
+          "variants": {
+            "scalar": {
+              "trace_sha256": "db097b4394f496b9865aa245aa767cd02bfc860ce1abdfa2310d7de37369aa99",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            },
+            "neon": {
+              "trace_sha256": "db097b4394f496b9865aa245aa767cd02bfc860ce1abdfa2310d7de37369aa99",
+              "trace_bytes": 36188444,
+              "counters": {
+                "configurations": 30,
+                "pushes": 185494,
+                "full_curve_snapshots": 742
+              }
+            }
+          },
+          "exact": true
+        }
+      ],
+      "extra_inputs": "Perconfig127 alternating quarter-safe-bound values and128 signed-zero/subnormal samples, plus previous NaN/unsafe/reset/move/silence/noise/note fixtures."
+    },
+    "full_renderer": {
+      "cases": 70,
+      "policies": [
+        "production",
+        "off"
+      ],
+      "rates": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "output_stems_observers_object_size_exact": true,
+      "baseline_reused_not_rerendered": true,
+      "results_sha256": "3e6888cc01c438d0d59be243d77606f1b8e0748bb253979f19f34523f7bb84f3"
+    },
+    "additional_checks": {
+      "scalar_default_production_exact": true,
+      "ubsan_neon_production_exact": true,
+      "ubsan_stderr_empty": true,
+      "x86_64_opt_in_fallback_compiles": true,
+      "x86_64_execution": false,
+      "arm32_compile_or_execution": false,
+      "all_frozen_source_postbindings": true
+    },
+    "assembly": {
+      "target": "native Apple ARM64",
+      "counts": {
+        "fmul.2d": 3,
+        "fadd.2d": 14,
+        "fsub.2d": 28,
+        "ld2.2d": 2,
+        "st2.2d": 2
+      },
+      "update_pair_call_or_definition_present": false,
+      "source": "Final refinement forces updatePair inline; initial candidate was exact but compiler outlined the removal helper, so it is retained separately, not used for performance claim.",
+      "sha256": "ec42bf7176ece3cac3b89c67785546c51379de6101d3c9f032d7495e4ac06813"
+    },
+    "patch_sha256": "47671a7ec25043b60b186b46771dbe3b90d3e0339e15f4781e4659f55b4010b6",
+    "initial_attempts_retained": {
+      "freeze_sha256": "f0acdb2c3e7dba4440fac75ad7c0794ee1472df04d9cbfcb5e392c3af17f9466",
+      "component_results_sha256": "af4666a7e6aaadf3e0ace1b6cbb2e1e81c07bd0d24b3362a14938a01833b8ca7",
+      "renderer_results_sha256": "38e0a280e5d6c22ea2f4f80cf460807097717c29e8aebc1e927e1a206155c8e5",
+      "reason": "Force inline helper after assembly showed a call per two lag updates; arithmetic unchanged, no speed claim"
+    }
+  },
+  "paired_history": {
+    "component": {
+      "policies": [
+        "production",
+        "off",
+        "fast"
+      ],
+      "checks_per_policy": 8867380,
+      "exact_scalar_status_conjunction_and_output_or_sentinels": true,
+      "histories_unchanged": true,
+      "coverage": "float/double,1/2/3channels,alias/null,nearest/linear,Taps4/64,Phases8/1024,valid/mismatch/invalidcapacity,unprepared,nonfinite/extreme/subnormal/signedzero",
+      "report_sha256": "e67902925dc50e233e99b72a5ac3ab1b4d05613044c8d3476dd1cacbb3f3d766"
+    },
+    "consumer": {
+      "archived085_cases": 70,
+      "rates": [
+        8000,
+        44100,
+        48000,
+        96000,
+        192000
+      ],
+      "policies": [
+        "production",
+        "off"
+      ],
+      "complete_output_stems_observers_guidance_schedule_exact": true,
+      "guided_object_bytes": 9411672,
+      "archived_baselines_repeated": 0,
+      "report_sha256": "84bafa6c32af207988d0fc8a0a266c53c1378a4af206682e17fab011aa04982e"
+    },
+    "fault_recovery": {
+      "policies": [
+        "production",
+        "off"
+      ],
+      "new_stimulus_first_baseline_executions": true,
+      "fault": "InjectoneNaN into lane0raw0 via existingtestfriend atthird ofstream; letwindowageoutandmodelrecover",
+      "exact_output_stems_all_observations": true,
+      "filterFailures_per_policy": 729,
+      "report_sha256": "fe93ba75e077fa2112a35d7b9a955102805c1d94915929a42b3171c99fcdde02"
+    },
+    "focused_contract": {
+      "policies": [
+        "production",
+        "off",
+        "fast"
+      ],
+      "passes": true,
+      "existing_full_resampling_and_noallocation": true,
+      "new_small_paired_transactional_checks": true,
+      "test_patch_sha256": "eaa6a39f9a11a2ec908ca6ed9c66e8b02431eeabeea2a6aada6bbb32e2a779dc",
+      "report_sha256": "f8db679fcc6894da2a3873799ced4bd8aa89259a2c747eede777e4312d4b3603"
+    },
+    "ARM": {
+      "arm32_compile": "pass, not executed",
+      "arm64_compile": "pass, not executed",
+      "coefficient_reuse": "One weight in d22 feeds fmadd d4/d3 in per-tap loop",
+      "paired_SIMD": false,
+      "arithmetic": "Scalar fused arithmetic under recorded default compiler policy; no flag changes",
+      "excerpt_sha256": "ee9f7aa3e4b15103eac4824bc14dc5dbd0a5783b33a8ad1e35d9b6c4ca375cbb",
+      "raw_assembly_sha256": "3d8ecdce3987591644405d6ea00d7cb86cd4382abdaf271aaffd2f2b161c4575"
+    },
+    "limitations": [
+      "No CPU speed or deadline qualification",
+      "No new nativeSDK/VST3/MPC binary execution",
+      "No new vocals or listening claim",
+      "No GCCfunctional execution; ARMcompile only",
+      "Only declared natural-profile fullconsumer cohort plus injectedNaNfault; no universal invalidscratch/FPexception-order equivalence"
+    ]
+  },
+  "combined": {
+    "cases": 70,
+    "passed": true,
+    "freeze_sha256": "e3d0f696806701cb76f5ccc0eb5a597c34f80bf676c05172eabcde20cad1a133",
+    "results_sha256": "3d59ba3dd4e2b61fc588d4ddc831b6005bca1ac2b53982b91252944e7c7fc020",
+    "baseline_rerenders": false
+  },
+  "limits": [
+    "Exactness studies are finite; they do not qualify sonic quality, cold acquisition or every platform.",
+    "Prototypes were subsequently executed in actual MPC SDKcallbacks forone48k/128syntheticcell; allmissed2.667msdeadline.",
+    "No new final-format/vocal/listening acceptance for these overlays; 9fbase results remain separate."
+  ]
+}
