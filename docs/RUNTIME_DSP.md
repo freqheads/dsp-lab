@@ -461,7 +461,7 @@ distinct from `compressorReduction`.
 Header: `<dsp_lab/runtime_delay.hpp>`.
 
 ```cpp
-template<class T = double> class DelayLine {
+template<class T = double, class Storage = T> class DelayLine {
  public:
   explicit DelayLine(T zeroBelow = T(1e-20));
   void prepare(std::size_t capacity);
@@ -483,6 +483,25 @@ unprepared writes do nothing. Writes flush magnitudes strictly below the
 constructor's nonnegative `zeroBelow`; zero preserves all finite magnitudes.
 Nonfinite sample writes are not implicitly sanitized. Virion selects double
 precision and `1e-20` flushing; each effect chooses capacity and modulation.
+
+The second template argument is an explicit retained-sample storage policy.
+`DelayLine<double,float>` stores each sample as Float32 while retaining double
+coordinates, clamping, interpolation, return values and write-side floor.
+Both stored samples are promoted **before** subtraction/interpolation. This
+differs from `DelayLine<float>`, which also uses float coordinates and can lose
+fractional delay resolution in a large ring. The default `Storage=T` retains
+the previous arithmetic and precision. These header-only types must be rebuilt
+when upgrading the pin; no binary ABI compatibility between header revisions
+is promised for template instantiations.
+
+Narrowing occurs once, on write, after the magnitude floor. The caller must
+keep finite inputs within the storage type's representable range; overflow,
+underflow, nonfinite and rounding behavior otherwise follow the native scalar
+conversion. Float32 storage uses half the sample bytes of double, but casts
+and cache behavior can offset any processing benefit. There is no allocation,
+resizing or additional latency in read/write/reset. This is a lossy opt-in;
+whole-consumer audio, long feedback tails, automation and CPU require separate
+qualification. No universal inaudibility or performance claim is implied.
 
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.

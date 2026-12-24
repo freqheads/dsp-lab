@@ -1,5 +1,11 @@
 # Runnable DSP Lab examples
 
+`cpp_runtime_delay_storage.cpp` uses `DelayLine<double,float>` to retain
+Float32 samples with double delay coordinates/interpolation. Build target
+`dsp-lab-runtime-delay-storage-example` has no external dependencies. Explicit
+storage narrowing needs complete-consumer audio and CPU qualification; the
+example makes neither claim.
+
 These examples use public APIs and synthetic inputs. They require no FreqHeads
 plugin or firmware image. Run them from this checkout after installing DSP Lab.
 Output directories must be new.

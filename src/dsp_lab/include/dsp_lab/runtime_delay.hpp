@@ -9,18 +9,20 @@ namespace dsp_lab::runtime {
 // clamp to [1, capacity-2]; nonfinite requests read one sample ago.
 // read precedes write for a one-sample minimum delay; reset clears all state.
 // Separate instances are required per independent signal/channel.
-template <class T = double> class DelayLine {
+// T owns coordinates, interpolation and the write floor. Storage owns only
+// retained sample precision; an explicit narrower Storage is a lossy policy.
+template <class T = double, class Storage = T> class DelayLine {
   public:
     // zeroBelow is a nonnegative write-side magnitude floor; zero disables it.
     explicit DelayLine(T zeroBelow = T(1e-20)) : zeroBelow_(zeroBelow) {}
     // Setup only: allocation can throw; clears state/cursor after successful assign.
     void prepare(std::size_t capacity) {
-        samples_.assign(std::max<std::size_t>(capacity, 4), T(0));
+        samples_.assign(std::max<std::size_t>(capacity, 4), Storage(0));
         position_ = 0;
     }
     // No allocation; retain capacity and the write-side floor.
     void reset() {
-        std::fill(samples_.begin(), samples_.end(), T(0));
+        std::fill(samples_.begin(), samples_.end(), Storage(0));
         position_ = 0;
     }
     // Non-destructive fractional read; independent of subsequent writes.
@@ -37,20 +39,21 @@ template <class T = double> class DelayLine {
             position = T(0);
         const auto first = static_cast<std::size_t>(position),
                    second = (first + 1) % samples_.size();
-        return samples_[first] +
-               (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);
+        return static_cast<T>(samples_[first]) +
+               (position - static_cast<T>(first)) *
+                   (static_cast<T>(samples_[second]) - static_cast<T>(samples_[first]));
     }
     // Write at the current cursor, then advance modulo capacity.
     void write(T sample) noexcept {
         if (samples_.empty())
             return;
-        samples_[position_] = std::abs(sample) < zeroBelow_ ? T(0) : sample;
+        samples_[position_] = static_cast<Storage>(std::abs(sample) < zeroBelow_ ? T(0) : sample);
         if (++position_ == samples_.size())
             position_ = 0;
     }
 
   private:
-    std::vector<T> samples_;
+    std::vector<Storage> samples_;
     std::size_t position_ = 0;
     T zeroBelow_;
 };
