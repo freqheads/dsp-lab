@@ -1,3 +1,4 @@
+#include "allocation_test_attributes.hpp"
 // SPDX-License-Identifier: MIT
 #include <dsp_lab/runtime_certified_history.hpp>
 #include <array>
@@ -11,10 +12,10 @@
 using namespace dsp_lab::runtime;
 static bool failAllocation=false;
 static std::size_t allocations=0,checks=0;
-void* operator new(std::size_t n){++allocations;if(failAllocation)throw std::bad_alloc();if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
-void operator delete(void* p)noexcept{std::free(p);}
-void* operator new[](std::size_t n){return ::operator new(n);}
-void operator delete[](void* p)noexcept{::operator delete(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t n){++allocations;if(failAllocation)throw std::bad_alloc();if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p)noexcept{std::free(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new[](std::size_t n){return ::operator new(n);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p)noexcept{::operator delete(p);}
 static void check(bool b){++checks;if(!b)std::abort();}
 static std::uint32_t bits(float f){std::uint32_t b;std::memcpy(&b,&f,4);return b;}
 int main(){
@@ -44,3 +45,6 @@ int main(){
  for(unsigned i=0;i<255;++i){check(narrow.borrow(token));token.release();}check(!narrow.borrow(token));
  std::printf("{\"pass\":true,\"checks\":%zu,\"allocation_failure_transaction\":true}\n",checks);
 }
+
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p, std::size_t) noexcept { ::operator delete[](p); }

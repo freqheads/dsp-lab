@@ -244,7 +244,7 @@ public:
         for(std::size_t c=0;c<Channels;++c)
             if(lastEpoch_[c]<q-1||frame.epoch[c]!=lastEpoch_[c]-(q-1))return false;
         const double x=2.*(age-base)-1.;Values next{},b1{},b2{};
-        const auto basis=[&](std::size_t k){Values v{};for(std::size_t c=0;c<Channels;++c)v[c]=double(frame.basis[k][c]);return v;};
+        [[maybe_unused]] const auto basis=[&](std::size_t k){Values v{};for(std::size_t c=0;c<Channels;++c)v[c]=double(frame.basis[k][c]);return v;};
 #if defined(__aarch64__)
         if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
             auto p1=vdupq_n_f64(0.),p2=p1;

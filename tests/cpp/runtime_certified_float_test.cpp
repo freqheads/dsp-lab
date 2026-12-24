@@ -1,3 +1,4 @@
+#include "allocation_test_attributes.hpp"
 // SPDX-License-Identifier: MIT
 #include <dsp_lab/runtime_resampling_float.hpp>
 #include <array>
@@ -12,10 +13,10 @@
 using namespace dsp_lab::runtime;
 static std::size_t allocations=0,checks=0,comparisons=0,exact=0,transactions=0,ftzChecks=0;
 static double maxDeltaChecked=0.,maxDeltaLegacy=0.;
-void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
-void operator delete(void* p)noexcept{std::free(p);}
-void* operator new[](std::size_t n){return ::operator new(n);}
-void operator delete[](void* p)noexcept{::operator delete(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p)noexcept{std::free(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new[](std::size_t n){return ::operator new(n);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p)noexcept{::operator delete(p);}
 using Reader=FloatStoredSincReader<double,64,1024,256>;
 using History=CertifiedDelayHistory<float>;
 constexpr auto F=SincMixedPrecision::float32Fma;
@@ -128,7 +129,8 @@ int main(){
  // Wider declared domains also use the checked reader even when current data
  // are small. Null/unprepared or invalid geometry preserve all output fields.
  History wide,unprepared;check(wide.prepare(129,std::numeric_limits<float>::max()/2));
- for(int k=0;k<129;++k)check(wide.write(.25f));compare<V>(*r,wide,b,32.125,true);
+ for(int k=0;k<129;++k)check(wide.write(.25f));
+ compare<V>(*r,wide,b,32.125,true);
  std::array<double,2>out{123.,456.};
  check((!r->readCertifiedFloatHistoriesWithPolicy<F,V,2>(std::array<const History*,2>{&a,nullptr},40.,out)));
  check(out[0]==123.&&out[1]==456.);
@@ -143,7 +145,8 @@ int main(){
  check(a.borrow(token));check(token.rawIntegralWindow(1,64,window));token.release();check(a.write(.5f));
  check(a.borrow(token));check(!window.readNextSpan(span)&&span.data==nullptr&&span.size==77);token.release();
  CertifiedDelayHistory<float,std::uint8_t>small;check(small.prepare(66,8.f));
- for(unsigned k=1;k<255;++k)check(small.write(.25f));check(small.epoch()==255);
+ for(unsigned k=1;k<255;++k)check(small.write(.25f));
+ check(small.epoch()==255);
  check(!small.write(1.f)&&!small.reset()&&!small.prepare(128,8.f));
  double one=0.;check((r->readCertifiedFloatHistoryWithPolicy<F,V>(small,32.125,one)));
  CertifiedDelayHistory<float,std::uint8_t>::ReadBorrow shortToken;
@@ -168,3 +171,6 @@ int main(){
 #endif
  std::printf("{\"status\":\"passed\",\"checks\":%zu,\"comparisons\":%zu,\"exact_checked_comparisons\":%zu,\"unsafe_transactions\":%zu,\"ftz_checks\":%zu,\"max_abs_delta_from_checked037\":%.17g,\"max_abs_delta_from_double_legacy\":%.17g,\"no_processing_allocation\":true,\"timing\":false}\n",checks,comparisons,exact,transactions,ftzChecks,maxDeltaChecked,maxDeltaLegacy);
 }
+
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p, std::size_t) noexcept { ::operator delete[](p); }

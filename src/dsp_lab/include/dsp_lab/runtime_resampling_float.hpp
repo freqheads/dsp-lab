@@ -191,7 +191,8 @@ public:
         if(!legacy_.ready_ || !table || size==0 || !std::isfinite(position) ||
             static_cast<long double>(size)>std::ldexp(1.L,53))return false;
         double wrapped=std::fmod(position,double(size));
-        if(wrapped<0.)wrapped+=double(size);if(wrapped>=double(size))wrapped=0.;
+        if(wrapped<0.)wrapped+=double(size);
+        if(wrapped>=double(size))wrapped=0.;
         const double base=std::floor(wrapped);
         std::size_t phase=0;double mix=0.;legacy_.selectPhase(wrapped-base,phase,mix);
         const auto integer=std::size_t(base),left=leftSupport%size;
@@ -248,7 +249,8 @@ public:
         if(!legacy_.ready_ || !table || size==0 || !std::isfinite(position) ||
             static_cast<long double>(size)>std::ldexp(1.L,53))return false;
         double wrapped=std::fmod(position,double(size));
-        if(wrapped<0.)wrapped+=double(size);if(wrapped>=double(size))wrapped=0.;
+        if(wrapped<0.)wrapped+=double(size);
+        if(wrapped>=double(size))wrapped=0.;
         const double base=std::floor(wrapped);
         std::size_t phase=0;double mix=0.;selectPreparedPhase(wrapped-base,phase,mix);
         const auto integer=std::size_t(base),left=leftSupport%size;
@@ -340,7 +342,8 @@ public:
         if(!owner_.legacy_.ready_ || !t || n==0 || !std::isfinite(p) ||
             (Geometry==SincGeometryPolicy::exactIntegerWhenAvailable && detail::sincHasExactSizeLongDouble ? detail::sincIntegerSizeExceedsBinaryPower<53>(n) : static_cast<long double>(n)>std::ldexp(1.L,53)))return false;
         double wrapped=(Wrap==SincPeriodicWrapPolicy::skipWrappedNormal && periodicCoordinateAlreadyWrapped(p,double(n)) ? p : std::fmod(p,double(n)));
-        if(wrapped<0.)wrapped+=double(n);if(wrapped>=double(n))wrapped=0.;
+        if(wrapped<0.)wrapped+=double(n);
+        if(wrapped>=double(n))wrapped=0.;
         const double base=std::floor(wrapped);
         std::size_t phase=0;double mix=0.;owner_.legacy_.selectPhase(wrapped-base,phase,mix);
         const auto integer=std::size_t(base),left=leftSupport%n;
@@ -438,7 +441,8 @@ public:
         if(!owner_.legacy_.ready_ || !table || size==0 || !std::isfinite(position) ||
             (Geometry==SincGeometryPolicy::exactIntegerWhenAvailable && detail::sincHasExactSizeLongDouble ? detail::sincIntegerSizeExceedsBinaryPower<53>(size) : static_cast<long double>(size)>std::ldexp(1.L,53)))return false;
         double wrapped=(Wrap==SincPeriodicWrapPolicy::skipWrappedNormal && periodicCoordinateAlreadyWrapped(position,double(size)) ? position : std::fmod(position,double(size)));
-        if(wrapped<0.)wrapped+=double(size);if(wrapped>=double(size))wrapped=0.;
+        if(wrapped<0.)wrapped+=double(size);
+        if(wrapped>=double(size))wrapped=0.;
         const double base=std::floor(wrapped);
         std::size_t phase=0;double mix=0.;owner_.legacy_.selectPhase(wrapped-base,phase,mix);
         const auto integer=std::size_t(base),left=leftSupport%size;
@@ -495,7 +499,8 @@ public:
         if(!owner_.legacy_.ready_ || !table || size==0 || !std::isfinite(position) ||
             (Geometry==SincGeometryPolicy::exactIntegerWhenAvailable && detail::sincHasExactSizeLongDouble ? detail::sincIntegerSizeExceedsBinaryPower<53>(size) : static_cast<long double>(size)>std::ldexp(1.L,53)))return false;
         double wrapped=(Wrap==SincPeriodicWrapPolicy::skipWrappedNormal && periodicCoordinateAlreadyWrapped(position,double(size)) ? position : std::fmod(position,double(size)));
-        if(wrapped<0.)wrapped+=double(size);if(wrapped>=double(size))wrapped=0.;
+        if(wrapped<0.)wrapped+=double(size);
+        if(wrapped>=double(size))wrapped=0.;
         const double base=std::floor(wrapped);
         std::size_t phase=0;double mix=0.;owner_.selectPreparedPhase(wrapped-base,phase,mix);
         const auto integer=std::size_t(base),left=leftSupport%size;

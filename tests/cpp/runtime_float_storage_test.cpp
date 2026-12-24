@@ -1,3 +1,4 @@
+#include "allocation_test_attributes.hpp"
 // SPDX-License-Identifier: MIT
 #include <dsp_lab/runtime_resampling_float.hpp>
 #include <array>
@@ -11,8 +12,8 @@
 using namespace dsp_lab::runtime;
 static std::size_t allocations=0,checks=0,exact=0,transactions=0,narrowChecks=0;
 static double maxDelta=0.,maxNarrowRelative=0.;
-void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n))return p;throw std::bad_alloc();}
-void operator delete(void* p)noexcept{std::free(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n))return p;throw std::bad_alloc();}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p)noexcept{std::free(p);}
 #ifndef TEST_PREPARED_PHASES
 #define TEST_PREPARED_PHASES 1024
 #endif
@@ -98,7 +99,8 @@ int main(){
  for(double x:{0.,-0.,1.,-.123456789,1.e-30,1.e30,double(std::numeric_limits<float>::min()),double(std::numeric_limits<float>::max())}){
   float out=19.f;require(narrowFloatNormalOrZero(x,out),"valid narrow");
   const double error=std::abs(double(out)-x);require(error<=0x1p-24*std::abs(x),"RNE narrow error");
-  if(x!=0.)maxNarrowRelative=std::max(maxNarrowRelative,error/std::abs(x));++narrowChecks;
+  if(x!=0.)maxNarrowRelative=std::max(maxNarrowRelative,error/std::abs(x));
+  ++narrowChecks;
  }
  for(double x:{std::numeric_limits<double>::denorm_min(),double(std::numeric_limits<float>::denorm_min()),
   std::nextafter(double(std::numeric_limits<float>::min()),0.),1.e300,-1.e300,
@@ -131,7 +133,11 @@ int main(){
  for(bool zero:{false,true}){
   std::vector<double>original(257),promoted(257);std::vector<float>stored(257);
   for(std::size_t k=0;k<257;++k){double x=.2*std::sin(double(k)*.117)+.00123456789;
-   if(zero&&k==64)x=0.;original[k]=x;require(narrowFloatNormalOrZero(x,stored[k]),"table narrow");promoted[k]=double(stored[k]);}
+   if(zero&&k==64)x=0.;
+   original[k]=x;
+   require(narrowFloatNormalOrZero(x,stored[k]),"table narrow");
+   promoted[k]=double(stored[k]);
+   }
   for(std::size_t k=0;k<257;++k){double a=0.,b=0.;
    require(reader->readPeriodicWithPolicy<F,V>(original.data(),257,double(k)+.123,a),"original periodic");
    require(reader->readPeriodicWithPolicy<F,V>(stored.data(),257,double(k)+.123,b),"stored periodic");
@@ -166,3 +172,5 @@ int main(){
 #endif
  std::printf("{\"status\":\"passed\",\"checks\":%zu,\"exact_comparisons\":%zu,\"transactions\":%zu,\"narrow_checks\":%zu,\"max_narrow_relative\":%.17g,\"table_fallback_max_delta_from030\":%.17g,\"rounding_mode\":%d,\"fpcr\":%llu,\"ftz_checks\":%zu,\"timing\":false}\n",checks,exact,transactions,narrowChecks,maxNarrowRelative,maxDelta,std::fegetround(),(unsigned long long)fpcr,ftzChecks);
 }
+
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }

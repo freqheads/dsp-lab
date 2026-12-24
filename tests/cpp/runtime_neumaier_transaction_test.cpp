@@ -1,3 +1,4 @@
+#include "allocation_test_attributes.hpp"
 // SPDX-License-Identifier: MIT
 #include <dsp_lab/runtime_pitch_neumaier.hpp>
 #include <cstdio>
@@ -8,10 +9,10 @@
 namespace rt=dsp_lab::runtime;
 static std::size_t allocations=0,failAt=0,checks=0;
 static bool fail=false;
-void* operator new(std::size_t n){if(fail&&allocations++==failAt)throw std::bad_alloc();if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
-void operator delete(void* p)noexcept{std::free(p);}
-void* operator new[](std::size_t n){return ::operator new(n);}
-void operator delete[](void* p)noexcept{::operator delete(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t n){if(fail&&allocations++==failAt)throw std::bad_alloc();if(auto p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p)noexcept{std::free(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new[](std::size_t n){return ::operator new(n);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p)noexcept{::operator delete(p);}
 static void check(bool b){++checks;if(!b)std::abort();}
 static bool same(double a,double b){return std::memcmp(&a,&b,8)==0;}
 template<class Tracker>void compare(const Tracker& a,const Tracker& b){
@@ -36,3 +37,6 @@ template<rt::RollingYinLagUpdate Schedule>void test(){
  }
 }
 int main(){test<rt::RollingYinLagUpdate::eager>();test<rt::RollingYinLagUpdate::deferred8>();std::printf("{\"pass\":true,\"checks\":%zu,\"prepare_allocation_failures\":8}\n",checks);}
+
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete[](void* p, std::size_t) noexcept { ::operator delete[](p); }

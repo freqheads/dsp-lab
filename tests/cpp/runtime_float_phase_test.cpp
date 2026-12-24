@@ -1,3 +1,4 @@
+#include "allocation_test_attributes.hpp"
 // SPDX-License-Identifier: MIT
 #include <dsp_lab/runtime_resampling_float.hpp>
 #include <array>
@@ -11,8 +12,8 @@
 using namespace dsp_lab::runtime;
 static std::size_t checks=0,allocations=0,exact=0,transactions=0;
 static double maxLegacyDifference=0.,maxCancellationDifference=0.;
-void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n))return p;throw std::bad_alloc();}
-void operator delete(void*p)noexcept{std::free(p);}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t n){++allocations;if(auto p=std::malloc(n))return p;throw std::bad_alloc();}
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void*p)noexcept{std::free(p);}
 static void require(bool b,const char*m){++checks;if(!b){std::fprintf(stderr,"FAIL %s\n",m);std::exit(2);}}
 static bool same(double a,double b){return std::memcmp(&a,&b,sizeof(a))==0;}
 constexpr auto F=SincMixedPrecision::float32Fma;
@@ -92,3 +93,5 @@ template<std::size_t P,SincMixedBackend B>void test(){
 int main(){require(std::fegetround()==FE_TONEAREST,"RNE");test<256,S>();test<256,V>();
  std::printf("{\"status\":\"passed\",\"checks\":%zu,\"exact_comparisons\":%zu,\"transactions\":%zu,\"max_raw_legacy_difference\":%.17g,\"max_cancellation_difference\":%.17g,\"timing\":false}\n",checks,exact,transactions,maxLegacyDifference,maxCancellationDifference);
 }
+
+DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }

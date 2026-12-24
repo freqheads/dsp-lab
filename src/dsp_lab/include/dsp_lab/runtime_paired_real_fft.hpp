@@ -114,13 +114,13 @@ private:
             !overlap(work,oright,n);
     }
     static Complex leftBin(const Complex* z,std::size_t n,std::size_t k,
-                           bool lzero,bool rzero) noexcept {
+                           bool lzero,bool) noexcept {
         if(lzero)return {};
         const auto a=z[k],b=std::conj(z[(n-k)%n]);
         return (a+b)*T(.5);
     }
     static Complex rightBin(const Complex* z,std::size_t n,std::size_t k,
-                            bool lzero,bool rzero) noexcept {
+                            bool,bool rzero) noexcept {
         if(rzero)return {};
         const auto a=z[k]-std::conj(z[(n-k)%n]);
         return {a.imag()*T(.5),-a.real()*T(.5)};
