@@ -9,6 +9,9 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
 - [Prepared fractional readers](cpp_resampling.cpp): synthetic periodic
   multisine interpolation and checked DC history reads;
   [API and build](../docs/api/resampling.md).
+- [Optional degree-nine power-basis cache](cpp_cached_power9_history.cpp):
+  Horner/Estrin setup, private session staging and whole-batch original fallback;
+  [API and standalone build](../docs/api/cached-power9.md).
 - [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis,
   supplied all-pass lag bases, and matching inverse/synthesis reconstruction;
   [API and build](../docs/api/lpc.md).

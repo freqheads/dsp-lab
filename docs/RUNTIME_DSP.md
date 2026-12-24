@@ -1195,6 +1195,16 @@ ISCAS1988, DOI10.1109/ISCAS.1988.15483. The deterministic Chebyshev projection,
 numeric policies and derived-frame cache are this implementation's choices;
 no performance or sound-quality result is imported from those papers.
 
+The ordinary Chebyshev evaluator uses Clenshaw recurrence; its original
+reference is C. W. Clenshaw, “A note on the summation of Chebyshev series,”
+Mathematics of Computation 9(51), 118–120 (1955),
+[DOI:10.1090/S0025-5718-1955-0071856-0](https://doi.org/10.1090/S0025-5718-1955-0071856-0).
+Publisher-deposited bibliographic metadata was checked; the original paper's
+full text was not reviewed. The optional
+[paired-step view](#explicit-paired-step-cached-history-evaluation-view)
+is a local algebraic recombination with a separate arithmetic contract,
+not a speed or numerical-bound claim imported from the 1955 reference.
+
 Optional new cache objects have no fixed ABI/sizeof promise. In particular the
 float-coefficient placeholder can introduce padding even under double precision;
 record actual structure sizes when a consumer serializes diagnostic layout data.
@@ -1369,6 +1379,31 @@ Build CMake target `dsp-lab-paired-cache-view-example` with
 `python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`
 for the maintained view contracts and example under contraction off/fast.
 These synthetic checks establish no consumer quality, response or CPU admission.
+
+
+### Separate degree-nine power-basis history
+
+`<dsp_lab/runtime_cached_power9_history.hpp>` adds the explicit
+`CachedPower9History<Evaluation,Backend,Taps=64,Phases=1024,
+ProjectionNodes=1024,Epoch=std::uint64_t,SessionEpoch=std::uint64_t>` owner.
+`CachedPower9Evaluation::{hornerFma,estrinFma}` select distinct arithmetic; degree
+nine, double derived values, two channels and float raw storage are fixed. Setup
+converts the projected FIR coefficients once. Push forms new power FIR frames
+directly in the existing derived-ring architecture; reads never convert old
+Chebyshev frames. Ordinary cached readers remain separately selectable.
+
+The [power-history API contract](api/cached-power9.md) documents checked setup,
+coefficient/range and round-to-nearest requirements, processing and original
+fallback, tentative sessions, backend reporting, conversion bounds and remaining
+numerical/FENV limits. The [complete example](../examples/cpp_cached_power9_history.cpp)
+stages a whole batch and recomputes it after raw-only invalidation. These are
+optional mechanisms, not consumer sound, latency or CPU admission.
+
+The existing projection plan also adds
+`bool prepare(const ChebyshevSincBasisPlan& source) noexcept`: it copies an
+already-ready projected plan without reprojecting. An unready source returns
+false and preserves the destination. No ordinary cache evaluation body or
+previous method signature changes.
 
 
 ## Normal-domain prepared binary scale products

@@ -16,6 +16,7 @@ enum class CachedChebyshevPrecision { doubleFma, float32Fma };
 enum class CachedChebyshevBackend { portableFma, neon };
 
 namespace detail {
+struct CachedPower9Access;
 // Explicit alternate evaluation only: the caller supplies the SAME cached
 // double-basis frame used by the ordinary Clenshaw reader. No history, fitting,
 // cadence or storage is introduced here. This changes rounding deliberately.
@@ -124,6 +125,12 @@ private:
         coefficients_=next;l1_=l1;ready_=true;return true;
     }
 public:
+    // Setup-only copy of an already prepared projected FIR plan.
+    // No projection, coefficient conversion or runtime arithmetic occurs.
+    bool prepare(const ChebyshevSincBasisPlan& source) noexcept {
+        if(!source.ready_)return false;
+        *this=source;return true;
+    }
     bool ready()const noexcept{return ready_;}
     double absoluteCoefficientSum()const noexcept{return l1_;}
     const Coefficients& coefficients()const noexcept{return coefficients_;}
@@ -134,7 +141,9 @@ public:
         }
         return std::fma(x,b1,coefficients_[tap][0])-b2;
     }
-private:Coefficients coefficients_{};double l1_=0.;bool ready_=false;
+private:
+    friend struct detail::CachedPower9Access;
+    Coefficients coefficients_{};double l1_=0.;bool ready_=false;
 };
 
 // Derived-data cache; CertifiedDelayHistory<float> remains the ONLY raw sample
@@ -361,6 +370,7 @@ public:
         }
     private:
         friend class CachedChebyshevHistory;
+        friend struct detail::CachedPower9Access;
         ReadSession(const CachedChebyshevHistory* owner,const Histories& histories,SessionEpoch token)noexcept
             :owner_(owner),histories_(histories),token_(token){}
         const CachedChebyshevHistory* owner_=nullptr;
@@ -418,6 +428,7 @@ public:
     std::size_t derivedBytes()const noexcept{return frames_.size()*sizeof(Frame);}
     const Plan& plan()const noexcept{return plan_;}
 private:
+    friend struct detail::CachedPower9Access;
     // Saturation disables only the optional session for this object's
     // remaining lifetime; no reset/prepare can revive an old token by wrapping.
     void invalidateReadSessions()noexcept{
