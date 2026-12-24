@@ -681,7 +681,8 @@ consumers that select these types and qualify their complete compiled output.
 ### `runtime_pitch_neumaier.hpp`
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4 };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 template<RollingYinBackend Backend = RollingYinBackend::scalar,
          RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager>
@@ -689,14 +690,39 @@ class NeumaierRollingYin;
 ```
 
 Only these closed values are supported; unknown cast values fail at template
-instantiation. `requestedBackend`, `lagUpdatePolicy` and
-`maximumPendingSamples` are static constants. `compiledBackend()` returns the
-request on AArch64 and `scalar` on other targets. A request does not prove emitted
-instructions or a CPU improvement. The backend uses four independent lag lanes,
+instantiation. `requestedBackend`, `lagUpdatePolicy`, `lagStoragePolicy` and
+`maximumPendingSamples` are static constants. `compiledBackend()` reports the
+arithmetic backend: on AArch64 it returns the request except that `neon4SoA`
+reports `neon4`; on other targets every request reports the existing `scalar`
+fallback. `lagStoragePolicy` reports `separate` only for `neon4SoA`, including
+its non-AArch64 scalar fallback; all other requests report `interleaved`.
+A request does not prove emitted instructions or a CPU improvement. The backend uses four independent lag lanes,
 not a horizontal combination of lag evidence. The implementation requires the
 same Clang/GCC local contraction controls as `RollingYin`; compile without
 fast-math or reassociation. Scalar squares materialize their binary64 rounding;
 NEON squares retain the reviewed explicit FMUL boundary.
+
+Backend values `scalar=0` and `neon4=1`, the two template arguments and the
+`scalar,eager` defaults retain their existing identities. Appended value
+`neon4TwoSum=2` selects interleaved lag storage and an optional AArch64 paired
+TwoSum residual for eager updates only. `neon4TwoSum,deferred8` fails a
+compile-time assertion on every target. Appended `neon4SoA=3` selects separate
+double high/low lag vectors with ordinary Neumaier arithmetic and supports both
+eager and deferred8. No option combines TwoSum and SoA. Old scalar/neon4 and new
+TwoSum specializations retain `std::vector<Sum>` itself; only SoA adds a vector
+control object and a prepare allocation. Preparation remains transactional;
+processing, queries, reset and repair allocate nothing.
+
+The policies preserve history precision, rounded squares, scalar seams, energy,
+normalization, full lag coverage, counters, clocks and state rules. TwoSum's
+bounded separate-prototype qualification used RNE, masked traps, FZ off/on and
+contraction off/fast on Apple AArch64 without fast-math. The tracker neither
+checks nor changes that FP environment. Separate SoA eager/deferred8 prototype
+checks also passed in that cohort. Fresh source-bound compiled/default/state
+and consumer checks remain required for this merged header. The active VoxShift
+profile3 schedule is deferred8, so its relevant SoA path includes the complete
+flush; eager isolated instruction counts do not describe that baseline.
+See the [policy contract and runnable example](api/neumaier-policies.md).
 
 The public preparation/push/query signatures use existing `RollingYinConfig`
 and `RollingYinResult`:
@@ -730,7 +756,9 @@ binary64 history plus binary64 lag high/low sums, energy and normalized curves.
 
 Each accepted sample adds its separately rounded newest squared difference,
 then removes its separately rounded oldest squared difference at every live
-lag. Neumaier updates retain the magnitude-selected high/low expression order.
+lag. Ordinary scalar/neon4/SoA Neumaier updates retain the magnitude-selected
+high/low expression order. Explicit eager `neon4TwoSum` changes only the paired
+lag residual to its documented expression, without low renormalization.
 Nonzero counters clear empty sums to positive zero. Numerically invalid or
 negative evidence is rejected rather than clamped. Pitch search, interpolation,
 readiness and estimate clocks follow the existing tracker contract.

@@ -16,7 +16,10 @@
 #endif
 
 namespace dsp_lab::runtime {
-enum class RollingYinBackend { scalar, neon4 };
+// Append-only: scalar=0/neon4=1 retain their identities and defaults.
+// TwoSum uses interleaved storage; SoA retains ordinary Neumaier arithmetic.
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 // Explicit additive operation only. Ordinary push() retains strict rejection.
 enum class RollingYinNegativeDifferencePolicy { none, literalWindowRecompute };
@@ -62,11 +65,18 @@ template<> struct RollingYinPendingState<RollingYinLagUpdate::deferred8> {
 template<RollingYinBackend Backend = RollingYinBackend::scalar,
          RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager>
 class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
-    static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4,
+    static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4 ||
+                  Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA,
                   "Unsupported RollingYin backend");
     static_assert(LagUpdate == RollingYinLagUpdate::eager ||
                   LagUpdate == RollingYinLagUpdate::deferred8,
                   "Unsupported RollingYin lag update policy");
+    // TwoSum is qualified only for eager lag SIMD updates. Do not silently
+    // combine it with the separate deferred replay schedule.
+    static_assert(Backend != RollingYinBackend::neon4TwoSum ||
+                  LagUpdate == RollingYinLagUpdate::eager,
+                  "RollingYin neon4TwoSum requires the eager lag update policy");
+    static constexpr bool separateLagStorage = Backend == RollingYinBackend::neon4SoA;
     static constexpr bool deferred = LagUpdate == RollingYinLagUpdate::deferred8;
     static constexpr std::size_t batchSize = 8;
     struct Sum {
@@ -89,6 +99,41 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         }
     };
 
+    // Only neon4SoA instantiates this storage. The ordinary two specializations
+    // retain std::vector<Sum> itself, with no extra object state/allocation.
+    // This proxy is for scalar boundary/fallback operations, never vector loads.
+    struct SeparateLagSums {
+        std::vector<double> high, low;
+        struct Reference {
+            double& high;
+            double& low;
+            operator Sum() const noexcept { return {high, low}; }
+            Reference& operator=(const Sum& sum) noexcept {
+                high = sum.high; low = sum.low;
+                return *this;
+            }
+            void clear() noexcept { high = low = 0.; }
+            void add(double value) noexcept {
+                Sum local{high, low};
+                local.add(value); // Original scalar compensation, without renormalization.
+                high = local.high; low = local.low;
+            }
+            double value() const noexcept { return high + low; }
+        };
+        Reference operator[](std::size_t lag) noexcept { return {high[lag], low[lag]}; }
+        Sum operator[](std::size_t lag) const noexcept { return {high[lag], low[lag]}; }
+        void resize(std::size_t size) {
+            // Used only on transactional prepare()'s temporary owner.
+            high.resize(size); low.resize(size);
+        }
+        void clearValues() noexcept {
+            std::fill(high.begin(), high.end(), 0.);
+            std::fill(low.begin(), low.end(), 0.);
+        }
+        void swap(SeparateLagSums& other) noexcept {
+            high.swap(other.high); low.swap(other.low);
+        }
+    };
 
 #if defined(__aarch64__)
     static __attribute__((always_inline)) float64x2_t roundedSquarePair(float64x2_t value) noexcept {
@@ -103,11 +148,30 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
 #if defined(__clang__)
 #pragma clang fp contract(off)
 #endif
+        if constexpr (Backend == RollingYinBackend::neon4TwoSum) {
+            addTwoSumPair(high, low, value);
+            return;
+        }
         const auto total = vaddq_f64(high, value);
         const auto highDominates = vcgeq_f64(vabsq_f64(high), vabsq_f64(value));
         const auto highError = vaddq_f64(vsubq_f64(high, total), value);
         const auto valueError = vaddq_f64(vsubq_f64(value, total), high);
         low = vaddq_f64(low, vbslq_f64(highDominates, highError, valueError));
+        high = total;
+    }
+    // Explicit optional lag-SIMD residual only. RNE with masked traps; the
+    // bounded AArch64 qualification covered FZ off/on, not arbitrary FP modes.
+    // Scalar seams, energy, normalization and all state rules stay Neumaier.
+    static __attribute__((always_inline)) void addTwoSumPair(
+            float64x2_t& high, float64x2_t& low, float64x2_t value) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        const auto total = vaddq_f64(high, value);
+        const auto recovered = vsubq_f64(total, high);
+        const auto error = vaddq_f64(vsubq_f64(high, vsubq_f64(total, recovered)),
+                                    vsubq_f64(value, recovered));
+        low = vaddq_f64(low, error);
         high = total;
     }
     // Caller proves each reverse-ordered two-sample interval is in one live
@@ -149,6 +213,45 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         std::memcpy(differences_.data() + lag, packed, sizeof(packed));
         std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
     }
+    template<bool Remove> __attribute__((always_inline)) void updateSeparateNeumaierPair(
+            std::size_t lag, std::size_t newestIndex, std::size_t oldestIndex,
+            float64x2_t sample, float64x2_t oldestSample) noexcept {
+        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
+        std::uint64_t counts[2];
+        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
+        auto high = vld1q_f64(differences_.high.data() + lag);
+        auto low = vld1q_f64(differences_.low.data() + lag);
+        auto count = vld1q_u64(counts);
+        const auto zero = vdupq_n_f64(0.);
+        auto newestHistory = vld1q_f64(history_.data() + newestIndex - 1);
+        newestHistory = vextq_f64(newestHistory, newestHistory, 1);
+        const auto newest = roundedSquarePair(vsubq_f64(sample, newestHistory));
+        addNeumaierPair(high, low, newest);
+        // Each true mask is UINT64_MAX: subtract increments, add decrements.
+        count = vsubq_u64(count, vcgtq_f64(newest, zero));
+        if constexpr (Remove) {
+            auto oldestHistory = vld1q_f64(history_.data() + oldestIndex - 1);
+            oldestHistory = vextq_f64(oldestHistory, oldestHistory, 1);
+            const auto oldest = roundedSquarePair(vsubq_f64(oldestSample, oldestHistory));
+            addNeumaierPair(high, low, vnegq_f64(oldest));
+            count = vaddq_u64(count, vcgtq_f64(oldest, zero));
+        }
+        const auto clear = vceqq_u64(count, vdupq_n_u64(0));
+        high = vbslq_f64(clear, zero, high);
+        low = vbslq_f64(clear, zero, low);
+        vst1q_f64(differences_.high.data() + lag, high);
+        vst1q_f64(differences_.low.data() + lag, low);
+        vst1q_u64(counts, count);
+        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+    }
+    template<bool Remove> __attribute__((always_inline)) void updateLagStoragePair(
+            std::size_t lag, std::size_t newestIndex, std::size_t oldestIndex,
+            float64x2_t sample, float64x2_t oldestSample) noexcept {
+        if constexpr (separateLagStorage)
+            updateSeparateNeumaierPair<Remove>(lag, newestIndex, oldestIndex, sample, oldestSample);
+        else
+            updateNeumaierPair<Remove>(lag, newestIndex, oldestIndex, sample, oldestSample);
+    }
     template<bool Remove> __attribute__((always_inline)) void updateNeumaierRange(
             std::size_t lag, std::size_t end, double sample, double oldestSample,
             std::size_t window) noexcept {
@@ -169,13 +272,13 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
             if constexpr (Remove) span = std::min(span, oldestIndex + 1);
             std::size_t offset = 0;
             for (; offset + 3 < span; offset += 4) {
-                updateNeumaierPair<Remove>(lag + offset, newestIndex - offset,
+                updateLagStoragePair<Remove>(lag + offset, newestIndex - offset,
                     Remove ? oldestIndex - offset : 0, newestVector, oldestVector);
-                updateNeumaierPair<Remove>(lag + offset + 2, newestIndex - offset - 2,
+                updateLagStoragePair<Remove>(lag + offset + 2, newestIndex - offset - 2,
                     Remove ? oldestIndex - offset - 2 : 0, newestVector, oldestVector);
             }
             for (; offset + 1 < span; offset += 2)
-                updateNeumaierPair<Remove>(lag + offset, newestIndex - offset,
+                updateLagStoragePair<Remove>(lag + offset, newestIndex - offset,
                     Remove ? oldestIndex - offset : 0, newestVector, oldestVector);
             // At most one seam/end boundary lane. Keep scalar written order.
             if (offset < span) {
@@ -201,10 +304,13 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
   public:
     static constexpr RollingYinBackend requestedBackend = Backend;
     static constexpr RollingYinLagUpdate lagUpdatePolicy = LagUpdate;
+    static constexpr RollingYinLagStorage lagStoragePolicy = separateLagStorage
+        ? RollingYinLagStorage::separate : RollingYinLagStorage::interleaved;
     static constexpr std::size_t maximumPendingSamples = deferred ? batchSize - 1 : 0;
     static constexpr RollingYinBackend compiledBackend() noexcept {
 #if defined(__aarch64__)
-        return Backend;
+        if constexpr (separateLagStorage) return RollingYinBackend::neon4;
+        else return Backend;
 #else
         return RollingYinBackend::scalar;
 #endif
@@ -279,7 +385,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     // Preserve prepared storage/settings, discard every history and estimate.
     void reset() noexcept {
         std::fill(history_.begin(), history_.end(), 0.);
-        for (auto& difference : differences_) difference.clear();
+        if constexpr (separateLagStorage) differences_.clearValues();
+        else { for (auto& difference : differences_) difference.clear(); }
         std::fill(nonzeroPairs_.begin(), nonzeroPairs_.end(), 0);
         std::fill(normalized_.begin(), normalized_.end(), quietNaN());
         energy_.clear();
@@ -328,7 +435,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
                 ? std::min(count_ - window, maximumLag_ + 1) : std::size_t(0);
             const double oldestSample = removable ? ago(window) : 0.;
 #if defined(__aarch64__)
-            if constexpr (Backend == RollingYinBackend::neon4) {
+            if constexpr (Backend == RollingYinBackend::neon4 ||
+                          Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA) {
                 updateNeumaierRange<true>(1, removable, sample, oldestSample, window);
                 updateNeumaierRange<false>(removable + 1, available, sample, oldestSample, window);
             } else
@@ -638,13 +746,54 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         std::memcpy(differences_.data() + lag, packed, sizeof(packed));
         std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
     }
+    __attribute__((always_inline)) void replaySeparatePair(std::size_t lag,
+            const double* newestSamples, const double* oldestSamples) noexcept {
+        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
+        std::uint64_t counts[2];
+        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
+        auto high = vld1q_f64(differences_.high.data() + lag);
+        auto low = vld1q_f64(differences_.low.data() + lag);
+        auto count = vld1q_u64(counts);
+        const auto zero = vdupq_n_f64(0.);
+        const auto size = history_.size();
+        const auto newestAge = this->pending_ + lag;
+        const auto oldestAge = newestAge + config_.windowSamples;
+        auto newestIndex = write_ >= newestAge ? write_ - newestAge : size - (newestAge - write_);
+        auto oldestIndex = write_ >= oldestAge ? write_ - oldestAge : size - (oldestAge - write_);
+        for (std::size_t frame = 0; frame < this->pending_; ++frame) {
+            const auto newestHistory = loadReversePair(history_.data(), newestIndex, size);
+            const auto newest = roundedSquarePair(vsubq_f64(vdupq_n_f64(newestSamples[frame]), newestHistory));
+            addNeumaierPair(high, low, newest);
+            count = vsubq_u64(count, vcgtq_f64(newest, zero));
+            const auto oldestHistory = loadReversePair(history_.data(), oldestIndex, size);
+            const auto oldest = roundedSquarePair(vsubq_f64(vdupq_n_f64(oldestSamples[frame]), oldestHistory));
+            addNeumaierPair(high, low, vnegq_f64(oldest));
+            count = vaddq_u64(count, vcgtq_f64(oldest, zero));
+            const auto clear = vceqq_u64(count, vdupq_n_u64(0));
+            high = vbslq_f64(clear, zero, high);
+            low = vbslq_f64(clear, zero, low);
+            if (++newestIndex == size) newestIndex = 0;
+            if (++oldestIndex == size) oldestIndex = 0;
+        }
+        vst1q_f64(differences_.high.data() + lag, high);
+        vst1q_f64(differences_.low.data() + lag, low);
+        vst1q_u64(counts, count);
+        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+    }
+    __attribute__((always_inline)) void replayLagStoragePair(std::size_t lag,
+            const double* newestSamples, const double* oldestSamples) noexcept {
+        if constexpr (separateLagStorage)
+            replaySeparatePair(lag, newestSamples, oldestSamples);
+        else
+            replayPair(lag, newestSamples, oldestSamples);
+    }
 #endif
 
     void flushPending() noexcept {
         if (this->pending_ == 0) return;
         std::size_t lag = 1;
 #if defined(__aarch64__)
-        if constexpr (Backend == RollingYinBackend::neon4) {
+        if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA) {
             // Fixed stack workspace, no allocation or retained second audio ring.
             double newestSamples[batchSize];
             double oldestSamples[batchSize];
@@ -654,19 +803,27 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
                 oldestSamples[frame] = ago(age + config_.windowSamples);
             }
             for (; lag + 3 <= maximumLag_ + 1; lag += 4) {
-                replayPair(lag, newestSamples, oldestSamples);
-                replayPair(lag + 2, newestSamples, oldestSamples);
+                replayLagStoragePair(lag, newestSamples, oldestSamples);
+                replayLagStoragePair(lag + 2, newestSamples, oldestSamples);
             }
             for (; lag + 1 <= maximumLag_ + 1; lag += 2)
-                replayPair(lag, newestSamples, oldestSamples);
+                replayLagStoragePair(lag, newestSamples, oldestSamples);
         }
 #endif
         for (; lag <= maximumLag_ + 1; ++lag) {
-            auto local = differences_[lag];
-            auto count = nonzeroPairs_[lag];
-            replayLag(lag, local, count);
-            differences_[lag] = local;
-            nonzeroPairs_[lag] = count;
+            if constexpr (separateLagStorage) {
+                Sum local = differences_[lag];
+                auto count = nonzeroPairs_[lag];
+                replayLag(lag, local, count);
+                differences_[lag] = local;
+                nonzeroPairs_[lag] = count;
+            } else {
+                auto local = differences_[lag];
+                auto count = nonzeroPairs_[lag];
+                replayLag(lag, local, count);
+                differences_[lag] = local;
+                nonzeroPairs_[lag] = count;
+            }
         }
         this->pending_ = 0;
     }
@@ -733,7 +890,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     RollingYinConfig config_{};
     RollingYinResult result_{};
     std::vector<double> history_, normalized_;
-    std::vector<Sum> differences_;
+    using LagSums = std::conditional_t<separateLagStorage, SeparateLagSums, std::vector<Sum>>;
+    LagSums differences_;
     std::vector<std::size_t> nonzeroPairs_;
     Sum energy_;
     std::size_t minimumLag_ = 0, maximumLag_ = 0, required_ = 0;

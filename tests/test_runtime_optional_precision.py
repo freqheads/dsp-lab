@@ -12,7 +12,8 @@ from dsp_lab.cpp import include_flags
 
 @unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++17 compiler unavailable')
 class OptionalPrecisionRuntime(unittest.TestCase):
-    def compile_run(self, source, contraction='off', definitions=(), arguments=()):
+    def compile_run(self, source, contraction='off', definitions=(), arguments=(),
+                    expected_error=None):
         with tempfile.TemporaryDirectory(prefix='optional runtime contracts ') as folder:
             binary = Path(folder) / 'contracts'
             built = subprocess.run([
@@ -22,6 +23,10 @@ class OptionalPrecisionRuntime(unittest.TestCase):
                 *shlex.split(os.environ.get('CXXFLAGS', '')),
                 *definitions, *include_flags(), str(source), '-o', str(binary)
             ], capture_output=True, text=True, timeout=120)
+            if expected_error is not None:
+                self.assertNotEqual(built.returncode, 0, built.stdout + built.stderr)
+                self.assertIn(expected_error, built.stderr)
+                return
             self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
             for argument in arguments or (None,):
                 result = subprocess.run([str(binary), *([argument] if argument else [])],
@@ -36,6 +41,25 @@ class OptionalPrecisionRuntime(unittest.TestCase):
                     self.compile_run(source, contraction, ('-DTEST_DEFERRED=' + str(deferred),),
                         ('configuration', 'oracle', 'reset', 'cadence', 'moves',
                          'signals', 'drift', 'allocation'))
+
+    def test_explicit_pitch_policies_api_and_lifecycle(self):
+        root = Path(__file__).resolve().parents[1]
+        source = root / 'tests/cpp/runtime_neumaier_policies_test.cpp'
+        for contraction in ('off', 'fast'):
+            with self.subTest(contraction=contraction):
+                self.compile_run(source, contraction)
+                self.compile_run(source, contraction,
+                    ('-DTEST_TWOSUM_REJECT_DEFERRED=1',),
+                    expected_error='neon4TwoSum requires the eager lag update policy')
+                self.compile_run(source, contraction,
+                    ('-DTEST_REJECT_UNKNOWN_BACKEND=1',),
+                    expected_error='Unsupported RollingYin backend')
+                for definitions in (('-DTEST_TWOSUM=1',), ('-DTEST_SOA=1',),
+                                    ('-DTEST_SOA=1', '-DTEST_DEFERRED=1')):
+                    self.compile_run(root / 'tests/cpp/runtime_neumaier_contracts.cpp',
+                        contraction, definitions,
+                        ('configuration', 'reset', 'moves', 'allocation'))
+                self.compile_run(root / 'examples/cpp_neumaier_policies.cpp', contraction)
 
     def test_preparation_failure_and_pending_state_moves(self):
         self.compile_run(Path(__file__).parent / 'cpp/runtime_neumaier_transaction_test.cpp')

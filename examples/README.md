@@ -15,6 +15,9 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
 - [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis,
   supplied all-pass lag bases, and matching inverse/synthesis reconstruction;
   [API and build](../docs/api/lpc.md).
+- [Optional NEON rolling-pitch policies](cpp_neumaier_policies.cpp): separate
+  interleaved/eager TwoSum and separate-storage/deferred8 Neumaier examples;
+  [policy/FP contract and standalone build](../docs/api/neumaier-policies.md).
 - [Optional Burg LPC analysis](cpp_burg_lpc.cpp): chronological sample fitting
   with caller-owned fixed scratch and explicit reflection clipping;
   [API and build](../docs/api/burg-lpc.md).
