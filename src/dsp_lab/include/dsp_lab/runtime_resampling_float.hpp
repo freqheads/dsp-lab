@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cfenv>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -21,6 +22,46 @@ namespace dsp_lab::runtime {
 // Explicit opt-in policies. Existing strict readers/calls/defaults are unchanged.
 enum class SincMixedPrecision { float32Fma };
 enum class SincMixedBackend { portableFma, neon4 };
+
+// Explicit setup + processing contract; never changes the process FP mode.
+// Prepared subtraction is valid only while FE_TONEAREST remains selected.
+enum class SincFloatDeltaPolicy { roundToNearestLifetime };
+template<class T, std::size_t Taps, std::size_t Phases, std::size_t PreparedPhases>
+class PreparedFloatDeltaSincReader;
+
+// Setup only, under FE_TONEAREST and ordinary IEEE non-fast-math semantics.
+// Reject tiny differences before binary32 subtraction, independently of FTZ.
+// Failure preserves output. FP exception timing is deliberately not preserved.
+inline bool prepareFloatNormalOrZeroDelta(float first,float second,float& output) noexcept {
+    const auto normalOrZero=[](float x) noexcept {
+        std::uint32_t bits;std::memcpy(&bits,&x,sizeof(bits));bits&=0x7fffffffU;
+        return bits==0 || (bits>=0x00800000U && bits<0x7f800000U);
+    };
+    if(!normalOrZero(first) || !normalOrZero(second))return false;
+    // Cancellation near the binary32 tiny boundary is exact in binary64
+    // (Sterbenz); wider exponent gaps cannot create a tiny difference.
+    const double difference=double(second)-double(first);
+    const double magnitude=std::abs(difference);
+    if(magnitude!=0. && (magnitude<double(std::numeric_limits<float>::min()) ||
+                         magnitude>double(std::numeric_limits<float>::max())))return false;
+    const float next=second-first;
+    if(!normalOrZero(next))return false;
+    output=next;return true;
+}
+
+namespace detail {
+template<std::size_t Taps,std::size_t Phases>
+struct SincPreparedFloatDeltaBank {
+    std::array<float,Phases*Taps> values{};
+    bool ready=false;
+};
+template<bool Prepared,class Bank> struct SincFloatDeltaViewStorage {};
+template<class Bank> struct SincFloatDeltaViewStorage<true,Bank> {
+    explicit SincFloatDeltaViewStorage(const Bank& bank) noexcept:bank_(&bank){}
+    const Bank* bank_;
+};
+} // namespace detail
+
 
 // Explicit table-storage boundary. Finite normal-or-zero values narrow once;
 // unsupported values leave the caller's destination unchanged. The caller
@@ -48,6 +89,8 @@ inline bool narrowFloatNormalOrZero(double input,float& output) noexcept {
 template<class T = double, std::size_t Taps = 64, std::size_t Phases = 1024,
          std::size_t PreparedPhases = Phases>
 class FloatStoredSincReader {
+    template<class,std::size_t,std::size_t,std::size_t>
+    friend class PreparedFloatDeltaSincReader;
     static_assert(std::is_same_v<T,double>, "FloatStoredSincReader requires double output/design");
     using Legacy = WindowedSincReader<T,Taps,Phases>;
     static_assert(PreparedPhases>0 && PreparedPhases<=Phases && Phases%PreparedPhases==0,
@@ -335,13 +378,26 @@ public:
     // successful prepare changes the configuration observed by existing views.
     // No extra coefficient/sample owner, allocation, cache or FP mode mutation.
     template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap>
-    class CoordinatePolicyView {
+    class CoordinatePolicyView;
+    template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap,bool PreparedDeltas>
+    class CoefficientPolicyView : private detail::SincFloatDeltaViewStorage<PreparedDeltas,
+            detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>> {
+        using DeltaBank=detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>;
+        using DeltaStorage=detail::SincFloatDeltaViewStorage<PreparedDeltas,DeltaBank>;
+        friend class PreparedFloatDeltaSincReader<T,Taps,Phases,PreparedPhases>;
+        template<SincGeometryPolicy,SincPeriodicWrapPolicy> friend class CoordinatePolicyView;
         static_assert(Geometry==SincGeometryPolicy::legacyLongDouble ||
                       Geometry==SincGeometryPolicy::exactIntegerWhenAvailable,"Unsupported geometry policy");
         static_assert(Wrap==SincPeriodicWrapPolicy::legacyFmod ||
                       Wrap==SincPeriodicWrapPolicy::skipWrappedNormal,"Unsupported wrap policy");
         friend class FloatStoredSincReader;
-        explicit CoordinatePolicyView(const FloatStoredSincReader& owner) noexcept:owner_(owner){}
+        explicit CoefficientPolicyView(const FloatStoredSincReader& owner) noexcept:owner_(owner){
+            static_assert(!PreparedDeltas,"Prepared view requires its owned delta bank");
+        }
+        CoefficientPolicyView(const FloatStoredSincReader& owner,const DeltaBank& bank) noexcept
+            :DeltaStorage(bank),owner_(owner){
+            static_assert(PreparedDeltas,"Ordinary view has no delta bank");
+        }
     public:
         template<SincMixedBackend Backend>
         static constexpr SincMixedBackend compiledBackend() noexcept {
@@ -409,7 +465,7 @@ public:
         }
         std::size_t phase=0; double mix=0.;
         owner_.selectPreparedPhase(age-base,phase,mix);
-        if (!owner_.template convolve<Backend>(cursors,phase,static_cast<float>(mix),output)) return fallback();
+        if (!convolve<Backend>(cursors,phase,static_cast<float>(mix),output)) return fallback();
         return true;
     }
 
@@ -430,7 +486,7 @@ public:
         const auto index=integer>=left? integer-left : size-(left-integer);
         std::array<PeriodicCursor,1> cursors{{{table,size,index}}};
         std::array<T,1> next;
-        if (!owner_.template convolve<Backend>(cursors,phase,static_cast<float>(mix),next)) return fallback();
+        if (!convolve<Backend>(cursors,phase,static_cast<float>(mix),next)) return fallback();
         output=next[0]; return true;
     }
 
@@ -502,7 +558,7 @@ public:
                 !cursors[c].start())return fallback();
         }
         std::size_t phase=0;double mix=0.;owner_.selectPreparedPhase(age-base,phase,mix);
-        if(!owner_.template convolve<Backend>(cursors,phase,float(mix),output))return fallback();
+        if(!convolve<Backend>(cursors,phase,float(mix),output))return fallback();
         return true;
     }
     template<SincMixedPrecision Precision,SincMixedBackend Backend>
@@ -520,7 +576,7 @@ public:
         const auto integer=std::size_t(base),left=leftSupport%size;
         const auto index=integer>=left?integer-left:size-(left-integer);
         std::array<FloatPeriodicCursor,1> cursors{{{table,size,index}}};std::array<T,1> next;
-        if(!owner_.template convolve<Backend>(cursors,phase,float(mix),next))return fallback();
+        if(!convolve<Backend>(cursors,phase,float(mix),next))return fallback();
         output=next[0];return true;
     }
 
@@ -578,7 +634,7 @@ public:
         std::array<FloatPeriodicCursor,Channels> cursors;
         for(std::size_t c=0;c<Channels;++c)cursors[c]={raw[c],size,index};
         std::array<T,Channels> next;
-        if(!owner_.template convolve<Backend,true>(cursors,phase,float(mix),next))return fallback();
+        if(!convolve<Backend,true>(cursors,phase,float(mix),next))return fallback();
         if(!valid())return false;
         output=next;return true;
     }
@@ -629,7 +685,7 @@ public:
         std::size_t phase=0;double mix=0.;owner_.selectPreparedPhase(age-base,phase,mix);
         // Only this explicit call removes classification. Final zero/subnormal
         // or exceptional results still restart the complete checked policy.
-        if(!owner_.template convolve<Backend,true>(cursors,phase,float(mix),output))return fallback();
+        if(!convolve<Backend,true>(cursors,phase,float(mix),output))return fallback();
         return true;
     }
 
@@ -640,7 +696,90 @@ public:
         const double base=std::floor(age);
         return base>=double(leftSupport+1) && base<=double(capacity-2-rightSupport);
     }
+        template<SincMixedBackend Backend,bool Certified=false,class Cursor,std::size_t Channels>
+        bool convolve(std::array<Cursor,Channels>& cursors,std::size_t phase,float mix,
+                      std::array<T,Channels>& output) const noexcept {
+            if constexpr(PreparedDeltas)
+                return owner_.template convolvePreparedDeltas<Backend,Certified>(
+                    cursors,phase,mix,output,*this->bank_);
+            else return owner_.template convolve<Backend,Certified>(cursors,phase,mix,output);
+        }
         const FloatStoredSincReader& owner_;
+    };
+    // Retain the original two-parameter view and its declared public method types.
+    // Private implementation reuse does not expose a new public base conversion.
+    template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap>
+    class CoordinatePolicyView : private CoefficientPolicyView<Geometry,Wrap,false> {
+        using Base=CoefficientPolicyView<Geometry,Wrap,false>;
+        friend class FloatStoredSincReader;
+        explicit CoordinatePolicyView(const FloatStoredSincReader& owner) noexcept:Base(owner){}
+    public:
+        template<SincMixedBackend Backend>
+        static constexpr SincMixedBackend compiledBackend() noexcept {
+            return Base::template compiledBackend<Backend>();
+        }
+        bool readHistory(const DelayLine<T>& h, std::size_t c, double a, T& o) const noexcept {
+            return Base::readHistory(h,c,a,o);
+        }
+        bool readPeriodic(const T* t, std::size_t n, double p, T& o) const noexcept {
+            return Base::readPeriodic(t,n,p,o);
+        }
+        template<SincMixedPrecision Precision, SincMixedBackend Backend>
+        bool readHistoryWithPolicy(const DelayLine<T>& history, std::size_t capacity,
+                                   double age, T& output) const noexcept {
+            return Base::template readHistoryWithPolicy<Precision,Backend>(history,capacity,age,output);
+        }
+        template<SincMixedPrecision Precision, SincMixedBackend Backend, std::size_t Channels>
+        bool readHistoriesWithPolicy(const std::array<const DelayLine<T>*,Channels>& histories,
+                const std::array<std::size_t,Channels>& capacities, double age,
+                std::array<T,Channels>& output) const noexcept {
+            return Base::template readHistoriesWithPolicy<Precision,Backend,Channels>(histories,capacities,age,output);
+        }
+        template<SincMixedPrecision Precision, SincMixedBackend Backend>
+        bool readPeriodicWithPolicy(const T* table, std::size_t size, double position,
+                                    T& output) const noexcept {
+            return Base::template readPeriodicWithPolicy<Precision,Backend>(table,size,position,output);
+        }
+        bool readHistory(const DelayLine<float>& history,std::size_t capacity,
+        double age,T& output) const noexcept {
+            return Base::readHistory(history,capacity,age,output);
+        }
+        bool readPeriodic(const float* table,std::size_t size,double position,T& output) const noexcept {
+            return Base::readPeriodic(table,size,position,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend>
+        bool readHistoryWithPolicy(const DelayLine<float>& history,std::size_t capacity,
+                                   double age,T& output) const noexcept {
+            return Base::template readHistoryWithPolicy<Precision,Backend>(history,capacity,age,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels>
+        bool readHistoriesWithPolicy(const std::array<const DelayLine<float>*,Channels>& histories,
+                const std::array<std::size_t,Channels>& capacities,double age,
+                std::array<T,Channels>& output) const noexcept {
+            return Base::template readHistoriesWithPolicy<Precision,Backend,Channels>(histories,capacities,age,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend>
+        bool readPeriodicWithPolicy(const float* table,std::size_t size,double position,T& output) const noexcept {
+            return Base::template readPeriodicWithPolicy<Precision,Backend>(table,size,position,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend,
+                 std::size_t Channels,std::size_t Capacity,class Epoch>
+        bool readCertifiedFloatPeriodicsWithPolicy(
+                const std::array<const CertifiedFloatPeriodicTable<Capacity,Epoch>*,Channels>& tables,
+                double position,std::array<T,Channels>& output)const noexcept {
+            return Base::template readCertifiedFloatPeriodicsWithPolicy<Precision,Backend,Channels,Capacity,Epoch>(tables,position,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend,class Epoch>
+        bool readCertifiedFloatHistoryWithPolicy(const CertifiedDelayHistory<float,Epoch>& history,
+                                                 double age,T& output) const noexcept {
+            return Base::template readCertifiedFloatHistoryWithPolicy<Precision,Backend,Epoch>(history,age,output);
+        }
+        template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels,class Epoch>
+        bool readCertifiedFloatHistoriesWithPolicy(
+                const std::array<const CertifiedDelayHistory<float,Epoch>*,Channels>& histories,
+                double age,std::array<T,Channels>& output) const noexcept {
+            return Base::template readCertifiedFloatHistoriesWithPolicy<Precision,Backend,Channels,Epoch>(histories,age,output);
+        }
     };
     template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap>
     CoordinatePolicyView<Geometry,Wrap> withCoordinatePolicies() const & noexcept {
@@ -828,8 +967,202 @@ private:
         }
         output=next;return true;
     }
+    float preparedWeight(std::size_t phase,std::size_t tap,float mix,
+            const detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>& deltas) const noexcept {
+        const float first=coefficients_[phase*Taps+tap];
+        return mix==0.f || phase==PreparedPhases?first:
+            std::fma(mix,deltas.values[phase*Taps+tap],first);
+    }
+#if defined(__aarch64__)
+    __attribute__((always_inline)) float32x4_t preparedWeights4(std::size_t phase,std::size_t tap,float mix,
+            const detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>& deltas) const noexcept {
+        auto first=vld1q_f32(coefficients_.data()+phase*Taps+tap);
+        return mix==0.f || phase==PreparedPhases?first:
+            vfmaq_n_f32(first,vld1q_f32(deltas.values.data()+phase*Taps+tap),mix);
+    }
+#endif
+    // Kept separate to preserve the ordinary convolution's numerical boundary.
+    // Dispatch once per convolution; unsafe banks use the literal original path.
+    template<SincMixedBackend Backend,bool Certified=false,class Cursor,std::size_t Channels>
+    bool convolvePreparedDeltas(std::array<Cursor,Channels>& cursors,std::size_t phase,float mix,
+                  std::array<T,Channels>& output,const detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>& deltas) const noexcept {
+        if(!deltas.ready)return convolve<Backend,Certified>(cursors,phase,mix,output);
+        std::array<float,Channels> tails{};
+#if defined(__aarch64__)
+        std::array<float32x4_t,Channels> sums;
+        if constexpr(Backend==SincMixedBackend::neon4)
+            for(auto& s:sums)s=vdupq_n_f32(0.f);
+#endif
+        std::size_t tap=0;
+        while(tap<Taps) {
+            std::size_t chunk=Taps-tap;
+            for(auto& cursor:cursors) chunk=std::min(chunk,cursor.available());
+            if(chunk==0)return false;
+            std::size_t offset=0;
+#if defined(__aarch64__)
+            if constexpr(Backend==SincMixedBackend::neon4) {
+                for(;offset+4<=chunk;offset+=4) {
+                    std::array<float32x4_t,Channels> samples;
+                    for(std::size_t c=0;c<Channels;++c) {
+                        const auto* ptr=cursors[c].pointer(offset,4);
+                        if constexpr(std::is_same_v<typename Cursor::storage_type,float>){
+                            auto packed=vld1q_f32(ptr);
+                            if constexpr(!Certified)if(!safeFour(packed))return false;
+                            if constexpr(Cursor::reverse){
+                                packed=vrev64q_f32(packed);packed=vextq_f32(packed,packed,2);
+                            }
+                            samples[c]=packed;
+                        }else{
+                            auto lo=vld1q_f64(ptr),hi=vld1q_f64(ptr+2);
+                            if constexpr(!Certified)if(!safePair(lo)||!safePair(hi))return false;
+                            if constexpr(Cursor::reverse) {
+                                samples[c]=vcombine_f32(vcvt_f32_f64(vextq_f64(hi,hi,1)),
+                                                        vcvt_f32_f64(vextq_f64(lo,lo,1)));
+                            } else samples[c]=vcombine_f32(vcvt_f32_f64(lo),vcvt_f32_f64(hi));
+                        }
+                    }
+                    const auto weights=preparedWeights4(phase,tap+offset,mix,deltas);
+                    for(std::size_t c=0;c<Channels;++c)sums[c]=vfmaq_f32(sums[c],weights,samples[c]);
+                }
+            }
+#endif
+            for(;offset<chunk;++offset) {
+                const float w=preparedWeight(phase,tap+offset,mix,deltas);
+                for(std::size_t c=0;c<Channels;++c) {
+                    const double sample=*cursors[c].pointer(offset,1);
+                    if constexpr(!Certified)if(!safeSample(sample))return false;
+                    tails[c]=std::fma(w,static_cast<float>(sample),tails[c]);
+                }
+            }
+            tap+=chunk;
+            for(auto& cursor:cursors)if(!cursor.consume(chunk,tap<Taps))return false;
+        }
+        std::array<T,Channels> next;
+        for(std::size_t c=0;c<Channels;++c) {
+            float value=tails[c];
+#if defined(__aarch64__)
+            if constexpr(Backend==SincMixedBackend::neon4)value+=vaddvq_f32(sums[c]);
+#endif
+            // Complete legacy call handles zero/cancellation/subnormal/overflow.
+            if(!std::isnormal(value))return false;
+            next[c]=static_cast<T>(value);
+        }
+        output=next;return true;
+    }
     Legacy legacy_;
     std::array<float,(PreparedPhases+1)*Taps> coefficients_{};
     bool mixedReady_=false;
+};
+
+
+// Separate opt-in owner: the ordinary four-parameter reader type, layout, bank
+// and original coefficient/convolution source remain unchanged. No self pointer
+// is stored, so ordinary memberwise copying/moving keeps the banks consistent.
+template<class T=double,std::size_t Taps=64,std::size_t Phases=1024,
+         std::size_t PreparedPhases=Phases>
+class PreparedFloatDeltaSincReader {
+    using Reader=FloatStoredSincReader<T,Taps,Phases,PreparedPhases>;
+    using DeltaBank=detail::SincPreparedFloatDeltaBank<Taps,PreparedPhases>;
+public:
+    static constexpr std::size_t taps=Taps,phases=Phases,preparedPhases=PreparedPhases;
+    static constexpr std::size_t coefficientBytes=Reader::coefficientBytes;
+    static constexpr std::size_t preparedDeltaBytes=PreparedPhases*Taps*sizeof(float);
+    static constexpr std::size_t leftSupport=Reader::leftSupport,rightSupport=Reader::rightSupport;
+    static constexpr bool preparedDeltasRequireRoundToNearest=true;
+
+    // Setup only. Invalid policy/cutoff/interpolation leaves the entire owner
+    // unchanged. Unsupported setup rounding mode or slope values retain the
+    // ordinary checked float path, with its complete-call double fallback.
+    bool prepare(double cutoff,SincPhaseInterpolation interpolation,SincFloatDeltaPolicy policy) noexcept {
+        if(policy!=SincFloatDeltaPolicy::roundToNearestLifetime)return false;
+        if(!reader_.prepare(cutoff,interpolation))return false;
+        deltas_.ready=false;
+        if(!reader_.mixedReady_ || std::fegetround()!=FE_TONEAREST)return true;
+        for(std::size_t row=0;row<PreparedPhases;++row)
+            for(std::size_t tap=0;tap<Taps;++tap)
+                if(!prepareFloatNormalOrZeroDelta(reader_.coefficients_[row*Taps+tap],
+                        reader_.coefficients_[(row+1)*Taps+tap],deltas_.values[row*Taps+tap]))return true;
+        deltas_.ready=true;return true;
+    }
+    bool preparedFloatDeltasReady() const noexcept {return deltas_.ready;}
+    template<SincMixedBackend Backend>
+    static constexpr SincMixedBackend compiledBackend() noexcept {
+        return Reader::template compiledBackend<Backend>();
+    }
+    template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap>
+    auto withCoordinatePolicies() const & noexcept {
+        return typename Reader::template CoefficientPolicyView<Geometry,Wrap,true>(reader_,deltas_);
+    }
+    template<SincGeometryPolicy Geometry,SincPeriodicWrapPolicy Wrap>
+    auto withCoordinatePolicies() const && = delete;
+
+    // Strict no-policy reads retain the ordinary direct entry points.
+    bool readHistory(const DelayLine<T>& h,std::size_t n,double age,T& out)const noexcept {
+        return reader_.readHistory(h,n,age,out);
+    }
+    bool readHistory(const DelayLine<float>& h,std::size_t n,double age,T& out)const noexcept {
+        return reader_.readHistory(h,n,age,out);
+    }
+    bool readPeriodic(const T* table,std::size_t n,double position,T& out)const noexcept {
+        return reader_.readPeriodic(table,n,position,out);
+    }
+    bool readPeriodic(const float* table,std::size_t n,double position,T& out)const noexcept {
+        return reader_.readPeriodic(table,n,position,out);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend>
+    bool readHistoryWithPolicy(const DelayLine<T>& h,std::size_t n,double age,T& out)const noexcept {
+        return view().template readHistoryWithPolicy<Precision,Backend>(h,n,age,out);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend>
+    bool readHistoryWithPolicy(const DelayLine<float>& h,std::size_t n,double age,T& out)const noexcept {
+        return view().template readHistoryWithPolicy<Precision,Backend>(h,n,age,out);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels>
+    bool readHistoriesWithPolicy(const std::array<const DelayLine<T>*,Channels>& histories,
+            const std::array<std::size_t,Channels>& capacities,double age,
+            std::array<T,Channels>& output)const noexcept {
+        return view().template readHistoriesWithPolicy<Precision,Backend,Channels>(histories,capacities,age,output);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels>
+    bool readHistoriesWithPolicy(const std::array<const DelayLine<float>*,Channels>& histories,
+            const std::array<std::size_t,Channels>& capacities,double age,
+            std::array<T,Channels>& output)const noexcept {
+        return view().template readHistoriesWithPolicy<Precision,Backend,Channels>(histories,capacities,age,output);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend>
+    bool readPeriodicWithPolicy(const T* table,std::size_t n,double position,T& out)const noexcept {
+        return view().template readPeriodicWithPolicy<Precision,Backend>(table,n,position,out);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend>
+    bool readPeriodicWithPolicy(const float* table,std::size_t n,double position,T& out)const noexcept {
+        return view().template readPeriodicWithPolicy<Precision,Backend>(table,n,position,out);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,class Epoch>
+    bool readCertifiedFloatHistoryWithPolicy(const CertifiedDelayHistory<float,Epoch>& history,
+            double age,T& output)const noexcept {
+        return view().template readCertifiedFloatHistoryWithPolicy<Precision,Backend>(history,age,output);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels,class Epoch>
+    bool readCertifiedFloatHistoriesWithPolicy(
+            const std::array<const CertifiedDelayHistory<float,Epoch>*,Channels>& histories,
+            double age,std::array<T,Channels>& output)const noexcept {
+        return view().template readCertifiedFloatHistoriesWithPolicy<Precision,Backend,Channels>(histories,age,output);
+    }
+    template<SincMixedPrecision Precision,SincMixedBackend Backend,std::size_t Channels,
+             std::size_t Capacity,class Epoch>
+    bool readCertifiedFloatPeriodicsWithPolicy(
+            const std::array<const CertifiedFloatPeriodicTable<Capacity,Epoch>*,Channels>& tables,
+            double position,std::array<T,Channels>& output)const noexcept {
+        return view().template readCertifiedFloatPeriodicsWithPolicy<Precision,Backend,Channels>(tables,position,output);
+    }
+    bool exportLinearCoefficientBank(std::array<double,(Phases+1)*Taps>& output) const noexcept {
+        return reader_.exportLinearCoefficientBank(output);
+    }
+private:
+    auto view() const noexcept {
+        return withCoordinatePolicies<SincGeometryPolicy::legacyLongDouble,SincPeriodicWrapPolicy::legacyFmod>();
+    }
+    Reader reader_;
+    DeltaBank deltas_;
 };
 } // namespace dsp_lab::runtime

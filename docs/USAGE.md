@@ -250,3 +250,13 @@ Optional fixed-capacity producer-certified periodic float tables can share
 coordinate/weight work across channels. See `CertifiedFloatPeriodicTable` in
 [RUNTIME_DSP.md](RUNTIME_DSP.md) and `examples/cpp_certified_periodic.cpp`.
 Use complete original per-channel mixed fallbacks for ineligible data.
+
+
+For an explicit RNE-lifetime coefficient interpolation policy, use
+`PreparedFloatDeltaSincReader` from `<dsp_lab/runtime_resampling_float.hpp>`.
+It prepares adjacent Float32 coefficient differences outside processing and
+retains the ordinary reader and complete fallbacks. Read the
+[arithmetic and lifetime contract](RUNTIME_DSP.md#prepared-normal-domain-float32-coefficient-differences)
+and run `examples/cpp_prepared_float_deltas.cpp`. Extra table/cache cost and
+shifted floating-point exception timing require consumer qualification; this
+is not a callback-deadline or default-change claim.

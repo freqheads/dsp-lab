@@ -18,6 +18,24 @@
 namespace dsp_lab::runtime {
 enum class RollingYinBackend { scalar, neon4 };
 enum class RollingYinLagUpdate { eager, deferred8 };
+// Explicit additive operation only. Ordinary push() retains strict rejection.
+enum class RollingYinNegativeDifferencePolicy { none, literalWindowRecompute };
+// Caller-owned, saturating operation counts. No state/member-layout addition.
+struct RollingYinNegativeDifferenceStatistics {
+    std::uint64_t lagRepairAttempts = 0;
+    std::uint64_t lagRepairs = 0;
+    std::uint64_t estimateRecomputations = 0;
+    std::uint64_t rejectedCalls = 0;
+    std::uint64_t pairEvaluations = 0;
+    std::uint64_t budgetRejectedCalls = 0;
+};
+// Caller allocates/prepares storage OUTSIDE processing. Supply maxLag+1 entries
+// to cover every possible negative lag; insufficient capacity rejects unchanged.
+// Scratch must not overlap tracker/counters and must be exclusively owned.
+struct RollingYinLiteralLagRepair {
+    std::size_t lag = 0, nonzeroPairs = 0;
+    double high = 0., low = 0.;
+};
 namespace detail {
 // Empty eager specialization keeps pending state out of the eager object.
 template<RollingYinLagUpdate> struct RollingYinPendingState {};
@@ -356,6 +374,120 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         return result_;
     }
 
+    // Explicit opt-in, immediately after this sample's updated ordinary push().
+    // Rebuild only finite-negative lag sums from the EXACT current W pairs.
+    // No push/flush/window/lag/publication-clock change, allocation or I/O.
+    // none is a literal no-op; ordinary push() never invokes this operation.
+    RollingYinResult applyNegativeDifferencePolicy(
+            RollingYinNegativeDifferencePolicy policy,
+            RollingYinNegativeDifferenceStatistics& statistics,
+            RollingYinLiteralLagRepair* scratch,
+            std::size_t scratchCapacity,
+            std::size_t maxPairEvaluations) noexcept {
+        if (policy != RollingYinNegativeDifferencePolicy::literalWindowRecompute ||
+                !prepared_ || !result_.ready || !result_.updated || result_.voiced ||
+                result_.estimateSample != result_.samplesSeen)
+            return result_;
+        if constexpr (deferred) {
+            // Ordinary push() flushes pending work BEFORE every estimate().
+            // Require that exact aligned boundary; never flush/replay here.
+            if (this->pending_ != 0) return result_;
+        }
+        // estimate() invalidates the ENTIRE curve on numerical rejection.
+        // A finite sentinel therefore means the current ordinary curve passed
+        // its raw-lag/energy checks: silence or threshold rejection needs no
+        // repair scan. Public operations cannot change that curve's lag sums
+        // while retaining this updated/current-clock, pending-zero boundary.
+        if (std::isfinite(normalized_[0])) return result_;
+        // Preflight the COMPLETE raw curve, including interpolation support.
+        // A NaN/Inf anywhere or invalid energy rejects before any tracker edit.
+        std::size_t negativeCount = 0;
+        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {
+            const double value = differences_[lag].value();
+            if (!std::isfinite(value)) {
+                countNegativeDifferenceEvent(statistics.rejectedCalls);
+                return result_;
+            }
+            if (value < 0.) ++negativeCount;
+        }
+        const double energy = energy_.value();
+        if (!std::isfinite(energy) || energy < 0.) {
+            countNegativeDifferenceEvent(statistics.rejectedCalls);
+            return result_;
+        }
+        if (negativeCount == 0) return result_;
+        // Bound ALL prospective literal pair work before any pair evaluation.
+        // Caller chooses the per-call budget; zero never permits a repair.
+        if (negativeCount > std::numeric_limits<std::size_t>::max() / config_.windowSamples ||
+                negativeCount * config_.windowSamples > maxPairEvaluations) {
+            countNegativeDifferenceEvent(statistics.rejectedCalls);
+            countNegativeDifferenceEvent(statistics.budgetRejectedCalls);
+            return result_;
+        }
+        if (scratch == nullptr || scratchCapacity < negativeCount) {
+            countNegativeDifferenceEvent(statistics.rejectedCalls);
+            return result_;
+        }
+        // All exact W-pair lag supports lie in ages1..required_. Reject corrupt,
+        // nonfinite or unsafe retained samples before staging/committing a lag.
+        for (std::size_t age = 1; age <= required_; ++age) {
+            const double sample = ago(age);
+            if (!std::isfinite(sample) || std::abs(sample) > maximumInput_) {
+                countNegativeDifferenceEvent(statistics.rejectedCalls);
+                return result_;
+            }
+        }
+        std::size_t staged = 0;
+        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {
+            if (!(differences_[lag].value() < 0.)) continue;
+            countNegativeDifferenceEvent(statistics.lagRepairAttempts);
+            Sum literal;
+            std::size_t nonzero = 0;
+            if (!rebuildLiteralLagDifference(lag, literal, nonzero, statistics)) {
+                countNegativeDifferenceEvent(statistics.rejectedCalls);
+                return result_; // Scratch/counters may change; tracker did not.
+            }
+            scratch[staged++] = {lag, nonzero, literal.high, literal.low};
+        }
+        // Preflight the entire prospective normalized curve with the SAME
+        // expression/accumulation as estimate(). Detect overflow/nonfinite
+        // normalization BEFORE any accumulator, count, result or curve commit.
+        Sum cumulative;
+        std::size_t repairedIndex = 0;
+        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {
+            double value = differences_[lag].value();
+            if (repairedIndex < staged && scratch[repairedIndex].lag == lag) {
+                const auto& candidate = scratch[repairedIndex++];
+                value = candidate.high + candidate.low;
+            }
+            if (!std::isfinite(value) || value < 0.) {
+                countNegativeDifferenceEvent(statistics.rejectedCalls);
+                return result_;
+            }
+            cumulative.add(value);
+            const double total = cumulative.value();
+            const double normalized = total > 0. ? value * static_cast<double>(lag) / total : 1.;
+            if (!std::isfinite(total) || !std::isfinite(normalized)) {
+                countNegativeDifferenceEvent(statistics.rejectedCalls);
+                return result_;
+            }
+        }
+        // Serialized instance + nonoverlapping caller scratch are preconditions.
+        // All fallible work is complete; commit every staged lag as one operation.
+        for (std::size_t index = 0; index < staged; ++index) {
+            const auto& candidate = scratch[index];
+            differences_[candidate.lag].high = candidate.high;
+            differences_[candidate.lag].low = candidate.low;
+            nonzeroPairs_[candidate.lag] = candidate.nonzeroPairs;
+            countNegativeDifferenceEvent(statistics.lagRepairs);
+        }
+        // Original estimator body/thresholds, same sample/publication clock.
+        // This is extra cold-path work, not another input/estimate cadence tick.
+        estimate();
+        countNegativeDifferenceEvent(statistics.estimateRecomputations);
+        return result_;
+    }
+
     const RollingYinResult& result() const noexcept { return result_; }
     // Commit pending lag work only; no estimate, clock change or publication.
     // Adding callback-end flushes changes the schedule and requires requalification.
@@ -390,6 +522,31 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     }
 
   private:
+    static void countNegativeDifferenceEvent(std::uint64_t& count) noexcept {
+        if (count != std::numeric_limits<std::uint64_t>::max()) ++count;
+    }
+
+    bool rebuildLiteralLagDifference(std::size_t lag, Sum& literal,
+            std::size_t& nonzero,
+            RollingYinNegativeDifferenceStatistics& statistics) const noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        // write_ is NEXT input slot. age1 is x[n], ageW is x[n-W+1].
+        // Positive rounded terms only; no add/remove cancellation, epsilon,
+        // magnitude threshold, new history, fitting or selected-lag exception.
+        for (std::size_t age = 1; age <= config_.windowSamples; ++age) {
+            const double newer = ago(age), older = ago(age + lag);
+            const double term = roundedSquare(newer - older);
+            countNegativeDifferenceEvent(statistics.pairEvaluations);
+            if (!std::isfinite(term) || term < 0.) return false;
+            literal.add(term);
+            if (term != 0.) ++nonzero;
+        }
+        const double value = literal.value();
+        return std::isfinite(value) && value >= 0.;
+    }
+
     void swapState(NeumaierRollingYin& other) noexcept {
         using std::swap;
         swap(config_, other.config_);

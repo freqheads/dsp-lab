@@ -40,6 +40,16 @@ class OptionalPrecisionRuntime(unittest.TestCase):
     def test_preparation_failure_and_pending_state_moves(self):
         self.compile_run(Path(__file__).parent / 'cpp/runtime_neumaier_transaction_test.cpp')
 
+    def test_explicit_negative_difference_repair_contracts(self):
+        for contraction in ('off', 'fast'):
+            with self.subTest(contraction=contraction):
+                self.compile_run(Path(__file__).parent /
+                    'cpp/runtime_neumaier_negative_repair_test.cpp', contraction)
+
+    def test_explicit_negative_difference_repair_example(self):
+        self.compile_run(Path(__file__).resolve().parents[1] /
+                         'examples/cpp_negative_difference_repair.cpp')
+
     def test_prepared_float_coefficients_and_storage(self):
         for name in ('runtime_float_phase_test', 'runtime_float_storage_test',
                      'runtime_certified_float_test', 'runtime_certified_history_test',
@@ -48,6 +58,18 @@ class OptionalPrecisionRuntime(unittest.TestCase):
                 with self.subTest(test=name, contraction=contraction):
                     self.compile_run(Path(__file__).parent / ('cpp/' + name + '.cpp'),
                                      contraction, ('-DTEST_PREPARED_PHASES=256',))
+
+    def test_prepared_float_differences(self):
+        source = Path(__file__).parent / 'cpp/runtime_prepared_float_delta_test.cpp'
+        for phases in (256, 1024):
+            for contraction in ('off', 'fast'):
+                with self.subTest(phases=phases, contraction=contraction):
+                    self.compile_run(source, contraction,
+                                     ('-DTEST_PREPARED_PHASES=' + str(phases),))
+
+    def test_prepared_float_difference_example(self):
+        self.compile_run(Path(__file__).resolve().parents[1] /
+                         'examples/cpp_prepared_float_deltas.cpp')
 
     def test_documented_example(self):
         self.compile_run(Path(__file__).resolve().parents[1] /
