@@ -1,0 +1,38 @@
+--- a/tests/cpp/runtime_resampling_test.cpp
++++ b/tests/cpp/runtime_resampling_test.cpp
+@@ -127,11 +127,29 @@
+     const bool a=reader.readHistory(history,17,3.125,fast),b=reader.readHistory(history,18,3.125,fallback);
+     check(a&&b&&sameBits(fast,fallback),"mismatched declared capacity keeps equivalent legacy fallback");
+ }
++template<class T> void pairedHistories(){
++    using Delay=DelayLine<T>;WindowedSincReader<T,4,8> reader;
++    Delay left(T(0)),right(T(0));left.prepare(128);right.prepare(129);
++    for(int i=0;i<260;++i){left.write(T(.2));right.write(i%2?-T(0):T(.3));}
++    const std::array<const Delay*,2> histories{&left,&right};
++    std::array<T,2> output{T(173),-T(0)};
++    check(!reader.readHistories(histories,std::array<std::size_t,2>{128,129},3.125,output)&&output[0]==T(173)&&std::signbit(output[1]),"unprepared batch transactional");
++    check(reader.prepare(1.,SincPhaseInterpolation::linear),"paired bank prepares");
++    for(const auto capacities:{std::array<std::size_t,2>{128,129},{129,129},{128,130},{129,130}}){
++        T a=173,b=173;check(reader.readHistory(left,capacities[0],3.125,a)&&reader.readHistory(right,capacities[1],3.125,b)&&reader.readHistories(histories,capacities,3.125,output)&&sameBits(output[0],a)&&sameBits(output[1],b),"paired same-order arithmetic and mismatch fallback exact");
++    }
++    const T before=left.read(T(1));
++    output={T(173),-T(0)};check(!reader.readHistories(std::array<const Delay*,2>{&left,nullptr},std::array<std::size_t,2>{128,129},3.125,output)&&output[0]==T(173)&&std::signbit(output[1]),"null batch transactional");
++    check(!reader.readHistories(histories,std::array<std::size_t,2>{128,0},3.125,output)&&output[0]==T(173)&&std::signbit(output[1])&&sameBits(before,left.read(T(1))),"bad support preserves all output and histories");
++    right.write(std::numeric_limits<T>::quiet_NaN());
++    check(!reader.readHistories(histories,std::array<std::size_t,2>{128,129},2.125,output)&&output[0]==T(173)&&std::signbit(output[1]),"second-channel nonfinite leaves first output unchanged");
++}
+ void allocation(){
+     WindowedSincReader<> reader;DelayLine<double> history(0);history.prepare(256);for(int i=0;i<512;++i)history.write(.2);std::array<double,256> table{};table.fill(.2);
+     track=true;void* positive=::operator new(8);track=false;::operator delete(positive);check(allocations==1,"allocation hook positive control");allocations=0;
+     bool ok=true;double value=0;track=true;ok=reader.prepare(1.,SincPhaseInterpolation::linear);
+     for(int i=0;i<1000;++i)ok=ok&&reader.readPeriodic(table.data(),table.size(),i*.137,value)&&reader.readHistory(history,256,40.123,value);
++    for(int i=0;i<1000;++i){std::array<double,2> pair{};ok=ok&&reader.readHistories(std::array<const DelayLine<double>*,2>{&history,&history},std::array<std::size_t,2>{256,256},40.123,pair);}
+     track=false;check(ok&&allocations==0,"prepare and reads allocate no memory");
+ }
+ }
+@@ -146,4 +164,4 @@
+ SINC_NOINLINE void operator delete[](void* p)noexcept{std::free(p);}
+ SINC_NOINLINE void operator delete(void* p,std::size_t)noexcept{std::free(p);}
+ SINC_NOINLINE void operator delete[](void* p,std::size_t)noexcept{std::free(p);}
+-int main(){analytic();dcAndCutoff();wideband();failures();integralWindows<float>();integralWindows<double>();allocation();std::puts("Windowed sinc reader contracts passed");}
++int main(){analytic();dcAndCutoff();wideband();failures();integralWindows<float>();integralWindows<double>();pairedHistories<float>();pairedHistories<double>();allocation();std::puts("Windowed sinc reader contracts passed");}

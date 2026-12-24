@@ -86,6 +86,23 @@ there is no audio output, automatic input filter or audio-latency guarantee.
 Existing runtime blocks and consumer defaults are unchanged. A one-sample
 estimate cadence does not imply one-sample fundamental acquisition or remove a
 consumer's audio buffering.
+The incremental update visits the available lag prefixes separately and loads
+the oldest window sample once. Each lag retains its rounded newest-add then
+oldest-remove order and compensated accumulator. This changes neither history,
+cadence, precision nor the selected estimate; it does not add a SIMD backend.
+
+## Crossing period evidence (opt-in)
+
+Include `<dsp_lab/runtime_period_hints.hpp>` explicitly. `CrossingPeriodHints`
+retains caller-bounded, same-polarity Schmitt crossings with fractional center
+timing, interval consistency and optional past-waveform comparison. Each
+candidate's comparison support adapts to its observed period, within explicit
+pair/history caps. Integer period multiples remain observable: neither a raw
+crossing nor a low waveform error establishes a fundamental or octave family.
+The [complete API and synthetic example](api/period-hints.md) specify units,
+history/readiness, confidence definitions, reset, bounds and allocation. It
+adds no input shaping, audio output or audio buffering. Rolling YIN and all
+existing runtime APIs retain their previous behavior.
 
 ## Causal LPC source/filter primitives
 
@@ -98,6 +115,39 @@ history. They allocate no memory or audio queue. The [complete LPC API](api/lpc.
 signs, loading/reflection limits, failure transactions, state ownership, IIR
 phase/stability limits and a runnable C++ example. Voice models, warp mappings,
 update cadence and quality/latency acceptance stay with consuming applications.
+
+`<dsp_lab/runtime_burg_lpc.hpp>` is a separate opt-in estimator.
+`BurgLpcScratch<Capacity>` owns two fixed residual arrays; `analyzeBurgLpc`
+returns the existing `LpcModel` using classical forward/backward recurrences
+and an explicit reflection limit. `BurgLpcDiagnostics` optionally reports
+input mean square, stage reflections and clipping. Analysis performs no heap
+allocation, mean removal, windowing or amplitude normalization. The
+[complete Burg API](api/burg-lpc.md) specifies capacity, energy/failure bounds,
+recurrences, scratch ownership and the meaning of its recursion variance.
+This alternative fit does not establish short-window formant preservation or
+qualify a consumer. Existing autocorrelation/Levinson functions are unchanged.
+
+`<dsp_lab/runtime_lpc_conditioning.hpp>` separately provides
+`expandLpcBandwidth(input, poleRadiusScale, output)`. It scales coefficient `k`
+by the caller's dimensionless scale to power `k`, preserving original fit-error
+metadata and replacing output transactionally. It has no allocation, audio
+history or implicit gain. The [complete API](api/lpc-conditioning.md) specifies
+active-model validation, in-place use, arithmetic/underflow, complexity and a
+runnable example. Radial pole movement in exact arithmetic is not a guarantee
+of rounded-polynomial stability, bounded output gain or consumer quality.
+
+## Uniform-grid cubic interpolation
+
+The optional `<dsp_lab/runtime_spline.hpp>` header provides
+`UniformNaturalCubicSpline<Capacity,Float>`, with owned bounded storage,
+`O(count)` preparation and `O(1)` value/first/second-derivative queries. The caller
+supplies explicit origin, positive spacing and finite scalar knots; natural
+endpoint second derivatives are zero. Queries reject extrapolation and preserve
+output on failure. Every preparation attempt invalidates the old model, so
+callers retaining a live model prepare an inactive instance. See the
+[complete API](api/spline.md) for units, arithmetic, overshoot, failure/reset,
+ownership and a runnable example. This mechanism adds no audio queue or consumer
+gain, envelope, smoothing or quality policy.
 
 ## Prepared fractional readers
 
@@ -229,6 +279,25 @@ when an isolated transform test passes. The fixed plan therefore keeps its
 combined permutation/butterfly/scaling method intact. Verify the complete
 consumer under its production compiler flags, as well as standalone kernels.
 
+### Prepared prefix plan (explicit opt-in)
+
+Include `<dsp_lab/runtime_prepared_fft.hpp>` explicitly for
+`PreparedRadix2FFT<MaxSize,T>`. One setup-time `prepare(MaxSize)` supports every
+power-of-two prefix size from 2 through `MaxSize` during processing; logical
+length changes do not regenerate tables. The plan owns fixed-capacity tables,
+accepts a real complex pointer plus its available object count or a
+`std::array<Complex,MaxSize>&`, and preserves every sample beyond the selected
+prefix. It never reinterprets one `std::array` specialization as another.
+
+Forward transforms are unnormalized and inverse transforms scale by the logical
+prefix's `1/N`. Invalid preparation retains the previous valid plan; invalid or
+unprepared transforms return `false` without changing the buffer. `reset()`
+invalidates preparation. Setup and processing allocate no memory, and processing
+performs no transcendental work. The [complete prefix-plan API and example](api/prepared-fft.md)
+specify bounds, ownership, arithmetic, concurrency and validation. This separate
+combined numerical boundary has no universal exact-parity or consumer-promotion
+claim; existing FFT entry points retain their implementation.
+
 ## Filter API
 
 Header: `<dsp_lab/runtime_filters.hpp>`.
@@ -339,6 +408,13 @@ template<class T = double> class DelayLine {
   void prepare(std::size_t capacity);
   void reset();
   T read(T delaySamples) const noexcept;
+  class IntegralWindow {
+   public:
+    bool readNext(T& output) noexcept;
+  };
+  std::size_t capacity() const noexcept;
+  bool integralWindow(std::size_t firstAge, std::size_t count,
+                      IntegralWindow& output) const noexcept;
   void write(T sample) noexcept;
 };
 template<class Buffer, class T>
@@ -355,6 +431,45 @@ unprepared writes do nothing. Writes flush magnitudes strictly below the
 constructor's nonnegative `zeroBelow`; zero preserves all finite magnitudes.
 Nonfinite sample writes are not implicitly sanitized. Virion selects double
 precision and `1e-20` flushing; each effect chooses capacity and modulation.
+The successor index uses a bounded wrap comparison after the first index has
+been checked, avoiding an integer remainder per read. The interpolation
+expression, clamping, reset, allocation behavior and sample timing are
+unchanged. This also applies when a sinc reader performs many history taps;
+complete-consumer timing is required before claiming a plugin CPU improvement.
+
+`capacity()` reports existing storage and is zero before preparation.
+`integralWindow` is available for floating-point `T`. It validates a nonempty
+window of integer sample ages, increasing by one from `firstAge >= 1` through
+at most `capacity()-2`. Capacity must be exactly representable by `T`. Invalid
+setup returns false without modifying the supplied cursor. A default or
+exhausted cursor returns false from `readNext` without changing its sample
+output. An accepted read reports availability, not sample finiteness.
+
+The cursor borrows existing storage. Do not write, reset, prepare, move or
+destroy that delay, or change the floating-point environment, until cursor use
+finishes. Copies have independent read positions over the same immutable
+history. Setup and reads allocate nothing, throw no exceptions, acquire no
+locks and add no audio queue or latency. Each read retains the original
+`a + fraction*(b-a)` interpolation with the integer-position fraction prepared
+once; replacing it with a raw sample would change nonfinite and signed-zero
+behavior. Ordinary fractional reads retain their original API and arithmetic.
+
+```cpp
+#include <dsp_lab/runtime_delay.hpp>
+dsp_lab::runtime::DelayLine<double> history(0.);
+history.prepare(128);
+for (int i=0; i<128; ++i) history.write(double(i)/128.);
+decltype(history)::IntegralWindow cursor;
+if (history.integralWindow(32, 64, cursor)) {
+    double value=0.;
+    while (cursor.readNext(value)) { /* consume value without mutating history */ }
+}
+```
+
+`WindowedSincReader::readHistory` uses this checked traversal only when declared
+and actual capacities match and the complete window is valid. Other calls
+retain the fractional-read fallback. Coefficient/phase lookup, finite checks,
+accumulation order and transactional final assignment remain unchanged.
 
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.

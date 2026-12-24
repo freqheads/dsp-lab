@@ -61,6 +61,11 @@ revision containing it when reproducing a new pitch experiment. An older
 consumer pin remains unchanged until that consumer explicitly upgrades. See
 the [pitch contract](api/pitch.md) for limits and a synthetic installation check.
 
+`dsp_lab.metrics.harmonic_trajectory_projection` uses the same `analysis` extra
+and no host/plugin dependency. The [harmonic contract](api/harmonics.md) includes
+a runnable synthetic vibrato source check and the distinction between supplied
+expected-band projection and independent pitch measurement.
+
 A plugin installation may require a matching OS and CPU architecture. DSP Lab
 uses the installed host; it does not bridge VST2 into Pedalboard. Use the MPC SDK
 host or external WAV exports for VST2. Plugin licensing and startup services
@@ -156,6 +161,22 @@ Skill installation does not install the Python package or change any plugin's
 pin. Install the consuming plugin's `requirements-dsp-lab.txt` separately.
 
 ## Build plugins using the runtime headers
+
+Version `1.2.0.dev12` adds optional `<dsp_lab/runtime_spline.hpp>`. Wheel/sdist
+and CMake installs include it without another dependency. Link `DSPLab::runtime`
+and run `examples/cpp_spline.cpp`, the root `dsp-lab-spline-example` target or
+installed `cpp-spline` target. The [API](api/spline.md) specifies capacity,
+natural boundaries, setup invalidation and query-domain contracts. Previous
+runtime headers and existing consumer pins are unchanged.
+
+Version `1.2.0.dev11` adds the optional
+`<dsp_lab/runtime_lpc_conditioning.hpp>` header. Wheel/sdist and CMake installs
+include it without a new dependency. Include it explicitly and link the existing
+`DSPLab::runtime` target; run `examples/cpp_lpc_conditioning.cpp` or the CMake
+`dsp-lab-lpc-conditioning-example` target to check a source build. The installed
+examples project provides `cpp-lpc-conditioning`. Its [API guide](api/lpc-conditioning.md)
+describes coefficient and fit-metadata semantics. Existing runtime headers and
+consumer pins retain their previous implementations.
 
 Runtime consumers install their immutable `requirements-dsp-lab.txt` pin before
 compiling. Header discovery uses `dsp_lab.cpp.get_include()` / `cmake_dir()`.

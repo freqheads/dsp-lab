@@ -155,11 +155,19 @@ command arguments and control/calibration encoding remain in the adapter.
 ## Compose measurements without moving plugin policy
 
 `dsp_lab.metrics` supplies `rms`, `db`, `aligned_by_correlation`,
-`harmonic_levels`, and `band_energy_db`. Callers supply the desired numeric dtype,
+`harmonic_levels`, `harmonic_trajectory_projection`, and `band_energy_db`. Callers supply the desired numeric dtype,
 maximum lag, harmonic analysis region/count, spectral band edges, FFT/overlap,
 and energy floor. Plugin adapters keep their named report fields, thresholds,
 reference recipes and expected results locally. For MIDI, `encode_event` requires
 an explicit `bend_range_semitones`; the consumer owns that mapping policy.
+
+For known nonstationary synthetic sources, `harmonic_trajectory_projection`
+accepts an independent per-frame phase in cycles, explicit harmonic indices and
+a finite region/window. It retains complex/magnitude/power projections and
+support/conditioning/leakage diagnostics. See the runnable
+[harmonic source example](api/harmonics.md#supplied-phase-trajectories-for-nonstationary-sources).
+An expected-band projection does not establish independent F0, voicing, sonic
+or latency correctness; it never supplies an expected F0 to a renderer.
 
 ## Reuse the APIs, firmware tools and C++ helpers
 
@@ -188,3 +196,20 @@ For compiled FIR/oversampling experiments, see the [optional FIR/CMSIS API](api/
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+For explicit LPC coefficient conditioning, include the optional
+`<dsp_lab/runtime_lpc_conditioning.hpp>` header and call
+`expandLpcBandwidth(source, dimensionlessScale, output)` at a model-update
+boundary. It preserves original fit-error metadata and supports in-place use
+without allocating or buffering audio. See the [API and runnable C++
+example](api/lpc-conditioning.md) for bounds and numerical limits; conditioning
+alone does not establish stable, bounded or sonically acceptable consumer output.
+
+For a uniformly sampled scalar curve, include the optional
+`<dsp_lab/runtime_spline.hpp>` and prepare a bounded
+`UniformNaturalCubicSpline<Capacity>` with explicit knots, origin and spacing.
+Value and derivative queries allocate nothing and reject extrapolation. Setup
+failure invalidates that instance; prepare an inactive instance when retaining
+a published model matters. The [API and C++ example](api/spline.md) specify
+natural boundaries, overshoot and numerical limits. The caller supplies all
+signal and model-update policies.

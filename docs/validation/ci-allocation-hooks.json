@@ -1,0 +1,18 @@
+{
+  "schema": "dsp-lab-ci-allocation-hooks-v1",
+  "original_failing_job": "https://github.com/freqheads/dsp-lab/actions/runs/51427064999/job/158910037161",
+  "failures": [
+    "GCC11 sized-deallocation warning: LPC conditioning allocation hook omitted sized delete variants",
+    "GCC11 mismatched-new-delete diagnostic after replacement free was inlined into vector destruction in crossing-period test"
+  ],
+  "change": "Complete sized hook family; keep replacement hooks noinline as in prepared FFT/Burg tests. Warnings remain errors; crossing allocation positive control now exercised.",
+  "runtime_headers_unchanged_from": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "runtime_header_count": 32,
+  "focused_tests_pass": 11,
+  "full_suite_tests": 165,
+  "full_suite_skipped": 6,
+  "full_suite_exit_code": 0,
+  "local_configuration_note": "Initial focused commands lacked the known macOS C++ SDK include override and ran no tests; the corrected commands and full suite pass.",
+  "linux_gcc11_reverification": "Pending published-head CI; no claim from the macOS run.",
+  "scope": "Test-only change, no package/runtime API, version, consumer pin, DSP arithmetic, default or device change."
+}

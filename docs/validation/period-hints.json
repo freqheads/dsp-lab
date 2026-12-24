@@ -1,0 +1,138 @@
+{
+  "schema": "dsp-lab-crossing-period-hints-validation-v1",
+  "status": "passed-local-synthetic",
+  "base_commit": "e6f2cd33f65ef3605825783325dd7b4bb6aed670",
+  "branch": "codex/adaptive-period-hints",
+  "source_sha256": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+    "tests/cpp/runtime_period_hints_test.cpp": "ab49c206dab97db06c7ca02c996f5dcc90e3e40cc84d4c3494a1ad6e2144fd37",
+    "tests/test_runtime_period_hints.py": "e7e67652df5ab42dd266ce35edb437d6e4668ec0f4f62fe32bd849b510daa9c6"
+  },
+  "api": "CrossingPeriodHints",
+  "scope": "Bounded same-polarity fractional crossing and past-waveform evidence only. No selected F0, voicing, octave certainty, audio output or quality/latency/CPU acceptance claim.",
+  "existing_header_count_preserved": 27,
+  "checks": {
+    "python_suite": {
+      "tests": 143,
+      "skipped": 6,
+      "status": "passed",
+      "log": "/private/tmp/voxshift-rolling100-007/unittest-complete.log"
+    },
+    "cpp_contraction": [
+      "off",
+      "fast"
+    ],
+    "address_and_undefined_behavior_sanitizers": "passed",
+    "independent_long_double_waveform_oracle": "passed after many ring wraps",
+    "cmake_ctest": "dsp-lab-runtime-period-hints passed",
+    "wheel_and_sdist": "built; new header bytes verified equal to source",
+    "packaged_header_example": "compiled and ran using only extracted wheel header",
+    "api_drift": "81 Python public symbols checked, unchanged",
+    "processing_cpp_allocations": 0,
+    "callback_partitions": [
+      1,
+      37,
+      128,
+      511
+    ],
+    "reset_nonfinite_storage_retention": "passed"
+  },
+  "sine_sweep": {
+    "sample_rate_hz": 48000,
+    "frequencies_hz": [
+      65,
+      80,
+      110,
+      220,
+      400,
+      800,
+      1000
+    ],
+    "phases_radians": [
+      -0.9,
+      0,
+      0.7,
+      2.4
+    ],
+    "dc_offsets": [
+      -0.3,
+      0,
+      0.2
+    ],
+    "amplitudes": [
+      1e-08,
+      0.03,
+      0.6
+    ],
+    "polarities": [
+      "rising",
+      "falling"
+    ],
+    "config": "defaults except explicit center, hysteresis=0.1*amplitude and polarity",
+    "observed_first_supported_crossing_and_waveform_sample_ranges": {
+      "65": [
+        1577,
+        2229
+      ],
+      "80": [
+        1282,
+        1811
+      ],
+      "110": [
+        933,
+        1318
+      ],
+      "220": [
+        467,
+        660
+      ],
+      "400": [
+        258,
+        363
+      ],
+      "800": [
+        130,
+        182
+      ],
+      "1000": [
+        104,
+        146
+      ]
+    },
+    "interpretation": "Observed synthetic acquisition with repeated-cycle evidence, not universal response deadlines or plugin audio latency."
+  },
+  "ambiguity": {
+    "pure_sine": "Integer period multiples retain high waveform scores; no F0 is selected.",
+    "missing_fundamental": "200/300-Hz mixture without 100-Hz component: crossing base200Hz and retained multiple2=100Hz both have crossing support.",
+    "displayed_normalized_difference": {
+      "200Hz": "0.11765022",
+      "100Hz": "0.00000000"
+    },
+    "deterministic_noise_proposals": 287,
+    "noise_inconsistent": 287,
+    "noise_weak_waveform": 287,
+    "noise_interpretation": "This seeded probe exposes weak evidence; noise rejection is not guaranteed."
+  },
+  "environment": {
+    "platform": "macOS arm64",
+    "compiler": "Apple Clang 21.0.0 (clang-2100.3.34.2)",
+    "python": "Existing shared-runtime-dsp .venv with PYTHONPATH=src; no dependency installation or environment mutation requested/performed.",
+    "sdk_workaround": "/private/tmp/voxshift-rolling100-007/bin/c++",
+    "cmake": "Existing /Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin tools",
+    "initial_environment_failures_retained": [
+      "System Python full suite lacked NumPy; default compiler missed libc++ SDK headers (unittest.log).",
+      "System Python lacked build module (build.log).",
+      "cmake was absent from PATH; existing CLion binary completed the final CMake/CTest check."
+    ]
+  },
+  "not_qualified": [
+    "Linux/other compiler execution",
+    "MPC/target hardware",
+    "complete consumer integration",
+    "native plugin wrappers",
+    "CPU timing",
+    "listening",
+    "commercial or natural vocal recordings"
+  ],
+  "output_directory": "/private/tmp/voxshift-rolling100-007"
+}

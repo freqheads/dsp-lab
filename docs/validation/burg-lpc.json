@@ -1,0 +1,24 @@
+{
+  "schema": "dsp-lab-burg-lpc-validation-v1",
+  "base_commit": "efad9cf9ab572b5a75f5a61f5e653a7e1c720c61",
+  "version": "1.2.0.dev10",
+  "source_sha256": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+  "suite": {
+    "tests": 158,
+    "skips": 6,
+    "passed": true
+  },
+  "existing_headers_preserved": 29,
+  "checks": [
+    "80-digit original-sample polynomial oracle",
+    "contractionoff/fast",
+    "ASan+UBSan",
+    "allocation counters",
+    "CMake LPC/Burg tests",
+    "wheel/sdist header bytes",
+    "extracted-wheel and temporary-prefix consumers"
+  ],
+  "version10_wheel_header_exact": true,
+  "wheel_sha256": "42b2d6a366104a590814f6f9fc6c4d17cb825d8df39cb6fe4c6532046105e0df",
+  "limits": "Generic mathematical/API and packaging evidence only. No consumer formant, listening, CPU or hardware qualification."
+}

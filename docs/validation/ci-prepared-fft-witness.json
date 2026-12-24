@@ -1,0 +1,147 @@
+{
+  "schema": "dsp-lab-ci-prepared-fft-witness-validation-v1",
+  "status": "passed-local-awaiting-hosted-ci",
+  "base_commit": "a81a438ccd91546abaef0b7518c29309f665719b",
+  "consumer_pin_preserved": "c9708385e89e8054c9dfe0c6010d3214826f5036",
+  "failure": {
+    "test": "PreparedFFTContracts.test_prefix_fft_all_sizes_types_and_contraction_policies",
+    "assertion": "invalid preparation keeps previous tables exactly",
+    "hosted_policies": [
+      "default",
+      "fast"
+    ],
+    "off_policy": "passed",
+    "fixed_exact_cases": "Descriptive counts, not the failed assertion. API already treats fixed and prepared transforms as separate numerical boundaries.",
+    "local_original_apple_baseline": "passed; hosted failure not reproduced locally"
+  },
+  "diagnosis": {
+    "supported_by": [
+      "Rejected preparation returns before any write in unchanged header.",
+      "Failure appears under contraction-enabled policies, not off.",
+      "Original assertion executes before/after FFT through separate inline contexts."
+    ],
+    "scope": "Common numerical witness addresses legal contraction context differences; hosted fix confirmation remains pending."
+  },
+  "change": {
+    "test_only": true,
+    "before_after_witness": "One noinline failureForward function receives independent initialized buffers; both calls retain exact full-buffer comparison.",
+    "stronger_state_gate": "After each rejected prepare, compare every object representation bit to a memcpy snapshot of the trivially-copyable plan.",
+    "positive_control": "A separate copied plan successfully prepares size128 and must differ from the original representation.",
+    "thresholds_relaxed": false,
+    "arithmetic_flags_changed": false,
+    "runtime_changed": false,
+    "version_changed": false,
+    "historical_evidence_changed": false
+  },
+  "checks": {
+    "focused": {
+      "tests": 1,
+      "policies": [
+        "default",
+        "off",
+        "fast"
+      ],
+      "passed": true
+    },
+    "repository_suite": {
+      "tests": 165,
+      "skipped": 6,
+      "passed": true
+    },
+    "runtime_headers_byte_identical_to_consumer_pin": 32,
+    "header_sha256": {
+      "src/dsp_lab/include/dsp_lab/benchmark.hpp": "9f558d88c2a3e1f22c59384fc3153ebf6aa7445162032bb25e2660f574441a4b",
+      "src/dsp_lab/include/dsp_lab/rt_resource.hpp": "0984265b44f13cb159108de3265187c963b202e6daa19ea5d48ecd7500b35663",
+      "src/dsp_lab/include/dsp_lab/runtime.hpp": "7b56b4e3b5d327ada182240f931f60cf5cf44b00a57b11927a067621409c54fb",
+      "src/dsp_lab/include/dsp_lab/runtime_blocks.hpp": "f66b5151a8d81854f0f4dca42549d4ef22c7d60ce61e8a4c6d1bfdeb3054f274",
+      "src/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp": "4fc4fe9781a1cea50e09149a3e213d0f0ba650023b19cf5b5790c8f9ffd30442",
+      "src/dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp": "2a820c5ec25655f8102e450615d0784613e13bf6a8616758f2b652151221c963",
+      "src/dsp_lab/include/dsp_lab/runtime_delay.hpp": "9b47dd4c97ddd1450793c0f3ee9efd68cc42d7ceb38e9699efec9f474010f12a",
+      "src/dsp_lab/include/dsp_lab/runtime_dynamics.hpp": "4a6236ea2270d8d3efb7a0e2ca9a3331b9d6ebc6808f059201d87b0d88783726",
+      "src/dsp_lab/include/dsp_lab/runtime_fft.hpp": "d5057c6d565673268d227895c7befe7b6dc361fcc87cab156c0ba432b86e81b3",
+      "src/dsp_lab/include/dsp_lab/runtime_filters.hpp": "8b2236875fa898af216e7ef222681804b16ab59a05d8b53aeb1ccb223df8dc26",
+      "src/dsp_lab/include/dsp_lab/runtime_fir.hpp": "14821c2e84503493efc91d9a1ab69892a466248d8299017ac0848a0ca549f0dc",
+      "src/dsp_lab/include/dsp_lab/runtime_float_quantize.hpp": "464b7bde65f2145dc54cf0c5f2a5e3f4a8b6d614ea79f7bd7a6a136fa0d7119a",
+      "src/dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp": "2f0e32e9470c75217ecbc3e51c07824e701b4ddf1f89550fc1502516179d069f",
+      "src/dsp_lab/include/dsp_lab/runtime_idle.hpp": "b7e38495dfb44093fe918714c305e856c16d9487237f4bd987ff3c79baac43c1",
+      "src/dsp_lab/include/dsp_lab/runtime_limiter.hpp": "3933995d31e9b3f1060db6bc4a16b49eb1e33f7223dad1a05dd4304784f2f9ae",
+      "src/dsp_lab/include/dsp_lab/runtime_lpc.hpp": "4dcf6d8052fb2a01ededbcb5873ffb4b562e52c29ac601551e8bd850e20a56d1",
+      "src/dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp": "2f7d20fbd4f4085e41395867a6f85e1c573c72bbe1bf3c1976924e57196a43ab",
+      "src/dsp_lab/include/dsp_lab/runtime_pair.hpp": "99797ef7ef311d19a2d92bdc593a3e729c95941444708c64ef1ae507af343394",
+      "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc",
+      "src/dsp_lab/include/dsp_lab/runtime_pitch.hpp": "72b183a7a0b7377f57e9019f4d3ddbbe74d0164d951865ad5efc66e29bd19b0b",
+      "src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42",
+      "src/dsp_lab/include/dsp_lab/runtime_profile.hpp": "98930cba8b6442f8414cd3d3466c42e280b0ba014966de4dddaef2856ec5f658",
+      "src/dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp": "75ba25cbdb2ec10a8939faf844093a66666baaa330171ceabaac8acf4ec0103c",
+      "src/dsp_lab/include/dsp_lab/runtime_resampling.hpp": "c1dbc1116c405dd3e2eaa4823183d8a969db2e2bb7e25152b57cd9eaa0dfab5b",
+      "src/dsp_lab/include/dsp_lab/runtime_smoothing.hpp": "604a824ec3980adf16dd5854e87f898e5eea53d26c53f58ade0cafb61301ad13",
+      "src/dsp_lab/include/dsp_lab/runtime_spline.hpp": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+      "src/dsp_lab/include/dsp_lab/runtime_tiny_state.hpp": "6679c7d17e44328104691cfbe6e850aa55148ad4eb8573fc4a84e0b26043bbee",
+      "src/dsp_lab/include/dsp_lab/runtime_vital.hpp": "343367d0afdc595ff68933e0d74556573bbeb655d11b56211d513fdb1aa9e81d",
+      "src/dsp_lab/include/dsp_lab/ui_plotter.hpp": "0f5d91aef37d0de8fdb4b956005f23647d61925b1553520ebfe5408d94f41ddf",
+      "src/dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp": "ba9d4e97e658241d7fe669980f9e05c418f1203bad40dbe15ba9c49e1a1cf1c2",
+      "src/dsp_lab/include/dsp_lab/ui_spectrum.hpp": "bfc8a40f0672716e2b27c1b7914f7e9f96f11b352d934ecd91ebafbaaa6f2aa4",
+      "src/dsp_lab/include/dsp_lab/words.hpp": "ae1f633a277602cb2291b300171c0b476c5efa4f9b4a0ccf5cea8fb3b8663433"
+    }
+  },
+  "source_sha256": {
+    "tests/cpp/runtime_prepared_fft_test.cpp": "f4682931844b73fc3c5f1718c2dfbb873de233b46b158bf2668961ffc0639a43",
+    "tests/test_runtime_prepared_fft.py": "88d2105ffa46fe4062f58beef5585fc159629bc596e75bb22e0c29aed36401a1"
+  },
+  "logs": {
+    "baseline-zig-fast-compile.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-fast-compile.log",
+      "sha256": "913ce46bf4b3ec57ca72241ff011ec89a1794e058db0a87f3109a65be9405205"
+    },
+    "baseline-apple.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-apple.log",
+      "sha256": "4e6d7df9d40b5b58c3020ecb385063efc4c95d4a9154bb5770e3e73533a909e8"
+    },
+    "full-suite.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/full-suite.log",
+      "sha256": "84c34884401e7bd0cf4d166c8ea4cd54c40b8946774b61d8f0241bbfaa078cf4"
+    },
+    "fixed-apple.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/fixed-apple.log",
+      "sha256": "9e8af6da4349601cdfeec4936c367444be275efd4a10274691af2706dfb588d9"
+    },
+    "baseline-zig-system-fast-compile006.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-system-fast-compile006.log",
+      "sha256": "e49d003a6cce56491da6099867885dd1458b785068ceb3e7c9c491546ce5ac1f"
+    },
+    "baseline-zig-system-fast-compile005.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-system-fast-compile005.log",
+      "sha256": "34582c6afaf1d3f2dacded767bb57df07fe347221e86a6d6bc7d7c6cb3e086c5"
+    },
+    "baseline-zig-system-fast-compile004.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-system-fast-compile004.log",
+      "sha256": "9919b1991ebbad963854211d5bee6b488ea422988a33baf39bbad8c19387264a"
+    },
+    "baseline-zig-system-fast-compile003.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-system-fast-compile003.log",
+      "sha256": "10d41f7801521336ae9b7b44a48e009e6a9ed372bf01defb516a45982f2e1d85"
+    },
+    "baseline-zig-system-fast-compile.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-system-fast-compile.log",
+      "sha256": "b0b17ae83ca8eaabc2b5c6b2f82c0ac58bb20798b58552a94b31d92c14ba3b49"
+    },
+    "baseline-zig-fast-compile002.log": {
+      "path": "/private/tmp/voxshift-rolling100-083/baseline-zig-fast-compile002.log",
+      "sha256": "620118256574f2c8fc43a416272693546b0768e2ed8ee531634a4253298f045d"
+    },
+    "hosted-pr19-a81-failure": {
+      "path": "/private/tmp/dsp-lab-pr19-a81-ci-failure.log",
+      "sha256": "c720888922efeb1a1cd5f2cbc37da38efeaf6d9c1cc477a355d4e3f2fcc2f517"
+    }
+  },
+  "compiler": "Apple clang version21.0.0 clang-2100.3.34.2, native arm64 macOS",
+  "flags": "C++17 -O2 -Wall -Wextra -Werror -pedantic -fno-fast-math; default/-ffp-contract=off/-ffp-contract=fast",
+  "alternate_compiler_attempts": "Existing Zig0.13.0 frontend setup attempts failed before any test runtime (cacheAccessDenied, bundled libc++ INFINITY, incompatibleSDK headers or missing headers); retained logs. No second-compiler correctness claim.",
+  "not_claimed": [
+    "hosted CI pass",
+    "cross-compiler complete-consumer preservation",
+    "CPU timing",
+    "plugin audio quality",
+    "hardware or listening qualification"
+  ]
+}

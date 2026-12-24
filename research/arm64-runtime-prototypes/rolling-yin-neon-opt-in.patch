@@ -1,0 +1,112 @@
+--- a/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp
+@@ -4,6 +4,18 @@
+ #include <cmath>
+ #include <cstddef>
+ #include <cstdint>
++#include <cstring>
++#include <type_traits>
++
++#ifndef DSP_LAB_ROLLING_YIN_NEON
++#define DSP_LAB_ROLLING_YIN_NEON 0
++#endif
++#if DSP_LAB_ROLLING_YIN_NEON != 0 && DSP_LAB_ROLLING_YIN_NEON != 1
++#error "DSP_LAB_ROLLING_YIN_NEON must be 0 or 1"
++#endif
++#if DSP_LAB_ROLLING_YIN_NEON && defined(__aarch64__)
++#include <arm_neon.h>
++#endif
+ #include <limits>
+ #include <stdexcept>
+ #include <utility>
+@@ -70,6 +82,62 @@
+         }
+         double value() const noexcept { return high + low; }
+     };
++
++#if DSP_LAB_ROLLING_YIN_NEON && defined(__aarch64__)
++    static float64x2_t roundedSquarePair(float64x2_t value) noexcept {
++        // Opaque separately rounded FMUL: the compiler cannot fuse this product
++        // into compensated additions, even with caller fast contraction.
++        float64x2_t rounded;
++        __asm__ volatile("fmul %0.2d, %1.2d, %1.2d" : "=w"(rounded) : "w"(value));
++        return rounded;
++    }
++    static void addPair(float64x2_t& high, float64x2_t& low, float64x2_t value) noexcept {
++#if defined(__clang__)
++#pragma clang fp contract(off)
++#endif
++        const auto total = vaddq_f64(high, value);
++        const auto recovered = vsubq_f64(total, high);
++        const auto error = vaddq_f64(vsubq_f64(high, vsubq_f64(total, recovered)),
++                                    vsubq_f64(value, recovered));
++        const auto tail = vaddq_f64(low, error);
++        high = vaddq_f64(total, tail);
++        const auto recoveredTail = vsubq_f64(high, total);
++        low = vaddq_f64(vsubq_f64(total, vsubq_f64(high, recoveredTail)),
++                        vsubq_f64(tail, recoveredTail));
++    }
++    template<bool Remove> __attribute__((always_inline)) void updatePair(std::size_t lag, double sample,
++                                          double oldestSample, std::size_t window) noexcept {
++        static_assert(std::is_standard_layout<Sum>::value &&
++                      std::is_trivially_copyable<Sum>::value && sizeof(Sum) == 2 * sizeof(double) &&
++                      offsetof(Sum, low) == sizeof(double), "explicit Sum packing contract");
++        // Copy object representations into real double objects; no aliasing cast.
++        double packed[4];
++        std::memcpy(packed, differences_.data() + lag, sizeof(packed));
++        auto sums = vld2q_f64(packed);
++        auto high = sums.val[0], low = sums.val[1];
++        const double history[2] = {ago(lag), ago(lag + 1)};
++        const auto newest = roundedSquarePair(vsubq_f64(vdupq_n_f64(sample), vld1q_f64(history)));
++        addPair(high, low, newest);
++        if (vgetq_lane_f64(newest, 0) != 0.) ++nonzeroPairs_[lag];
++        if (vgetq_lane_f64(newest, 1) != 0.) ++nonzeroPairs_[lag + 1];
++        if constexpr(Remove) {
++            const double past[2] = {ago(window + lag), ago(window + lag + 1)};
++            const auto oldest = roundedSquarePair(vsubq_f64(vdupq_n_f64(oldestSample), vld1q_f64(past)));
++            addPair(high, low, vnegq_f64(oldest));
++            if (vgetq_lane_f64(oldest, 0) != 0.) --nonzeroPairs_[lag];
++            if (vgetq_lane_f64(oldest, 1) != 0.) --nonzeroPairs_[lag + 1];
++        }
++        if (nonzeroPairs_[lag] == 0) {
++            high = vsetq_lane_f64(0., high, 0); low = vsetq_lane_f64(0., low, 0);
++        }
++        if (nonzeroPairs_[lag + 1] == 0) {
++            high = vsetq_lane_f64(0., high, 1); low = vsetq_lane_f64(0., low, 1);
++        }
++        sums.val[0] = high; sums.val[1] = low;
++        vst2q_f64(packed, sums);
++        std::memcpy(differences_.data() + lag, packed, sizeof(packed));
++    }
++#endif
+ 
+   public:
+     RollingYin() = default;
+@@ -173,7 +241,12 @@
+         const auto removable = count_ >= window
+             ? std::min(count_ - window, maximumLag_ + 1) : std::size_t(0);
+         const double oldestSample = removable ? ago(window) : 0.;
+-        for (std::size_t lag = 1; lag <= removable; ++lag) {
++        std::size_t removalLag = 1;
++#if DSP_LAB_ROLLING_YIN_NEON && defined(__aarch64__)
++        for (; removalLag < removable; removalLag += 2)
++            updatePair<true>(removalLag, sample, oldestSample, window);
++#endif
++        for (std::size_t lag = removalLag; lag <= removable; ++lag) {
+             const double delta = sample - ago(lag);
+             const double newest = roundedSquare(delta);
+             differences_[lag].add(newest);
+@@ -184,7 +257,12 @@
+             if (oldest != 0.) --nonzeroPairs_[lag];
+             if (nonzeroPairs_[lag] == 0) differences_[lag].clear();
+         }
+-        for (std::size_t lag = removable + 1; lag <= available; ++lag) {
++        std::size_t newestLag = removable + 1;
++#if DSP_LAB_ROLLING_YIN_NEON && defined(__aarch64__)
++        for (; newestLag < available; newestLag += 2)
++            updatePair<false>(newestLag, sample, oldestSample, window);
++#endif
++        for (std::size_t lag = newestLag; lag <= available; ++lag) {
+             const double delta = sample - ago(lag);
+             const double newest = roundedSquare(delta);
+             differences_[lag].add(newest);

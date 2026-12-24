@@ -1,0 +1,29 @@
+{
+  "schema": "dsp-lab-uniform-spline-validation-v1",
+  "base_commit": "d533560456ee45ed2e0fec42f0d69d6f63b47753",
+  "version": "1.2.0.dev12",
+  "source_sha256": "aca7ae6f282f262bea466944979383db6b8add5fc25d1fc27c8328d43affdf5c",
+  "suite": {
+    "tests": 165,
+    "skips": 6,
+    "passed": true,
+    "note": "Full suite passed; focused four tests passed again after adding4096-knot capacity/recovery/subnormal coverage to the C++ contract source. Runtime header unchanged between runs."
+  },
+  "existing_headers_preserved": 31,
+  "contracts": [
+    "Independent80-digit dense Gaussian solve, distinct from runtime Thomas elimination",
+    "SciPy natural CubicSpline values andfirst/second derivatives, two through64 knots",
+    "Both off/fast compiler contraction policies",
+    "4096-knot bounded active span and invalid-prepare recovery",
+    "Exact knot values, endpoint zero second derivative and interior C1/C2 continuity",
+    "Detached knot ownership; invalid setup clears valid/count; invalid query preserves output",
+    "Nonfinite input/domain, degenerate coordinates, overflow and subnormal behavior",
+    "C++new/delete hooks with positive control",
+    "ASan+UBSan",
+    "Source CMake tests/example and installed-prefix consumer",
+    "Wheel/sdist/CMake header-byte checks and fresh-wheel direct/CMake consumers"
+  ],
+  "initial_packaging_failure": "Standard isolated python -m build could not fetch build dependencies under restricted network. Logs retained. Explicit --no-isolation build succeeded with installed setuptools/wheel; final evidence does not claim an isolated network build.",
+  "artifact_directory": "/private/tmp/dsp-lab-spline-validation",
+  "limits": "Generic mathematical/API/package checks only. No plugin envelope/timbre, output bound, transformed response, CPU, listening, hardware or production-default qualification. Consumer pins and previous runtime headers untouched."
+}
