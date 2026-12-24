@@ -1,7 +1,8 @@
 # Runtime DSP API (C++17)
 
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
-filters, smoothing, delays, compression, clipping, and lookahead limiting.
+filters, smoothing, delays, compression, clipping, lookahead limiting, and
+checked integer-rate frame coordinates.
 FATSTACK, Focus DX, Virion and VoxShift compose these primitives while retaining
 their own sound design, coefficient design, control mappings, state and routing.
 
@@ -219,6 +220,78 @@ preserved; neither adds a separate lookahead buffer.
 histories, and returns the result. A usual stable rejection pole is `[0,1)`.
 Reset both histories to zero. VoxShift retains its own 10 Hz pole design and
 its conditional mixing with the drive signal.
+
+## Checked integer-rate frame coordinates
+
+Header: `<dsp_lab/runtime_clock.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+struct FrameLocation { std::int64_t frame = 0; double fraction = 0.; };
+class IntegerRateFrameMapper {
+public:
+    bool configure(std::uint32_t sourceRate, std::uint32_t targetRate) noexcept;
+    bool valid() const noexcept;
+    std::uint32_t sourceRate() const noexcept;
+    std::uint32_t targetRate() const noexcept;
+    bool ceil(std::uint64_t sourceFrame, std::uint64_t& result) const noexcept;
+    bool locate(std::uint64_t sourceFrame, std::uint64_t sourceFrameOffset,
+                FrameLocation& result) const noexcept;
+};
+```
+
+Rates are positive integer frames per second, each `1..UINT32_MAX` inclusive.
+The default mapper is invalid. `configure` stores the requested rates and reduces
+their ratio by their greatest common divisor. A zero rate returns `false` and
+invalidates a previous mapping; `valid` then returns `false`. Rate getters retain
+the requested values, including zeros after failed configuration. Reconfiguration
+requires caller serialization; immutable configured instances can be shared.
+There is no running frame counter or reset operation.
+
+`ceil` returns the exact mathematical integer
+`ceil(sourceFrame * targetRate / sourceRate)`. Inputs cover all `uint64_t` frame
+counts; a result above `UINT64_MAX` returns `false`. This permits an event to
+reach the first target frame at or after its source-frame time without a rounded
+floating-point ratio or accumulated block error.
+
+`locate` evaluates `(sourceFrame - sourceFrameOffset) * targetRate / sourceRate`.
+**Both inputs are nonnegative source-frame counts**, each `0..UINT64_MAX`.
+Their difference is taken as an unsigned magnitude before scaling; no unsigned
+subtraction wraps and neither input is prematurely cast to signed64. The
+returned `frame` is the exact floor, including negative preroll. A floor outside
+`INT64_MIN..INT64_MAX` returns `false`. A coordinate with floor `INT64_MAX` and
+a positive fraction is valid; consumers must separately check bounds when adding
+interpolation neighbors or offsets to either endpoint.
+
+`fraction` is the nonnegative rational remainder divided by the reduced source
+rate, converted independently to `double`, and is always in `[0,1)`. All operands
+of this division are exact integers of at most 32 bits. The API neither forms a
+large floating-point timestamp nor subtracts a large rounded integer from it.
+For example, rates `44100 -> 48000` reduce to `160/147`: `ceil(147)` is `160`,
+and `locate(0,120)` is frame `-131` plus fraction `57/147`.
+
+Both query methods return `false` on invalid rates or an out-of-range result and
+leave their output argument unchanged. Integer arithmetic decomposes the frame
+into quotient/remainder before multiplication, checks multiplication/addition
+bounds, and uses no wider integer extension, signed overflow, `long double`,
+floating-point floor/ceiling, heap allocation, locks, I/O or exceptions. Queries
+have bounded work independent of the frame count and add no sample latency.
+The caller owns counters and counter overflow, event ordering, offset policy,
+buffer/history bounds, filter design, interpolation, and resampling. Noninteger
+rates require a separately chosen consumer path rather than implicit rounding.
+
+This mathematical rational timebase is not a promise of bit-identical output to
+an existing floating-point timebase. Consumers must validate complete event,
+audio, state and declared-latency behavior under their actual compiler/arithmetic
+recipe before replacing a timebase. No consumer CPU or hardware gain is implied.
+
+The [runnable example](../examples/cpp_runtime_clock.cpp) and
+[build commands](../examples/README.md#checked-integer-rate-frame-mapping-c17)
+demonstrate event ceilings and negative preroll. Run
+`python -m unittest discover -s tests -p test_runtime_clock.py -v` for optimized
+and UBSan checks. Tests compile this checkout's new headers explicitly and use
+independent Python arbitrary-precision integer/rational oracles, full-product
+small-rate oracles, unsigned/signed endpoints, zero/maximum rates, output
+preservation on failure, and allocation checks.
 
 ## Integer dot product API
 

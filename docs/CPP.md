@@ -13,6 +13,13 @@ For the explicitly enabled, compiled AArch64 block-kernel target, see
 [CMSIS-DSP backends](CMSIS_DSP.md). The ordinary analysis/runtime targets remain
 portable and header-only.
 
+For exact checked integer-rate event ceilings and signed fractional frame
+locations, use `<dsp_lab/runtime_clock.hpp>` and `DSPLab::runtime`.
+The [frame-mapper contract](RUNTIME_DSP.md#checked-integer-rate-frame-coordinates)
+specifies all supported rate/frame bounds and failure behavior; the
+[standalone example](../examples/README.md#checked-integer-rate-frame-mapping-c17)
+requires no Python at runtime.
+
 ## Use headers from a Python installation
 
 ```sh

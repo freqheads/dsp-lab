@@ -164,3 +164,16 @@ Python. Build from a wheel with `python -m build`; headers and CMake targets shi
 inside it. See [RUNTIME_DSP.md](RUNTIME_DSP.md) for examples, contracts and tests.
 Rebuild consumers after changing the dependency pin; released plugins embed the
 code and need neither this package nor Python on the user's MPC/DAW machine.
+
+The header-only `IntegerRateFrameMapper` needs only C++17 and
+`DSPLab::runtime`, without Python or an additional binary library. Install a
+revision containing `<dsp_lab/runtime_clock.hpp>` before compiling the
+[integer-rate mapping example](../examples/README.md#checked-integer-rate-frame-mapping-c17).
+For source development, this builds the clock contract and example against that
+checkout, independently of any older Python-installed headers:
+
+```sh
+cmake -S . -B build/cpp -DDSP_LAB_BUILD_TESTS=ON -DDSP_LAB_BUILD_EXAMPLES=ON
+cmake --build build/cpp
+ctest --test-dir build/cpp --output-on-failure
+```

@@ -13,6 +13,9 @@ target_link_libraries(cpp-runtime-integer PRIVATE DSPLab::runtime)
 add_executable(cpp-runtime-integer-transfer cpp_runtime_integer_transfer.cpp)
 target_link_libraries(cpp-runtime-integer-transfer PRIVATE DSPLab::runtime)
 
+add_executable(cpp-runtime-clock cpp_runtime_clock.cpp)
+target_link_libraries(cpp-runtime-clock PRIVATE DSPLab::runtime)
+
 add_executable(cpp-ui-plotter cpp_ui_plotter.cpp)
 target_link_libraries(cpp-ui-plotter PRIVATE DSPLab::analysis)
 
