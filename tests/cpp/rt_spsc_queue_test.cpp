@@ -1,5 +1,6 @@
 #include <dsp_lab/rt_spsc_queue.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <cstdlib>
@@ -60,6 +61,43 @@ void testFullCapacity() {
     }
 }
 
+void testContiguousSpans() {
+    dsp_lab::rt::SpscQueue<unsigned, 8> queue;
+    std::size_t count = 99;
+    require(queue.tryPeek(count) == nullptr && count == 0, "empty peek overwrites span count");
+    auto* span = queue.tryReserve(count);
+    require(span && count == 8, "new queue exposes all slots in a single span");
+    for (unsigned item = 0; item < 5; ++item) span[item] = item;
+    require(queue.tryPeek(count) == nullptr && count == 0, "unpublished span is invisible");
+    queue.publish(5);
+
+    const auto* readable = queue.tryPeek(count);
+    require(readable && count == 5 && readable[2] == 2, "publish exposes only an initialized prefix");
+    queue.consume(3);
+    span = queue.tryReserve(count);
+    require(span && count == 3, "reservation truncates at physical write wrap");
+    for (unsigned item = 0; item < 3; ++item) span[item] = item + 5;
+    queue.publish(3);
+
+    span = queue.tryReserve(count);
+    require(span && count == 3, "wrapped reserve stops before unread items");
+    for (unsigned item = 0; item < 3; ++item) span[item] = item + 8;
+    queue.publish(3);
+    require(queue.tryReserve(count) == nullptr && count == 0, "full reserve overwrites span count");
+
+    readable = queue.tryPeek(count);
+    require(readable && count == 5, "peek truncates at physical read wrap");
+    for (unsigned item = 0; item < count; ++item)
+        require(readable[item] == item + 3, "unread prefix retains FIFO order across partial consume");
+    queue.consume(count);
+    readable = queue.tryPeek(count);
+    require(readable && count == 3, "peek exposes remainder after wrap");
+    for (unsigned item = 0; item < count; ++item)
+        require(readable[item] == item + 8, "wrapped prefix retains FIFO order");
+    queue.consume(count);
+    require(queue.tryPeek(count) == nullptr && count == 0, "consuming complete spans leaves empty");
+}
+
 struct Frame {
     std::uint32_t sequence = 0;
     std::array<std::uint32_t, 32> samples{};
@@ -74,33 +112,43 @@ void testConcurrentHandoff() {
     dsp_lab::rt::SpscQueue<Frame, Capacity> queue;
     constexpr std::uint32_t count = 200000;
     std::thread producer([&] {
-        for (std::uint32_t sequence = 1; sequence <= count; ++sequence) {
-            Frame* slot = queue.tryReserve();
-            while (!slot) {
+        for (std::uint32_t sequence = 1; sequence <= count;) {
+            std::size_t available;
+            Frame* slots = queue.tryReserve(available);
+            if (!slots) {
                 std::this_thread::yield();
-                slot = queue.tryReserve();
+                continue;
             }
-            slot->sequence = sequence;
-            if (sequence % 127 == 0)
-                std::this_thread::yield();
-            for (std::size_t i = 0; i < slot->samples.size(); ++i)
-                slot->samples[i] = sampleWord(sequence, i);
-            queue.publish();
+            const auto batch = std::min<std::size_t>({available, count + 1 - sequence, 13});
+            for (std::size_t item = 0; item < batch; ++item, ++sequence) {
+                auto& slot = slots[item];
+                slot.sequence = sequence;
+                if (sequence % 127 == 0)
+                    std::this_thread::yield();
+                for (std::size_t i = 0; i < slot.samples.size(); ++i)
+                    slot.samples[i] = sampleWord(sequence, i);
+            }
+            queue.publish(batch);
         }
     });
 
-    for (std::uint32_t sequence = 1; sequence <= count; ++sequence) {
-        const Frame* slot = queue.tryPeek();
-        while (!slot) {
+    for (std::uint32_t sequence = 1; sequence <= count;) {
+        std::size_t available;
+        const Frame* slots = queue.tryPeek(available);
+        if (!slots) {
             std::this_thread::yield();
-            slot = queue.tryPeek();
+            continue;
         }
-        require(slot->sequence == sequence, "concurrent sequence is contiguous and ordered");
-        if (sequence % 131 == 0)
-            std::this_thread::yield();
-        for (std::size_t i = 0; i < slot->samples.size(); ++i)
-            require(slot->samples[i] == sampleWord(sequence, i), "leased payload is complete and immutable");
-        queue.consume();
+        const auto batch = std::min<std::size_t>(available, 7);
+        for (std::size_t item = 0; item < batch; ++item, ++sequence) {
+            const auto& slot = slots[item];
+            require(slot.sequence == sequence, "concurrent sequence is contiguous and ordered");
+            if (sequence % 131 == 0)
+                std::this_thread::yield();
+            for (std::size_t i = 0; i < slot.samples.size(); ++i)
+                require(slot.samples[i] == sampleWord(sequence, i), "leased payload is complete and immutable");
+        }
+        queue.consume(batch);
     }
     producer.join();
     require(queue.tryPeek() == nullptr, "concurrent handoff drains the queue");
@@ -111,7 +159,8 @@ void testConcurrentHandoff() {
 int main() {
     testSingleSlot();
     testFullCapacity();
+    testContiguousSpans();
     testConcurrentHandoff<1>();
-    testConcurrentHandoff<8>();
+    testConcurrentHandoff<32>();
     std::cout << "SPSC queue contracts passed\n";
 }

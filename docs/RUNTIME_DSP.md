@@ -578,19 +578,27 @@ and destroy the queue off the real-time thread while neither actor can access it
 | Actor | Operation | Contract |
 | --- | --- | --- |
 | Producer | `T* tryReserve() noexcept` | Obtain the next empty slot or null when full. Fill the payload in place. |
+| Producer | `T* tryReserve(std::size_t& count) noexcept` | Obtain the contiguous empty span at the write cursor. Writes its size to `count`, or zero and returns null when full. |
 | Producer | `void publish() noexcept` | Publish the reserved slot after filling it. Stop accessing the slot before publishing. |
+| Producer | `void publish(std::size_t count) noexcept` | Publish the initialized prefix of a reserved span. |
 | Consumer | `const T* tryPeek() noexcept` | Obtain the oldest published slot or null when empty. Read the payload in place. |
+| Consumer | `const T* tryPeek(std::size_t& count) noexcept` | Obtain the contiguous published span at the read cursor. Writes its size to `count`, or zero and returns null when empty. |
 | Consumer | `void consume() noexcept` | Release the peeked slot. Stop accessing the slot before consuming. |
+| Consumer | `void consume(std::size_t count) noexcept` | Release the read prefix of a peeked span. |
 
-Only one slot can be reserved or peeked by each actor at a time. Dropping a
-reservation without publishing leaves the queue unchanged. Peeking without
-consuming leaves the same front item available. The producer must initialize all
-fields it exposes each time, as slot contents may survive reuse. Each publish
-and consume requires a preceding successful reserve and peek, respectively.
+Only one span can be reserved or peeked by each actor at a time. A span ends
+at physical wrap even if further items are available after wrap. Publish and
+consume each require a preceding successful reserve and peek, respectively.
+The committed count must be positive and cannot exceed the returned span
+size. The no-argument operations commit one item. Prefix operations end the
+current access. Call reserve or peek again to inspect the next span. Dropping
+a reservation without publishing leaves the queue unchanged. The producer
+must initialize all fields it exposes each time, as slot contents may survive
+reuse.
 Keep any pointed-to assets valid for the entire access separately.
 
 Acquire/release on always-lock-free cursors transfers slot access in FIFO
-order. The four operations do no allocation, copies, system calls, waiting or
+order. The operations do no allocation, copies, system calls, waiting or
 retrying. Callers own wakeups, full/empty handling, scheduling, reset, and the
 meaning of timestamps and latency. Audio requests and results can travel in
 separate queues with opposite producer and consumer roles.
