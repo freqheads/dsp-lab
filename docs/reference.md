@@ -146,6 +146,53 @@ dsp_lab.metrics.rms(audio, *, dtype=None)
 
 Measure linear RMS; dtype lets the caller explicitly choose accumulation precision.
 
+## dsp_lab.spectral.band_power_dbfs
+
+```python
+dsp_lab.spectral.band_power_dbfs(audio, sample_rate, bands, *, nfft, hop, window='hann', floor_dbfs=-300.0)
+```
+
+Measure window-weighted RMS power in explicit frequency bands.
+
+``audio`` is finite real (samples, channels), with 1.0 the full-scale sample
+amplitude; values above full scale are permitted. ``sample_rate`` and each
+``(low, high)`` pair in ``bands`` are Hz. Bands must be nonempty, ordered,
+nonoverlapping and within [0, sample_rate/2]; gaps are allowed. Bands are
+half-open [low, high), except the final band includes Nyquist if its high
+edge is exactly sample_rate/2. Frequencies refer to FFT-bin centers: there
+is no fractional-bin allocation. A band containing no bins has zero power.
+
+``nfft`` (>=2) and ``hop`` (>=1) are integer samples; hop may exceed nfft.
+Frames start at 0, hop, 2*hop, ... . Only complete nfft-sample frames are
+retained, including for short/empty input. There is no centering, boundary
+extension, zero padding, detrending, resampling or file-peak normalization.
+``window`` is 'hann' (periodic Hann, default), 'boxcar', or an explicit finite
+real nfft-element vector with positive finite squared sum. The window is
+used at its supplied scale; its scale cancels in the normalization.
+
+For X = rfft(frame*window), each bin's linear power is
+weight*abs(X)**2 / (nfft*sum(window**2)). Weights are 1 for DC and the
+even-nfft Nyquist bin, and 2 otherwise (including the last odd-nfft bin).
+Summing all bins equals sum((frame*window)**2)/sum(window**2), independently
+per channel. This is window-weighted RMS power, not coherent peak amplitude
+or a PSD. 0 dBFS means RMS 1.0; a unit-peak coherent sine away from DC and
+Nyquist measures -3.0102999566 dBFS when its complete main lobe is included.
+
+Return a dictionary of NumPy arrays: ``power``, ``levels_dbfs``,
+``zero_power`` and ``floored`` all have (frame, band, channel) layout.
+``power`` is unfloored Float64 linear power; levels are
+10*log10(max(power, 10**(floor_dbfs/10))). ``zero_power`` marks computed
+power == 0 (including possible floating-point underflow); ``floored`` marks
+power strictly below the floor. Floor equality is not flagged. Frame
+``frame_start_samples``/``frame_stop_samples`` describe half-open support;
+``frame_center_samples``/``frame_center_seconds`` use its midpoint
+start+(nfft-1)/2, including half samples. ``metadata`` is JSON-compatible
+normalization, window, bin-count, boundary, channel and floor provenance.
+No stereo/channel aggregate or acceptance verdict is inferred. Inputs are
+not modified; output arrays are owned by the caller. NumPy is required only
+at call time. Invalid shapes/parameters, nonfinite samples or arithmetic
+overflow raise ValueError. An unrepresentable linear floor is rejected.
+
 ## dsp_lab.pitch.yin_f0
 
 ```python

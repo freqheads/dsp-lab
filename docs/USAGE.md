@@ -94,6 +94,14 @@ alignment is applied. A consumer may explicitly choose shared correlation alignm
 analysis instead; those operations are separate from the default explicit-offset
 comparison.
 
+For absolute band-level thresholds, use
+[`dsp_lab.spectral.band_power_dbfs`](api/spectral.md) (also available in
+`metrics`). It reports window-weighted RMS dBFS separately for each frame,
+band and channel, with zero/floor flags and exact frame support. Supply Hz
+band pairs, NFFT and hop; defaults are periodic Hann and complete frames only,
+with no padding or peak normalization. This new normalization leaves historical
+`metrics.band_energy_db` values and archived comparisons unchanged.
+
 ## Run a test without retaining audio
 
 ```sh

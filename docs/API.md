@@ -38,6 +38,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
 | Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `aligned_by_correlation` |
+| Measure absolute band RMS power | `spectral.band_power_dbfs` (also `metrics.band_power_dbfs`); [normalization and frame contract](api/spectral.md) |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
@@ -110,6 +111,12 @@ bands = band_energy_db(reference, 48000, [0, 500, 2000, 24001],
 harmonics = harmonic_levels(reference, 1000, 48000, start_frame=0,
                             stop_frame=48000, min_frames=1024, max_harmonics=8)
 ```
+
+For absolute dBFS band thresholds, use the separate
+[`spectral.band_power_dbfs`](api/spectral.md) API. It returns independent
+`(frame, band, channel)` power/levels, zero/floor flags and explicit frame
+support with periodic-Hann/drop-incomplete defaults. Its one-sided RMS
+normalization does not change or relabel the historical `band_energy_db` API.
 
 ## Capture effects and call native renderers
 
