@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: MIT
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <dsp_lab/capture_pcm.hpp>
 #include <array>
 #include <cassert>
