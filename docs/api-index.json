@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev16",
+  "version": "1.2.0.dev17",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -340,7 +340,7 @@
       "name": "dsp_lab.cpp.compare_programs",
       "kind": "function",
       "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), timeout=120.0) -> dict",
-      "doc": "Compile one deterministic probe against two implementations and compare bytes.\n\n``source`` is an absolute/relative C++ source file; each includes iterable\nsupplies include directories in priority order. ``flags`` and ``arguments``\nare argv tokens passed without shell evaluation. The probe writes its\ndeterministic result stream to stdout and diagnostics to stderr. Each\nprogram runs in an independent scratch directory with identical arguments.\nOptional candidate_flags replaces flags for the candidate only.\nNo gain, latency, polarity or normalization fitting is applied. Stderr is\nreturned separately. Raises subprocess.CalledProcessError on compile/run\nfailure and subprocess.TimeoutExpired on timeout (seconds per process).\nTemporary sources/binaries/results are removed on success and failure.\nReturns equality, byte counts, SHA256s, first differing byte, compiler\nversion, source hash and build argv. This verifies the supplied probe and\nplatform, not listening acceptance or arbitrary host/device behavior."
+      "doc": "Compile one deterministic probe against two implementations and compare bytes.\n\n``source`` is an absolute/relative C++ source file; each includes iterable\nsupplies include directories in priority order. ``flags`` and ``arguments``\nare argv tokens passed without shell evaluation. The probe writes its\ndeterministic result stream to stdout and diagnostics to stderr. Each\nprogram runs in an independent scratch directory with identical arguments.\nOptional candidate_flags replaces flags for the candidate only.\nNo gain, latency, polarity or normalization fitting is applied. Stderr is\nreturned separately. Raises subprocess.CalledProcessError on compile/run\nfailure and subprocess.TimeoutExpired on timeout (seconds per process).\nTemporary sources/binaries/results are removed on success and failure.\nReturns equality, byte counts, output and actual binary SHA256s, first differing byte, compiler\nversion, source hash and build argv. This verifies the supplied probe and\nplatform, not listening acceptance or arbitrary host/device behavior."
     },
     {
       "name": "dsp_lab.cpp.get_include",

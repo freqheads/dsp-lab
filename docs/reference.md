@@ -887,7 +887,7 @@ No gain, latency, polarity or normalization fitting is applied. Stderr is
 returned separately. Raises subprocess.CalledProcessError on compile/run
 failure and subprocess.TimeoutExpired on timeout (seconds per process).
 Temporary sources/binaries/results are removed on success and failure.
-Returns equality, byte counts, SHA256s, first differing byte, compiler
+Returns equality, byte counts, output and actual binary SHA256s, first differing byte, compiler
 version, source hash and build argv. This verifies the supplied probe and
 platform, not listening acceptance or arbitrary host/device behavior.
 

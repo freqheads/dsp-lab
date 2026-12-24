@@ -179,7 +179,7 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
     returned separately. Raises subprocess.CalledProcessError on compile/run
     failure and subprocess.TimeoutExpired on timeout (seconds per process).
     Temporary sources/binaries/results are removed on success and failure.
-    Returns equality, byte counts, SHA256s, first differing byte, compiler
+    Returns equality, byte counts, output and actual binary SHA256s, first differing byte, compiler
     version, source hash and build argv. This verifies the supplied probe and
     platform, not listening acceptance or arbitrary host/device behavior.
     """
@@ -202,11 +202,13 @@ def compare_programs(source: Path, reference_includes, candidate_includes, *,
             command = [str(compiler), *variant_flags, *['-I' + str(Path(p).resolve()) for p in includes],
                        str(source), '-o', str(binary)]
             built = subprocess.run(command, check=True, capture_output=True, text=True, timeout=timeout)
+            binary_sha256 = sha256(binary)
             with output.open('wb') as stream:
                 ran = subprocess.run([str(binary), *map(str, arguments)], cwd=directory,
                                      stdout=stream, stderr=subprocess.PIPE, check=True, timeout=timeout)
             records.append({'variant': label, 'build_argv': command,
                             'build_diagnostics': built.stderr,
+                            'binary_sha256': binary_sha256,
                             'stderr': ran.stderr.decode('utf-8', errors='replace'),
                             'bytes': output.stat().st_size, 'sha256': sha256(output)})
             outputs.append(output)

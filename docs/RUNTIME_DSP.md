@@ -558,7 +558,12 @@ Use `python -m dsp_lab.cpp SDK PROJECT [builder arguments]` for the default
 recipe. This executes user-selected SDK code and is a setup-time operation.
 
 `compare_programs` compiles one caller-owned deterministic C++ probe against two
-sets of include paths and compares raw stdout bytes. `compare_git_revision`
+sets of include paths and compares raw stdout bytes. Each variant records the
+SHA-256 of its actual compiled binary immediately after compilation and before
+execution or scratch cleanup, alongside output
+SHA-256, source, compiler and complete build arguments. The binary is not retained;
+the hash identifies that local build and is not a cross-platform reproducible-build
+promise. `compare_git_revision`
 exports tracked C/C++ source files from a locally available immutable commit,
 then uses the same mechanism against the working tree. Neither performs network
 fetches or modifies Git/SDK state. Both use independent temporary working

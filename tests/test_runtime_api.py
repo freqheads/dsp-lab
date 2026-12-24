@@ -1,5 +1,7 @@
 """Shared runtime contracts, isolated native comparison and builder integration."""
 import os
+import hashlib
+from unittest import mock
 from pathlib import Path
 import shlex
 import shutil
@@ -37,6 +39,28 @@ class RuntimeAPI(unittest.TestCase):
             source.write_text('#error intentional failure\n')
             with self.assertRaises(subprocess.CalledProcessError):compare_programs(source,[a],[b],**kwargs)
             self.assertEqual((a/'value.hpp').read_text(),'#define VALUE 1\n')
+
+    def test_comparison_hashes_actual_binaries_before_cleanup(self):
+        from dsp_lab.provenance import sha256
+        captured=[]
+        def observe(path):
+            path=Path(path)
+            if path.name=='probe':
+                self.assertTrue(path.is_file())
+                self.assertFalse((path.parent/'executed').exists())
+                captured.append(hashlib.sha256(path.read_bytes()).hexdigest())
+            return sha256(path)
+        with tempfile.TemporaryDirectory(prefix='binary provenance ') as directory:
+            source=Path(directory)/'probe.cpp'
+            source.write_text('#include <cstdio>\n#ifndef VALUE\n#define VALUE 1\n#endif\nint main(){if(auto* marker=std::fopen("executed","wb"))std::fclose(marker);std::printf("%d",VALUE);}')
+            flags=['-std=c++17',*shlex.split(os.environ.get('CXXFLAGS',''))]
+            with mock.patch('dsp_lab.provenance.sha256',side_effect=observe):
+                report=compare_programs(source,[],[],flags=flags,candidate_flags=flags+['-DVALUE=2'])
+            self.assertFalse(report['equal'])
+            self.assertEqual(len(captured),2)
+            self.assertEqual([row['binary_sha256'] for row in report['variants']],captured)
+            self.assertNotEqual(captured[0],captured[1])
+            self.assertTrue(all(not Path(row['build_argv'][-1]).exists() for row in report['variants']))
 
     def test_builder_keeps_sdk_unchanged_and_passes_tokenized_flags(self):
         with tempfile.TemporaryDirectory(prefix='sdk with spaces ') as d:
