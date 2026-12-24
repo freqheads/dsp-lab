@@ -25,7 +25,19 @@ class RuntimeInteger(unittest.TestCase):
             built = subprocess.run(command, capture_output=True, text=True, timeout=60)
             self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
             run = subprocess.run([str(binary)], capture_output=True, text=True, timeout=30)
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            details = run.stdout + run.stderr
+            if run.returncode:
+                # Keep the original failure authoritative. A separately built
+                # diagnostic translation unit may change optimizer context.
+                diagnostic = binary.with_name('diagnostic-contracts')
+                debug_command = [*command[:-2], '-DDSP_LAB_DIAGNOSTIC_INTEGER_TEST=1',
+                                 '-o', str(diagnostic)]
+                debug_build = subprocess.run(debug_command, capture_output=True, text=True, timeout=60)
+                details += '\nSeparate diagnostic build:\n' + debug_build.stdout + debug_build.stderr
+                if debug_build.returncode == 0:
+                    debug_run = subprocess.run([str(diagnostic)], capture_output=True, text=True, timeout=30)
+                    details += '\nSeparate diagnostic run (original still fails):\n' + debug_run.stdout + debug_run.stderr
+            self.assertEqual(run.returncode, 0, details)
             self.assertIn("integer runtime contracts passed: 104335 cases", run.stdout)
 
     def test_exact_portable_and_native(self):

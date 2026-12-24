@@ -55,6 +55,35 @@ void test(const Coefficients& c, const Values& x) {
     const Coefficients savedC = c;
     const Values savedX = x;
     const Sums expected{oracle(c, x, 0), oracle(c, x, 1)};
+#ifdef DSP_LAB_DIAGNOSTIC_INTEGER_TEST
+    // Separate diagnostic builds do not alter the original optimized test.
+    const auto portable = dot5I32x2<IntegerDotBackend::portable>(c, x);
+    const auto native = dot5I32x2<IntegerDotBackend::native>(c, x);
+    const auto selected = dot5I32x2(c, x);
+    if (cases == 1 || portable != expected || native != expected || selected != expected) {
+        std::fprintf(stderr, "integer mismatch case %llu\ncoefficients:",
+                     static_cast<unsigned long long>(cases));
+        for (const auto coefficient : c)
+            std::fprintf(stderr, " %lld", static_cast<long long>(coefficient));
+        std::fprintf(stderr, "\nvalues:");
+        for (const auto& pair : x)
+            std::fprintf(stderr, " [%lld,%lld]", static_cast<long long>(pair[0]),
+                         static_cast<long long>(pair[1]));
+        std::fprintf(stderr, "\nexpected [%lld,%lld] portable [%lld,%lld]"
+                     " native [%lld,%lld] default [%lld,%lld]\n",
+                     static_cast<long long>(expected[0]), static_cast<long long>(expected[1]),
+                     static_cast<long long>(portable[0]), static_cast<long long>(portable[1]),
+                     static_cast<long long>(native[0]), static_cast<long long>(native[1]),
+                     static_cast<long long>(selected[0]), static_cast<long long>(selected[1]));
+        constexpr auto firstCaseProduct = std::int64_t{1} << 62;
+        std::fprintf(stderr, "magnitude(INT32_MIN)=%llu literal2^62=%lld"
+                     " expected-is-literal=%d,%d portable-is-literal=%d,%d\n",
+                     static_cast<unsigned long long>(magnitude(std::numeric_limits<std::int32_t>::min())),
+                     static_cast<long long>(firstCaseProduct),
+                     int(expected[0] == firstCaseProduct), int(expected[1] == firstCaseProduct),
+                     int(portable[0] == firstCaseProduct), int(portable[1] == firstCaseProduct));
+    }
+#endif
     check(dot5I32x2<IntegerDotBackend::portable>(c, x) == expected, "portable exact oracle");
     check(dot5I32x2<IntegerDotBackend::native>(c, x) == expected, "native exact oracle");
     check(dot5I32x2(c, x) == expected, "default exact oracle");
