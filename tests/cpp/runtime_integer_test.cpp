@@ -100,6 +100,13 @@ std::uint32_t randomWord(std::uint32_t& state) {
 void endpoints() {
     constexpr auto low = std::numeric_limits<std::int32_t>::min();
     constexpr auto high = std::numeric_limits<std::int32_t>::max();
+    // Independent full-width products must never become a horizontal sum.
+    // Keep a literal expectation alongside the signed-magnitude oracle.
+    const Coefficients fullWidth{low, 0, 0, 0, 0};
+    const Values fullWidthValues{{{{low, low}}, {{0, 0}}, {{0, 0}}, {{0, 0}}, {{0, 0}}}};
+    constexpr auto product = std::int64_t{1} << 62;
+    check(dot5I32x2<IntegerDotBackend::portable>(fullWidth, fullWidthValues) ==
+              Sums{product, product}, "independent literal full-width products");
     const std::array<std::int32_t, 9> boundaries{low, low + 1, -8388608, -1, 0, 1,
                                                8388607, high - 1, high};
     // Full signed32 multiplication endpoints, each possible term placement,

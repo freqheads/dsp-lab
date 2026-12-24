@@ -41,9 +41,13 @@ inline std::array<std::int64_t, 2> dot5I32x2(
     }
 #endif
     std::array<std::int64_t, 2> result{};
-    for (std::size_t term = 0; term < coefficients.size(); ++term) {
-        result[0] += std::int64_t(coefficients[term]) * values[term][0];
-        result[1] += std::int64_t(coefficients[term]) * values[term][1];
+    // Express each lane as its own ordered scalar reduction, with no paired
+    // reduction that could combine the independent lane accumulators.
+    for (std::size_t lane = 0; lane < result.size(); ++lane) {
+        std::int64_t sum = 0;
+        for (std::size_t term = 0; term < coefficients.size(); ++term)
+            sum += std::int64_t(coefficients[term]) * values[term][lane];
+        result[lane] = sum;
     }
     return result;
 }
