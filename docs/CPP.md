@@ -1,5 +1,24 @@
 # C++17 analysis API
 
+## Off-realtime planar Float32 capture
+
+`<dsp_lab/capture_pcm.hpp>` provides
+`bool dsp_lab::capture::writePlanarFloat32(FILE*, const float* left, const float* right, size_t frames) noexcept`.
+Call it **after** a measured audio callback, while the output buffers remain
+valid. It writes raw little-endian IEEE754 Float32 interleaved stereo, with no
+header, gain, clamp, fitting or sanitization; signed zero and nonfinite payload
+bits are retained. Only little-endian 32-bit IEEE754 hosts are admitted. Zero
+frames succeeds without accessing pointers; otherwise null pointers and an
+unsupported representation return false. Each source plane must contain at
+least `frames` elements. The caller owns opening, flushing and closing FILE*.
+
+The helper uses a bounded 2 KiB stack chunk. Stdio can allocate, block or lock,
+so this is capture infrastructure, never an audio processing primitive. False
+can follow a partial write; keep the failed artifact and report the error.
+The caller supplies explicit sample rate, geometry and source provenance in
+its own capture receipt. See `tests/cpp/capture_pcm_test.cpp` for a runnable
+temporary-file example and partition/bit-preservation/error checks.
+
 DSP Lab includes a small, portable, header-only C++ component and an optional
 DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
