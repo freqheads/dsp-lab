@@ -135,3 +135,7 @@ The [Faust and Signalsmith study guide](../docs/api/faust.md) provides dependenc
 pins, build/measure commands, arithmetic/reset contracts and retained raw
 results. These examples reuse the public benchmark/provenance APIs and require
 explicit external source trees. They do not enable production backends.
+
+- [Compact exact RNE spline factors](cpp_spline_compact.cpp): explicit setup owner, ordinary-value/derivative checks and [FP lifetime/exception contract](../docs/api/spline-compact.md).
+
+- [Optional bounded exponential](cpp_bounded_exp.cpp): an explicit normal-input attempt with original libm fallback and [FP/domain limits](../docs/api/bounded-exp.md).

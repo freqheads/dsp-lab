@@ -1658,3 +1658,11 @@ ABI/state and 44.1-kHz/128-frame callback wall/CPU/headroom/untrimmed-tail/deadl
 qualification remain consumer responsibilities. This mechanism adds no queued
 audio; it does not by itself change history support, acquisition or transformed
 signal response. No admission or default change is implied.
+
+### Optional compact RNE spline factors
+
+`UniformNaturalCubicSplineCompactRneFactors<16, Float>` and `prepareWithCompactRneFactors` reuse a bitwise-verified stationary recurrence through an explicit owner. See the [full bounds, FP lifetime and exception-timing contract](api/spline-compact.md) and [runnable example](../examples/cpp_spline_compact.cpp). Ordinary spline methods/layout/defaults remain literal; no consumer speed or admission follows.
+
+### Experimental normal-input bounded exponential
+
+`runtime_bounded_exp.hpp` supplies explicit transactional `experimental::tryNormalDomainExp<9/11>` attempts with the [native-binary64 domain, checked FP environment, original fallback and retained API contract](api/bounded-exp.md). It adds no default replacement or speed/quality admission.

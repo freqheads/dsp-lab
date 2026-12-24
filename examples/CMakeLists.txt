@@ -29,3 +29,9 @@ target_link_libraries(cpp-ui-spectrum PRIVATE DSPLab::analysis)
 
 add_executable(cpp-ui-scalar-widgets cpp_ui_scalar_widgets.cpp)
 target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)
+
+add_executable(cpp-spline-compact cpp_spline_compact.cpp)
+target_link_libraries(cpp-spline-compact PRIVATE DSPLab::runtime)
+
+add_executable(cpp-bounded-exp cpp_bounded_exp.cpp)
+target_link_libraries(cpp-bounded-exp PRIVATE DSPLab::runtime)

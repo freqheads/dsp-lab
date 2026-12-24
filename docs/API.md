@@ -280,3 +280,7 @@ bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
 
 For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurements on exact caller-supplied supports, use [`quality.windowed_residual_metrics`](api/quality.md). Floors and all acceptance thresholds remain caller policy.
+
+The [optional compact RNE spline factors](api/spline-compact.md) document explicit owner/preparation APIs, independent factor oracles and FP lifetime/exception-timing limits.
+
+The [experimental bounded exponential API](api/bounded-exp.md) describes optional normal-input attempts, FP environment rejection, retained original APIs and Decimal sample gates.
