@@ -153,6 +153,17 @@ checkout. See the build/install guide for installing and updating the skill.
 
 ## Prefer reusable DSP building blocks
 
+For rolling analysis and interpolation work, inspect the optional compensated
+tracker, certified history, float-stored sinc, coordinate-view and cached
+Chebyshev APIs before adding another implementation. Keep projection, phase,
+accumulator and storage precision explicit. A cache hit must retain its source
+owner, write/reset epoch and original sample coordinates; every miss must use
+the declared complete fallback. Prepare coefficient banks and derived storage
+outside processing. Test the complete consumer and quiet-band/stereo/tail
+behavior alongside kernels, and bind actual compiled headers and policies to
+device callback measurements. Exact output buffering, pitch acquisition,
+transformed response and callback execution are separate evidence.
+
 Before adding or changing runtime audio code, inspect DSP Lab's
 [runtime DSP API](docs/RUNTIME_DSP.md).
 Reuse a maintained block with explicit arguments for sample type, coefficients,

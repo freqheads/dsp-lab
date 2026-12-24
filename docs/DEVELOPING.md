@@ -137,3 +137,16 @@ instrument the C objects as well as the test driver when using sanitizers.
 The ordinary suite tests the portable FIR and build-helper failure paths without
 downloading CMSIS. See the [optional FIR guide](api/cmsis_fir.md) for dependency
 and arithmetic contracts; each consumer must test its complete engine separately.
+
+
+The optional cached FIR history/coordinate view checks run with
+`python -m unittest discover -s tests -p test_runtime_cached_history.py -v`.
+Preserve old reader method bodies/default entry points and run complete consumer
+comparisons under production arithmetic flags when extending this family:
+adding a new inline context can change generated arithmetic despite identical
+expressions. No kernel measurement transfers to a whole-plugin CPU claim.
+
+
+### Qualifying optional paired real transforms
+
+Run `python -m unittest discover -s tests -p test_runtime_paired_real_fft.py -v` for the two-real helper and complete example. This adds an optional numerical boundary and never replaces the strict complex FFT automatically. Keep the consumer's original transform lengths, scaling, audio/history support and cadence explicit. Retain quiet-channel dynamic-range/fallback failures, nonfinite/alias/transaction/reset/allocation evidence and actual source/compiler flags. Kernel DFT identities and lower transform counts do not establish complete-consumer quality or callback admission; run those gates on the target.

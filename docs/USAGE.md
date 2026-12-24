@@ -213,3 +213,24 @@ failure invalidates that instance; prepare an inactive instance when retaining
 a published model matters. The [API and C++ example](api/spline.md) specify
 natural boundaries, overshoot and numerical limits. The caller supplies all
 signal and model-update policies.
+
+For exact caller-supplied supports and independent channel reports, use [`quality.windowed_residual_metrics`](api/quality.md). It promotes both signals before subtraction and reports unfitted residual RMS/NRMS, peak/frame, raw levels/DC and right-frame-owned residual differences without choosing windows or acceptance thresholds.
+
+
+### Optional derived FIR history cache
+
+`examples/cpp_cached_chebyshev_history.cpp` demonstrates preparing a cached
+fractional-delay FIR basis from an existing public reader's full double bank,
+writing only the existing certified raw owners, and completing an original
+all-channel fallback after a cache miss. Include
+`<dsp_lab/runtime_cached_chebyshev_history.hpp>` explicitly and select precision
+and backend in the cache type. The ordinary runtime umbrella/default calls do
+not select this approximate path. See [the runtime API](RUNTIME_DSP.md#cached-chebyshev-fir-history-and-coordinate-policy-views)
+for setup stack/allocation, normal-domain, ownership, reset, coordinate-view
+lifetime and floating-environment rules. Qualify the complete consumer's quality,
+latency and target callback budget before adopting it.
+
+
+### Optional paired real transforms
+
+`<dsp_lab/runtime_paired_real_fft.hpp>` provides `PairedRealFFT<Capacity,T>` with explicit prepared plan, caller-owned workspace, sizes, numerical range ratio and inverse coefficient scale. It uses one complex transform for two real channels, with transactional output and exact-zero channel handling. This transform count does not establish CPU savings. Read the numerical/ownership contract in [runtime DSP](RUNTIME_DSP.md#optional-two-real-transform-composition); build `examples/cpp_paired_real_fft.cpp` with the shared include path or CMake's `DSP_LAB_BUILD_EXAMPLES`.

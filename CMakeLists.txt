@@ -277,3 +277,19 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/DSPLabConfig.cmake
   src/dsp_lab/cmake/vital-source-lock.json
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/DSPLab)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/DSPLab)
+
+# Optional two-real composition; no implicit replacement of existing FFTs.
+if(DSP_LAB_BUILD_EXAMPLES)
+  add_executable(dsp-lab-paired-real-fft-example examples/cpp_paired_real_fft.cpp)
+  target_link_libraries(dsp-lab-paired-real-fft-example PRIVATE DSPLab::runtime)
+endif()
+if(DSP_LAB_BUILD_TESTS)
+  foreach(paired_real_contraction IN ITEMS off fast)
+    add_executable(dsp-lab-paired-real-fft-${paired_real_contraction}-test tests/cpp/runtime_paired_real_fft_test.cpp)
+    target_link_libraries(dsp-lab-paired-real-fft-${paired_real_contraction}-test PRIVATE DSPLab::runtime)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+      target_compile_options(dsp-lab-paired-real-fft-${paired_real_contraction}-test PRIVATE -fno-fast-math -ffp-contract=${paired_real_contraction})
+    endif()
+    add_test(NAME dsp-lab-paired-real-fft-${paired_real_contraction} COMMAND dsp-lab-paired-real-fft-${paired_real_contraction}-test)
+  endforeach()
+endif()
