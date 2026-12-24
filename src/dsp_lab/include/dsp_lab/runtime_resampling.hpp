@@ -10,12 +10,16 @@
 namespace dsp_lab::runtime {
 
 enum class SincPhaseInterpolation { nearest, linear };
+template<class Output, std::size_t Taps, std::size_t FallbackPhases,
+         std::size_t FloatPhases> class FloatStoredSincReader;
 
 // Fixed-support, DC-normalized Lanczos interpolation. Preparation fills an
 // owned bank; reads allocate nothing and acquire no state. Coordinates use
 // samples, and cutoff is a fraction of Nyquist in (0,1]. No audio is queued.
 template <class T = double, std::size_t Taps = 64, std::size_t Phases = 1024>
 class WindowedSincReader {
+    template<class, std::size_t, std::size_t, std::size_t>
+    friend class FloatStoredSincReader;
     static_assert(std::is_floating_point_v<T>, "Floating-point samples required");
     static_assert(Taps >= 4 && Taps % 2 == 0, "An even tap count >=4 is required");
     static_assert(Phases > 0 && Phases < std::numeric_limits<std::size_t>::max() / Taps,
@@ -54,6 +58,13 @@ class WindowedSincReader {
         interpolation_ = interpolation;
         ready_ = true;
         return true;
+    }
+
+    // Setup-only exact normalized bank export; never redesigns coefficients.
+    // Unprepared/nearest mode preserves output. No allocation or FP mode change.
+    bool exportLinearCoefficientBank(std::array<double,(Phases+1)*Taps>& output) const noexcept {
+        if(!ready_ || interpolation_!=SincPhaseInterpolation::linear)return false;
+        output=coefficients_;return true;
     }
 
     // Caller declares the actual prepared capacity and ensures all support

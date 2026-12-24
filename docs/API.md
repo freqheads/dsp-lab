@@ -37,7 +37,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Generate input | `signals.generate`, or compose `time_axis`, `tone`, `normal_noise`, `linear_fade`, `level_window`, `stereo` |
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
-| Compare renders | `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
+| Compare renders | `quality.windowed_residual_metrics`, `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
@@ -277,3 +277,5 @@ Use `cpp.benchmark_programs` for serial, alternating process timings with retain
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurements on exact caller-supplied supports, use [`quality.windowed_residual_metrics`](api/quality.md). Floors and all acceptance thresholds remain caller policy.

@@ -137,3 +137,35 @@ instrument the C objects as well as the test driver when using sanitizers.
 The ordinary suite tests the portable FIR and build-helper failure paths without
 downloading CMSIS. See the [optional FIR guide](api/cmsis_fir.md) for dependency
 and arithmetic contracts; each consumer must test its complete engine separately.
+
+
+The optional cached FIR history/coordinate view checks run with
+`python -m unittest discover -s tests -p test_runtime_cached_history.py -v`.
+Preserve old reader method bodies/default entry points and run complete consumer
+comparisons under production arithmetic flags when extending this family:
+adding a new inline context can change generated arithmetic despite identical
+expressions. No kernel measurement transfers to a whole-plugin CPU claim.
+
+
+### Qualifying optional paired real transforms
+
+Run `python -m unittest discover -s tests -p test_runtime_paired_real_fft.py -v` for the two-real helper and complete example. This adds an optional numerical boundary and never replaces the strict complex FFT automatically. Keep the consumer's original transform lengths, scaling, audio/history support and cadence explicit. Retain quiet-channel dynamic-range/fallback failures, nonfinite/alias/transaction/reset/allocation evidence and actual source/compiler flags. Kernel DFT identities and lower transform counts do not establish complete-consumer quality or callback admission; run those gates on the target.
+
+
+### Cache session contracts
+
+Run `python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`. Preserve failed-prepare transactions and permanently disable only optional sessions on nonwrapping-token exhaustion. A tentative query is not permission to publish; test raw-only writes, successful cache mutation, reset/reprepare and final full owner validation. Keep consumer source-coordinate/reader-fallback/commit policy local. Require source-bound complete-consumer quality and actual target callbacks before making throughput or deadline claims.
+
+
+### Qualify prepared binary arithmetic
+
+Run `python -m unittest discover -s tests -p test_runtime_binary_scale_product.py -v` for normal-domain rounded-product/offset and complete-example checks. Preserve explicit product rounding before offset addition; a fused offset is an intentional negative control. Retain failed prepare state, unsupported-domain full fallback and ordinary rounding/FTZ/flag evidence. Inspect the complete consumer's target assembly under actual production and alternate contraction flags, then run full unfitted output and whole-callback gates. A local exponent proof or removed divide does not establish complete-consumer sound, latency or CPU admission.
+
+
+For producer-certified periodic storage, preserve exact nonzero-normal bounds,
+nonwrapping owner/address/size epochs, complete publications and independent
+per-channel fallback arithmetic. Invalid preparations preserve state; exhaustion
+disables certification while data stays usable. Test resets, partial writers,
+stale tokens, quiet/zero stereo and raw output transactions. Do not infer FP
+status equivalence under `-frounding-math` from the production Clang O2 recipe;
+the non-power-of-two threshold-conversion exception scope needs qualification.

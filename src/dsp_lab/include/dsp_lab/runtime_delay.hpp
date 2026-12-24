@@ -44,6 +44,24 @@ template <class T = double> class DelayLine {
         return samples_[first] +
                (position - static_cast<T>(first)) * (samples_[second] - samples_[first]);
     }
+    // Explicit arithmetic type for storage-independent interpolation. Setup and
+    // ownership remain DelayLine's; this does not change read(T)'s body/default.
+    template<class Arithmetic>
+    Arithmetic readWithArithmetic(Arithmetic delaySamples) const noexcept {
+        static_assert(std::is_floating_point_v<Arithmetic>, "Floating arithmetic required");
+        if (samples_.empty()) return Arithmetic(0);
+        const Arithmetic delay=std::isfinite(delaySamples)
+            ?std::clamp(delaySamples,Arithmetic(1),static_cast<Arithmetic>(samples_.size()-2))
+            :Arithmetic(1);
+        Arithmetic position=static_cast<Arithmetic>(position_)-delay;
+        if(position<Arithmetic(0))position+=static_cast<Arithmetic>(samples_.size());
+        if(position>=static_cast<Arithmetic>(samples_.size()))position=Arithmetic(0);
+        const auto first=static_cast<std::size_t>(position);
+        const auto second=first+1==samples_.size()?std::size_t(0):first+1;
+        const Arithmetic a=static_cast<Arithmetic>(samples_[first]);
+        const Arithmetic b=static_cast<Arithmetic>(samples_[second]);
+        return a+(position-static_cast<Arithmetic>(first))*(b-a);
+    }
     // Borrowed, forward-in-age integer window. No history mutation may occur
     // until consumption finishes; invalid/exhausted cursors preserve output.
     class IntegralWindow {
@@ -61,6 +79,27 @@ template <class T = double> class DelayLine {
         const T* samples_ = nullptr;
         std::size_t capacity_ = 0, index_ = 0, remaining_ = 0;
         T fraction_ = T(0);
+    };
+    // A span stores ascending-address samples. Consume data[size-1] down to
+    // data[0] to advance in age. These are raw stored samples, not read()'s
+    // zero-fraction interpolation: signed-zero/nonfinite semantics can differ.
+    struct ReverseSpan {
+        const T* data = nullptr;
+        std::size_t size = 0;
+    };
+    class RawIntegralWindow {
+      public:
+        // At most two spans; invalid/exhausted reads preserve output.
+        bool readNextSpan(ReverseSpan& output) noexcept {
+            if (first_.size == 0) return false;
+            output = first_;
+            first_ = second_;
+            second_ = {};
+            return true;
+        }
+      private:
+        friend class DelayLine;
+        ReverseSpan first_, second_;
     };
     std::size_t capacity() const noexcept { return samples_.size(); }
     // Checked once, before any output/cursor write. Ages increase by one.
@@ -83,6 +122,23 @@ template <class T = double> class DelayLine {
         next.samples_ = samples_.data(); next.capacity_ = capacity;
         next.index_ = static_cast<std::size_t>(position); next.remaining_ = count;
         next.fraction_ = position - static_cast<T>(next.index_);
+        output = next;
+        return true;
+    }
+    // Geometry is checked with exactly integralWindow's domain/precision
+    // policy. This does NOT check sample finiteness or promise read() parity.
+    // The caller owns the arithmetic/nonfinite/signed-zero policy. Borrowing
+    // and invalidation rules are the same as for IntegralWindow.
+    bool rawIntegralWindow(std::size_t firstAge, std::size_t count,
+                           RawIntegralWindow& output) const noexcept {
+        IntegralWindow checked;
+        if (!integralWindow(firstAge, count, checked)) return false;
+        const auto firstCount = std::min(count, checked.index_ + 1);
+        RawIntegralWindow next;
+        next.first_ = {samples_.data() + checked.index_ + 1 - firstCount, firstCount};
+        const auto secondCount = count - firstCount;
+        if (secondCount != 0)
+            next.second_ = {samples_.data() + samples_.size() - secondCount, secondCount};
         output = next;
         return true;
     }

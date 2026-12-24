@@ -153,6 +153,39 @@ checkout. See the build/install guide for installing and updating the skill.
 
 ## Prefer reusable DSP building blocks
 
+For rolling analysis and interpolation work, inspect the optional compensated
+tracker, certified history, float-stored sinc, coordinate-view and cached
+Chebyshev APIs before adding another implementation. Keep projection, phase,
+accumulator and storage precision explicit. A cache hit must retain its source
+owner, write/reset epoch and original sample coordinates; every miss must use
+the declared complete fallback. Prepare coefficient banks and derived storage
+outside processing. Test the complete consumer and quiet-band/stereo/tail
+behavior alongside kernels, and bind actual compiled headers and policies to
+device callback measurements. Exact output buffering, pitch acquisition,
+transformed response and callback execution are separate evidence.
+
+Use `PairedRealFFT` for eligible real/Hermitian stereo transforms with an
+explicit magnitude-ratio bound and the original independent-transform fallback.
+For repeated cache reads, inspect `beginReadSession`: its values are tentative
+until the complete owner/epoch validation succeeds. Stage the full batch and
+use the complete declared fallback after failed validation. Do not publish
+partial results or retain sessions across mutations. Neither mechanism adds
+permission to change model history, update cadence or sound-quality thresholds.
+
+`CertifiedFloatPeriodicTable` collects nonzero-normal eligibility during the
+producer's existing stores and supports shared periodic reads across channels.
+Preserve owner lifetime, nonwrapping epochs, complete publication and each
+channel's original checked fallback. Zero remains outside this certificate.
+Floating-point status evidence is specific to the compiler recipe: the retained
+non-power-of-two tap experiment fails under `-frounding-math` even though the
+declared production recipes pass. Consult the API's qualified scopes.
+
+`PreparedBinaryScaleProduct` can retain a rounded product before a separate
+offset within its explicit normal domain. Verify the actual target instruction
+boundary and full-expression fallback. Fewer divisions did not improve the
+measured VoxShift callback; require complete paired timings before claiming a
+consumer speedup.
+
 Before adding or changing runtime audio code, inspect DSP Lab's
 [runtime DSP API](docs/RUNTIME_DSP.md).
 Reuse a maintained block with explicit arguments for sample type, coefficients,

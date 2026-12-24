@@ -1,0 +1,591 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include <dsp_lab/runtime_pitch.hpp>
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#include <stdexcept>
+#include <type_traits>
+#include <utility>
+#include <vector>
+#if defined(__aarch64__)
+#include <arm_neon.h>
+#endif
+
+namespace dsp_lab::runtime {
+enum class RollingYinBackend { scalar, neon4 };
+enum class RollingYinLagUpdate { eager, deferred8 };
+namespace detail {
+// Empty eager specialization keeps pending state out of the eager object.
+template<RollingYinLagUpdate> struct RollingYinPendingState {};
+template<> struct RollingYinPendingState<RollingYinLagUpdate::deferred8> {
+    std::size_t pending_ = 0;
+};
+} // namespace detail
+
+// Optional Neumaier arithmetic and lag-lane backend. Deferred8 changes the
+// timing of floating-point flags/traps per push (and during const replay), not
+// the configured estimate/publication clock. Use a qualified masked-trap FP
+// environment; this block never changes fenv, FTZ/DAZ or rounding mode.
+// A causal analysis-only YIN variant with a fixed newest-first pair window:
+// D_tau[n] = sum(j=0..W-1) (x[n-j] - x[n-j-tau])^2.
+// Each push adds one newest pair and removes one oldest pair at every lag.
+// There is no periodic full-window difference recomputation or audio output.
+// Prepare allocates; push/reset/query allocate nothing and perform no host I/O.
+// Serialize all operations on an instance. Compile without fast-math or
+// reassociation: compensated arithmetic relies on the written expression order.
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC push_options
+#pragma GCC optimize ("fp-contract=off")
+#endif
+template<RollingYinBackend Backend = RollingYinBackend::scalar,
+         RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager>
+class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
+    static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4,
+                  "Unsupported RollingYin backend");
+    static_assert(LagUpdate == RollingYinLagUpdate::eager ||
+                  LagUpdate == RollingYinLagUpdate::deferred8,
+                  "Unsupported RollingYin lag update policy");
+    static constexpr bool deferred = LagUpdate == RollingYinLagUpdate::deferred8;
+    static constexpr std::size_t batchSize = 8;
+    struct Sum {
+        double high = 0., low = 0.;
+        void clear() noexcept { high = low = 0.; }
+        void add(double value) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+            // Neumaier compensation, deliberately no low renormalization.
+            const double total = high + value;
+            if (std::abs(high) >= std::abs(value))
+                low += (high - total) + value;
+            else
+                low += (value - total) + high;
+            high = total;
+        }
+        double value() const noexcept {
+            return high + low;
+        }
+    };
+
+
+#if defined(__aarch64__)
+    static __attribute__((always_inline)) float64x2_t roundedSquarePair(float64x2_t value) noexcept {
+        // Force FMUL to round before the independently rounded compensation.
+        // This boundary also holds with caller -ffp-contract=fast.
+        float64x2_t rounded;
+        __asm__ volatile("fmul %0.2d, %1.2d, %1.2d" : "=w"(rounded) : "w"(value));
+        return rounded;
+    }
+    static __attribute__((always_inline)) void addNeumaierPair(
+            float64x2_t& high, float64x2_t& low, float64x2_t value) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        const auto total = vaddq_f64(high, value);
+        const auto highDominates = vcgeq_f64(vabsq_f64(high), vabsq_f64(value));
+        const auto highError = vaddq_f64(vsubq_f64(high, total), value);
+        const auto valueError = vaddq_f64(vsubq_f64(value, total), high);
+        low = vaddq_f64(low, vbslq_f64(highDominates, highError, valueError));
+        high = total;
+    }
+    // Caller proves each reverse-ordered two-sample interval is in one live
+    // history span. memcpy accesses object representations, never alias-casts
+    // a Sum or size_t array to a different scalar type.
+    template<bool Remove> __attribute__((always_inline)) void updateNeumaierPair(
+            std::size_t lag, std::size_t newestIndex, std::size_t oldestIndex,
+            float64x2_t sample, float64x2_t oldestSample) noexcept {
+        static_assert(std::is_standard_layout<Sum>::value &&
+            std::is_trivially_copyable<Sum>::value && sizeof(Sum) == 2 * sizeof(double) &&
+            offsetof(Sum, low) == sizeof(double), "explicit Sum representation contract");
+        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
+        double packed[4];
+        std::uint64_t counts[2];
+        std::memcpy(packed, differences_.data() + lag, sizeof(packed));
+        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
+        auto sums = vld2q_f64(packed);
+        auto high = sums.val[0], low = sums.val[1];
+        auto count = vld1q_u64(counts);
+        const auto zero = vdupq_n_f64(0.);
+        auto newestHistory = vld1q_f64(history_.data() + newestIndex - 1);
+        newestHistory = vextq_f64(newestHistory, newestHistory, 1);
+        const auto newest = roundedSquarePair(vsubq_f64(sample, newestHistory));
+        addNeumaierPair(high, low, newest);
+        // Each true mask is UINT64_MAX: subtract increments, add decrements.
+        count = vsubq_u64(count, vcgtq_f64(newest, zero));
+        if constexpr (Remove) {
+            auto oldestHistory = vld1q_f64(history_.data() + oldestIndex - 1);
+            oldestHistory = vextq_f64(oldestHistory, oldestHistory, 1);
+            const auto oldest = roundedSquarePair(vsubq_f64(oldestSample, oldestHistory));
+            addNeumaierPair(high, low, vnegq_f64(oldest));
+            count = vaddq_u64(count, vcgtq_f64(oldest, zero));
+        }
+        const auto clear = vceqq_u64(count, vdupq_n_u64(0));
+        sums.val[0] = vbslq_f64(clear, zero, high);
+        sums.val[1] = vbslq_f64(clear, zero, low);
+        vst2q_f64(packed, sums);
+        vst1q_u64(counts, count);
+        std::memcpy(differences_.data() + lag, packed, sizeof(packed));
+        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+    }
+    template<bool Remove> __attribute__((always_inline)) void updateNeumaierRange(
+            std::size_t lag, std::size_t end, double sample, double oldestSample,
+            std::size_t window) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        if (lag > end) return;
+        const auto size = history_.size();
+        auto newestIndex = write_ >= lag ? write_ - lag : size - (lag - write_);
+        const auto oldestAge = Remove ? window + lag : 0;
+        auto oldestIndex = write_ >= oldestAge ? write_ - oldestAge : size - (oldestAge - write_);
+        const auto newestVector = vdupq_n_f64(sample);
+        const auto oldestVector = vdupq_n_f64(oldestSample);
+        while (lag <= end) {
+            // Ascending lag walks history backwards. Split at either ring seam;
+            // every SIMD load therefore reads two complete, valid live pairs.
+            auto span = std::min(end - lag + 1, newestIndex + 1);
+            if constexpr (Remove) span = std::min(span, oldestIndex + 1);
+            std::size_t offset = 0;
+            for (; offset + 3 < span; offset += 4) {
+                updateNeumaierPair<Remove>(lag + offset, newestIndex - offset,
+                    Remove ? oldestIndex - offset : 0, newestVector, oldestVector);
+                updateNeumaierPair<Remove>(lag + offset + 2, newestIndex - offset - 2,
+                    Remove ? oldestIndex - offset - 2 : 0, newestVector, oldestVector);
+            }
+            for (; offset + 1 < span; offset += 2)
+                updateNeumaierPair<Remove>(lag + offset, newestIndex - offset,
+                    Remove ? oldestIndex - offset : 0, newestVector, oldestVector);
+            // At most one seam/end boundary lane. Keep scalar written order.
+            if (offset < span) {
+                const auto currentLag = lag + offset;
+                const double newest = roundedSquare(sample - history_[newestIndex - offset]);
+                differences_[currentLag].add(newest);
+                if (newest != 0.) ++nonzeroPairs_[currentLag];
+                if constexpr (Remove) {
+                    const double oldest = roundedSquare(oldestSample - history_[oldestIndex - offset]);
+                    differences_[currentLag].add(-oldest);
+                    if (oldest != 0.) --nonzeroPairs_[currentLag];
+                }
+                if (nonzeroPairs_[currentLag] == 0) differences_[currentLag].clear();
+            }
+            lag += span;
+            newestIndex = span == newestIndex + 1 ? size - 1 : newestIndex - span;
+            if constexpr (Remove)
+                oldestIndex = span == oldestIndex + 1 ? size - 1 : oldestIndex - span;
+        }
+    }
+#endif
+
+  public:
+    static constexpr RollingYinBackend requestedBackend = Backend;
+    static constexpr RollingYinLagUpdate lagUpdatePolicy = LagUpdate;
+    static constexpr std::size_t maximumPendingSamples = deferred ? batchSize - 1 : 0;
+    static constexpr RollingYinBackend compiledBackend() noexcept {
+#if defined(__aarch64__)
+        return Backend;
+#else
+        return RollingYinBackend::scalar;
+#endif
+    }
+
+    NeumaierRollingYin() = default;
+    NeumaierRollingYin(const NeumaierRollingYin&) = delete;
+    NeumaierRollingYin& operator=(const NeumaierRollingYin&) = delete;
+    // Transfer the complete owned state; leave the source safely unprepared.
+    // Assignment can release old destination storage: move outside processing.
+    NeumaierRollingYin(NeumaierRollingYin&& other) noexcept { swapState(other); }
+    NeumaierRollingYin& operator=(NeumaierRollingYin&& other) noexcept {
+        if (this != &other) {
+            NeumaierRollingYin moved(std::move(other));
+            swapState(moved);
+        }
+        return *this;
+    }
+
+    // Validates and allocates before replacing the old configuration/state.
+    // Invalid arguments, length errors and allocation failures leave it intact.
+    void prepare(const RollingYinConfig& config) {
+        if (!std::isfinite(config.sampleRate) || !(config.sampleRate > 0.) ||
+            !std::isfinite(config.minHz) || !(config.minHz > 0.) ||
+            !std::isfinite(config.maxHz) || !(config.maxHz > config.minHz) ||
+            config.maxHz > config.sampleRate / 2. || config.windowSamples < 2 ||
+            !std::isfinite(config.threshold) || !(config.threshold > 0.) ||
+            !(config.threshold < 1.) || !std::isfinite(config.silenceRms) ||
+            config.silenceRms < 0. || config.estimateCadence == 0)
+            throw std::invalid_argument("NeumaierRollingYin requires finite rate/range, W>=2, threshold in(0,1), nonnegative silence RMS and cadence>=1");
+
+        const long double first = std::ceil(static_cast<long double>(config.sampleRate) / config.maxHz);
+        const long double last = std::floor(static_cast<long double>(config.sampleRate) / config.minHz);
+        const auto sizeLimit = std::numeric_limits<std::size_t>::max();
+        if (last < first)
+            throw std::invalid_argument("NeumaierRollingYin frequency range contains no integer lag");
+        if (last > static_cast<long double>(sizeLimit - 2) ||
+            config.windowSamples > sizeLimit - 2)
+            throw std::length_error("NeumaierRollingYin history size overflow");
+        const auto maxLag = static_cast<std::size_t>(last);
+        if (maxLag > sizeLimit - config.windowSamples - 2)
+            throw std::length_error("NeumaierRollingYin history size overflow");
+
+        if constexpr (deferred) {
+            if (config.windowSamples > sizeLimit - 2 - batchSize ||
+                    maxLag > sizeLimit - config.windowSamples - 2 - batchSize)
+                throw std::length_error("NeumaierRollingYin deferred history size overflow");
+        }
+        NeumaierRollingYin next;
+        next.config_ = config;
+        next.minimumLag_ = static_cast<std::size_t>(first);
+        next.maximumLag_ = maxLag;
+        next.required_ = config.windowSamples + maxLag + 1;
+        // One spare slot keeps the oldest removed pair readable after writing
+        // the newest sample; no unwritten sample is ever part of a valid pair.
+        if constexpr (deferred) {
+            // Retain pending removal pairs; acquisition/ready threshold is unchanged.
+            next.history_.assign(next.required_ + 1 + batchSize, 0.);
+        } else {
+            next.history_.assign(next.required_ + 1, 0.);
+        }
+        next.differences_.resize(maxLag + 2);
+        next.nonzeroPairs_.assign(maxLag + 2, 0);
+        next.normalized_.assign(maxLag + 2, quietNaN());
+        // Bound squared terms, window sums and their cumulative normalization.
+        next.maximumInput_ = std::sqrt(std::numeric_limits<double>::max() /
+            (16. * static_cast<double>(config.windowSamples) * static_cast<double>(maxLag + 1)));
+        next.prepared_ = true;
+        *this = std::move(next);
+    }
+
+    // Preserve prepared storage/settings, discard every history and estimate.
+    void reset() noexcept {
+        std::fill(history_.begin(), history_.end(), 0.);
+        for (auto& difference : differences_) difference.clear();
+        std::fill(nonzeroPairs_.begin(), nonzeroPairs_.end(), 0);
+        std::fill(normalized_.begin(), normalized_.end(), quietNaN());
+        energy_.clear();
+        nonzeroEnergy_ = write_ = count_ = sinceEstimate_ = 0;
+        result_ = {};
+        if constexpr (deferred) this->pending_ = 0;
+    }
+
+    // Returns the cached estimate plus this push's history/updated flags.
+    // Before prepare, this is a no-op returning the default result. Nonfinite
+    // or square-unsafe input resets the prepared tracker and is discarded.
+    RollingYinResult push(double sample) noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        result_.updated = false;
+        if (!prepared_) return result_;
+        if (!std::isfinite(sample) || std::abs(sample) > maximumInput_) {
+            reset();
+            return result_;
+        }
+        const bool wasReady = result_.ready;
+        history_[write_] = sample;
+        const auto window = config_.windowSamples;
+
+        const double newestEnergy = roundedSquare(sample);
+        energy_.add(newestEnergy);
+        if (newestEnergy != 0.) ++nonzeroEnergy_;
+        if (count_ >= window) {
+            const double old = ago(window);
+            const double oldestEnergy = roundedSquare(old);
+            energy_.add(-oldestEnergy);
+            if (oldestEnergy != 0.) --nonzeroEnergy_;
+        }
+        if (nonzeroEnergy_ == 0) energy_.clear();
+
+        // Deferred startup stays eager through the first ready estimate.
+        if constexpr (deferred) {
+            if (wasReady) ++this->pending_;
+        }
+        if (!deferred || !wasReady) {
+            // Complete removal pairs form a prefix of all available newest pairs.
+            // Keep each lag's rounded newest-add/oldest-remove order unchanged.
+            const auto available = std::min(count_, maximumLag_ + 1);
+            const auto removable = count_ >= window
+                ? std::min(count_ - window, maximumLag_ + 1) : std::size_t(0);
+            const double oldestSample = removable ? ago(window) : 0.;
+#if defined(__aarch64__)
+            if constexpr (Backend == RollingYinBackend::neon4) {
+                updateNeumaierRange<true>(1, removable, sample, oldestSample, window);
+                updateNeumaierRange<false>(removable + 1, available, sample, oldestSample, window);
+            } else
+#endif
+            {
+            for (std::size_t lag = 1; lag <= removable; ++lag) {
+                const double delta = sample - ago(lag);
+                const double newest = roundedSquare(delta);
+                differences_[lag].add(newest);
+                if (newest != 0.) ++nonzeroPairs_[lag];
+                const double oldDelta = oldestSample - ago(window + lag);
+                const double oldest = roundedSquare(oldDelta);
+                differences_[lag].add(-oldest);
+                if (oldest != 0.) --nonzeroPairs_[lag];
+                if (nonzeroPairs_[lag] == 0) differences_[lag].clear();
+            }
+            for (std::size_t lag = removable + 1; lag <= available; ++lag) {
+                const double delta = sample - ago(lag);
+                const double newest = roundedSquare(delta);
+                differences_[lag].add(newest);
+                if (newest != 0.) ++nonzeroPairs_[lag];
+                if (nonzeroPairs_[lag] == 0) differences_[lag].clear();
+            }
+            }
+        // Larger lags retain the exact cleared inactive state.
+        }
+
+        if (++write_ == history_.size()) write_ = 0;
+        if constexpr (deferred) {
+            if (count_ < required_ + 1) ++count_;
+            if (this->pending_ == batchSize) flushPending();
+        } else {
+            if (count_ < history_.size()) ++count_;
+        }
+        if (result_.samplesSeen != std::numeric_limits<std::uint64_t>::max())
+            ++result_.samplesSeen;
+        result_.ready = count_ >= required_;
+        if (result_.ready && (!wasReady || ++sinceEstimate_ >= config_.estimateCadence)) {
+            sinceEstimate_ = 0;
+            if constexpr (deferred) flushPending();
+            estimate();
+        }
+        return result_;
+    }
+
+    const RollingYinResult& result() const noexcept { return result_; }
+    // Commit pending lag work only; no estimate, clock change or publication.
+    // Adding callback-end flushes changes the schedule and requires requalification.
+    void flushPendingLagSums() noexcept {
+        if constexpr (deferred) flushPending();
+    }
+    bool prepared() const noexcept { return prepared_; }
+    bool ready() const noexcept { return result_.ready; }
+    std::size_t minimumLag() const noexcept { return minimumLag_; }
+    std::size_t maximumLag() const noexcept { return maximumLag_; }
+    std::size_t requiredHistorySamples() const noexcept { return required_; }
+
+    // Current complete W-pair sum. Includes lag maxLag+1 for interpolation.
+    // Invalid lag/unprepared/incomplete history returns NaN, without throwing.
+    double differenceAtLag(std::size_t lag) const noexcept {
+        if (!result_.ready || lag == 0 || lag > maximumLag_ + 1) return quietNaN();
+        if constexpr (deferred) {
+            auto local = differences_[lag];
+            auto count = nonzeroPairs_[lag];
+            replayLag(lag, local, count);
+            return local.value();
+        } else {
+            return differences_[lag].value();
+        }
+    }
+    // Last estimate's curve, possibly older than the current difference sums
+    // when cadence>1. Index0 is conventionally1; maxLag+1 is available.
+    double normalizedDifferenceAtLag(std::size_t lag) const noexcept {
+        if (!result_.ready || result_.estimateSample == 0 || lag > maximumLag_ + 1)
+            return quietNaN();
+        return normalized_[lag];
+    }
+
+  private:
+    void swapState(NeumaierRollingYin& other) noexcept {
+        using std::swap;
+        swap(config_, other.config_);
+        swap(result_, other.result_);
+        history_.swap(other.history_);
+        normalized_.swap(other.normalized_);
+        differences_.swap(other.differences_);
+        nonzeroPairs_.swap(other.nonzeroPairs_);
+        swap(energy_, other.energy_);
+        swap(minimumLag_, other.minimumLag_);
+        swap(maximumLag_, other.maximumLag_);
+        swap(required_, other.required_);
+        swap(write_, other.write_);
+        swap(count_, other.count_);
+        swap(sinceEstimate_, other.sinceEstimate_);
+        swap(nonzeroEnergy_, other.nonzeroEnergy_);
+        swap(maximumInput_, other.maximumInput_);
+        swap(prepared_, other.prepared_);
+        if constexpr (deferred) swap(this->pending_, other.pending_);
+    }
+
+    // write_ is now the NEXT input slot. Pending samples are retained at ages
+    // this->pending_..1. Replay each lag's exact original add/remove/count/clear order.
+    // This is also the const current-value query: it never flushes other lags.
+    void replayLag(std::size_t lag, Sum& sum, std::size_t& count) const noexcept {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+        for (std::size_t age = this->pending_; age != 0; --age) {
+            const double newest = roundedSquare(ago(age) - ago(age + lag));
+            sum.add(newest);
+            if (newest != 0.) ++count;
+            const double oldest = roundedSquare(ago(age + config_.windowSamples) -
+                ago(age + config_.windowSamples + lag));
+            sum.add(-oldest);
+            if (oldest != 0.) --count;
+            if (count == 0) sum.clear();
+        }
+    }
+
+#if defined(__aarch64__)
+    static __attribute__((always_inline)) float64x2_t loadReversePair(
+            const double* history, std::size_t index, std::size_t size) noexcept {
+        if (index != 0) {
+            const auto pair = vld1q_f64(history + index - 1);
+            return vextq_f64(pair, pair, 1);
+        }
+        // Both elements are retained ring samples; never read across a seam.
+        return vcombine_f64(vdup_n_f64(history[0]), vdup_n_f64(history[size - 1]));
+    }
+
+    __attribute__((always_inline)) void replayPair(std::size_t lag,
+            const double* newestSamples, const double* oldestSamples) noexcept {
+        static_assert(std::is_standard_layout<Sum>::value &&
+            std::is_trivially_copyable<Sum>::value && sizeof(Sum) == 2 * sizeof(double) &&
+            offsetof(Sum, low) == sizeof(double), "explicit Sum representation contract");
+        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
+        double packed[4];
+        std::uint64_t counts[2];
+        std::memcpy(packed, differences_.data() + lag, sizeof(packed));
+        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
+        auto sums = vld2q_f64(packed);
+        auto high = sums.val[0], low = sums.val[1];
+        auto count = vld1q_u64(counts);
+        const auto zero = vdupq_n_f64(0.);
+        const auto size = history_.size();
+        const auto newestAge = this->pending_ + lag;
+        const auto oldestAge = newestAge + config_.windowSamples;
+        auto newestIndex = write_ >= newestAge ? write_ - newestAge : size - (newestAge - write_);
+        auto oldestIndex = write_ >= oldestAge ? write_ - oldestAge : size - (oldestAge - write_);
+        for (std::size_t frame = 0; frame < this->pending_; ++frame) {
+            const auto newestHistory = loadReversePair(history_.data(), newestIndex, size);
+            const auto newest = roundedSquarePair(vsubq_f64(vdupq_n_f64(newestSamples[frame]), newestHistory));
+            addNeumaierPair(high, low, newest);
+            count = vsubq_u64(count, vcgtq_f64(newest, zero));
+            const auto oldestHistory = loadReversePair(history_.data(), oldestIndex, size);
+            const auto oldest = roundedSquarePair(vsubq_f64(vdupq_n_f64(oldestSamples[frame]), oldestHistory));
+            addNeumaierPair(high, low, vnegq_f64(oldest));
+            count = vaddq_u64(count, vcgtq_f64(oldest, zero));
+            const auto clear = vceqq_u64(count, vdupq_n_u64(0));
+            high = vbslq_f64(clear, zero, high);
+            low = vbslq_f64(clear, zero, low);
+            if (++newestIndex == size) newestIndex = 0;
+            if (++oldestIndex == size) oldestIndex = 0;
+        }
+        sums.val[0] = high; sums.val[1] = low;
+        vst2q_f64(packed, sums);
+        vst1q_u64(counts, count);
+        std::memcpy(differences_.data() + lag, packed, sizeof(packed));
+        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+    }
+#endif
+
+    void flushPending() noexcept {
+        if (this->pending_ == 0) return;
+        std::size_t lag = 1;
+#if defined(__aarch64__)
+        if constexpr (Backend == RollingYinBackend::neon4) {
+            // Fixed stack workspace, no allocation or retained second audio ring.
+            double newestSamples[batchSize];
+            double oldestSamples[batchSize];
+            for (std::size_t frame = 0; frame < this->pending_; ++frame) {
+                const auto age = this->pending_ - frame;
+                newestSamples[frame] = ago(age);
+                oldestSamples[frame] = ago(age + config_.windowSamples);
+            }
+            for (; lag + 3 <= maximumLag_ + 1; lag += 4) {
+                replayPair(lag, newestSamples, oldestSamples);
+                replayPair(lag + 2, newestSamples, oldestSamples);
+            }
+            for (; lag + 1 <= maximumLag_ + 1; lag += 2)
+                replayPair(lag, newestSamples, oldestSamples);
+        }
+#endif
+        for (; lag <= maximumLag_ + 1; ++lag) {
+            auto local = differences_[lag];
+            auto count = nonzeroPairs_[lag];
+            replayLag(lag, local, count);
+            differences_[lag] = local;
+            nonzeroPairs_[lag] = count;
+        }
+        this->pending_ = 0;
+    }
+
+    static double quietNaN() noexcept { return std::numeric_limits<double>::quiet_NaN(); }
+    static double roundedSquare(double value) noexcept {
+        // Explicit fast contraction can fuse an inlined squared term into
+        // TwoSum despite local pragma requests. Materialize its double rounding
+        // before either addition or removal; this local scalar is not shared.
+        volatile double rounded = value * value;
+        return rounded;
+    }
+    // Called only after the new input occupies write_, and only with age<=count_.
+    double ago(std::size_t age) const noexcept {
+        const auto index = write_ >= age ? write_ - age : history_.size() - (age - write_);
+        return history_[index];
+    }
+
+    void estimate() noexcept {
+        result_.updated = true;
+        result_.estimateSample = result_.samplesSeen;
+        result_.voiced = false;
+        result_.frequencyHz = result_.periodSamples = result_.confidence = 0.;
+        result_.rms = 0.;
+        normalized_[0] = 1.;
+        Sum cumulative;
+        bool numerical = true;
+        for (std::size_t lag = 1; lag <= maximumLag_ + 1; ++lag) {
+            const double value = differences_[lag].value();
+            if (!std::isfinite(value) || value < 0.) numerical = false;
+            if (numerical) {
+                cumulative.add(value);
+                const double total = cumulative.value();
+                normalized_[lag] = total > 0. ? value * static_cast<double>(lag) / total : 1.;
+                if (!std::isfinite(normalized_[lag])) numerical = false;
+            }
+            if (!numerical) normalized_[lag] = quietNaN();
+        }
+        const double energy = energy_.value();
+        if (!numerical || !std::isfinite(energy) || energy < 0.) {
+            std::fill(normalized_.begin(), normalized_.end(), quietNaN());
+            return; // Conservative rejection, never clamp negative evidence.
+        }
+        result_.rms = std::sqrt(energy / static_cast<double>(config_.windowSamples));
+        if (result_.rms <= config_.silenceRms) return;
+        for (std::size_t lag = minimumLag_; lag <= maximumLag_; ++lag) {
+            if (!(normalized_[lag] < config_.threshold)) continue;
+            while (lag < maximumLag_ && normalized_[lag + 1] < normalized_[lag]) ++lag;
+            const double a = normalized_[lag - 1], b = normalized_[lag], c = normalized_[lag + 1];
+            const double denominator = a - 2. * b + c;
+            double displacement = 0.;
+            if (denominator > 0.)
+                displacement = std::clamp(.5 * (a - c) / denominator, -.5, .5);
+            const double period = std::clamp(static_cast<double>(lag) + displacement,
+                config_.sampleRate / config_.maxHz, config_.sampleRate / config_.minHz);
+            result_.periodSamples = period;
+            result_.frequencyHz = config_.sampleRate / period;
+            result_.confidence = std::clamp(1. - b, 0., 1.);
+            result_.voiced = true;
+            return;
+        }
+    }
+
+    RollingYinConfig config_{};
+    RollingYinResult result_{};
+    std::vector<double> history_, normalized_;
+    std::vector<Sum> differences_;
+    std::vector<std::size_t> nonzeroPairs_;
+    Sum energy_;
+    std::size_t minimumLag_ = 0, maximumLag_ = 0, required_ = 0;
+    std::size_t write_ = 0, count_ = 0, sinceEstimate_ = 0, nonzeroEnergy_ = 0;
+    double maximumInput_ = 0.;
+    bool prepared_ = false;
+};
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC pop_options
+#endif
+
+} // namespace dsp_lab::runtime

@@ -213,3 +213,40 @@ failure invalidates that instance; prepare an inactive instance when retaining
 a published model matters. The [API and C++ example](api/spline.md) specify
 natural boundaries, overshoot and numerical limits. The caller supplies all
 signal and model-update policies.
+
+For exact caller-supplied supports and independent channel reports, use [`quality.windowed_residual_metrics`](api/quality.md). It promotes both signals before subtraction and reports unfitted residual RMS/NRMS, peak/frame, raw levels/DC and right-frame-owned residual differences without choosing windows or acceptance thresholds.
+
+
+### Optional derived FIR history cache
+
+`examples/cpp_cached_chebyshev_history.cpp` demonstrates preparing a cached
+fractional-delay FIR basis from an existing public reader's full double bank,
+writing only the existing certified raw owners, and completing an original
+all-channel fallback after a cache miss. Include
+`<dsp_lab/runtime_cached_chebyshev_history.hpp>` explicitly and select precision
+and backend in the cache type. The ordinary runtime umbrella/default calls do
+not select this approximate path. See [the runtime API](RUNTIME_DSP.md#cached-chebyshev-fir-history-and-coordinate-policy-views)
+for setup stack/allocation, normal-domain, ownership, reset, coordinate-view
+lifetime and floating-environment rules. Qualify the complete consumer's quality,
+latency and target callback budget before adopting it.
+
+
+### Optional paired real transforms
+
+`<dsp_lab/runtime_paired_real_fft.hpp>` provides `PairedRealFFT<Capacity,T>` with explicit prepared plan, caller-owned workspace, sizes, numerical range ratio and inverse coefficient scale. It uses one complex transform for two real channels, with transactional output and exact-zero channel handling. This transform count does not establish CPU savings. Read the numerical/ownership contract in [runtime DSP](RUNTIME_DSP.md#optional-two-real-transform-composition); build `examples/cpp_paired_real_fft.cpp` with the shared include path or CMake's `DSP_LAB_BUILD_EXAMPLES`.
+
+
+### Batched reads from unchanged cached histories
+
+`CachedChebyshevHistory::beginReadSession` can amortize owner/configuration checks across a caller-staged batch. Each query is tentative; validate the full scope before publishing any result, and recompute the whole original batch if validation fails. See [runtime sessions](RUNTIME_DSP.md#cached-history-read-sessions) and the complete `examples/cpp_cached_read_session.cpp`. This adds no queue or automatic CPU guarantee.
+
+
+### Prepared normal-domain binary scaling
+
+`<dsp_lab/runtime_binary_scale_product.hpp>` provides `PreparedBinaryScaleProduct<float/double>` for explicit positive-normal `period`, power-of-two divisor and bounded integer indices. Prepare once, then query rounded products and add any offset separately. Failed setup retains old state; callers own the complete fallback for new unsupported parameters. Read [the arithmetic contract](RUNTIME_DSP.md#normal-domain-prepared-binary-scale-products) and run `examples/cpp_binary_scale_product.cpp`; reduced division counts are not a CPU measurement.
+
+
+Optional fixed-capacity producer-certified periodic float tables can share
+coordinate/weight work across channels. See `CertifiedFloatPeriodicTable` in
+[RUNTIME_DSP.md](RUNTIME_DSP.md) and `examples/cpp_certified_periodic.cpp`.
+Use complete original per-channel mixed fallbacks for ineligible data.

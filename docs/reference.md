@@ -223,6 +223,58 @@ dsp_lab.metrics.rms(audio, *, dtype=None)
 
 Measure linear RMS; dtype lets the caller explicitly choose accumulation precision.
 
+## dsp_lab.quality.windowed_residual_metrics
+
+```python
+dsp_lab.quality.windowed_residual_metrics(reference, candidate, *, supports, normalization_floor, level_floor)
+```
+
+Measure residuals independently in exact caller-supplied frame supports.
+
+``reference`` and ``candidate`` are equal, nonempty finite real numeric
+arrays shaped (frames, channels). Both are converted separately to float64
+BEFORE candidate-reference subtraction. ``supports`` is a nonempty iterable
+of integer (start, stop) pairs with 0 <= start < stop <= frames. Boolean
+indices are invalid; NumPy integer indices are accepted. Supports may
+overlap, repeat or be out of order, and their exact order/bounds are retained.
+No windows, masks, exclusions, channels, gain, delay or phase are inferred.
+
+Return a detached JSON-safe dict with one ``supports`` entry per supplied
+support and one ``channels`` entry per channel. For each support/channel:
+``reference_rms_fs``, ``candidate_rms_fs`` and ``residual_rms_fs`` are linear
+RMS; ``nrms`` is residual RMS / max(reference RMS, normalization_floor).
+``max_abs_error_fs`` is max(abs(candidate-reference)); its ``*_frame`` is
+the first absolute recording-frame index attaining that maximum, including
+the support's first frame when all residuals are zero. Raw per-signal RMS,
+DC, absolute peak, samples strictly beyond 1 FS, and floored RMS dBFS are
+returned independently. ``level_delta_db`` is candidate minus reference
+floored RMS dBFS; ``peak_increase_fs`` is candidate peak minus reference
+peak; ``residual_dc_fs`` is the mean signed residual. No limiting or
+normalization is applied to input samples. Floors are caller-supplied
+strictly positive finite real scalars, in linear amplitude/sample units.
+
+Adjacent RESIDUAL differences use right-frame ownership: for each integer
+k in [max(start, 1), stop), measure e[k]-e[k-1], where e=candidate-reference.
+Thus a support starting after frame zero explicitly reads its predecessor
+residual and cannot lose a boundary edge. ``adjacent_start_frame``,
+``adjacent_stop_frame``, ``adjacent_frames`` and
+``adjacent_predecessor_frame`` expose that edge support/dependency.
+``max_adjacent_residual_difference_fs`` and
+``adjacent_residual_rms_fs`` summarize those edges, not raw audio slopes.
+The maximum's ``*_frame`` is its first right-hand recording frame. A
+support containing only recording frame zero has no edge: both values are
+zero and its maximum frame and predecessor are None.
+
+All arithmetic/accumulation is float64. RMS and means use peak scaling to
+avoid square/sum overflow and preserve very quiet nonzero values. Invalid
+audio, shapes, supports or floors, or unrepresentable float64 residuals,
+edge differences or ratios raise ValueError; no NaN/infinity is returned.
+NumPy is imported only on use. Inputs are never changed; no audio, array,
+file, plugin, sample-rate policy, reset state or threshold is retained.
+Working storage is O(frames*channels + largest_support*channels); reporting
+costs O(number_of_supports*channels). This is a measurement, not a sonic,
+pitch, spectral, listening, latency or acceptance verdict.
+
 ## dsp_lab.pitch.yin_f0
 
 ```python
@@ -835,7 +887,7 @@ No gain, latency, polarity or normalization fitting is applied. Stderr is
 returned separately. Raises subprocess.CalledProcessError on compile/run
 failure and subprocess.TimeoutExpired on timeout (seconds per process).
 Temporary sources/binaries/results are removed on success and failure.
-Returns equality, byte counts, SHA256s, first differing byte, compiler
+Returns equality, byte counts, output and actual binary SHA256s, first differing byte, compiler
 version, source hash and build argv. This verifies the supplied probe and
 platform, not listening acceptance or arbitrary host/device behavior.
 
