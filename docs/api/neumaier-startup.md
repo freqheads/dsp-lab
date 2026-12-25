@@ -11,7 +11,7 @@ that pass them across C++ boundaries. The extra default template argument
 preserves source use; it does not preserve C++ mangled symbol names.
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
 enum class RollingYinLagUpdate { eager, deferred8 };
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
 
@@ -39,6 +39,12 @@ Unknown startup enum values and deferred startup with eager lag updates fail
 at template instantiation. The existing `neon4TwoSum` backend requires eager
 lag updates, so it cannot select deferred startup. Policies cannot change on a
 prepared instance, and there is no policy-to-policy state conversion.
+
+The appended `neon4SoATwoSum` request can explicitly select deferred8/startup8
+with separate storage and the existing paired TwoSum helper. Scalar startup
+frontiers and current-query replay remain Neumaier. See the [composition,
+pending-query qualification and method references](neumaier-policies.md#explicit-separate-storage-twosum-composition).
+This adds no different startup or publication rule and claims no CPU benefit.
 
 ## Units, preparation and ownership
 

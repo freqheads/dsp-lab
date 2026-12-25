@@ -322,45 +322,6 @@ specify bounds, ownership, arithmetic, concurrency and validation. This separate
 combined numerical boundary has no universal exact-parity or consumer-promotion
 claim; existing FFT entry points retain their implementation.
 
-### Checked finite-component prepared plan (explicit opt-in)
-
-`PreparedRadix2FFT::tryRunFinitePrefix(pointer,available,N,inverse)` checks all
-input components against `max(T)/(64*N*N)` and all active root components for
-finite magnitude at most one before any sample write. It retains the combined
-permutation/butterfly/scaling method and substitutes four scalar products/two
-sums only for each complex twiddle product. The original `runPrefix` body is
-literal and remains the ordinary default.
-
-Include `<dsp_lab/runtime_finite_prepared_fft.hpp>` for
-`FinitePreparedRadix2FFT<MaxSize,T>`. It owns/reuses the original prepared plan,
-tries that checked method, and invokes the original `runPrefix` on decline.
-Per-call saturating `finiteRuns`, `fallbackRuns` and `rejectedCalls` counters
-require serialized wrapper access. No setup copy, provider, heap storage,
-history, queue, FMA directive or floating-point-mode change is introduced.
-See the [API, finite-bound argument and example](api/finite-prepared-fft.md) for
-transactionality, exceptional values, signed zero/FZ/trap/flag limits and strict
-default/off tests. Source equality and a finite-range argument are not observed
-bitwise, complete-consumer or CPU qualification.
-
-### Per-size prepared bank (separate explicit opt-in)
-
-Include `<dsp_lab/runtime_prepared_fft_bank.hpp>` for
-`PreparedRadix2FFTBank<MinSize,MaxSize,T>`, owning one original prepared plan
-per supported power-of-two capacity. `prepare(maximum=MaxSize)` prepares all
-needed children outside processing; dispatch calls the original combined
-`runPrefix`. No setup copy, external provider, sample queue or history/cadence/N
-change is introduced. This ordinary-complex bank does not select the finite
-wrapper. Real `statistics().runsBySize`/`rejectedCalls`, `planCount()` and
-`preparedPlanCount()` report actual calls/readiness; serialize bank access.
-Setup-only single-entry `readPreparedRoot`/`readPreparedReverse` on the original
-plan and bank expose actual table witnesses without layout assumptions. See
-the [bank API, example and strict tests](api/prepared-fft-bank.md) for bounds,
-ownership, geometric memory, guards and numerical/cache hypothesis limits.
-
-The [dev28 host validation record](validation/render-fft28-validation.json)
-indexes the compiled finite/bank checks, package installs and retained validation
-failures. Complete-consumer quality and target callback admission remain separate.
-
 ## Filter API
 
 Header: `<dsp_lab/runtime_filters.hpp>`.
@@ -744,7 +705,7 @@ consumers that select these types and qualify their complete compiled output.
 ### `runtime_pitch_neumaier.hpp`
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
@@ -758,9 +719,10 @@ Only these closed values are supported; unknown cast values fail at template
 instantiation. `requestedBackend`, `lagUpdatePolicy`, `startupLagUpdatePolicy`,
 `lagStoragePolicy` and `maximumPendingSamples` are static constants. `compiledBackend()` reports the
 arithmetic backend: on AArch64 it returns the request except that `neon4SoA`
-reports `neon4`; on other targets every request reports the existing `scalar`
-fallback. `lagStoragePolicy` reports `separate` only for `neon4SoA`, including
-its non-AArch64 scalar fallback; all other requests report `interleaved`.
+reports `neon4` and `neon4SoATwoSum` reports `neon4TwoSum`; on other targets
+every request reports the existing `scalar` fallback. `lagStoragePolicy`
+reports `separate` for both SoA requests, including their non-AArch64 scalar
+fallback; all other requests report `interleaved`.
 A request does not prove emitted instructions or a CPU improvement. The backend uses four independent lag lanes,
 not a horizontal combination of lag evidence. The implementation requires the
 same Clang/GCC local contraction controls as `RollingYin`; compile without
@@ -774,8 +736,10 @@ argument defaults to eager startup. Appended value
 TwoSum residual for eager updates only. `neon4TwoSum,deferred8` fails a
 compile-time assertion on every target. Appended `neon4SoA=3` selects separate
 double high/low lag vectors with ordinary Neumaier arithmetic and supports both
-eager and deferred8. No option combines TwoSum and SoA. Old scalar/neon4 and new
-TwoSum specializations retain `std::vector<Sum>` itself; only SoA adds a vector
+eager and deferred8. Appended `neon4SoATwoSum=4` combines existing separate
+storage with the existing paired TwoSum helper. Explicit deferred8/startup8
+selection keeps those schedules; eager/eager remains the template default.
+Old scalar/neon4 and interleaved TwoSum specializations retain `std::vector<Sum>` itself; only SoA adds a vector
 control object and a prepare allocation. Preparation remains transactional;
 processing, queries, reset and repair allocate nothing.
 
@@ -789,6 +753,11 @@ and consumer checks remain required for this merged header. The active VoxShift
 profile3 schedule is deferred8, so its relevant SoA path includes the complete
 flush; eager isolated instruction counts do not describe that baseline.
 See the [policy contract and runnable example](api/neumaier-policies.md).
+The new composition's scalar seams, current-query replay and energy remain
+Neumaier; retain any strict query/materialization or FZ failure. Its
+[method references and source-only qualification scope](api/neumaier-policies.md#method-references)
+provide no new algorithm or CPU/deadline claim. Measure actual target
+size/alignment equality with ordinary SoA before a performance comparison.
 
 The public preparation/push/query signatures use existing `RollingYinConfig`
 and `RollingYinResult`:
@@ -1380,13 +1349,6 @@ target/environment properties. No portable exception-flag identity is claimed.
 No fast-math flag is introduced.
 
 This identity is independently derived from DFT linearity and conjugate symmetry; no third-party paper implementation or performance result is claimed. Existing fixed/prepared complex FFT entry points remain unchanged. Tests cover active-size churn, DC/Nyquist, coherent/antiphase/unequal/zero/quiet channels, rejection transactions, in-place/crossed aliasing, reset and zero processing allocations. Exact Hermitian reconstruction and the declared tests currently use the ordinary round-to-nearest environment. Other rounding/trap/FTZ settings require separate consumer qualification. This optional API has no ABI/sizeof promise. See `examples/cpp_paired_real_fft.cpp` for a complete runnable setup/process example and `tests/test_runtime_paired_real_fft.py` for the contract runner. Whole-consumer sound/ARM/callback/headroom/listening gates remain separate.
-
-The trailing `PairedRealFFT<Capacity,T,PlanType>` parameter defaults to the
-original `PreparedRadix2FFT<Capacity,T>` and changes no method body. A caller can
-explicitly supply `FinitePreparedRadix2FFT<Capacity,T>` or another compatible
-prepared-plan type with the same sample storage, preparation/size and const
-`runPrefix` contract. Custom-plan arithmetic/concurrency/qualification remain
-explicit opt-ins; this does not select the finite wrapper for existing callers.
 
 
 ### Cached-history read sessions

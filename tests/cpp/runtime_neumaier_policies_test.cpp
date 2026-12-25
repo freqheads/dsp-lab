@@ -53,7 +53,7 @@ static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4TwoSum,
     rt::RollingYinLagUpdate::deferred8>) != 0);
 #endif
 #if defined(TEST_REJECT_UNKNOWN_BACKEND)
-static_assert(sizeof(rt::NeumaierRollingYin<static_cast<rt::RollingYinBackend>(4)>) != 0);
+static_assert(sizeof(rt::NeumaierRollingYin<static_cast<rt::RollingYinBackend>(5)>) != 0);
 #endif
 int main() {
     exercise<Scalar>(); exercise<Neon>(); exercise<TwoSum>(); exercise<Separate>();

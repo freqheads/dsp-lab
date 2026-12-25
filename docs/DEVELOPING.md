@@ -206,24 +206,13 @@ and `dsp-lab-bounded-hypot-off`. Keep the fixed domain and error proof explicit;
 consumer significance/quiet-band gates are separate and must not be relaxed.
 Assembly instruction presence does not establish callback performance.
 
-Run `python -m unittest discover -s tests -p test_runtime_finite_prepared_fft.py -v`
-for the explicit checked component FFT. Preserve the original prepared
-`runPrefix` body and paired default source projection literally. Retain every
-changed sample bit under default/off contraction, signed-zero/quiet/subnormal
-and native FZ scopes; the independent DFT bound never replaces the strict bit
-gate. Qualify failed-guard transactions, original fallback, path counters,
-reset/allocation behavior and the complete example. No guard/flag/trap or
-whole-consumer preservation follows from a component-magnitude proof. Keep the
-old default complete-consumer matrix and the selected optional consumer's
-quality/callback gates separate; do not change production math flags to pass.
-
-Run `python -m unittest discover -s tests -p test_runtime_prepared_fft_bank.py -v`
-for the separate per-size ordinary plan bank. Require actual stored twiddle and
-shifted reversal bits plus complete output bits across all supported capacities,
-float/double, default/off contraction and native FZ scopes. Keep changed-bit
-records as failures; angle algebra or equal tables alone do not prove compiled
-output parity. Check geometric ownership, invalid/reset/reprepare/suffix
-transactions, real per-size counters, paired PlanType, allocation hooks and the
-example. Run the unchanged finite tests again because the common prepared
-header gains only diagnostic getters. Consumer bank-only and finite-only trials
-remain distinct prospective candidates with separate quality/callback gates.
+Run `python -m unittest discover -s tests -p test_runtime_neumaier_soa_twosum.py -v`
+for the appended separate-storage TwoSum composition. Preserve original enum
+IDs, three-argument arity, old header projection, old-policy complete traces
+and ordinary scalar/query/energy bodies. Keep exact pending0..7, startup
+frontiers, odd tails/ring seams, current-query versus selected flush, quiet/FZ,
+default/off contraction, lifecycle and allocation failures. Do not redefine a
+current query or force a flush to hide an arithmetic mismatch. Confirm actual
+target size/alignment against ordinary SoA and backend/storage/schedule receipts
+before complete-consumer quality and callback qualification. Method citations
+are maintained in [the policy guide](api/neumaier-policies.md#method-references).

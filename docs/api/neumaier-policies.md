@@ -5,7 +5,7 @@ Choose the policy before preparing the tracker. Preparation and moves belong
 outside processing; every operation on an instance must be serialized.
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
@@ -30,9 +30,11 @@ backend enum must handle its appended values.
 | 1 | `neon4` | interleaved `Sum` | magnitude-selected Neumaier | eager, deferred8 | `neon4` |
 | 2 | `neon4TwoSum` | interleaved `Sum` | TwoSum | eager only | `neon4TwoSum` |
 | 3 | `neon4SoA` | separate double high/low vectors | magnitude-selected Neumaier | eager, deferred8 | `neon4` |
+| 4 | `neon4SoATwoSum` | separate double high/low vectors | existing TwoSum helper | eager, deferred8 | `neon4TwoSum` |
 
 `requestedBackend` retains the exact request. `compiledBackend()` reports the
-arithmetic backend, so SoA reports `neon4`, with its storage reported separately
+arithmetic backend, so ordinary SoA reports `neon4` and SoA/TwoSum reports
+`neon4TwoSum`, with storage reported separately
 by `lagStoragePolicy`. On other targets every request reports `scalar` and uses
 the existing scalar arithmetic fallback; an SoA request still owns separate
 storage and reports `RollingYinLagStorage::separate`. Other requests report
@@ -46,7 +48,7 @@ using SeparateDeferred = NeumaierRollingYin<
     RollingYinBackend::neon4SoA, RollingYinLagUpdate::deferred8>;
 ```
 
-Only `neon4SoA` selects two double vectors for the lag accumulator's high and
+`neon4SoA` and `neon4SoATwoSum` select two double vectors for the lag accumulator's high and
 low components. Scalar seams and non-AArch64 fallback use the original scalar
 `Sum::add` through a storage proxy. AArch64 paired updates and deferred replay
 retain the ordinary Neumaier expression and original order. The lag payload
@@ -110,6 +112,56 @@ greater dependency depth is not a CPU result.
 
 ## Example and qualification
 
+### Explicit separate-storage TwoSum composition
+
+```cpp
+using SeparateDeferredTwoSum = NeumaierRollingYin<
+    RollingYinBackend::neon4SoATwoSum,
+    RollingYinLagUpdate::deferred8,
+    RollingYinStartupLagUpdate::deferred8>;
+```
+
+The appended request is ordinal 4. Template arity, original ordinals, defaults
+and the old eager-only `neon4TwoSum` restriction remain unchanged. Select both
+deferred schedules explicitly: choosing backend 4 alone still uses the existing
+eager/eager template defaults. The new composition selects the existing SoA
+owner and routes all eligible eager, steady replay, startup removal and startup
+add-only vector pairs through the existing `addTwoSumPair`; no kernel is copied.
+
+This reuses the same two vectors and data members as ordinary SoA. The source
+test asserts equal size/alignment for the selected deferred8/startup8 types;
+record the actual `sizeof`/`alignof` on each compiled target before any
+performance comparison. A source assertion is not a target measurement.
+On AArch64, requested backend 4 reports arithmetic backend 2 plus separate
+storage and the two explicit schedule receipts. On other targets it reports
+scalar backend 0 and retains separate storage with scalar Neumaier arithmetic.
+This receipt describes the selected mechanism, not a claim about instructions
+or SIMD execution for every lag.
+
+Scalar seam/frontier lanes, `differenceAtLag`'s local pending replay, energy
+and normalization remain ordinary Neumaier. Newest-add/count-increment then
+oldest-remove/count-decrement and per-frame zero clearing remain literal.
+Pending lengths stay 0–7, readiness and publication clocks stay unchanged,
+and no callback-end flush or retained audio ring is introduced. Underflow/FZ
+and the scalar-query versus vector-materialization boundary require explicit
+qualification. If those queries differ from a selected-policy flush under a
+claimed exact environment, retain the changed bits and stop qualification;
+do not flush inside the getter, change its contract or weaken the comparison.
+
+The new [example](../../examples/cpp_neumaier_soa_twosum.cpp) reports requested
+and actual arithmetic/storage/schedule traits while feeding deterministic
+samples in 128-frame groups. It emits no audio or timing result. CMake targets
+are `dsp-lab-neumaier-soa-twosum-example` and installed `cpp-neumaier-soa-twosum`.
+Run `python -m unittest discover -s tests -p test_runtime_neumaier_soa_twosum.py -v`
+for source projection, old-specialization complete traces, strict pending/query,
+frontier, quiet/FZ, lifecycle/allocation and example gates. The
+[host validation receipt](../validation/neumaier-soa-twosum29-validation.json)
+records source-bound Apple arm64 checks. Other targets and complete consumers
+remain separate gates; no prospective CPU benefit is established by this
+composition or intrinsic counts.
+
+### Existing examples and complete-consumer qualification
+
 [`cpp_neumaier_policies.cpp`](../../examples/cpp_neumaier_policies.cpp) prepares
 the two separate optional policies outside its fixed 128-sample loop and feeds
 every deterministic diagnostic sample at 44.1 kHz in order. It produces a small
@@ -139,3 +191,21 @@ This analysis mechanism makes no admission, default, CPU or latency claim.
 
 See [the common API](../RUNTIME_DSP.md#runtime_pitch_neumaierhpp) for preparation,
 units, invalid-input handling, readiness and the remaining real-time contract.
+
+## Method references
+
+The existing scalar magnitude-selected compensation follows A. Neumaier,
+“Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen,”
+*ZAMM* 54 (1974), 39–51,
+[DOI:10.1002/zamm.19740540106](https://doi.org/10.1002/zamm.19740540106).
+The reused TwoSum helper is the standard error-free addition transform;
+see T. Ogita, S. M. Rump and S. Oishi, “Accurate Sum and Dot Product,”
+*SIAM Journal on Scientific Computing* 26(6) (2005), 1955–1988,
+[DOI:10.1137/030601818](https://doi.org/10.1137/030601818), and its references
+to D. E. Knuth, *The Art of Computer Programming*, volume 2, section 4.2.2.
+
+These references explain arithmetic methods under their assumptions. They do
+not qualify this rolling composition, FZ behavior, delayed query materialization
+or consumer CPU/deadline performance. Existing [rolling-pitch rounding and
+measurement contracts](rolling-pitch.md) and the [startup contract](neumaier-startup.md)
+continue to apply; the composition introduces no new summation algorithm.

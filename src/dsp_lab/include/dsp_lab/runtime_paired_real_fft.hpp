@@ -13,10 +13,9 @@ namespace dsp_lab::runtime {
 // Two real transforms through one prepared complex transform. This is an
 // optional numerical boundary; equivalence to two complex FFTs is bounded,
 // not bitwise. Caller owns workspace and the plan, and serializes their use.
-template<std::size_t Capacity, class T=double,
-         class PlanType=PreparedRadix2FFT<Capacity,T>> struct PairedRealFFT {
+template<std::size_t Capacity, class T=double> struct PairedRealFFT {
     using Complex=std::complex<T>;
-    using Plan=PlanType;
+    using Plan=PreparedRadix2FFT<Capacity,T>;
     static_assert(std::is_same<T,float>::value||std::is_same<T,double>::value,
                   "paired FFT requires float or double");
     // The explicit ratio bounds cancellation. A zero channel is handled

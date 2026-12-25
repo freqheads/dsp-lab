@@ -18,7 +18,8 @@
 namespace dsp_lab::runtime {
 // Append-only: scalar=0/neon4=1 retain their identities and defaults.
 // TwoSum uses interleaved storage; SoA retains ordinary Neumaier arithmetic.
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA };
+// The appended composition uses separate storage and the existing TwoSum pair.
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 // Explicit startup schedule. Public readiness, window, publication and history
@@ -70,7 +71,8 @@ template<RollingYinBackend Backend = RollingYinBackend::scalar,
          RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>
 class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4 ||
-                  Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA,
+                  Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA ||
+                  Backend == RollingYinBackend::neon4SoATwoSum,
                   "Unsupported RollingYin backend");
     static_assert(LagUpdate == RollingYinLagUpdate::eager ||
                   LagUpdate == RollingYinLagUpdate::deferred8,
@@ -80,7 +82,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static_assert(Backend != RollingYinBackend::neon4TwoSum ||
                   LagUpdate == RollingYinLagUpdate::eager,
                   "RollingYin neon4TwoSum requires the eager lag update policy");
-    static constexpr bool separateLagStorage = Backend == RollingYinBackend::neon4SoA;
+    static constexpr bool separateLagStorage = Backend == RollingYinBackend::neon4SoA ||
+                                               Backend == RollingYinBackend::neon4SoATwoSum;
     static constexpr bool deferred = LagUpdate == RollingYinLagUpdate::deferred8;
     static_assert(StartupUpdate == RollingYinStartupLagUpdate::eager ||
                   StartupUpdate == RollingYinStartupLagUpdate::deferred8,
@@ -109,7 +112,7 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         }
     };
 
-    // Only neon4SoA instantiates this storage. The ordinary two specializations
+    // Both SoA requests instantiate this storage. The ordinary two specializations
     // retain std::vector<Sum> itself, with no extra object state/allocation.
     // This proxy is for scalar boundary/fallback operations, never vector loads.
     struct SeparateLagSums {
@@ -158,7 +161,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
 #if defined(__clang__)
 #pragma clang fp contract(off)
 #endif
-        if constexpr (Backend == RollingYinBackend::neon4TwoSum) {
+        if constexpr (Backend == RollingYinBackend::neon4TwoSum ||
+                      Backend == RollingYinBackend::neon4SoATwoSum) {
             addTwoSumPair(high, low, value);
             return;
         }
@@ -320,7 +324,9 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static constexpr std::size_t maximumPendingSamples = deferred ? batchSize - 1 : 0;
     static constexpr RollingYinBackend compiledBackend() noexcept {
 #if defined(__aarch64__)
-        if constexpr (separateLagStorage) return RollingYinBackend::neon4;
+        if constexpr (Backend == RollingYinBackend::neon4SoATwoSum)
+            return RollingYinBackend::neon4TwoSum;
+        else if constexpr (separateLagStorage) return RollingYinBackend::neon4;
         else return Backend;
 #else
         return RollingYinBackend::scalar;
@@ -448,7 +454,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
             const double oldestSample = removable ? ago(window) : 0.;
 #if defined(__aarch64__)
             if constexpr (Backend == RollingYinBackend::neon4 ||
-                          Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA) {
+                          Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA ||
+                          Backend == RollingYinBackend::neon4SoATwoSum) {
                 updateNeumaierRange<true>(1, removable, sample, oldestSample, window);
                 updateNeumaierRange<false>(removable + 1, available, sample, oldestSample, window);
             } else
@@ -874,7 +881,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         const auto anyAddEnd = std::min(lastLag, lastPrevious);
         std::size_t lag = 1;
 #if defined(__aarch64__)
-        if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA) {
+        if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA ||
+                      Backend == RollingYinBackend::neon4SoATwoSum) {
             const auto firstPrevious = count_ - this->pending_, window = config_.windowSamples;
             const auto fullRemovalEnd = firstPrevious > window ? std::min(lastLag, firstPrevious - window) : 0;
             const auto anyRemovalEnd = lastPrevious > window ? std::min(lastLag, lastPrevious - window) : 0;
@@ -905,7 +913,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         }
         std::size_t lag = 1;
 #if defined(__aarch64__)
-        if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA) {
+        if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA ||
+                      Backend == RollingYinBackend::neon4SoATwoSum) {
             // Fixed stack workspace, no allocation or retained second audio ring.
             double newestSamples[batchSize];
             double oldestSamples[batchSize];
