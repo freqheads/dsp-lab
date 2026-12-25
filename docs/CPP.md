@@ -186,6 +186,13 @@ display bandwidth, power/dB units, or a temporal response. See the
 
 ## Performance building blocks
 
+The optional `<dsp_lab/callback_cadence.hpp>` supplies a positive-period,
+absolute steady-clock release schedule for experiments. Waiting is outside
+measurement; records expose scheduled/actual/deadline timestamps and lateness.
+Overdue releases are preserved; a planned no-callback pause requires explicit
+rebase. See [units, rounding, ownership and errors](api/callback-cadence.md).
+It uses the existing `DSPLab::analysis` include target independently of DSP.
+
 [Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.
 
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,

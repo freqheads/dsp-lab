@@ -168,8 +168,8 @@
     {
       "name": "dsp_lab.hosts.render_float32",
       "kind": "function",
-      "signature": "(command, source)",
-      "doc": "Run an external renderer using stereo interleaved little-endian float32 I/O.\n\nsource is (frames, 2). command already contains the consumer-specific control\narguments. Validate byte count and finite samples; do not normalize, align,\ncompensate latency, or mix stderr into the binary stdout stream."
+      "signature": "(command, source, *, timeout=None)",
+      "doc": "Run an external renderer using stereo interleaved little-endian float32 I/O.\n\nsource is (frames, 2). command already contains the consumer-specific control\narguments. Validate byte count and finite samples; do not normalize, align,\ncompensate latency, or mix stderr into the binary stdout stream. timeout\nis optional elapsed seconds, forwarded to subprocess.run; None preserves\nthe unbounded default. TimeoutExpired propagates after subprocess.run\nkills/waits for its immediate child. The caller owns scratch-file cleanup,\ndescendant/process-group policy and any whole-study execution budget."
     },
     {
       "name": "dsp_lab.capture.capture_effect",

@@ -416,14 +416,18 @@ Load through the optional host backend without importing it for WAV-only work.
 ## dsp_lab.hosts.render_float32
 
 ```python
-dsp_lab.hosts.render_float32(command, source)
+dsp_lab.hosts.render_float32(command, source, *, timeout=None)
 ```
 
 Run an external renderer using stereo interleaved little-endian float32 I/O.
 
 source is (frames, 2). command already contains the consumer-specific control
 arguments. Validate byte count and finite samples; do not normalize, align,
-compensate latency, or mix stderr into the binary stdout stream.
+compensate latency, or mix stderr into the binary stdout stream. timeout
+is optional elapsed seconds, forwarded to subprocess.run; None preserves
+the unbounded default. TimeoutExpired propagates after subprocess.run
+kills/waits for its immediate child. The caller owns scratch-file cleanup,
+descendant/process-group policy and any whole-study execution budget.
 
 ## dsp_lab.capture.capture_effect
 

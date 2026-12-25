@@ -46,6 +46,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Schedule cases | `campaign.completed_cases` |
 | Evaluate optional Faust/Signalsmith candidates | [Runnable external DSP studies and preservation gates](api/faust.md) |
 | Measure CPU work serially | `<dsp_lab/benchmark.hpp>` and `benchmark.paired_order`, `validate_sample`, `summarize_pairs`; [timing contract](api/benchmark.md) |
+| Pace explicit experiment callbacks | Optional `<dsp_lab/callback_cadence.hpp>`; [absolute releases, lateness and rebase](api/callback-cadence.md) |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
 | Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |
@@ -140,10 +141,16 @@ plugin bundle hashes cover its files. Failed runs retain `failure.json` and
 propagate the error. Instrument startup and device-specific state belong in a
 consumer adapter; reuse the loader, control helper and transport underneath it.
 
-`hosts.render_float32(command, source)` sends interleaved little-endian stereo
+`hosts.render_float32(command, source, *, timeout=None)` sends interleaved little-endian stereo
 float32 on stdin and validates equally sized finite output on stdout. Pass argv,
 not a shell command. Diagnostics belong on stderr. The adapter owns command
-flags, controls, warmup and device protocol.
+flags, controls, warmup and device protocol. Optional `timeout` is elapsed
+seconds forwarded to `subprocess.run`; `None` retains the unbounded default.
+`subprocess.TimeoutExpired` propagates after the immediate child is killed and
+waited for. Caller-owned scratch and descendant/process-group cleanup remain
+the caller's responsibility; use `workspace.audio_workspace`/`run_case` for
+their declared lifetimes and keep a whole-study budget separate. This timeout
+does not bound initial input validation or supply an audio callback deadline.
 
 ## Cases, scratch files and reproducibility
 

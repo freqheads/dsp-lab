@@ -55,6 +55,8 @@ endif()
 
 option(DSP_LAB_BUILD_EXAMPLES "Build the standalone C++ examples" OFF)
 if(DSP_LAB_BUILD_EXAMPLES)
+  add_executable(dsp-lab-callback-cadence-example examples/cpp_callback_cadence.cpp)
+  target_link_libraries(dsp-lab-callback-cadence-example PRIVATE DSPLab::analysis)
   add_executable(dsp-lab-prepared-fft-example examples/cpp_prepared_fft.cpp)
   target_link_libraries(dsp-lab-prepared-fft-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-resampling-example examples/cpp_resampling.cpp)

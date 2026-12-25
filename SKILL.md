@@ -98,6 +98,13 @@ prove sonic identity.
 
 ## Preserve experiment meaning
 
+For elapsed standalone callback experiments, use the optional
+[C++ callback cadence API](docs/api/callback-cadence.md) outside the measured
+operation. Record rounded tick periods separately from exact cost budgets,
+retain overdue releases, and explicitly rebase after planned no-callback gaps.
+Sample fast-forwarding is different from elapsed quiet/idle. This scheduler
+does not initialize audio hardware or control a running application.
+
 State the concrete objective before selecting metrics: functional correctness,
 reference fidelity, listening acceptance, UI behavior and hardware qualification
 are separate claims. Record reference version/format, physical controls/readback,

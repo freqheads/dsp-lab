@@ -111,6 +111,11 @@ extensions, so later working-tree changes cannot hide an indexed WAV.
 
 ## Inspect a binary or capture debugger output
 
+For explicitly elapsed C++ experiment callbacks, see the optional
+[callback cadence API](api/callback-cadence.md). Its wait precedes measurement;
+ordinary rendering and batch timers continue to fast-forward samples. It
+does not initialize an audio device or control a running app.
+
 ```sh
 dsp-lab inspect /absolute/path/to/plugin-executable --output symbols.json
 dsp-lab inspect /absolute/path/to/plugin-executable --mode disassemble \
