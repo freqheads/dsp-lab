@@ -90,6 +90,21 @@ consumer's production arithmetic settings and test its complete engine before
 promotion. A standalone exact comparison does not establish consumer parity,
 hardware behavior, CPU improvement, latency equivalence or listening acceptance.
 
+An additive `tryRunFinitePrefix(Complex*,available,N,inverse=false)` checks a
+conservative finite domain before any write and uses explicit component twiddle
+products. It does not replace the literal original `runPrefix`. The separate
+[finite prepared-plan API](finite-prepared-fft.md) documents its bound, source
+proof, nonmutating decline, explicit original-path fallback wrapper and FP
+limitations. Existing prepared-plan users do not automatically select it.
+
+Two setup-only diagnostic copies, `readPreparedRoot(index,Complex&)` and
+`readPreparedReverse(index,size_t&)`, expose single actual stored entries.
+Unprepared/out-of-range reads return false and preserve output. Root indices
+are below preparedSize/2 and reversal indices below preparedSize. Serialize
+against setup; no table pointer, field-layout promise or original-body change
+is introduced. The separate [per-size bank](prepared-fft-bank.md) uses these
+copies for actual table-bit witnesses while retaining the ordinary FFT body.
+
 ## Runnable synthetic example
 
 ```cpp

@@ -13,3 +13,4 @@ recursive-include tools *.py
 recursive-include tests *.cpp *.hpp
 recursive-include src/dsp_lab/cmake *.json
 recursive-include tests *.cmake
+include tests/cpp/frozen_dev25/source.json

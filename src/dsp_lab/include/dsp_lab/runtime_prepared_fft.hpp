@@ -54,6 +54,18 @@ public:
     bool prepared() const noexcept { return size_ != 0; }
     std::size_t size() const noexcept { return size_; }
 
+    // Setup/diagnostic reads only; serialize against prepare/reset. These copy
+    // one actual stored entry without exposing layout or a borrowed table.
+    // Invalid/unprepared reads preserve the caller's output value.
+    bool readPreparedRoot(std::size_t index, Complex& output) const noexcept {
+        if (!size_ || index >= size_ / 2) return false;
+        output = roots_[index]; return true;
+    }
+    bool readPreparedReverse(std::size_t index, std::size_t& output) const noexcept {
+        if (!size_ || index >= size_) return false;
+        output = reverse_[index]; return true;
+    }
+
     // Natural-order input/output, forward unnormalized and inverse scaled 1/N.
     // available is the actual number of Complex objects accessible at values.
     // logicalSize may be any power of two in [2, size()] after one preparation;
@@ -88,6 +100,70 @@ public:
         if (inverse)
             for (std::size_t i = 0; i < n; ++i) values[i] *= T(1) / T(n);
         return true;
+    }
+    // Explicit optional finite-component arithmetic. The original runPrefix
+    // above remains the ordinary std::complex path. A declined call performs
+    // no sample write; it does not promise unchanged FP flags/trap timing.
+    // Bound each input component by max(T)/(64*N*N), computed without N*N
+    // overflow. Validate the actual active roots as well as every input before
+    // permutation. Geometry, tables, stage order and inverse 1/N are unchanged.
+    bool tryRunFinitePrefix(Complex* values, std::size_t available,
+                            std::size_t logicalSize, bool inverse = false) const noexcept {
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
+        // Such builds cannot reliably classify nonfinite input. Keep the old
+        // API usable, but never select this checked entry point in that mode.
+        (void)values; (void)available; (void)logicalSize; (void)inverse;
+        return false;
+#else
+        const auto n = logicalSize;
+        if (n < 2 || n > size_ || (n & (n - 1)) != 0 || !values || available < n)
+            return false;
+        const T lengthValue = T(n);
+        if (!std::isfinite(lengthValue)) return false;
+        const T limit = ((std::numeric_limits<T>::max() / T(64)) / lengthValue) / lengthValue;
+        for (std::size_t i = 0; i < n; ++i) {
+            const auto value = values[i];
+            if (!std::isfinite(value.real()) || !std::isfinite(value.imag()) ||
+                std::abs(value.real()) > limit || std::abs(value.imag()) > limit)
+                return false;
+        }
+        const auto rootStride = size_ / n;
+        for (std::size_t i = 0; i < n / 2; ++i) {
+            const auto root = roots_[i * rootStride];
+            if (!std::isfinite(root.real()) || !std::isfinite(root.imag()) ||
+                std::abs(root.real()) > T(1) || std::abs(root.imag()) > T(1))
+                return false;
+        }
+        std::size_t bits = 0;
+        for (auto length = n; length > 1; length >>= 1) ++bits;
+        const auto shift = bits_ - bits;
+        // Retain one combined permutation/butterfly/scaling boundary. These
+        // four products and two sums are an optional numerical policy, not a
+        // promise of identical contraction, signed zeros or exception flags.
+        for (std::size_t i = 0; i < n; ++i) {
+            const auto reversed = reverse_[i] >> shift;
+            if (i < reversed) std::swap(values[i], values[reversed]);
+        }
+        for (std::size_t length = 2; length <= n; length *= 2) {
+            const auto half = length / 2, stride = size_ / length;
+            for (std::size_t offset = 0; offset < n; offset += length)
+                for (std::size_t i = 0; i < half; ++i) {
+                    const auto w = inverse ? std::conj(roots_[i * stride]) : roots_[i * stride];
+                    const auto a = values[offset + i];
+                    const auto value = values[offset + i + half];
+                    const T ac = value.real() * w.real();
+                    const T bd = value.imag() * w.imag();
+                    const T ad = value.real() * w.imag();
+                    const T bc = value.imag() * w.real();
+                    const Complex b(ac - bd, ad + bc);
+                    values[offset + i] = a + b;
+                    values[offset + i + half] = a - b;
+                }
+        }
+        if (inverse)
+            for (std::size_t i = 0; i < n; ++i) values[i] *= T(1) / T(n);
+        return true;
+#endif
     }
     bool run(Complex* values, std::size_t available, bool inverse = false) const noexcept {
         return runPrefix(values, available, size_, inverse);
