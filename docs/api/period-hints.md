@@ -88,7 +88,7 @@ ring length; it is zero when unprepared or verification is disabled.
 
 ## Optional caller-owned verification scratch
 
-The distinct opt-in entry point reuses intermediate values within each waveform
+The distinct opt-in entry point can reuse intermediate values within each waveform
 verification; ordinary `push(double)` remains the default. It adds no class
 storage, configuration, input/history delay or persistent cache:
 
@@ -108,6 +108,11 @@ below that configured maximum selects the complete literal verifier for the
 whole call, even when an individual candidate would fit. Support is never
 shortened. Alternating ordinary, cached and fallback calls is permitted. A
 disabled verifier or an unprepared helper does not access scratch.
+
+GCC-compatible non-Clang compilation selects the complete literal verifier and
+leaves scratch untouched even when its capacity is sufficient. This fallback
+retains the established arithmetic after the cached implementation failed exact
+Linux GCC qualification; supplying scratch does not guarantee its use.
 
 ```cpp
 std::vector<dsp_lab::runtime::CrossingVerificationPair> pairs(config.maxComparisonPairs);
@@ -129,8 +134,8 @@ two doubles per configured maximum: 16 KiB at the default 1024, up to 64 KiB at
 4096 on a binary64 target. Allocation failures belong to caller setup and do not
 change the helper's transactional `prepare` contract.
 
-For each candidate, the scale pass stores raw newest/interpolated pairs. The
-mean pass stores their normalized values; the final pass uses the completed
+For each candidate on the cached backend, the scale pass stores raw
+newest/interpolated pairs. The mean pass stores their normalized values; the final pass uses the completed
 common mean. The interpolation expression, integer-lag extra-read guard,
 ascending reduction order, normalizing divisions, differences, energies and
 readiness/early returns retain their original order. No values survive across
@@ -140,7 +145,8 @@ change, clock, reset work or automatic enablement is introduced.
 The cached final reduction uses a Clang-local vectorization/interleaving hint
 to retain the scalar recurrence's contraction tree. The caller's production
 contraction setting, including `off`, remains in force; no explicit FMA is
-substituted. Other compilers require their own exact qualification.
+substituted. GCC-compatible non-Clang frontends use the literal fallback rather
+than this cached reduction. Other compilers require their own exact qualification.
 
 Materializing doubles changes compiler context and reduces repeated arithmetic.
 Same-platform exact contract tests do not imply cross-compiler equality,
@@ -268,8 +274,11 @@ cached, null, short and alternating calls against that compiled reference.
 Checks include all eight candidate slots and raw double bits, complete private
 state, FP boundaries, FZ0/FZ1 on native ARM, pair caps, integer/fractional reads,
 allocation/failure controls and the runnable example. An injected inactive-slot
-bit fault must fail. These are kernel preservation checks, with no timing or
-complete-consumer admission.
+bit fault must fail. The fixture reports `verification_backend` and
+`verification_uses_scratch`: the cached backend must demonstrate positive scratch
+writes, while `literal-gcc-fallback` must leave scratch untouched. A backend
+selection report alone does not establish compiler qualification. These are
+kernel preservation checks, with no timing or complete-consumer admission.
 
 Return to [runtime APIs](../RUNTIME_DSP.md).
 

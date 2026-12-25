@@ -140,7 +140,14 @@ class CrossingCacheContracts(unittest.TestCase):
                 self.assertGreater(record['state_checks'], 10000, record)
                 self.assertGreater(record['fp_boundary_checks'], 10000, record)
                 self.assertGreater(record['short_view_fits_candidates'], 0, record)
-                self.assertGreater(record['mixed_scratch_positive_cases'], 0, record)
+                if record['verification_uses_scratch']:
+                    self.assertEqual(record['verification_backend'], 'cached', record)
+                    self.assertGreater(record['scratch_positive_cases'], 0, record)
+                    self.assertGreater(record['mixed_scratch_positive_cases'], 0, record)
+                else:
+                    self.assertEqual(record['verification_backend'], 'literal-gcc-fallback', record)
+                    self.assertEqual(record['scratch_positive_cases'], 0, record)
+                    self.assertEqual(record['mixed_scratch_positive_cases'], 0, record)
                 expected_passes = 2 if platform.machine().lower() in ('arm64', 'aarch64') else 1
                 self.assertEqual(record['fz_passes'], expected_passes, record)
                 self.assertEqual(record['verifier_cases'], 8 * expected_passes, record)

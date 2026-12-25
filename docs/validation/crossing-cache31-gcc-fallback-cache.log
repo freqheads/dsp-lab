@@ -1,0 +1,10 @@
+test_complete_state_results_fp_and_lifecycle (cache31_current30_existing_tests.CrossingCacheContracts.test_complete_state_results_fp_and_lifecycle) ... ok
+test_inactive_candidate_bit_fault_is_detected (cache31_current30_existing_tests.CrossingCacheContracts.test_inactive_candidate_bit_fault_is_detected) ... ok
+test_runnable_example (cache31_current30_existing_tests.CrossingCacheContracts.test_runnable_example) ... ok
+test_unchanged_behavioral_fixture_against_v29 (cache31_current30_existing_tests.CrossingCacheContracts.test_unchanged_behavioral_fixture_against_v29) ... ok
+test_exact_original_projection (cache31_current30_existing_tests.CrossingCacheSource.test_exact_original_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.896s
+
+OK

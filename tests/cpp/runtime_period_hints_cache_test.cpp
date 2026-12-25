@@ -44,6 +44,13 @@
 namespace {
 namespace old = dsp_lab_crossing31_reference::runtime;
 namespace now = dsp_lab::runtime;
+#if defined(__GNUC__) && !defined(__clang__)
+constexpr bool verificationUsesScratch = false;
+constexpr const char* verificationBackend = "literal-gcc-fallback";
+#else
+constexpr bool verificationUsesScratch = true;
+constexpr const char* verificationBackend = "cached";
+#endif
 using OldPush = const old::CrossingPeriodResult& (old::CrossingPeriodHints::*)(double) noexcept;
 using CurrentPush = const now::CrossingPeriodResult& (now::CrossingPeriodHints::*)(double) noexcept;
 static_assert(std::is_same<decltype(&old::CrossingPeriodHints::push), OldPush>::value, "frozen push signature");
@@ -288,9 +295,9 @@ struct Fixture {
         bool touched = false, mixedTouched = false;
         for (std::size_t i = 1; i + 1 < cacheStorage.size(); ++i) touched = touched || !sentinel(cacheStorage[i]);
         for (std::size_t i = 1; i + 1 < mixedStorage.size(); ++i) mixedTouched = mixedTouched || !sentinel(mixedStorage[i]);
-        if (mustUseCache) require(touched, "cached.storage.positive.control");
-        else require(!touched && !mixedTouched, "disabled.or.unprepared.scratch.untouched");
-        if (mustUseMixed) require(mixedTouched, "mixed.storage.positive.control");
+        if (mustUseCache && verificationUsesScratch) require(touched, "cached.storage.positive.control");
+        else require(!touched && !mixedTouched, "fallback.disabled.or.unprepared.scratch.untouched");
+        if (mustUseMixed && verificationUsesScratch) require(mixedTouched, "mixed.storage.positive.control");
         counts.scratchPositiveCases += touched ? 1 : 0;
         counts.mixedScratchPositiveCases += mixedTouched ? 1 : 0;
     }
@@ -402,7 +409,8 @@ void verifierCase(const char* name, std::size_t pairCount, double period, int co
     require(a.waveformReady == expectReady, "verifier.expected.readiness");
     if (expectInvalid) require((boundary.exceptions & FE_INVALID) != 0, "fractional.poison.positive.control");
     else if (poisonExtra) require((boundary.exceptions & FE_INVALID) == 0, "integer.extra.read.guard");
-    if (insufficient) for (const auto& pair : storage) require(sentinel(pair), "insufficient.history.scratch.untouched");
+    if (insufficient || !verificationUsesScratch)
+        for (const auto& pair : storage) require(sentinel(pair), "fallback.or.insufficient.history.scratch.untouched");
     ++counts.verifierCases;
 }
 void verifierBoundaries() {
@@ -526,6 +534,7 @@ int main() {
     }
     restoreEnvironment(); environmentSaved = false;
     std::printf("{\"schema\":\"dsp-lab-crossing-cache31-kernel-v1\",\"passed\":true,\"timed\":false,"
+                "\"verification_backend\":\"%s\",\"verification_uses_scratch\":%s,"
                 "\"fz_passes\":%zu,\"push_calls\":%zu,\"state_checks\":%zu,\"candidate_checks\":%zu,"
                 "\"double_bit_checks\":%zu,\"fp_boundary_checks\":%zu,\"crossing_events\":%zu,"
                 "\"ready_candidates\":%zu,\"multiple_candidates\":%zu,\"ring_wraps\":%zu,\"expirations\":%zu,"
@@ -534,6 +543,7 @@ int main() {
                 "\"prepare_failure_controls\":%zu,\"allocation_hook_controls\":%zu,"
                 "\"processing_allocations\":%zu,\"processing_frees\":%zu,\"class_size\":%zu,\"class_alignment\":%zu,"
                 "\"limits\":\"synthetic compiled kernel only; no timing, consumer, device or quality admission\"}\n",
+                verificationBackend, verificationUsesScratch ? "true" : "false",
                 counts.fzPasses, counts.pushCalls, counts.stateChecks, counts.candidateChecks, counts.doubleChecks,
                 counts.fpChecks, counts.crossingEvents, counts.readyCandidates, counts.multipleCandidates, counts.wraps,
                 counts.expirations, counts.scratchPositiveCases, counts.mixedScratchPositiveCases, counts.shortFitsCandidates,

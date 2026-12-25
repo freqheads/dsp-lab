@@ -306,6 +306,12 @@ private:
     }
 
     void verifyCached(CrossingPeriodCandidate& c, CrossingVerificationScratch scratch) const noexcept {
+#if defined(__GNUC__) && !defined(__clang__)
+        // GCC's cached evaluation has not met the exact literal contract.
+        // Use the established arithmetic without touching caller scratch.
+        (void) scratch;
+        verify(c);
+#else
         const double desired = std::ceil(c.periodSamples * config_.comparisonPeriods);
         const auto pairs = static_cast<std::size_t>(std::clamp(desired,
             static_cast<double>(config_.minComparisonPairs), static_cast<double>(config_.maxComparisonPairs)));
@@ -347,6 +353,7 @@ private:
         c.normalizedDifference = std::clamp(difference / energy, 0., 2.);
         c.waveformConfidence = std::max(0., 1. - c.normalizedDifference);
         c.waveformReady = true;
+#endif
     }
 
     CrossingPeriodConfig config_{};
