@@ -1,0 +1,31 @@
+{
+  "schema": "shared31-package01-process-v1",
+  "stage": "build",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "build",
+    "--no-isolation",
+    "--outdir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/source"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "build",
+    "--no-isolation",
+    "--outdir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/source"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205759.584329,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205764.505548,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-package01/build.log",
+    "sha256": "2ef634c9cf5b567194d2278aebd43e5386668c72198df6ce3c65024a5ae596d9"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0.dev31",
+  "module": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/lib/python3.13/site-packages/dsp_lab",
+  "prefix": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env",
+  "editable": false,
+  "optional_absent": {
+    "numpy": true,
+    "scipy": true,
+    "PIL": true,
+    "mido": true,
+    "pedalboard": true
+  },
+  "header_count": 59,
+  "resource_count": 66,
+  "resource_hashes_equal": true,
+  "direct_url": {
+    "archive_info": {
+      "hash": "sha256=4dbee53a474880139d49d87c13fe437f5ff6f2118e3ff4a1e3c171d70dbfba86",
+      "hashes": {
+        "sha256": "4dbee53a474880139d49d87c13fe437f5ff6f2118e3ff4a1e3c171d70dbfba86"
+      }
+    },
+    "url": "file:///private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist/freqheads_dsp_lab-1.2.0.dev31-py3-none-any.whl"
+  }
+}

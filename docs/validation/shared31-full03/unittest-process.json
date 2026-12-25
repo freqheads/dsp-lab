@@ -1,0 +1,58 @@
+{
+  "schema": "shared31-full03-unittest-v1",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-v"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-v"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205399.124556,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "environment": {
+    "PATH": "/private/tmp/dsp-lab-magnitude25-tools:/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "CXXFLAGS": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": null
+  },
+  "compiler": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+  },
+  "source": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py",
+    "sha256": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33"
+  },
+  "tests": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_artifact_snapshot.py",
+    "sha256": "d25895577543e8b014e6cfa750091e20231051aefa81d32f187a4236b22d1a3b"
+  },
+  "period_header": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+    "sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145"
+  },
+  "neumaier_header": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+    "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c"
+  },
+  "ended_unix": 1798205646.4856231,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-full03/unittest.log",
+    "sha256": "bbd0bb0680b4adb5690275a5bff4aa609e611280668ef52cf2946b6dad20875c"
+  }
+}

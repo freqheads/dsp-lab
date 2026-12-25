@@ -1,0 +1,21 @@
+{
+  "schema": "crossing-cache31-current30-a55-cleanup-v1",
+  "all_owned_compile_workspaces_removed": true,
+  "cleanup": {
+    "production": {
+      "workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6sf9kpx2",
+      "removed": true
+    },
+    "off": {
+      "workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-0tyrh8gr",
+      "removed": true
+    }
+  },
+  "owned_bytecode_removed": [
+    "src/dsp_lab/__pycache__",
+    "tests/__pycache__"
+  ],
+  "generated_binaries_assembly_and_Zig_caches_retained": false,
+  "retained_evidence": "Compiler/source/flags/binary hashes, assembly excerpts and failed attempt1 receipt/recipe/index only. No target execution.",
+  "heavy_jobs_active": false
+}

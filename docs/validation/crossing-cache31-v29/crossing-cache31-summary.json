@@ -1,0 +1,179 @@
+{
+  "schema": "crossing-cache31-local-summary-v1",
+  "status": "passed_declared_native_exact_kernel_only",
+  "base_commit": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+  "branch": "codex/crossing-cache31",
+  "checkout": "/private/tmp/dsp-lab-crossing-cache31",
+  "objective": "Exact default/cached/null/short/mixed kernel state/result/FP preservation against unchanged v29, no tolerance.",
+  "timed": false,
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "tools": {
+    "python": {
+      "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+    },
+    "cxx_dispatcher": {
+      "path": "/usr/bin/c++",
+      "sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e"
+    },
+    "clang": {
+      "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+    },
+    "xcrun": {
+      "path": "/usr/bin/xcrun",
+      "sha256": "38c48eb1675e2476987d67850b911458d655801f418c1ed5cfd541b4199edb7d"
+    },
+    "sdk_settings": {
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/SDKSettings.json",
+      "sha256": "7b93ad7e534cc4b31c6a4e39d19b5e0288acf2168c2649479a796d1cb51939fb"
+    }
+  },
+  "source_hashes": {
+    "CMakeLists.txt": "954c71ea6461b45664f878028b0bc6172df58dc0b029abbeea4d1eb8dd0f7eaf",
+    "docs/CPP.md": "6848983bb1b25f58187faba67eb42052f3a6c93d047ae75a98cdaf9baa95daae",
+    "docs/DEVELOPING.md": "51c3ef1ac7bf49f84c9fc2bf46afed8dc286b1cbb08594bfd539738b779f6462",
+    "docs/RUNTIME_DSP.md": "a88fb2e405effc04dea8999c472ba63f1709b0026ef07415c0634411e1c0b594",
+    "docs/api/period-hints.md": "c6e9a3a636a6641880c5bae72f09edd89b0563a2c31926132e62af031e88677b",
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "examples/cpp_crossing_verification_scratch.cpp": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+    "tests/test_runtime_period_hints_cache.py": "f6650a3fa10e296cb70bfe7072776b548b5279cb2677e95f4283ff02e10cd11a",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "tests/cpp/runtime_period_hints_cache_assembly.cpp": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196",
+    "tests/cpp/runtime_period_hints_cache_diagnostic.cpp": "fbb4bf4402465ee876091e9d4e14b5aff045706908c3dd01a945daf27de80220"
+  },
+  "receipts_sha256": {
+    "crossing-cache31-cleanup.json": "a942fc69d0041d188604a40d9936b826ce0b584b361a9db7cf54f55c61544fe2",
+    "crossing-cache31-contract-default-attempt1.json": "533a1d5d5c3126462fbf0218a87fcc3efcc2c1ae44b539dc926a5b50f470f702",
+    "crossing-cache31-contract-default-attempt2.json": "53eee1cf66407adda5d9ada2a93dc18a21ff550f4f00f05ecb393982fe3e3b40",
+    "crossing-cache31-contract-default-attempt3.json": "18281b3feaffa1c06752d96440efd2cdfd6504c7eb53c16120d8d5246c729914",
+    "crossing-cache31-contract-off.json": "f0bb42c8606e6c2a11473c231dc588648a78be55ce77716caeca082e91671144",
+    "crossing-cache31-existing-default.json": "3c3a2024688d9e84bd935044eb1250629cfbb5f136542a479ee61115663aa64c",
+    "crossing-cache31-existing-off.json": "77e1be5a2d7d31a24191f4aa77504096f8e1a4bc29fa3c713b034b188ed244bd",
+    "crossing-cache31-final-assembly.json": "de9f1dc2f5c62fdddbaf7cb36799a8fd11edc090adc3cbdaaed9b8bd058173af",
+    "crossing-cache31-final-unittest.json": "ede96d5217d38feb9c0e7642f4a7ae6d8b6adb0f41dac87e1e71b10ce03e4941",
+    "crossing-cache31-initial-compiler-failure.json": "4bf7868f1d41418187ebe36f8eb943b8c4fcd3baba6b82d8eedfe5f683d8170e",
+    "crossing-cache31-injected-bit-control.json": "8ec5efeb7cef5ced583858ea012543daf594a5f0d3600cc3ff4570dca4feb84d",
+    "crossing-cache31-notes.md": "df6f5450ce82a9530200da903d631e28511c0ab6e86c3df30b5ed269088304cc",
+    "crossing-cache31-rejected-v1-diagnostic.json": "3d3f6b314d6ce9003089e514de572d3cea6aa0568d540fbf7347ca81f584c5df",
+    "crossing-cache31-rejected-v1-native-assembly.json": "ac2472c828277a657852ba0868de673f61004d59ef56fa6590189ec7dfe21328",
+    "crossing-cache31-rejected-v1.json": "9682eaedd269cad193e6dff0f3f6ccf784324e7692e43e0f8b3b581b3f656553",
+    "crossing-cache31-rejected-v1.patch": "53b69dd5d41b9229a5db1206cd24f40c3fb1782e94fc82dac73946bed79d46bb"
+  },
+  "native_default": {
+    "schema": "dsp-lab-crossing-cache31-kernel-v1",
+    "passed": true,
+    "timed": false,
+    "fz_passes": 2,
+    "push_calls": 41316,
+    "state_checks": 34188,
+    "candidate_checks": 547040,
+    "double_bit_checks": 31382800,
+    "fp_boundary_checks": 34172,
+    "crossing_events": 166,
+    "ready_candidates": 220,
+    "multiple_candidates": 262,
+    "ring_wraps": 16,
+    "expirations": 2,
+    "scratch_positive_cases": 4,
+    "mixed_scratch_positive_cases": 2,
+    "short_view_fits_candidates": 80,
+    "fallback_record_checks": 634876,
+    "verifier_cases": 16,
+    "prepare_failure_controls": 6,
+    "allocation_hook_controls": 2,
+    "processing_allocations": 0,
+    "processing_frees": 0,
+    "class_size": 1632,
+    "class_alignment": 8,
+    "limits": "synthetic compiled kernel only; no timing, consumer, device or quality admission"
+  },
+  "native_off": {
+    "schema": "dsp-lab-crossing-cache31-kernel-v1",
+    "passed": true,
+    "timed": false,
+    "fz_passes": 2,
+    "push_calls": 41316,
+    "state_checks": 34188,
+    "candidate_checks": 547040,
+    "double_bit_checks": 31382800,
+    "fp_boundary_checks": 34172,
+    "crossing_events": 166,
+    "ready_candidates": 220,
+    "multiple_candidates": 262,
+    "ring_wraps": 16,
+    "expirations": 2,
+    "scratch_positive_cases": 4,
+    "mixed_scratch_positive_cases": 2,
+    "short_view_fits_candidates": 80,
+    "fallback_record_checks": 634876,
+    "verifier_cases": 16,
+    "prepare_failure_controls": 6,
+    "allocation_hook_controls": 2,
+    "processing_allocations": 0,
+    "processing_frees": 0,
+    "class_size": 1632,
+    "class_alignment": 8,
+    "limits": "synthetic compiled kernel only; no timing, consumer, device or quality admission"
+  },
+  "unit_tests": {
+    "count": 5,
+    "passed": true
+  },
+  "retained_failures": [
+    "missing coherent libc++ include path before example build",
+    "Clang Wkeyword-macro diagnostic in test-only access shim before execution",
+    "v1 one-ULP native default cache mismatch, reproduced and diagnosed before single candidate-only scheduling revision"
+  ],
+  "scope_limits": [
+    "Native Apple ARM64 RNE FZ0/FZ1 default/off compiled kernels only.",
+    "Zig AArch64 Linux Cortex-A53 default/off assembly inspected; no target binary execution.",
+    "No full repository/package/CMake/consumer/SDK/device/listening/CPU/physical-delay admission or pin/default/publication action.",
+    "Other compilers/platforms and FP trap event-sequence identity remain unqualified."
+  ],
+  "cleanup": {
+    "schema": "crossing-cache31-cleanup-v1",
+    "known_workspace_exists": {
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg": false,
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok": false,
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-uzzfgmk5": false,
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd": false,
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-x2le2uir": false,
+      "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-aha3bodg": false,
+      "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cjkf4c1_": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6dtouv6j": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dh1u1uiy": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-j4ei3il0": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-no9ptosh": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rgpf_c2r": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-tnsa7kw7": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-uzzfgmk5": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-x2le2uir": false,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-y4tt22p1": false
+    },
+    "all_known_workspaces_absent": true,
+    "removed_owned_bytecode_caches": [
+      {
+        "path": "/private/tmp/dsp-lab-crossing-cache31/src/dsp_lab/__pycache__",
+        "logical_bytes": 39781
+      },
+      {
+        "path": "/private/tmp/dsp-lab-crossing-cache31/tests/__pycache__",
+        "logical_bytes": 12739
+      }
+    ],
+    "remaining_owned_bytecode_caches": [],
+    "source_clone_retained": "Unique uncommitted maintained source/docs/tests and Git store retained for parent review. No generated binaries/assembly/cache roots retained."
+  },
+  "source_review": {
+    "verdict": "no_source_blocker",
+    "method": "Independent source-only review and AST-constant reverse projection; no compilation or recipe import by reviewer.",
+    "reviewed_header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "reviewed_cpp_probe_sha256": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "wrapper_followup": "Added reviewer-suggested FZ-pass/verifier-case/failure-count assertions before final five-test run."
+  }
+}

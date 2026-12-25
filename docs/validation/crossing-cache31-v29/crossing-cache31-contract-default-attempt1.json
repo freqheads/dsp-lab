@@ -1,0 +1,14 @@
+{
+  "schema": "crossing-cache31-local-case-v1",
+  "policy": "compiler-default",
+  "timed": false,
+  "inputs": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "15523512b01b9b1d99b728560671f33db9eafdfb97b8398197fc8394b8942a15",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "df524591aa4c416bf8f7f0092b77876d6803fcacd118c1b8a6d68205cbacccd7",
+    "tests/test_runtime_period_hints_cache.py": "f7ccad3e4e1d47d3836ae6c77001420fca638ddecac6992deccd3402474b5834"
+  },
+  "error": {
+    "type": "AssertionError",
+    "message": "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_test.cpp:23:9: error: keyword is hidden by macro definition [-Werror,-Wkeyword-macro]\n   23 | #define private public\n      |         ^\n1 error generated.\n"
+  }
+}

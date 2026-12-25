@@ -1,0 +1,1089 @@
+{
+  "schema": "shared31-publication-files-v1",
+  "status": "recommended_exact_current_worktree_delta_for_root_review",
+  "base_commit": "3899aa593cbab81867d9a358a6d928b57a76e8dd",
+  "maintained_files": [
+    "CMakeLists.txt",
+    "docs/API.md",
+    "docs/CPP.md",
+    "docs/DEVELOPING.md",
+    "docs/RUNTIME_DSP.md",
+    "docs/api-index.json",
+    "docs/api/period-hints.md",
+    "docs/reference.md",
+    "examples/CMakeLists.txt",
+    "examples/cpp_crossing_verification_scratch.cpp",
+    "pyproject.toml",
+    "src/dsp_lab/__init__.py",
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+    "src/dsp_lab/provenance.py",
+    "tests/cpp/runtime_period_hints_cache_assembly.cpp",
+    "tests/cpp/runtime_period_hints_cache_diagnostic.cpp",
+    "tests/cpp/runtime_period_hints_cache_test.cpp",
+    "tests/test_artifact_snapshot.py",
+    "tests/test_runtime_period_hints_cache.py"
+  ],
+  "maintained_file_count": 19,
+  "validation_file_count": 157,
+  "file_count": 176,
+  "all_entries_are_text": true,
+  "build_env_audio_or_binary_scratch_in_manifest": false,
+  "entries": [
+    {
+      "path": "CMakeLists.txt",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "b9a3f83b67dcf0d1f79eee8ffe858b16665b0c6e3fad1a3516e5ce4aa7c5030d",
+      "bytes": 34054
+    },
+    {
+      "path": "docs/API.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "8351cf99584e43481082e4a99a968681f019f3f0b842ddf63331055c9042692b",
+      "bytes": 18822
+    },
+    {
+      "path": "docs/CPP.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "6848983bb1b25f58187faba67eb42052f3a6c93d047ae75a98cdaf9baa95daae",
+      "bytes": 9894
+    },
+    {
+      "path": "docs/DEVELOPING.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "549265e5f3887142cadafda7a0df2497e05d2253c64008692fd3f9add3d7e8cb",
+      "bytes": 15622
+    },
+    {
+      "path": "docs/RUNTIME_DSP.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "4f96ebd9ffbeb2275ee09a55dadfe981991df6c63943e1972df89113b6e9f952",
+      "bytes": 108083
+    },
+    {
+      "path": "docs/api-index.json",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "ae9a95c75f87a62e734a6dae41fb981b026912500310cb10c310fe47ebddac60",
+      "bytes": 61207
+    },
+    {
+      "path": "docs/api/period-hints.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "c6e9a3a636a6641880c5bae72f09edd89b0563a2c31926132e62af031e88677b",
+      "bytes": 18204
+    },
+    {
+      "path": "docs/reference.md",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "841a8c1a7e14a0f0eff0fbb5ae1a0e6e11f38ef84dea0c534d1ce43058b8553e",
+      "bytes": 56504
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-api-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "c489b37df4c81e70e02051180a0141e2b9d44c54b224029c03267abed15e4825",
+      "bytes": 1371
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-api-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-api-generate-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "34c0f8dc08115a29943e1dda482948c45ca53fb6d5c75505d4cba459cdf7ad21",
+      "bytes": 1346
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-api-generate.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-archive-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1426e1ef8beda15b3c94aec536d2de4e276f3e6f4b9440cb63767f1537597f36",
+      "bytes": 1338
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-archive.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "38f1f0b6d854bb44118934201904f704dbfa43fee91b19bbb0449d0a590ad62d",
+      "bytes": 1276
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-atomic-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "aca80236b1fb6cbc596a020e7d8c35a6e0d4a0b29a44781b255812387c91c094",
+      "bytes": 1411
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-atomic.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "951ed07b65d5df196edbf53f249284c80fc465a5e3c541b57adfa09d7cdb7d27",
+      "bytes": 250
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep-review.md",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "756e5e3e7de55148625028b89882a9c4bb0361b9540615ca84f0a65d8035abc0",
+      "bytes": 2765
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-api-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "de96ce26dfd246e58d34abac15db42f01d2f579550f37645339e71692ffb0028",
+      "bytes": 1385
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-api-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-api-generate-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f04740625594b4e81816ac12cebbcfd83968be69fa4a6d89c39de6872d9df407",
+      "bytes": 1361
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-api-generate.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-archive-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1c8bb324dd229bce38946622239576f56f92c54ed0803c20f730c7d0d121b282",
+      "bytes": 1352
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-archive.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3878500581d112118b6e4065e76559cf62fb0af3219473c842cfa2e789544e8c",
+      "bytes": 1276
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-atomic-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "77fa96577a02b52c9547875e2db2221fec815655927fdced17443bb828c88bc8",
+      "bytes": 1426
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-atomic.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2531abc993e6ef958e84d24f929dd38adae1a035598c0799f7a1b39599229d82",
+      "bytes": 250
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-run-focused.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e10c9bd264785daaaf541cb7a17b0360ab5acc6ff790b0bde65bbdac486f00e0",
+      "bytes": 2831
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-source.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b6c37b460eb69329aa218091408f3910b18e77052a2cffc4e122c6f644e2b5bb",
+      "bytes": 17603
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-source.patch",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "d59fb1108f828d4ab40764285a9c801269842825b8b8a4e61bb03abf9094ef57",
+      "bytes": 30871
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-tests-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b959ab9f8d85352d77a1e871fb7d438448fab5854d4e3ec1995d471c09860165",
+      "bytes": 1369
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-tests.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "86a94426fe81fd6ec44f7261d70a9a0285009308b4954cd0d0556c1aa45c9439",
+      "bytes": 3049
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep600-original-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "679886af772b2bc2489d1b83772de0b368e30426a16dce05911043999b83495f",
+      "bytes": 1093
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep600-original.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2e31b97e5922df52a518f0edf946d0cc8fd54e218b9212ae74c724d1af8479e4",
+      "bytes": 176196
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/API.md",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8351cf99584e43481082e4a99a968681f019f3f0b842ddf63331055c9042692b",
+      "bytes": 18822
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/api-index.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "be21bc018e5550a30af4b96c2916742baac2270143257fa8ac24b7c6f4c2663c",
+      "bytes": 61061
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/reference.md",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "59b2b892977fad758d724d3471359e29615baa8ad291b1337081cae1321f2d0e",
+      "bytes": 56360
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "c489b37df4c81e70e02051180a0141e2b9d44c54b224029c03267abed15e4825",
+      "bytes": 1371
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-generate-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "34c0f8dc08115a29943e1dda482948c45ca53fb6d5c75505d4cba459cdf7ad21",
+      "bytes": 1346
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-generate.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-archive-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1426e1ef8beda15b3c94aec536d2de4e276f3e6f4b9440cb63767f1537597f36",
+      "bytes": 1338
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-archive.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "38f1f0b6d854bb44118934201904f704dbfa43fee91b19bbb0449d0a590ad62d",
+      "bytes": 1276
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-atomic-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "aca80236b1fb6cbc596a020e7d8c35a6e0d4a0b29a44781b255812387c91c094",
+      "bytes": 1411
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-atomic.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "951ed07b65d5df196edbf53f249284c80fc465a5e3c541b57adfa09d7cdb7d27",
+      "bytes": 250
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-run-focused.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6ff319b1d14eb5359a0aba9e606874e33f3cd7bdd184b7ceb4f5f141b475f6a4",
+      "bytes": 2810
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-source.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2ae4e291ab948a93681a35cd9a113c53905026a417ea88bf67523c3fb2fbabc6",
+      "bytes": 1017
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-source.patch",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6b30901a32807fac8c2d576c36be096e8a7ed8336f2783c5bba12bab0c42b8b4",
+      "bytes": 26884
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-tests-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "373f884836e1e21efe9585f100d746d66f7c9f3e390784588f7cef8702269fb5",
+      "bytes": 1354
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-tests.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "7ffa55189019199f1d62aa8c83d3df91c9698f3dc7d02c10468ef119ef308ec1",
+      "bytes": 2633
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/shared31-bounded-checkpoint.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8e089c539129079267e6491db7c07fa0a82ac59f1083a508d2186ef7bdb6d41f",
+      "bytes": 6977
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/index.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "503e740aab835fdc14db665aefd3a1feab7d6cca9afb63040392fc292369b930",
+      "bytes": 9134
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/src/dsp_lab/provenance.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "80f0840a53e94cc7d54b639e343e41d26c3993556ec2f9d0f59e602e3d9cb68d",
+      "bytes": 9498
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-history/pre-deep600/tests/test_artifact_snapshot.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "4e6f912d428e2a0d24a5600cbab6c47ed5c666fc1edfdfe5c1eb26789429d643",
+      "bytes": 11197
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-run-focused.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6ff319b1d14eb5359a0aba9e606874e33f3cd7bdd184b7ceb4f5f141b475f6a4",
+      "bytes": 2810
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-source.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2ae4e291ab948a93681a35cd9a113c53905026a417ea88bf67523c3fb2fbabc6",
+      "bytes": 1017
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-source.patch",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6b30901a32807fac8c2d576c36be096e8a7ed8336f2783c5bba12bab0c42b8b4",
+      "bytes": 26884
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-tests-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "373f884836e1e21efe9585f100d746d66f7c9f3e390784588f7cef8702269fb5",
+      "bytes": 1354
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-tests.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "7ffa55189019199f1d62aa8c83d3df91c9698f3dc7d02c10468ef119ef308ec1",
+      "bytes": 2633
+    },
+    {
+      "path": "docs/validation/artifact_snapshot31_deep_regression.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "65795c27cf086dcc65203fe82a9c0d906db2d1e7bc12a97912044013219f8f09",
+      "bytes": 2066
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55-cleanup.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "677aff54efea107266f75fd6df4829ca53a381d69d029a2b430f56b0165f51cf",
+      "bytes": 763
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55-failures/attempt1.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "5c35d9f1e1065b750b15354afc8e537da115d113045eb1cae7f348db87fd0d23",
+      "bytes": 134439
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55-failures/attempt1.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "225726b0cfc1a40e214ac7e9fdf3035513dfd7c6124e8217633d65c96742f2b5",
+      "bytes": 9680
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55-failures/index.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "34318eb6c465b20b6098229e95f3d72f89941f948d2a8e08351df86df356e65e",
+      "bytes": 1530
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8368c2995b0cc402e0c3e7d0d072789b6e36acc2432ca9f8a29f181555d8421b",
+      "bytes": 272530
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1a3b43ebe328c0f7783f5927626ab51a867efebab21d70feeec3bad85f754e46",
+      "bytes": 11481
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-environment.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "a1dc2f3d1c7f14426b3601cc13ff99c4802f7d5bedd79fd57e3c01c3b4b72f55",
+      "bytes": 2769
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-cache-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "9bfd2979175bb50f9baf62b6fa196b376060b62306ef8ff3c3a9874833372818",
+      "bytes": 1498
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-cache.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "a322f98bdc57eaaeea4dcd062e291be863f9eeeb8920a4ef674bb52f55068686",
+      "bytes": 24355
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-cache.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f812f7df8cb155dd76654ab90e5a67c2c65e865f863c7d157ae76f66f26929ac",
+      "bytes": 800
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-capture.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "89190e8b453542e4feaf813bc52974598e8aa4ac9b7b093981c2b5849a68bb32",
+      "bytes": 3617
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-period-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "c85c8a35525df116f57b5166e3c1f7036598ae93e35340254f303b3f6dff09ef",
+      "bytes": 1383
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-native-period.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "a39ac59f56d3656780577fb9a1985298f14ea9431cb44d334b74c714ae3b095b",
+      "bytes": 1492
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-port.patch",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b5e804a6752a129796162c8f07581a21d8b079a758f6755c5d57c8300f583b40",
+      "bytes": 65259
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-run-native.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3854e3ec85def2cfc43b9596103aa9e67020ba1fd5d9c5299372a86bf656e368",
+      "bytes": 2862
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-source.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "60a1d5c113c6a01b5fdae06d9c8bf3ea43c8977074d0670bbe4edb8e911647fc",
+      "bytes": 1644
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-cleanup.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "a942fc69d0041d188604a40d9936b826ce0b584b361a9db7cf54f55c61544fe2",
+      "bytes": 2666
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt1.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "533a1d5d5c3126462fbf0218a87fcc3efcc2c1ae44b539dc926a5b50f470f702",
+      "bytes": 781
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt2.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "53eee1cf66407adda5d9ada2a93dc18a21ff550f4f00f05ecb393982fe3e3b40",
+      "bytes": 1540
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt3.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "18281b3feaffa1c06752d96440efd2cdfd6504c7eb53c16120d8d5246c729914",
+      "bytes": 2225
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-contract-off.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f0bb42c8606e6c2a11473c231dc588648a78be55ce77716caeca082e91671144",
+      "bytes": 2168
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-existing-default.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3c3a2024688d9e84bd935044eb1250629cfbb5f136542a479ee61115663aa64c",
+      "bytes": 7808
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-existing-off.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "77e1be5a2d7d31a24191f4aa77504096f8e1a4bc29fa3c713b034b188ed244bd",
+      "bytes": 7857
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-final-assembly.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "de9f1dc2f5c62fdddbaf7cb36799a8fd11edc090adc3cbdaaed9b8bd058173af",
+      "bytes": 48164
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-final-unittest.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "ede96d5217d38feb9c0e7642f4a7ae6d8b6adb0f41dac87e1e71b10ce03e4941",
+      "bytes": 1740
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-initial-compiler-failure.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "4bf7868f1d41418187ebe36f8eb943b8c4fcd3baba6b82d8eedfe5f683d8170e",
+      "bytes": 897
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-injected-bit-control.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8ec5efeb7cef5ced583858ea012543daf594a5f0d3600cc3ff4570dca4feb84d",
+      "bytes": 1450
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-notes.md",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "df6f5450ce82a9530200da903d631e28511c0ab6e86c3df30b5ed269088304cc",
+      "bytes": 4316
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1-diagnostic.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3d3f6b314d6ce9003089e514de572d3cea6aa0568d540fbf7347ca81f584c5df",
+      "bytes": 1452
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1-native-assembly.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "ac2472c828277a657852ba0868de673f61004d59ef56fa6590189ec7dfe21328",
+      "bytes": 23139
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "9682eaedd269cad193e6dff0f3f6ccf784324e7692e43e0f8b3b581b3f656553",
+      "bytes": 588
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1.patch",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "53b69dd5d41b9229a5db1206cd24f40c3fb1782e94fc82dac73946bed79d46bb",
+      "bytes": 6724
+    },
+    {
+      "path": "docs/validation/crossing-cache31-v29/crossing-cache31-summary.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b1a78f94192a5ea1cd4acc64da89f9c0d16cc80ad03fee8f0c36f0f987409e87",
+      "bytes": 10322
+    },
+    {
+      "path": "docs/validation/shared31-bounded-checkpoint.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8e089c539129079267e6491db7c07fa0a82ac59f1083a508d2186ef7bdb6d41f",
+      "bytes": 6977
+    },
+    {
+      "path": "docs/validation/shared31-cmake01-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "90bb386d4ecaf9692c4004e74ec5c9e8d4f5667c948d9bc41bec780a7c9bbeba",
+      "bytes": 4960
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/build-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "a25f430fb3f9f39d03dab81660797b9b9e0d74e75ce06988a6f7320d69e5110a",
+      "bytes": 952
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/build.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "46a91fa51e37a691914572e394da139c0ca403ff8e6382b62510751e9a4017d2",
+      "bytes": 22610
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/configure-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8125b7cae0fa60a80f1c1e92f353ad5ba52b78f7689253054f4a6890ef0e07c6",
+      "bytes": 1721
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/configure.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "239382b770e0b50a5ad151345a956597c5f245afd24e40c4ba3c6612fd3482e7",
+      "bytes": 604
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-build-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0d3cba7d88318878a6a76e1fdd0882d4cf04ad475da4cb163c309bca776fbc60",
+      "bytes": 1152
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-build.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f6d53e1dfba12bd7ea2ed6719e881fd9a9e0551fbc5c1305f2b199551d840271",
+      "bytes": 428
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-configure-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6175cadad7d154e724eb0f03d6d43f1638cab408b1dfd24c811cb4da0f15b05a",
+      "bytes": 1624
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-configure.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "70a1db7bf7e3e2565f8ce46afb7d5b634300fafd1dfa6a0fd0986420341140e4",
+      "bytes": 488
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-crossing-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3189ff4d5bedf0c23df991372e1c73d79da18f4485d78a8c560f26f5064a431e",
+      "bytes": 771
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-crossing.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "04fb796cd389c2e2c702d3a865f45f6b7280525c10f52897f1209228523a7559",
+      "bytes": 65
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-interleave-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6f63742d1c4e8d2930314c76931ee9b5aa52bec4892b4a6b3f298e2687b93573",
+      "bytes": 756
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/consumer-interleave.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6772719e569b7814485806c3c14da8388486738da572cffb318f9733ae7411c6",
+      "bytes": 106
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/ctest-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "beb25c66961bde8b5247a44b7d75721111d38d6231a341c067ba1cb3a05cb267",
+      "bytes": 1012
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/ctest.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "ff783da3034725be51d39c44a9efd7c6a36a00732d5c874ed8e3ab2239abbb0d",
+      "bytes": 8360
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/install-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e745a5a899cde6e8139fc05887049f0c2e83debf24e9699bbc11e2f41b4d2b4f",
+      "bytes": 905
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/install.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0165460ad3dd529ec22472163e99971d577681c70f98c851c27f193d949ed676",
+      "bytes": 9783
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/scope.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "fe58d04d0ee1a5efaa8a380e34acefac0e6cd4fff3ad8ed578b18cab87baf096",
+      "bytes": 14522
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/version-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1ad7f9da33b6fe166eff52e9653e086b799eba2d78036388da724e8ee80188af",
+      "bytes": 711
+    },
+    {
+      "path": "docs/validation/shared31-cmake01/version.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0e1252fcb133da83852d9a963c3867fab16060b7320c8e88d75107423eab1b82",
+      "bytes": 90
+    },
+    {
+      "path": "docs/validation/shared31-final-checkpoint.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "3b61730ba3cffc31437128c3f0d13b6be84f07c8026e1d1fc13b7b5acd69681a",
+      "bytes": 7588
+    },
+    {
+      "path": "docs/validation/shared31-full01-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "ead82734e51c1b144167b3c7848c8b210b499da3fcf9eb053a914a1e5784dde8",
+      "bytes": 2470
+    },
+    {
+      "path": "docs/validation/shared31-full01/scratch-cleanup.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "5644de5530bd1d258b490c90646c2a301266d425e7cf2611cc64ae4d76d5fc24",
+      "bytes": 519
+    },
+    {
+      "path": "docs/validation/shared31-full01/tool-timeout.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0e272c40224a218c9fb8fa9d7ad0a3a6717ffbc3673c69ab9ba48a7aa2d02690",
+      "bytes": 415
+    },
+    {
+      "path": "docs/validation/shared31-full01/unittest-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "948d5ab6a2f06dbecfaa20653fb2dbfefd4ba77ffdebd7c6503a9566c66ca208",
+      "bytes": 1601
+    },
+    {
+      "path": "docs/validation/shared31-full01/unittest.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-full02-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e7664316e1407ce4ac217cbfe0b321c8aee8b4d11e867db7e9eb9fad23700435",
+      "bytes": 2470
+    },
+    {
+      "path": "docs/validation/shared31-full02/unittest-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "01cde00d1dc936cf1e1fbea852ec9aa8a221e1a07862f2de6cc3084de83745c5",
+      "bytes": 2028
+    },
+    {
+      "path": "docs/validation/shared31-full02/unittest.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b01a48ca1ea5bf14259029456320cab8ce0b2be79d76f7e76ae10bf9b81e00b5",
+      "bytes": 47582
+    },
+    {
+      "path": "docs/validation/shared31-full03-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0aca55666bfeadbd44d12de2437dd520b9de25ba41b9cba75c8830e50954f8bf",
+      "bytes": 2646
+    },
+    {
+      "path": "docs/validation/shared31-full03/unittest-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "00eb6c8198f0b90e257a1bdb09e961a6cb3f53b7349380626b0b5ec3194eecd3",
+      "bytes": 3042
+    },
+    {
+      "path": "docs/validation/shared31-full03/unittest.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "bbd0bb0680b4adb5690275a5bff4aa609e611280668ef52cf2946b6dad20875c",
+      "bytes": 39094
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39b25980a0ef6776898c6989c227cd7651897a2aa436ceacd2df2b2c4ecb32e4",
+      "bytes": 4844
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/api-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "d3b9201e5f731806d0742738b1302e2966116382e6e95ccb9bd61065213d9cb8",
+      "bytes": 971
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/api-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/base-archive-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "91a2dafbdb00785cd4fc9d3a91a6979994dac0925773a2a8aaeecd43d362fa90",
+      "bytes": 1045
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/base-archive.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/diff-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e0e3912ce296f74f71ab3e0e62c4f08e5c70d247eb597527c08797edb9c43b2d",
+      "bytes": 700
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/diff-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch1-apply-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2700b28bdc213cb7b1ac397e6c658fa0de3a802f8d9fd32ad3b6739dcba467fc",
+      "bytes": 980
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch1-apply.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch1-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "505f21e9a4b06918333e4a85c4107bfa7d58de1de9de6b826dba2812eb7c83ca",
+      "bytes": 1009
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch1-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch2-apply-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0a9ebc7645c8f4d037039f752880501e4966aaba427456b6d22d83b00410b4c5",
+      "bytes": 983
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch2-apply.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch2-check-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "38af316585782fa341a15e05c7e95e3455801499452d2291ca9dde06081d8397",
+      "bytes": 1013
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/patch2-check.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-hygiene01/scope.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f5d7aaa5125eda6c9d75797ec19af9e40f0d2e68f909338dc9fbccdd9d18acf6",
+      "bytes": 4615
+    },
+    {
+      "path": "docs/validation/shared31-package01-check.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "8d83c1782a6af85a22c3cd0c68fa13f53627058e9f629272acf227f30fd5918e",
+      "bytes": 2204
+    },
+    {
+      "path": "docs/validation/shared31-package01-run.py",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "b845159cfb22330e78849e7713af95cebce038dddd2674f40f3633e81a1bf915",
+      "bytes": 7347
+    },
+    {
+      "path": "docs/validation/shared31-package01/base-cli-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "81f9a3999bf23f63552fbec89c2413d050cc1333f77e6c5c79e88844c8735483",
+      "bytes": 811
+    },
+    {
+      "path": "docs/validation/shared31-package01/base-cli.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "0109b8280b852a05759043b9c4a8823ae2fbd1161bbf2f4547c1dc9c2671ad7f",
+      "bytes": 1076
+    },
+    {
+      "path": "docs/validation/shared31-package01/build-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "bfdddfd789d24ff5c09befc1c6dc07484b6ca014dfb8ffa71e17071ba3e30333",
+      "bytes": 1133
+    },
+    {
+      "path": "docs/validation/shared31-package01/build.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2ef634c9cf5b567194d2278aebd43e5386668c72198df6ce3c65024a5ae596d9",
+      "bytes": 75750
+    },
+    {
+      "path": "docs/validation/shared31-package01/expected-resources.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "28f8596f95be3ceaf8d549c2229ff9c68c44b75bb9173ea94924e8cf137e6f4d",
+      "bytes": 7797
+    },
+    {
+      "path": "docs/validation/shared31-package01/install-wheel-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "10c966d7565f900f8478f65681516a4ea5b3ac9cd8b296f06a31ce1508a71212",
+      "bytes": 1215
+    },
+    {
+      "path": "docs/validation/shared31-package01/install-wheel.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "2e33c418d6894f66df541d517c654748baba49174752928927804e6ff45327c9",
+      "bytes": 249
+    },
+    {
+      "path": "docs/validation/shared31-package01/installed-helper-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "d8b175d3c5b23894659e0d4f920afc28725fc56a79db9a18b96be7e2ab5512a7",
+      "bytes": 1082
+    },
+    {
+      "path": "docs/validation/shared31-package01/installed-helper.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e42918417e0652360880829e0cc9f015a9b71ee40f171b830cfc0bc075d0164d",
+      "bytes": 3049
+    },
+    {
+      "path": "docs/validation/shared31-package01/resources-base-import-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "bbc5eda86e9a56ca07db5bccd768d0be646aff3a1dae03c27cd4e8b77d642172",
+      "bytes": 1187
+    },
+    {
+      "path": "docs/validation/shared31-package01/resources-base-import.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6fe654c2f678578a5451724c4ca3c04f03b2cc2293f4fac077b81a86aacef639",
+      "bytes": 918
+    },
+    {
+      "path": "docs/validation/shared31-package01/scope.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "16404f645e204744680ef1c444a03fccb917e64bebfd636e6f45b710c22ac3e4",
+      "bytes": 4104
+    },
+    {
+      "path": "docs/validation/shared31-package01/venv-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "1342d4ce4c870be265c64f16d5c53b596cd3e73bbbdf16e4018959822bde1604",
+      "bytes": 867
+    },
+    {
+      "path": "docs/validation/shared31-package01/venv.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-build-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "838d973336f50a6ebd8ed855057ab637b2077e1cf7cf55835c7049f16d3c7318",
+      "bytes": 1179
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-build.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f6d53e1dfba12bd7ea2ed6719e881fd9a9e0551fbc5c1305f2b199551d840271",
+      "bytes": 428
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-configure-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "f0af86a8671114c570251adda9e400af3b6c7c20b6c7be744fa6a1fa51f03181",
+      "bytes": 1727
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-configure.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "d3ef6b6ffae688708941b31e9a77ddb4663b26f0ae0d60064c9e7c49cd74379b",
+      "bytes": 494
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-crossing-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "c5e94a54669266255e3c5c3c9ac54da9f5c596855c100c1e619a4d0e87488808",
+      "bytes": 799
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-crossing.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "04fb796cd389c2e2c702d3a865f45f6b7280525c10f52897f1209228523a7559",
+      "bytes": 65
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-interleave-process.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "84fa8f2c65caac77a0c5a8e193585669a32380743d02b9cc72ed693c6d61f977",
+      "bytes": 783
+    },
+    {
+      "path": "docs/validation/shared31-package01/wheel-consumer-interleave.log",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": "6772719e569b7814485806c3c14da8388486738da572cffb318f9733ae7411c6",
+      "bytes": 106
+    },
+    {
+      "path": "docs/validation/shared31-publication-files.json",
+      "group": "retained_validation_recipe_receipt_or_history",
+      "sha256": null,
+      "note": "Manifest self-hash reported externally; avoids a circular digest."
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "46e0cda260b1570d46c32508fb738209c8013c32b3068a6b1e4176636b345ebd",
+      "bytes": 2303
+    },
+    {
+      "path": "examples/cpp_crossing_verification_scratch.cpp",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+      "bytes": 1195
+    },
+    {
+      "path": "pyproject.toml",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "1b9fd7ef69bbd6be36990b726b0447c24e9339ca009f98f26fa212fe067ac5f6",
+      "bytes": 980
+    },
+    {
+      "path": "src/dsp_lab/__init__.py",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "bd342f770e26589c2047036e9fc45084b5bfa55441a803e6d975c9d3d5a6cdc7",
+      "bytes": 102
+    },
+    {
+      "path": "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+      "bytes": 17013
+    },
+    {
+      "path": "src/dsp_lab/provenance.py",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33",
+      "bytes": 10959
+    },
+    {
+      "path": "tests/cpp/runtime_period_hints_cache_assembly.cpp",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196",
+      "bytes": 1403
+    },
+    {
+      "path": "tests/cpp/runtime_period_hints_cache_diagnostic.cpp",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "fbb4bf4402465ee876091e9d4e14b5aff045706908c3dd01a945daf27de80220",
+      "bytes": 4511
+    },
+    {
+      "path": "tests/cpp/runtime_period_hints_cache_test.cpp",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+      "bytes": 32414
+    },
+    {
+      "path": "tests/test_artifact_snapshot.py",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "d25895577543e8b014e6cfa750091e20231051aefa81d32f187a4236b22d1a3b",
+      "bytes": 13347
+    },
+    {
+      "path": "tests/test_runtime_period_hints_cache.py",
+      "group": "maintained_source_api_docs_tests",
+      "sha256": "f6650a3fa10e296cb70bfe7072776b548b5279cb2677e95f4283ff02e10cd11a",
+      "bytes": 8429
+    }
+  ]
+}

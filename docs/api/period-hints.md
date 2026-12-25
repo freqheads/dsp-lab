@@ -86,6 +86,69 @@ no waveform samples but still validates its longest crossing history against
 1763 waveform samples at 48 kHz. `historyCapacity()` returns the actual waveform
 ring length; it is zero when unprepared or verification is disabled.
 
+## Optional caller-owned verification scratch
+
+The distinct opt-in entry point reuses intermediate values within each waveform
+verification; ordinary `push(double)` remains the default. It adds no class
+storage, configuration, input/history delay or persistent cache:
+
+```cpp
+struct CrossingVerificationPair { double newest; double delayed; };
+struct CrossingVerificationScratch {
+    CrossingVerificationPair* pairs = nullptr;
+    std::size_t capacity = 0; // Pair records, not doubles or bytes.
+};
+const CrossingPeriodResult& pushWithVerificationScratch(
+    double sample, CrossingVerificationScratch scratch) noexcept;
+```
+
+Allocate at least `config.maxComparisonPairs` writable pair records during setup
+and pass the view on each call that should use it. A null pointer or a capacity
+below that configured maximum selects the complete literal verifier for the
+whole call, even when an individual candidate would fit. Support is never
+shortened. Alternating ordinary, cached and fallback calls is permitted. A
+disabled verifier or an unprepared helper does not access scratch.
+
+```cpp
+std::vector<dsp_lab::runtime::CrossingVerificationPair> pairs(config.maxComparisonPairs);
+hints.prepare(config);
+const dsp_lab::runtime::CrossingVerificationScratch scratch{pairs.data(), pairs.size()};
+hints.pushWithVerificationScratch(.1, scratch);
+```
+
+The [complete runnable example](../../examples/cpp_crossing_verification_scratch.cpp)
+uses 44.1 kHz and performs no processing allocation. The caller must keep the
+storage aligned, live, writable, exclusive and nonoverlapping with the helper,
+its history and its result for the whole call. An advertised capacity must be
+real. The helper retains no pointer, so reprepare/reset requires no scratch
+clearing; every used pair is written before reading. Scratch contents after any
+call are unspecified and must not be interpreted as history or evidence. Sharing
+one view concurrently is invalid even across otherwise independent helpers.
+`historyCapacity()` continues to report only the waveform ring. Pair payload is
+two doubles per configured maximum: 16 KiB at the default 1024, up to 64 KiB at
+4096 on a binary64 target. Allocation failures belong to caller setup and do not
+change the helper's transactional `prepare` contract.
+
+For each candidate, the scale pass stores raw newest/interpolated pairs. The
+mean pass stores their normalized values; the final pass uses the completed
+common mean. The interpolation expression, integer-lag extra-read guard,
+ascending reduction order, normalizing divisions, differences, energies and
+readiness/early returns retain their original order. No values survive across
+candidates or pushes. No reciprocal approximation, vector reduction, FP control
+change, clock, reset work or automatic enablement is introduced.
+
+The cached final reduction uses a Clang-local vectorization/interleaving hint
+to retain the scalar recurrence's contraction tree. The caller's production
+contraction setting, including `off`, remains in force; no explicit FMA is
+substituted. Other compilers require their own exact qualification.
+
+Materializing doubles changes compiler context and reduces repeated arithmetic.
+Same-platform exact contract tests do not imply cross-compiler equality,
+identical FP trap/event sequences, consumer sound preservation or throughput.
+Preserve the consumer's contraction/denormal settings and qualify its complete
+algorithm before promotion. No timing or callback deadline is established by
+this API.
+
 ## Fractional crossings and evidence updates
 
 `push(double)` accepts each chronological sample and returns a const reference
@@ -197,6 +260,16 @@ long-double waveform oracle after many ring wraps, reset/rate changes,
 nonfinites, 1/37/128/511-sample callback partitioning and no processing allocation.
 No commercial input, vocal recording, plugin rendering, listening or target-device
 qualification is used in these contracts.
+
+The optional scratch gate runs with
+`python -m unittest discover -s tests -p test_runtime_period_hints_cache.py -v`.
+It reconstructs and hashes the unchanged v29 header, then compares default,
+cached, null, short and alternating calls against that compiled reference.
+Checks include all eight candidate slots and raw double bits, complete private
+state, FP boundaries, FZ0/FZ1 on native ARM, pair caps, integer/fractional reads,
+allocation/failure controls and the runnable example. An injected inactive-slot
+bit fault must fail. These are kernel preservation checks, with no timing or
+complete-consumer admission.
 
 Return to [runtime APIs](../RUNTIME_DSP.md).
 

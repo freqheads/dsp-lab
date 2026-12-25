@@ -1,0 +1,12 @@
+{
+  "schema": "shared31-full01-timeout-scratch-cleanup-v1",
+  "owned_by": "run_case scratch created 0.0067 seconds after full01 launch; sole matching prefix directory in launch window",
+  "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-5av9rvjd",
+  "birth_unix": 1798204504.525916,
+  "mtime_unix": 1798204504.525916,
+  "entry_names_before": [],
+  "operation": "rmdir empty directory only",
+  "started_unix": 1798204709.073792,
+  "removed": true,
+  "ended_unix": 1798204709.0744011
+}

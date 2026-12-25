@@ -1,0 +1,28 @@
+{
+  "schema": "crossing-cache31-final-unittest-v1",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_runtime_period_hints_cache.py",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONPATH": "src",
+    "CXXFLAGS": "-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1"
+  },
+  "timed": false,
+  "inputs": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "tests/test_runtime_period_hints_cache.py": "f6650a3fa10e296cb70bfe7072776b548b5279cb2677e95f4283ff02e10cd11a",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "examples/cpp_crossing_verification_scratch.cpp": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796"
+  },
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_complete_state_results_fp_and_lifecycle (test_runtime_period_hints_cache.CrossingCacheContracts.test_complete_state_results_fp_and_lifecycle) ... ok\ntest_inactive_candidate_bit_fault_is_detected (test_runtime_period_hints_cache.CrossingCacheContracts.test_inactive_candidate_bit_fault_is_detected) ... ok\ntest_runnable_example (test_runtime_period_hints_cache.CrossingCacheContracts.test_runnable_example) ... ok\ntest_unchanged_behavioral_fixture_against_v29 (test_runtime_period_hints_cache.CrossingCacheContracts.test_unchanged_behavioral_fixture_against_v29) ... ok\ntest_exact_original_projection (test_runtime_period_hints_cache.CrossingCacheSource.test_exact_original_projection) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 8.463s\n\nOK\n"
+}

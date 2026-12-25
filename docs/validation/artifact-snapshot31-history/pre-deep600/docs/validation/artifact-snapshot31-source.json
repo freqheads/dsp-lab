@@ -1,0 +1,18 @@
+{
+  "schema": "artifact-snapshot31-source-only-preparation-v1",
+  "status": "source_only_not_imported_or_tested",
+  "patch": "docs/validation/artifact-snapshot31-source.patch",
+  "files": [
+    "src/dsp_lab/provenance.py",
+    "tests/test_artifact_snapshot.py",
+    "docs/API.md"
+  ],
+  "scope": "Explicit single-operation offline provenance only; separate from crossing C++ cache port. No DSP/C++ or acceptance-policy changes.",
+  "global_provenance_entrypoints": "sha256/bundle_hashes/toolchain/write_json bodies unchanged",
+  "design": "Fresh per-child instance; strict canonical paths; streaming binary digests; JSON-first same bytes and hash-first promotion rehash; immutable cached JSON with ordinary fresh copies; version guards excluding atime; no retry/cross-child cache; close and failed-operation invalidation.",
+  "test_source_cases": 14,
+  "API_generation_pending_after_kernel_native_checks": true,
+  "new_source_import_or_tests_run": false,
+  "heavy_jobs_active": false,
+  "quiet_hold_unbroken": true
+}
