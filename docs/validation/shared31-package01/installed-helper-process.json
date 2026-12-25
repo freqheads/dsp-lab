@@ -1,0 +1,37 @@
+{
+  "schema": "shared31-package01-process-v1",
+  "stage": "installed-helper",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205770.1133409,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205770.431044,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-package01/installed-helper.log",
+    "sha256": "e42918417e0652360880829e0cc9f015a9b71ee40f171b830cfc0bc075d0164d"
+  }
+}

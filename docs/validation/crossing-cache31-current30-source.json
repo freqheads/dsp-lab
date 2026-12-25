@@ -1,0 +1,23 @@
+{
+  "schema": "crossing-cache31-current30-source-port-v1",
+  "base_commit": "3899aa593cbab81867d9a358a6d928b57a76e8dd",
+  "published_runtime30_commit": "8a2b8359943843c3a99485769f4d340724faedc1",
+  "copied_existing31_files": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "examples/cpp_crossing_verification_scratch.cpp": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+    "tests/test_runtime_period_hints_cache.py": "f6650a3fa10e296cb70bfe7072776b548b5279cb2677e95f4283ff02e10cd11a",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "tests/cpp/runtime_period_hints_cache_assembly.cpp": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196",
+    "tests/cpp/runtime_period_hints_cache_diagnostic.cpp": "fbb4bf4402465ee876091e9d4e14b5aff045706908c3dd01a945daf27de80220",
+    "docs/CPP.md": "6848983bb1b25f58187faba67eb42052f3a6c93d047ae75a98cdaf9baa95daae",
+    "docs/api/period-hints.md": "c6e9a3a636a6641880c5bae72f09edd89b0563a2c31926132e62af031e88677b"
+  },
+  "existing31_summary_sha256": "b1a78f94192a5ea1cd4acc64da89f9c0d16cc80ad03fee8f0c36f0f987409e87",
+  "old_v29_evidence_archive": "docs/validation/crossing-cache31-v29",
+  "preserved_neumaier30_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "preserved_interleave30_test_sha256": "0be1e470a2d16a6f8a319394695ed29c5a598b2490ae0a04319006ce404c1422",
+  "shared_only": true,
+  "consumer_pins_or_sources_changed": false,
+  "timed": false,
+  "published": false
+}

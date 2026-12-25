@@ -1,0 +1,36 @@
+{
+  "schema": "crossing-cache31-local-case-v1",
+  "policy": "compiler-default",
+  "revision": "candidate-only cached final-loop scalar schedule hint",
+  "timed": false,
+  "inputs": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "tests/test_runtime_period_hints_cache.py": "f7ccad3e4e1d47d3836ae6c77001420fca638ddecac6992deccd3402474b5834"
+  },
+  "result": {
+    "argv": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/private/tmp/dsp-lab-crossing-cache31/src/dsp_lab/include",
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok/v29.hpp\"",
+      "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_test.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok/crossing-cache-contract"
+    ],
+    "binary_sha256": "c31ffbebdb8dfe607825d5d02b5cf28c9bf73509b5b730c2f79ecbb825491a5d",
+    "build_diagnostics": "",
+    "returncode": 0,
+    "stdout": "{\"schema\":\"dsp-lab-crossing-cache31-kernel-v1\",\"passed\":true,\"timed\":false,\"fz_passes\":2,\"push_calls\":41316,\"state_checks\":34188,\"candidate_checks\":547040,\"double_bit_checks\":31382800,\"fp_boundary_checks\":34172,\"crossing_events\":166,\"ready_candidates\":220,\"multiple_candidates\":262,\"ring_wraps\":16,\"expirations\":2,\"scratch_positive_cases\":4,\"mixed_scratch_positive_cases\":2,\"short_view_fits_candidates\":80,\"fallback_record_checks\":634876,\"verifier_cases\":16,\"prepare_failure_controls\":6,\"allocation_hook_controls\":2,\"processing_allocations\":0,\"processing_frees\":0,\"class_size\":1632,\"class_alignment\":8,\"limits\":\"synthetic compiled kernel only; no timing, consumer, device or quality admission\"}\n",
+    "stderr": "",
+    "scratch_removed_on_return": true
+  }
+}

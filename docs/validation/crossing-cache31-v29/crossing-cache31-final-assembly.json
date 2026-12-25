@@ -1,0 +1,364 @@
+{
+  "schema": "crossing-cache31-final-assembly-v1",
+  "timed": false,
+  "source": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+    "sha256": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196"
+  },
+  "header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+  "target_execution": false,
+  "cases": {
+    "native-apple-arm64-default": {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-Isrc/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-no9ptosh/kernel.s"
+      ],
+      "returncode": 0,
+      "diagnostics": "",
+      "scratch_removed_on_return": true,
+      "assembly_sha256": "439d1f203b929cc81ab674d4907bf39bbd0f3d6d02a26e48920a5c56b144e4f7",
+      "functions": {
+        "__ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE": {
+          "static_opcode_counts": {
+            "fdiv": 6,
+            "fmadd": 5,
+            "fmla": 0,
+            "fadd": 4,
+            "fsub": 8,
+            "fmul": 2,
+            "ld2": 0,
+            "st2": 0
+          },
+          "scalar_fused_accumulator_present": true,
+          "arithmetic_excerpts": [
+            "; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]",
+            "LBB1_4:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x16, lsl #3]\n\tfsub\td3, d3, d2\n\tfmadd\td2, d0, d3, d2\nLBB1_5:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x15, lsl #3]\n\tfabs\td3, d3",
+            "LBB1_24:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x16, lsl #3]\n\tfsub\td5, d5, d4\n\tfmadd\td4, d0, d5, d4\nLBB1_25:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x15, lsl #3]\n\tfdiv\td5, d5, d1",
+            "LBB1_42:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x16, lsl #3]\n\tfsub\td6, d6, d5\n\tfmadd\td5, d0, d6, d5\nLBB1_43:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x15, lsl #3]\n\tfdiv\td6, d6, d1",
+            "\tfdiv\td5, d5, d1\n\tfsub\td5, d5, d2\n\tfsub\td7, d6, d5\n\tfmadd\td4, d7, d7, d4\n\tfmul\td5, d5, d5\n\tfmadd\td5, d6, d6, d5\n\tfadd\td3, d3, d5",
+            "\tfsub\td5, d5, d2\n\tfsub\td7, d6, d5\n\tfmadd\td4, d7, d7, d4\n\tfmul\td5, d5, d5\n\tfmadd\td5, d6, d6, d5\n\tfadd\td3, d3, d5\n\tadd\tx10, x10, #1",
+            "\tfsub\td7, d6, d5\n\tfmadd\td4, d7, d7, d4\n\tfmul\td5, d5, d5\n\tfmadd\td5, d6, d6, d5\n\tfadd\td3, d3, d5\n\tadd\tx10, x10, #1\n\tsub\tx14, x14, #1"
+          ]
+        },
+        "__ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE": {
+          "static_opcode_counts": {
+            "fdiv": 15,
+            "fmadd": 3,
+            "fmla": 0,
+            "fadd": 15,
+            "fsub": 6,
+            "fmul": 2,
+            "ld2": 4,
+            "st2": 4
+          },
+          "scalar_fused_accumulator_present": true,
+          "arithmetic_excerpts": [
+            "; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]",
+            "LBB3_4:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tldr\td4, [x12, x16, lsl #3]\n\tfsub\td4, d4, d3\n\tfmadd\td3, d1, d4, d3\nLBB3_5:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tstr\td3, [x13], #16\n\tfabs\td2, d2",
+            "\tfsub\td3, d3, d1\n\tfsub\td4, d4, d1\n\tfsub\td5, d3, d4\n\tfmadd\td2, d5, d5, d2\n\tfmul\td4, d4, d4\n\tfmadd\td3, d3, d3, d4\n\tfadd\td0, d0, d3",
+            "\tfsub\td4, d4, d1\n\tfsub\td5, d3, d4\n\tfmadd\td2, d5, d5, d2\n\tfmul\td4, d4, d4\n\tfmadd\td3, d3, d3, d4\n\tfadd\td0, d0, d3\n\tadd\tx9, x9, #16",
+            "\tfsub\td5, d3, d4\n\tfmadd\td2, d5, d5, d2\n\tfmul\td4, d4, d4\n\tfmadd\td3, d3, d3, d4\n\tfadd\td0, d0, d3\n\tadd\tx9, x9, #16\n\tsubs\tx8, x8, #1"
+          ]
+        }
+      }
+    },
+    "native-apple-arm64-off": {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-isystem",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+        "-ffp-contract=off",
+        "-Isrc/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dh1u1uiy/kernel.s"
+      ],
+      "returncode": 0,
+      "diagnostics": "",
+      "scratch_removed_on_return": true,
+      "assembly_sha256": "5a524b24eda6265dee73674926fa60ae6d6b63ac6a1684d53bde86515644ffb3",
+      "functions": {
+        "__ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE": {
+          "static_opcode_counts": {
+            "fdiv": 6,
+            "fmadd": 0,
+            "fmla": 0,
+            "fadd": 9,
+            "fsub": 8,
+            "fmul": 7,
+            "ld2": 0,
+            "st2": 0
+          },
+          "scalar_fused_accumulator_present": false,
+          "arithmetic_excerpts": [
+            "; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]",
+            "LBB1_4:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x16, lsl #3]\n\tfsub\td3, d3, d2\n\tfmul\td3, d0, d3\n\tfadd\td2, d2, d3\nLBB1_5:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x15, lsl #3]",
+            "LBB1_24:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x16, lsl #3]\n\tfsub\td5, d5, d4\n\tfmul\td5, d0, d5\n\tfadd\td4, d4, d5\nLBB1_25:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x15, lsl #3]",
+            "LBB1_42:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x16, lsl #3]\n\tfsub\td6, d6, d5\n\tfmul\td6, d0, d6\n\tfadd\td5, d5, d6\nLBB1_43:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x15, lsl #3]",
+            "\tfdiv\td5, d5, d1\n\tfsub\td5, d5, d2\n\tfsub\td7, d6, d5\n\tfmul\td7, d7, d7\n\tfadd\td4, d4, d7\n\tfmul\td6, d6, d6\n\tfmul\td5, d5, d5",
+            "\tfsub\td7, d6, d5\n\tfmul\td7, d7, d7\n\tfadd\td4, d4, d7\n\tfmul\td6, d6, d6\n\tfmul\td5, d5, d5\n\tfadd\td5, d6, d5\n\tfadd\td3, d3, d5",
+            "\tfmul\td7, d7, d7\n\tfadd\td4, d4, d7\n\tfmul\td6, d6, d6\n\tfmul\td5, d5, d5\n\tfadd\td5, d6, d5\n\tfadd\td3, d3, d5\n\tadd\tx10, x10, #1"
+          ]
+        },
+        "__ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE": {
+          "static_opcode_counts": {
+            "fdiv": 15,
+            "fmadd": 0,
+            "fmla": 0,
+            "fadd": 18,
+            "fsub": 6,
+            "fmul": 5,
+            "ld2": 4,
+            "st2": 4
+          },
+          "scalar_fused_accumulator_present": false,
+          "arithmetic_excerpts": [
+            "; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]",
+            "LBB3_4:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tldr\td4, [x12, x16, lsl #3]\n\tfsub\td4, d4, d3\n\tfmul\td4, d1, d4\n\tfadd\td3, d3, d4\nLBB3_5:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tstr\td3, [x13], #16",
+            "\tfsub\td3, d3, d1\n\tfsub\td4, d4, d1\n\tfsub\td5, d3, d4\n\tfmul\td5, d5, d5\n\tfadd\td2, d2, d5\n\tfmul\td3, d3, d3\n\tfmul\td4, d4, d4",
+            "\tfsub\td5, d3, d4\n\tfmul\td5, d5, d5\n\tfadd\td2, d2, d5\n\tfmul\td3, d3, d3\n\tfmul\td4, d4, d4\n\tfadd\td3, d3, d4\n\tfadd\td0, d0, d3",
+            "\tfmul\td5, d5, d5\n\tfadd\td2, d2, d5\n\tfmul\td3, d3, d3\n\tfmul\td4, d4, d4\n\tfadd\td3, d3, d4\n\tfadd\td0, d0, d3\n\tadd\tx9, x9, #16"
+          ]
+        }
+      }
+    },
+    "aarch64-linux-cortex-a53-default": {
+      "argv": [
+        "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-target",
+        "aarch64-linux-gnu",
+        "-mcpu=cortex_a53",
+        "-Isrc/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-tnsa7kw7/kernel.s"
+      ],
+      "returncode": 0,
+      "diagnostics": "",
+      "scratch_removed_on_return": true,
+      "zig_sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb",
+      "assembly_sha256": "a2daec3829a7f8dac6f21eb2f0401d6837c1717613e6d655ab8984e1c05de43b",
+      "functions": {
+        "_ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE": {
+          "static_opcode_counts": {
+            "fdiv": 36,
+            "fmadd": 35,
+            "fmla": 0,
+            "fadd": 22,
+            "fsub": 44,
+            "fmul": 8,
+            "ld2": 0,
+            "st2": 0
+          },
+          "scalar_fused_accumulator_present": true,
+          "arithmetic_excerpts": [
+            "\tldr\tx10, [x0, #680]\n.Ltmp3:\n\t.loc\t1 277 58                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:277:58\n\tfmul\td0, d1, d0\n\t.loc\t1 279 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:279:33\n\tucvtf\td2, d2\n\t.loc\t1 280 51                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:280:51",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td2, d0, d3, d2\n.Ltmp32:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_8:                                //   in Loop: Header=BB1_6 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td2, d0, d3, d2\n.Ltmp45:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_10:                               //   in Loop: Header=BB1_6 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td2, d0, d3, d2\n.Ltmp58:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_12:                               //   in Loop: Header=BB1_6 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td2, d0, d3, d2\n.Ltmp71:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n\t.loc\t1 0 39                          // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:39",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td3, d0, d4, d3\n.Ltmp90:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_17:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td3, d0, d4, d3\n.Ltmp111:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_20:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td3, d0, d4, d3\n.Ltmp133:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_23:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td5, d5, d4\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td4, d0, d5, d4\n.Ltmp159:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_32:                               //   in Loop: Header=BB1_30 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td5, d0, d6, d5\n.Ltmp168:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_34:                               //   in Loop: Header=BB1_30 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td6, d0, d7, d6\n.Ltmp179:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_36:                               //   in Loop: Header=BB1_30 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td16, d16, d7\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td7, d0, d16, d7\n.Ltmp190:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n\t.loc\t1 0 39                          // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:39",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td5, d0, d6, d5\n.Ltmp209:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_41:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td5, d0, d6, d5\n.Ltmp230:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_44:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td5, d0, d6, d5\n.Ltmp252:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] $x0\n.LBB1_47:",
+            ".Ltmp266:\n\t//DEBUG_VALUE: b <- $d16\n\t.loc\t1 0 0                           // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmul\td5, d5, d5\n\tfmadd\td4, d21, d21, d4\n\tfsub\td21, d18, d6\n\tfmul\td6, d6, d6",
+            "\t//DEBUG_VALUE: b <- $d16\n\t.loc\t1 0 0                           // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmul\td5, d5, d5\n\tfmadd\td4, d21, d21, d4\n\tfsub\td21, d18, d6\n\tfmul\td6, d6, d6\n\tfmadd\td5, d17, d17, d5",
+            "\tfmul\td5, d5, d5\n\tfmadd\td4, d21, d21, d4\n\tfsub\td21, d18, d6\n\tfmul\td6, d6, d6\n\tfmadd\td5, d17, d17, d5\n\tfsub\td17, d19, d2\n\tfmul\td19, d7, d7",
+            "\tfmadd\td4, d21, d21, d4\n\tfsub\td21, d18, d6\n\tfmul\td6, d6, d6\n\tfmadd\td5, d17, d17, d5\n\tfsub\td17, d19, d2\n\tfmul\td19, d7, d7\n\tfmadd\td6, d18, d18, d6",
+            "\tfmul\td6, d6, d6\n\tfmadd\td5, d17, d17, d5\n\tfsub\td17, d19, d2\n\tfmul\td19, d7, d7\n\tfmadd\td6, d18, d18, d6\n\tfmadd\td4, d21, d21, d4\n\tfsub\td7, d17, d7",
+            "\tfmadd\td5, d17, d17, d5\n\tfsub\td17, d19, d2\n\tfmul\td19, d7, d7\n\tfmadd\td6, d18, d18, d6\n\tfmadd\td4, d21, d21, d4\n\tfsub\td7, d17, d7\n\tfadd\td3, d3, d5",
+            "\tfsub\td17, d19, d2\n\tfmul\td19, d7, d7\n\tfmadd\td6, d18, d18, d6\n\tfmadd\td4, d21, d21, d4\n\tfsub\td7, d17, d7\n\tfadd\td3, d3, d5\n\tfmadd\td5, d17, d17, d19",
+            "\tfmadd\td4, d21, d21, d4\n\tfsub\td7, d17, d7\n\tfadd\td3, d3, d5\n\tfmadd\td5, d17, d17, d19\n\tfsub\td17, d20, d2\n.Ltmp267:\n\t//DEBUG_VALUE: a <- $d17",
+            ".Ltmp267:\n\t//DEBUG_VALUE: a <- $d17\n\t.loc\t1 300 33 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td19, d16, d16\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmadd\td4, d7, d7, d4\n.Ltmp268:",
+            "\t.loc\t1 300 33 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td19, d16, d16\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmadd\td4, d7, d7, d4\n.Ltmp268:\n\t//DEBUG_VALUE: verify:difference <- $d4\n\tfadd\td3, d3, d6",
+            "\t.loc\t1 299 30 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td6, d17, d16\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfmadd\td7, d17, d17, d19\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfadd\td3, d3, d5\n.Ltmp269:",
+            ".Ltmp269:\n\t//DEBUG_VALUE: verify:energy <- $d3\n\t.loc\t1 299 24 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d6, d6, d4\n.Ltmp270:\n\t//DEBUG_VALUE: verify:difference <- $d4\n\t.loc\t1 300 20                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:20",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td5, d0, d6, d5\n.Ltmp281:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_54:                               //   in Loop: Header=BB1_52 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td6, d0, d7, d6\n.Ltmp290:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_56:                               //   in Loop: Header=BB1_52 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td16, d16, d7\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td7, d0, d16, d7\n.Ltmp301:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_58:                               //   in Loop: Header=BB1_52 Depth=1",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td17, d17, d16\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td16, d0, d17, d16\n.Ltmp312:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n\t.loc\t1 0 39                          // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:39",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td6, d0, d7, d6\n.Ltmp332:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_63:",
+            ".Ltmp335:\n\t//DEBUG_VALUE: b <- $d6\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td7, d6, d6\n\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td6, d5, d6\n.Ltmp336:",
+            "\tfsub\td6, d5, d6\n.Ltmp336:\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfmadd\td5, d5, d5, d7\n.Ltmp337:\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d6, d6, d4",
+            "\tfmadd\td5, d5, d5, d7\n.Ltmp337:\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d6, d6, d4\n.Ltmp338:\n\t//DEBUG_VALUE: verify:difference <- $d4\n\t.loc\t1 300 20                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:20",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td6, d0, d7, d6\n.Ltmp358:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_66:",
+            ".Ltmp361:\n\t//DEBUG_VALUE: b <- $d6\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td7, d6, d6\n\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td6, d5, d6\n.Ltmp362:",
+            "\tfsub\td6, d5, d6\n.Ltmp362:\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfmadd\td5, d5, d5, d7\n.Ltmp363:\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d6, d6, d4",
+            "\tfmadd\td5, d5, d5, d7\n.Ltmp363:\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d6, d6, d4\n.Ltmp364:\n\t//DEBUG_VALUE: verify:difference <- $d4\n\t.loc\t1 300 20                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:20",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td6, d0, d7, d6\n.Ltmp385:\n\t//DEBUG_VALUE: operator[]:this <- [DW_OP_plus_uconst 136, DW_OP_stack_value] undef\n.LBB1_69:",
+            ".Ltmp387:\n\t//DEBUG_VALUE: b <- $d0\n\t.loc\t1 300 33 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td1, d0, d0\n\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td0, d5, d0\n.Ltmp388:",
+            "\tfsub\td0, d5, d0\n.Ltmp388:\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfmadd\td1, d5, d5, d1\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d0, d0, d4\n.Ltmp389:",
+            "\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfmadd\td1, d5, d5, d1\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24\n\tfmadd\td4, d0, d0, d4\n.Ltmp389:\n\t//DEBUG_VALUE: verify:difference <- $d4\n\t.loc\t1 300 20                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:20"
+          ]
+        },
+        "_ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE": {
+          "static_opcode_counts": {
+            "fdiv": 9,
+            "fmadd": 5,
+            "fmla": 0,
+            "fadd": 9,
+            "fsub": 7,
+            "fmul": 2,
+            "ld2": 2,
+            "st2": 2
+          },
+          "scalar_fused_accumulator_present": true,
+          "arithmetic_excerpts": [
+            "\tldr\tx9, [x0, #680]\n.Ltmp399:\n\t.loc\t1 309 58                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:309:58\n\tfmul\td1, d0, d1\n\t.loc\t1 311 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:311:33\n\tucvtf\td2, d2\n\t.loc\t1 312 51                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:312:51",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td3, d1, d4, d3\n.Ltmp432:\n.LBB3_7:\n\t//DEBUG_VALUE: j <- $x10",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d4\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td4, d1, d3, d4\n.Ltmp466:\n.LBB3_14:                               //   in Loop: Header=BB3_12 Depth=1\n\t//DEBUG_VALUE: delayed:this <- $x0",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d2\n\t.loc\t1 273 39 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfmadd\td2, d1, d4, d2\n.Ltmp494:\n\t.loc\t1 0 39                          // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:39\n\tb\t.LBB3_11",
+            "\t.loc\t1 343 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:30\n\tmov\td4, v3.d[1]\n\t.loc\t1 344 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:33\n\tfmul\td5, d4, v3.d[1]\n\t.loc\t1 343 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:30\n\tfsub\td4, d3, d4\n\t.loc\t1 344 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:29",
+            "\t.loc\t1 343 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:30\n\tfsub\td4, d3, d4\n\t.loc\t1 344 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:29\n\tfmadd\td6, d3, d3, d5\n\t.loc\t1 343 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:24\n\tfmadd\td1, d4, d4, d1\n.Ltmp509:",
+            "\t.loc\t1 344 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:29\n\tfmadd\td6, d3, d3, d5\n\t.loc\t1 343 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:24\n\tfmadd\td1, d4, d4, d1\n.Ltmp509:\n\t//DEBUG_VALUE: verifyCached:difference <- $d1\n\t.loc\t1 344 20                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:20"
+          ]
+        }
+      }
+    },
+    "aarch64-linux-cortex-a53-off": {
+      "argv": [
+        "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-target",
+        "aarch64-linux-gnu",
+        "-mcpu=cortex_a53",
+        "-ffp-contract=off",
+        "-Isrc/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rgpf_c2r/kernel.s"
+      ],
+      "returncode": 0,
+      "diagnostics": "",
+      "scratch_removed_on_return": true,
+      "zig_sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb",
+      "assembly_sha256": "0cccdcac44af3da7b0bbff78c4704252aaf6879a5cd80f2228f3e5c35329d2d5",
+      "functions": {
+        "_ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE": {
+          "static_opcode_counts": {
+            "fdiv": 36,
+            "fmadd": 0,
+            "fmla": 0,
+            "fadd": 57,
+            "fsub": 44,
+            "fmul": 43,
+            "ld2": 0,
+            "st2": 0
+          },
+          "scalar_fused_accumulator_present": false,
+          "arithmetic_excerpts": [
+            "\tldr\tx10, [x0, #680]\n.Ltmp3:\n\t.loc\t1 277 58                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:277:58\n\tfmul\td0, d1, d0\n\t.loc\t1 279 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:279:33\n\tucvtf\td2, d2\n\t.loc\t1 280 51                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:280:51",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td3, d0, d3\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td2, d2, d3\n.Ltmp32:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td3, d0, d3\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td2, d2, d3\n.Ltmp45:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td3, d0, d3\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td2, d2, d3\n.Ltmp58:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d2\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td3, d0, d3\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td2, d2, d3\n.Ltmp71:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td4, d0, d4\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td3, d3, d4\n.Ltmp90:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td4, d0, d4\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td3, d3, d4\n.Ltmp111:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td4, d0, d4\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td3, d3, d4\n.Ltmp133:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td5, d5, d4\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td5, d0, d5\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td4, d4, d5\n.Ltmp159:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td6, d0, d6\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td5, d5, d6\n.Ltmp168:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td7, d0, d7\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td6, d6, d7\n.Ltmp179:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td16, d16, d7\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td16, d0, d16\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td7, d7, d16\n.Ltmp190:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td6, d0, d6\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td5, d5, d6\n.Ltmp209:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td6, d0, d6\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td5, d5, d6\n.Ltmp230:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td6, d0, d6\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td5, d5, d6\n.Ltmp252:",
+            "\t.loc\t1 298 56 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:56\n\tfdiv\td16, d16, d1\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmul\td17, d17, d17\n\tfmul\td22, d5, d5\n\t.loc\t1 298 64                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:64\n\tfsub\td16, d16, d2",
+            "\tfdiv\td16, d16, d1\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfmul\td17, d17, d17\n\tfmul\td22, d5, d5\n\t.loc\t1 298 64                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:64\n\tfsub\td16, d16, d2\n.Ltmp266:",
+            "\t//DEBUG_VALUE: b <- $d16\n\t.loc\t1 0 0                           // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfadd\td5, d17, d22\n\tfmul\td17, d21, d21\n\tfsub\td21, d18, d6\n\tfmul\td18, d18, d18\n\tfmul\td6, d6, d6",
+            "\tfadd\td5, d17, d22\n\tfmul\td17, d21, d21\n\tfsub\td21, d18, d6\n\tfmul\td18, d18, d18\n\tfmul\td6, d6, d6\n\tfadd\td4, d4, d17\n\tfadd\td3, d3, d5",
+            "\tfmul\td17, d21, d21\n\tfsub\td21, d18, d6\n\tfmul\td18, d18, d18\n\tfmul\td6, d6, d6\n\tfadd\td4, d4, d17\n\tfadd\td3, d3, d5\n\tfadd\td5, d18, d6",
+            "\tfadd\td4, d4, d17\n\tfadd\td3, d3, d5\n\tfadd\td5, d18, d6\n\tfmul\td6, d21, d21\n\tfsub\td17, d19, d7\n\tfmul\td21, d19, d19\n\tfsub\td19, d20, d2",
+            "\tfadd\td5, d18, d6\n\tfmul\td6, d21, d21\n\tfsub\td17, d19, d7\n\tfmul\td21, d19, d19\n\tfsub\td19, d20, d2\n.Ltmp267:\n\t//DEBUG_VALUE: a <- $d19",
+            "\tfsub\td19, d20, d2\n.Ltmp267:\n\t//DEBUG_VALUE: a <- $d19\n\tfmul\td7, d7, d7\n\tfadd\td4, d4, d6\n\tfadd\td3, d3, d5\n\tfmul\td6, d17, d17",
+            "\tfmul\td7, d7, d7\n\tfadd\td4, d4, d6\n\tfadd\td3, d3, d5\n\tfmul\td6, d17, d17\n\tfadd\td5, d21, d7\n\t.loc\t1 300 25 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:25\n\tfmul\td17, d19, d19",
+            "\tfmul\td6, d17, d17\n\tfadd\td5, d21, d7\n\t.loc\t1 300 25 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:25\n\tfmul\td17, d19, d19\n\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td7, d19, d16\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33",
+            "\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td7, d19, d16\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td16, d16, d16\n.Ltmp268:\n\t.loc\t1 0 0 is_stmt 0                 // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:0:0\n\tfadd\td4, d4, d6",
+            ".Ltmp270:\n\t//DEBUG_VALUE: verify:energy <- $d3\n\t.loc\t1 299 35 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td5, d7, d7\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfadd\td6, d17, d16\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td6, d6, d5\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td6, d0, d6\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td5, d5, d6\n.Ltmp282:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td7, d0, d7\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td6, d6, d7\n.Ltmp291:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td16, d16, d7\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td16, d0, d16\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td7, d7, d16\n.Ltmp302:",
+            "\t.loc\t1 273 74 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td17, d17, d16\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td17, d0, d17\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td16, d16, d17\n.Ltmp313:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td7, d0, d7\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td6, d6, d7\n.Ltmp333:",
+            "\tcmp\tx13, #1\n.Ltmp335:\n\t.loc\t1 300 25                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:25\n\tfmul\td7, d5, d5\n\t.loc\t1 298 64                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:64\n\tfsub\td6, d6, d2\n.Ltmp336:",
+            "\tfsub\td5, d5, d6\n.Ltmp337:\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td6, d6, d6\n.Ltmp338:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td5, d5, d5",
+            "\tfmul\td6, d6, d6\n.Ltmp338:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td5, d5, d5\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfadd\td6, d7, d6\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td7, d0, d7\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td6, d6, d7\n.Ltmp359:",
+            "\tcmp\tx13, #2\n.Ltmp361:\n\t.loc\t1 300 25                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:25\n\tfmul\td7, d5, d5\n\t.loc\t1 298 64                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:64\n\tfsub\td6, d6, d2\n.Ltmp362:",
+            "\tfsub\td5, d5, d6\n.Ltmp363:\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td6, d6, d6\n.Ltmp364:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td5, d5, d5",
+            "\tfmul\td6, d6, d6\n.Ltmp364:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td5, d5, d5\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfadd\td6, d7, d6\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td7, d7, d6\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td0, d0, d7\n.Ltmp386:\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td6, d6, d0",
+            "\t.loc\t1 298 56 is_stmt 1              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:56\n\tfdiv\td0, d6, d1\n\t.loc\t1 300 25                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:25\n\tfmul\td1, d5, d5\n\t.loc\t1 298 64                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:298:64\n\tfsub\td0, d0, d2\n.Ltmp388:",
+            "\t.loc\t1 299 30                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:30\n\tfsub\td2, d5, d0\n\t.loc\t1 300 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:33\n\tfmul\td0, d0, d0\n.Ltmp389:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td2, d2, d2",
+            "\tfmul\td0, d0, d0\n.Ltmp389:\n\t.loc\t1 299 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:35\n\tfmul\td2, d2, d2\n\t.loc\t1 300 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:300:29\n\tfadd\td0, d1, d0\n\t.loc\t1 299 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:299:24"
+          ]
+        },
+        "_ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE": {
+          "static_opcode_counts": {
+            "fdiv": 9,
+            "fmadd": 0,
+            "fmla": 0,
+            "fadd": 13,
+            "fsub": 7,
+            "fmul": 6,
+            "ld2": 2,
+            "st2": 2
+          },
+          "scalar_fused_accumulator_present": false,
+          "arithmetic_excerpts": [
+            "\tldr\tx9, [x0, #680]\n.Ltmp400:\n\t.loc\t1 309 58                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:309:58\n\tfmul\td1, d0, d1\n\t.loc\t1 311 33                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:311:33\n\tucvtf\td2, d2\n\t.loc\t1 312 51                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:312:51",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d3\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td1, d1, d4\n.Ltmp433:\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td3, d3, d1",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td3, d3, d4\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td3, d1, d3\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td4, d4, d3\n.Ltmp467:",
+            "\t.loc\t1 273 74                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:74\n\tfsub\td4, d4, d2\n\t.loc\t1 273 50 is_stmt 0              // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:50\n\tfmul\td4, d1, d4\n\t.loc\t1 273 39                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:273:39\n\tfadd\td2, d2, d4\n.Ltmp495:",
+            "\tdup\tv4.2d, v3.d[1]\n\tfsub\tv4.2d, v3.2d, v4.2d\n\t.loc\t1 344 25                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:25\n\tfmul\tv3.2d, v3.2d, v3.2d\n\t.loc\t1 343 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:35\n\tfmul\tv4.2d, v4.2d, v4.2d\n\t.loc\t1 344 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:29",
+            "\t.loc\t1 344 25                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:25\n\tfmul\tv3.2d, v3.2d, v3.2d\n\t.loc\t1 343 35                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:35\n\tfmul\tv4.2d, v4.2d, v4.2d\n\t.loc\t1 344 29                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:344:29\n\tfaddp\td3, v3.2d\n\t.loc\t1 343 24                        // src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:343:24"
+          ]
+        }
+      }
+    }
+  },
+  "limits": "Instruction-tree inspection only; static opcode counts are not costs or throughput."
+}

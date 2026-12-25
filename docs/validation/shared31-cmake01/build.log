@@ -1,0 +1,294 @@
+[  0%] Building CXX object CMakeFiles/dsp-lab-resampling-example.dir/examples/cpp_resampling.cpp.o
+[  0%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-example.dir/examples/cpp_prepared_fft.cpp.o
+[  1%] Linking CXX executable dsp-lab-resampling-example
+[  2%] Linking CXX executable dsp-lab-prepared-fft-example
+[  2%] Built target dsp-lab-resampling-example
+[  2%] Built target dsp-lab-prepared-fft-example
+[  2%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-example.dir/examples/cpp_neumaier_policies.cpp.o
+[  2%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-example.dir/examples/cpp_neumaier_startup.cpp.o
+[  3%] Linking CXX executable dsp-lab-neumaier-policies-example
+[  4%] Linking CXX executable dsp-lab-neumaier-startup-example
+[  4%] Built target dsp-lab-neumaier-policies-example
+[  4%] Built target dsp-lab-neumaier-startup-example
+[  4%] Building CXX object CMakeFiles/dsp-lab-neumaier-interleave-example.dir/examples/cpp_neumaier_interleave.cpp.o
+[  4%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-example.dir/examples/cpp_neumaier_soa_twosum.cpp.o
+[  5%] Linking CXX executable dsp-lab-neumaier-soa-twosum-example
+[  6%] Linking CXX executable dsp-lab-neumaier-interleave-example
+[  6%] Built target dsp-lab-neumaier-soa-twosum-example
+[  6%] Built target dsp-lab-neumaier-interleave-example
+[  7%] Building CXX object CMakeFiles/dsp-lab-crossing-verification-scratch-example.dir/examples/cpp_crossing_verification_scratch.cpp.o
+[  8%] Building CXX object CMakeFiles/dsp-lab-lpc-example.dir/examples/cpp_lpc.cpp.o
+[  8%] Linking CXX executable dsp-lab-lpc-example
+[  8%] Built target dsp-lab-lpc-example
+[  8%] Linking CXX executable dsp-lab-crossing-verification-scratch-example
+[  8%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-example.dir/examples/cpp_burg_lpc.cpp.o
+[  8%] Built target dsp-lab-crossing-verification-scratch-example
+[  9%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-example.dir/examples/cpp_lpc_conditioning.cpp.o
+[  9%] Linking CXX executable dsp-lab-lpc-conditioning-example
+[ 10%] Linking CXX executable dsp-lab-burg-lpc-example
+[ 10%] Built target dsp-lab-lpc-conditioning-example
+[ 10%] Built target dsp-lab-burg-lpc-example
+[ 11%] Building CXX object CMakeFiles/dsp-lab-spline-example.dir/examples/cpp_spline.cpp.o
+[ 12%] Building CXX object CMakeFiles/dsp-lab-words-example.dir/examples/cpp_words.cpp.o
+[ 12%] Linking CXX executable dsp-lab-spline-example
+[ 12%] Built target dsp-lab-spline-example
+[ 13%] Linking CXX executable dsp-lab-words-example
+[ 14%] Building CXX object CMakeFiles/dsp-lab-runtime-performance-example.dir/examples/cpp_runtime_performance.cpp.o
+[ 14%] Built target dsp-lab-words-example
+[ 15%] Building CXX object CMakeFiles/dsp-lab-runtime-profile-example.dir/examples/cpp_runtime_profile.cpp.o
+[ 15%] Linking CXX executable dsp-lab-runtime-performance-example
+[ 15%] Built target dsp-lab-runtime-performance-example
+[ 16%] Building CXX object CMakeFiles/dsp-lab-runtime-example.dir/examples/cpp_runtime.cpp.o
+[ 16%] Linking CXX executable dsp-lab-runtime-profile-example
+[ 16%] Built target dsp-lab-runtime-profile-example
+[ 16%] Building CXX object CMakeFiles/dsp-lab-runtime-blocks-example.dir/examples/cpp_runtime_blocks.cpp.o
+[ 16%] Linking CXX executable dsp-lab-runtime-example
+[ 16%] Built target dsp-lab-runtime-example
+[ 17%] Building CXX object CMakeFiles/dsp-lab-ui-plotter-example.dir/examples/cpp_ui_plotter.cpp.o
+[ 18%] Linking CXX executable dsp-lab-runtime-blocks-example
+[ 18%] Linking CXX executable dsp-lab-ui-plotter-example
+[ 18%] Built target dsp-lab-runtime-blocks-example
+[ 18%] Built target dsp-lab-ui-plotter-example
+[ 19%] Building CXX object CMakeFiles/dsp-lab-ui-spectrum-example.dir/examples/cpp_ui_spectrum.cpp.o
+[ 20%] Building CXX object CMakeFiles/dsp-lab-ui-scalar-widgets-example.dir/examples/cpp_ui_scalar_widgets.cpp.o
+[ 20%] Linking CXX executable dsp-lab-ui-scalar-widgets-example
+[ 20%] Linking CXX executable dsp-lab-ui-spectrum-example
+[ 20%] Built target dsp-lab-ui-scalar-widgets-example
+[ 20%] Built target dsp-lab-ui-spectrum-example
+[ 20%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-fast-test.dir/tests/cpp/runtime_prepared_fft_test.cpp.o
+[ 20%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-off-test.dir/tests/cpp/runtime_prepared_fft_test.cpp.o
+[ 21%] Linking CXX executable dsp-lab-prepared-fft-fast-test
+[ 22%] Linking CXX executable dsp-lab-prepared-fft-off-test
+[ 22%] Built target dsp-lab-prepared-fft-fast-test
+[ 22%] Built target dsp-lab-prepared-fft-off-test
+[ 23%] Building CXX object CMakeFiles/dsp-lab-runtime-resampling-test.dir/tests/cpp/runtime_resampling_test.cpp.o
+[ 24%] Building CXX object CMakeFiles/dsp-lab-coordinate-view-api-test.dir/tests/cpp/runtime_coordinate_view_api_test.cpp.o
+[ 24%] Linking CXX executable dsp-lab-coordinate-view-api-test
+[ 24%] Built target dsp-lab-coordinate-view-api-test
+[ 24%] Linking CXX executable dsp-lab-runtime-resampling-test
+[ 25%] Building CXX object CMakeFiles/dsp-lab-runtime-period-hints-test.dir/tests/cpp/runtime_period_hints_test.cpp.o
+[ 25%] Built target dsp-lab-runtime-resampling-test
+[ 26%] Building CXX object CMakeFiles/dsp-lab-runtime-lpc-test.dir/tests/cpp/runtime_lpc_test.cpp.o
+[ 26%] Linking CXX executable dsp-lab-runtime-period-hints-test
+[ 26%] Built target dsp-lab-runtime-period-hints-test
+[ 26%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-off-test.dir/tests/cpp/runtime_burg_lpc_test.cpp.o
+[ 26%] Linking CXX executable dsp-lab-runtime-lpc-test
+[ 26%] Built target dsp-lab-runtime-lpc-test
+[ 26%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-fast-test.dir/tests/cpp/runtime_burg_lpc_test.cpp.o
+[ 27%] Linking CXX executable dsp-lab-burg-lpc-off-test
+[ 27%] Built target dsp-lab-burg-lpc-off-test
+[ 28%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-off-test.dir/tests/cpp/runtime_lpc_conditioning_test.cpp.o
+[ 29%] Linking CXX executable dsp-lab-burg-lpc-fast-test
+[ 29%] Built target dsp-lab-burg-lpc-fast-test
+[ 30%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-fast-test.dir/tests/cpp/runtime_lpc_conditioning_test.cpp.o
+[ 30%] Linking CXX executable dsp-lab-lpc-conditioning-off-test
+[ 30%] Built target dsp-lab-lpc-conditioning-off-test
+[ 31%] Building CXX object CMakeFiles/dsp-lab-spline-off-test.dir/tests/cpp/runtime_spline_test.cpp.o
+[ 31%] Linking CXX executable dsp-lab-lpc-conditioning-fast-test
+[ 31%] Built target dsp-lab-lpc-conditioning-fast-test
+[ 32%] Building CXX object CMakeFiles/dsp-lab-spline-fast-test.dir/tests/cpp/runtime_spline_test.cpp.o
+[ 32%] Linking CXX executable dsp-lab-spline-off-test
+[ 32%] Built target dsp-lab-spline-off-test
+[ 33%] Building CXX object CMakeFiles/dsp-lab-delayed-last-vector-test.dir/tests/cpp/runtime_delayed_last_test.cpp.o
+[ 33%] Linking CXX executable dsp-lab-spline-fast-test
+[ 33%] Built target dsp-lab-spline-fast-test
+[ 34%] Building CXX object CMakeFiles/dsp-lab-delayed-last-scalar-test.dir/tests/cpp/runtime_delayed_last_test.cpp.o
+[ 34%] Linking CXX executable dsp-lab-delayed-last-vector-test
+[ 34%] Built target dsp-lab-delayed-last-vector-test
+[ 35%] Building CXX object CMakeFiles/dsp-lab-cpu-policies-vector-test.dir/tests/cpp/runtime_cpu_policies_test.cpp.o
+[ 35%] Linking CXX executable dsp-lab-delayed-last-scalar-test
+[ 35%] Built target dsp-lab-delayed-last-scalar-test
+[ 36%] Building CXX object CMakeFiles/dsp-lab-cpu-policies-scalar-test.dir/tests/cpp/runtime_cpu_policies_test.cpp.o
+[ 36%] Linking CXX executable dsp-lab-cpu-policies-vector-test
+[ 36%] Built target dsp-lab-cpu-policies-vector-test
+[ 37%] Building CXX object CMakeFiles/dsp-lab-runtime-profile-test.dir/tests/cpp/runtime_profile_test.cpp.o
+[ 37%] Linking CXX executable dsp-lab-cpu-policies-scalar-test
+[ 37%] Built target dsp-lab-cpu-policies-scalar-test
+[ 38%] Building CXX object CMakeFiles/dsp-lab-runtime-test.dir/tests/cpp/runtime_test.cpp.o
+[ 38%] Linking CXX executable dsp-lab-runtime-profile-test
+[ 38%] Built target dsp-lab-runtime-profile-test
+[ 38%] Linking CXX executable dsp-lab-runtime-test
+[ 39%] Building CXX object CMakeFiles/dsp-lab-fir-test.dir/tests/cpp/fir_test.cpp.o
+[ 39%] Built target dsp-lab-runtime-test
+[ 40%] Building CXX object CMakeFiles/dsp-lab-runtime-pitch-test.dir/tests/cpp/runtime_pitch_test.cpp.o
+[ 40%] Linking CXX executable dsp-lab-fir-test
+[ 40%] Built target dsp-lab-fir-test
+[ 40%] Linking CXX executable dsp-lab-runtime-pitch-test
+[ 41%] Building CXX object CMakeFiles/dsp-lab-runtime-pitch-contract-fast-test.dir/tests/cpp/runtime_pitch_test.cpp.o
+[ 41%] Built target dsp-lab-runtime-pitch-test
+[ 41%] Building CXX object CMakeFiles/dsp-lab-negative-difference-off-test.dir/tests/cpp/runtime_neumaier_negative_repair_test.cpp.o
+[ 41%] Linking CXX executable dsp-lab-runtime-pitch-contract-fast-test
+[ 41%] Built target dsp-lab-runtime-pitch-contract-fast-test
+[ 42%] Building CXX object CMakeFiles/dsp-lab-negative-difference-fast-test.dir/tests/cpp/runtime_neumaier_negative_repair_test.cpp.o
+[ 43%] Linking CXX executable dsp-lab-negative-difference-off-test
+[ 43%] Built target dsp-lab-negative-difference-off-test
+[ 43%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-off-test.dir/tests/cpp/runtime_neumaier_policies_test.cpp.o
+[ 44%] Linking CXX executable dsp-lab-negative-difference-fast-test
+[ 44%] Built target dsp-lab-negative-difference-fast-test
+[ 44%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-fast-test.dir/tests/cpp/runtime_neumaier_policies_test.cpp.o
+[ 45%] Linking CXX executable dsp-lab-neumaier-policies-off-test
+[ 45%] Built target dsp-lab-neumaier-policies-off-test
+[ 45%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-default-test.dir/tests/cpp/runtime_neumaier_soa_twosum_test.cpp.o
+[ 46%] Linking CXX executable dsp-lab-neumaier-policies-fast-test
+[ 46%] Built target dsp-lab-neumaier-policies-fast-test
+[ 46%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-off-test.dir/tests/cpp/runtime_neumaier_soa_twosum_test.cpp.o
+[ 47%] Linking CXX executable dsp-lab-neumaier-soa-twosum-default-test
+[ 47%] Built target dsp-lab-neumaier-soa-twosum-default-test
+[ 47%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-off-test.dir/tests/cpp/runtime_neumaier_startup_test.cpp.o
+[ 48%] Linking CXX executable dsp-lab-neumaier-soa-twosum-off-test
+[ 48%] Built target dsp-lab-neumaier-soa-twosum-off-test
+[ 48%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-fast-test.dir/tests/cpp/runtime_neumaier_startup_test.cpp.o
+[ 49%] Linking CXX executable dsp-lab-neumaier-startup-off-test
+[ 49%] Built target dsp-lab-neumaier-startup-off-test
+[ 50%] Building CXX object CMakeFiles/dsp-lab-negative-difference-example.dir/examples/cpp_negative_difference_repair.cpp.o
+[ 51%] Linking CXX executable dsp-lab-neumaier-startup-fast-test
+[ 51%] Linking CXX executable dsp-lab-negative-difference-example
+[ 51%] Built target dsp-lab-negative-difference-example
+[ 51%] Built target dsp-lab-neumaier-startup-fast-test
+[ 52%] Building CXX object CMakeFiles/dsp-lab-ui-spectrum-test.dir/tests/cpp/ui_spectrum_test.cpp.o
+[ 53%] Building CXX object CMakeFiles/dsp-lab-ui-plotter-test.dir/tests/cpp/ui_plotter_test.cpp.o
+[ 53%] Linking CXX executable dsp-lab-ui-plotter-test
+[ 53%] Linking CXX executable dsp-lab-ui-spectrum-test
+[ 53%] Built target dsp-lab-ui-plotter-test
+[ 53%] Built target dsp-lab-ui-spectrum-test
+[ 54%] Building CXX object CMakeFiles/dsp-lab-ui-scalar-widgets-test.dir/tests/cpp/ui_scalar_widgets_test.cpp.o
+[ 55%] Building CXX object CMakeFiles/dsp-lab-runtime-pair-vector-test.dir/tests/cpp/runtime_pair_test.cpp.o
+[ 55%] Linking CXX executable dsp-lab-runtime-pair-vector-test
+[ 55%] Linking CXX executable dsp-lab-ui-scalar-widgets-test
+[ 55%] Built target dsp-lab-runtime-pair-vector-test
+[ 55%] Built target dsp-lab-ui-scalar-widgets-test
+[ 55%] Building CXX object CMakeFiles/dsp-lab-rt-resource-test.dir/tests/cpp/rt_resource_test.cpp.o
+[ 56%] Building CXX object CMakeFiles/dsp-lab-runtime-pair-scalar-test.dir/tests/cpp/runtime_pair_test.cpp.o
+[ 56%] Linking CXX executable dsp-lab-runtime-pair-scalar-test
+[ 56%] Built target dsp-lab-runtime-pair-scalar-test
+[ 56%] Building CXX object CMakeFiles/dsp-lab-runtime-blocks-test.dir/tests/cpp/runtime_blocks_test.cpp.o
+[ 57%] Linking CXX executable dsp-lab-rt-resource-test
+[ 57%] Built target dsp-lab-rt-resource-test
+[ 57%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o
+[ 58%] Linking CXX executable dsp-lab-runtime-blocks-test
+[ 58%] Built target dsp-lab-runtime-blocks-test
+[ 58%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o
+[ 59%] Linking CXX executable dsp-lab-paired-real-fft-example
+[ 59%] Built target dsp-lab-paired-real-fft-example
+[ 59%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o
+[ 60%] Linking CXX executable dsp-lab-paired-real-fft-off-test
+[ 60%] Built target dsp-lab-paired-real-fft-off-test
+[ 60%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-example.dir/examples/cpp_cached_read_session.cpp.o
+[ 61%] Linking CXX executable dsp-lab-paired-real-fft-fast-test
+[ 61%] Built target dsp-lab-paired-real-fft-fast-test
+[ 61%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-example.dir/examples/cpp_paired_cache_view.cpp.o
+[ 62%] Linking CXX executable dsp-lab-cached-read-session-example
+[ 62%] Built target dsp-lab-cached-read-session-example
+[ 62%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-off-test.dir/tests/cpp/runtime_paired_cache_view_test.cpp.o
+[ 63%] Linking CXX executable dsp-lab-paired-cache-view-example
+[ 63%] Built target dsp-lab-paired-cache-view-example
+[ 64%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-off-test.dir/tests/cpp/runtime_cached_read_session_test.cpp.o
+[ 65%] Linking CXX executable dsp-lab-paired-cache-view-off-test
+[ 65%] Built target dsp-lab-paired-cache-view-off-test
+[ 65%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-fast-test.dir/tests/cpp/runtime_paired_cache_view_test.cpp.o
+[ 65%] Linking CXX executable dsp-lab-cached-read-session-off-test
+[ 65%] Built target dsp-lab-cached-read-session-off-test
+[ 65%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-fast-test.dir/tests/cpp/runtime_cached_read_session_test.cpp.o
+[ 66%] Linking CXX executable dsp-lab-paired-cache-view-fast-test
+[ 66%] Built target dsp-lab-paired-cache-view-fast-test
+[ 66%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-example.dir/examples/cpp_binary_scale_product.cpp.o
+[ 67%] Linking CXX executable dsp-lab-binary-scale-product-example
+[ 67%] Built target dsp-lab-binary-scale-product-example
+[ 67%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-off-test.dir/tests/cpp/runtime_binary_scale_product_test.cpp.o
+[ 68%] Linking CXX executable dsp-lab-binary-scale-product-off-test
+[ 69%] Linking CXX executable dsp-lab-cached-read-session-fast-test
+[ 69%] Built target dsp-lab-binary-scale-product-off-test
+[ 69%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-fast-test.dir/tests/cpp/runtime_binary_scale_product_test.cpp.o
+[ 69%] Built target dsp-lab-cached-read-session-fast-test
+[ 70%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-example.dir/examples/cpp_certified_periodic.cpp.o
+[ 71%] Linking CXX executable dsp-lab-binary-scale-product-fast-test
+[ 71%] Built target dsp-lab-binary-scale-product-fast-test
+[ 71%] Linking CXX executable dsp-lab-certified-periodic-example
+[ 72%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-off-test.dir/tests/cpp/runtime_certified_periodic_test.cpp.o
+[ 72%] Built target dsp-lab-certified-periodic-example
+[ 73%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-fast-test.dir/tests/cpp/runtime_certified_periodic_test.cpp.o
+[ 73%] Linking CXX executable dsp-lab-certified-periodic-off-test
+[ 73%] Built target dsp-lab-certified-periodic-off-test
+[ 73%] Linking CXX executable dsp-lab-certified-periodic-fast-test
+[ 73%] Building CXX object CMakeFiles/dsp-lab-cached-power9-example.dir/examples/cpp_cached_power9_history.cpp.o
+[ 73%] Built target dsp-lab-certified-periodic-fast-test
+[ 73%] Building CXX object CMakeFiles/dsp-lab-cached-power9-off-test.dir/tests/cpp/runtime_cached_power9_test.cpp.o
+[ 74%] Linking CXX executable dsp-lab-cached-power9-example
+[ 74%] Built target dsp-lab-cached-power9-example
+[ 74%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fallback-off-test.dir/tests/cpp/runtime_cached_power9_fallback_test.cpp.o
+[ 75%] Linking CXX executable dsp-lab-cached-power9-fallback-off-test
+[ 75%] Built target dsp-lab-cached-power9-fallback-off-test
+[ 76%] Linking CXX executable dsp-lab-cached-power9-off-test
+[ 76%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fast-test.dir/tests/cpp/runtime_cached_power9_test.cpp.o
+[ 76%] Built target dsp-lab-cached-power9-off-test
+[ 76%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fallback-fast-test.dir/tests/cpp/runtime_cached_power9_fallback_test.cpp.o
+[ 77%] Linking CXX executable dsp-lab-cached-power9-fallback-fast-test
+[ 77%] Built target dsp-lab-cached-power9-fallback-fast-test
+[ 77%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-default-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 78%] Linking CXX executable dsp-lab-cached-power9-fast-test
+[ 78%] Built target dsp-lab-cached-power9-fast-test
+[ 78%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-default-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 79%] Linking CXX executable dsp-lab-cached-push-spans-default-reference
+[ 79%] Built target dsp-lab-cached-push-spans-default-reference
+[ 79%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-off-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 80%] Linking CXX executable dsp-lab-cached-push-spans-default-candidate
+[ 80%] Built target dsp-lab-cached-push-spans-default-candidate
+[ 80%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-off-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 81%] Linking CXX executable dsp-lab-cached-push-spans-off-reference
+[ 81%] Built target dsp-lab-cached-push-spans-off-reference
+[ 81%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-rounding-aware-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 82%] Linking CXX executable dsp-lab-cached-push-spans-off-candidate
+[ 82%] Built target dsp-lab-cached-push-spans-off-candidate
+[ 82%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-rounding-aware-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o
+[ 83%] Linking CXX executable dsp-lab-cached-push-spans-rounding-aware-reference
+[ 83%] Built target dsp-lab-cached-push-spans-rounding-aware-reference
+[ 84%] Building CXX object CMakeFiles/dsp-lab-spline-compact-example.dir/examples/cpp_spline_compact.cpp.o
+[ 84%] Linking CXX executable dsp-lab-spline-compact-example
+[ 84%] Built target dsp-lab-spline-compact-example
+[ 85%] Building CXX object CMakeFiles/dsp-lab-spline-compact-off-test.dir/tests/cpp/runtime_spline_compact_test.cpp.o
+[ 86%] Linking CXX executable dsp-lab-cached-push-spans-rounding-aware-candidate
+[ 86%] Built target dsp-lab-cached-push-spans-rounding-aware-candidate
+[ 87%] Building CXX object CMakeFiles/dsp-lab-spline-compact-fast-test.dir/tests/cpp/runtime_spline_compact_test.cpp.o
+[ 87%] Linking CXX executable dsp-lab-spline-compact-off-test
+[ 87%] Built target dsp-lab-spline-compact-off-test
+[ 87%] Building CXX object CMakeFiles/dsp-lab-bounded-exp-example.dir/examples/cpp_bounded_exp.cpp.o
+[ 88%] Linking CXX executable dsp-lab-bounded-exp-example
+[ 88%] Linking CXX executable dsp-lab-spline-compact-fast-test
+[ 88%] Built target dsp-lab-bounded-exp-example
+[ 88%] Built target dsp-lab-spline-compact-fast-test
+[ 89%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-example.dir/examples/cpp_exact_unary_cache.cpp.o
+[ 89%] Building CXX object CMakeFiles/dsp-lab-bounded-exp-test.dir/tests/cpp/runtime_bounded_exp_test.cpp.o
+[ 89%] Linking CXX executable dsp-lab-exact-unary-cache-example
+[ 90%] Linking CXX executable dsp-lab-bounded-exp-test
+[ 90%] Built target dsp-lab-exact-unary-cache-example
+[ 90%] Built target dsp-lab-bounded-exp-test
+[ 91%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-off-test.dir/tests/cpp/runtime_exact_unary_cache_test.cpp.o
+[ 92%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-fast-test.dir/tests/cpp/runtime_exact_unary_cache_test.cpp.o
+[ 92%] Linking CXX executable dsp-lab-exact-unary-cache-fast-test
+[ 92%] Linking CXX executable dsp-lab-exact-unary-cache-off-test
+[ 92%] Built target dsp-lab-exact-unary-cache-fast-test
+[ 92%] Built target dsp-lab-exact-unary-cache-off-test
+[ 92%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-example.dir/examples/cpp_bounded_hypot.cpp.o
+[ 92%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-default-test.dir/tests/cpp/runtime_bounded_hypot_test.cpp.o
+[ 93%] Linking CXX executable dsp-lab-bounded-hypot-example
+[ 94%] Linking CXX executable dsp-lab-bounded-hypot-default-test
+[ 94%] Built target dsp-lab-bounded-hypot-example
+[ 94%] Built target dsp-lab-bounded-hypot-default-test
+[ 94%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-off-test.dir/tests/cpp/runtime_bounded_hypot_test.cpp.o
+[ 95%] Building CXX object CMakeFiles/dsp-lab-fft-yin-example.dir/examples/cpp_fft_yin.cpp.o
+[ 96%] Linking CXX executable dsp-lab-bounded-hypot-off-test
+[ 96%] Linking CXX executable dsp-lab-fft-yin-example
+[ 96%] Built target dsp-lab-bounded-hypot-off-test
+[ 96%] Built target dsp-lab-fft-yin-example
+[ 97%] Building CXX object CMakeFiles/dsp-lab-fft-yin-curve-default-test.dir/tests/cpp/runtime_fft_yin_curve_test.cpp.o
+[ 98%] Building CXX object CMakeFiles/dsp-lab-fft-yin-tracker-default-test.dir/tests/cpp/runtime_fft_yin_test.cpp.o
+[ 98%] Linking CXX executable dsp-lab-fft-yin-curve-default-test
+[ 98%] Built target dsp-lab-fft-yin-curve-default-test
+[ 99%] Building CXX object CMakeFiles/dsp-lab-fft-yin-curve-off-test.dir/tests/cpp/runtime_fft_yin_curve_test.cpp.o
+[ 99%] Linking CXX executable dsp-lab-fft-yin-tracker-default-test
+[ 99%] Built target dsp-lab-fft-yin-tracker-default-test
+[100%] Building CXX object CMakeFiles/dsp-lab-fft-yin-tracker-off-test.dir/tests/cpp/runtime_fft_yin_test.cpp.o
+[100%] Linking CXX executable dsp-lab-fft-yin-curve-off-test
+[100%] Built target dsp-lab-fft-yin-curve-off-test
+[100%] Linking CXX executable dsp-lab-fft-yin-tracker-off-test
+[100%] Built target dsp-lab-fft-yin-tracker-off-test

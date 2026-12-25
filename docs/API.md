@@ -174,6 +174,36 @@ commit when available; editable installs are marked. Pin a full commit or releas
 in an experiment environment, and record exact native/reference binaries and
 inputs alongside sample rate, block size, reset and latency policy.
 
+`ArtifactSnapshot` reuses captured file digests and parsed JSON within one
+explicit validation operation. Create a fresh instance for every child boundary
+and close it before executing that child:
+
+```python
+from dsp_lab.provenance import ArtifactSnapshot
+
+with ArtifactSnapshot() as artifacts:
+    manifest = artifacts.read_json('/absolute/final-manifest.json')
+    identity = artifacts.identity('/absolute/final-manifest.json')
+    binary_digest = artifacts.sha256('/absolute/plugin.so')
+    # Keep every existing source, policy, process-exit and cleanup check here.
+# The next operation creates a new ArtifactSnapshot and reads real content again.
+```
+
+JSON-first hashes and parses the same collected bytes once. Hash-first keeps
+only a streaming digest; a later JSON request rereads and rehashes those bytes,
+then requires the same digest and file version before parsing. Returned values
+are fresh ordinary dict/list/scalar copies, safe to pass to `write_json`.
+Missing/unreadable files and JSON errors propagate; inconsistent versions fail
+without silently refreshing. Any collection/parse failure poisons that scope.
+Close clears its owned records. No global or cross-child cache is introduced.
+
+This is an operation-local captured view of quiescent files. It does not supply
+an atomic filesystem/tree snapshot or prove live contents under arbitrary
+concurrent mutation. Strict paths and descriptor/path version checks reject
+normal replacement/mutation; metadata never replaces initial content hashing.
+Binary bytes are not retained; JSON needs memory for its bytes and parsed tree.
+The helper changes no files, DSP, acceptance gates or timing measurements.
+
 ## Firmware, chips and C++
 
 The firmware API uses explicit storage formats and architecture descriptors;

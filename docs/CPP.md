@@ -8,6 +8,9 @@ projects; reusable mechanisms compose the shared runtime. A Python installation 
 For bounded, past-only crossing and waveform-repeat evidence, include the
 opt-in [period-hints API](api/period-hints.md). It reports period support and
 ambiguity without selecting a fundamental, shaping input or producing audio.
+Its optional `pushWithVerificationScratch` entry point borrows setup-owned pair
+storage per call; ordinary pushes and null/short-storage fallbacks retain the
+literal verifier. See the guide for capacity, ownership and numerical limits.
 
 For an optional order-24 Burg predictor fit using caller-owned fixed scratch,
 include the [Burg LPC API](api/burg-lpc.md). It returns the existing `LpcModel`

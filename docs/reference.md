@@ -523,6 +523,72 @@ Empty selections fail. Returns source/member SHA-256 hashes and unmodified
 parsed reports; no averaging or timing/overhead correction is applied.
 Caller owns the ZIP and chooses where a resulting report is written.
 
+## dsp_lab.provenance.ArtifactSnapshot
+
+```python
+dsp_lab.provenance.ArtifactSnapshot()
+```
+
+Reuse captured file identities and JSON within one explicit operation.
+
+Create a new instance for every validation operation, close it before the
+next child/process operation, and serialize its use. This is a read-only,
+operation-local captured view, not an atomic filesystem snapshot or live
+proof against concurrent writers. Qualified input files must stay quiescent
+throughout the operation. There is no global, persistent or cross-instance
+cache; directories and directory membership are not cached.
+
+Paths resolve strictly. Each first collection really hashes file content;
+binary content is streamed in 1 MiB chunks and is not retained. JSON-first
+calls parse those same hashed bytes. Hash-first then JSON must reread and
+rehash the file and match the prior digest/version before parsing. JSON
+decoding matches Path.read_text()/json.loads, including default encoding,
+universal newlines and errors. Returned identities and JSON are fresh
+ordinary dict/list/scalar copies; internal parsed data is immutable.
+Container conversion uses explicit stacks rather than Python calls per
+nesting level; the JSON decoder retains its own ordinary nesting limits.
+
+Descriptor/path identity and size/mtime/ctime checks reject normal mutation
+or replacement during collection and on reuse; access time is excluded.
+Metadata never substitutes for the first content hash. Missing/unreadable
+files and malformed JSON retain their normal exceptions. An inconsistent
+version raises ValueError. Any failed request poisons the instance without
+retry; later requests raise RuntimeError. close() drops owned memory and
+is idempotent; use after close also raises RuntimeError. No caller file,
+clock, process or environment is changed. No optional dependency is used.
+
+### dsp_lab.provenance.ArtifactSnapshot.close
+
+```python
+close(self)
+```
+
+Discard all owned file/JSON records; existing caller copies survive.
+
+### dsp_lab.provenance.ArtifactSnapshot.identity
+
+```python
+identity(self, path)
+```
+
+Return a fresh {'path': canonical absolute path, 'sha256': digest}.
+
+### dsp_lab.provenance.ArtifactSnapshot.read_json
+
+```python
+read_json(self, path)
+```
+
+Return fresh ordinary JSON data parsed from this operation's hashed bytes.
+
+### dsp_lab.provenance.ArtifactSnapshot.sha256
+
+```python
+sha256(self, path)
+```
+
+Return the operation's streamed SHA256 digest for a strict file path.
+
 ## dsp_lab.provenance.bundle_hashes
 
 ```python

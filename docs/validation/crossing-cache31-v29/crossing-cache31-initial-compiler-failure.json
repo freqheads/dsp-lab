@@ -1,0 +1,25 @@
+{
+  "status": "failed-before-execution",
+  "command": [
+    "env",
+    "PYTHONPATH=src",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_runtime_period_hints_cache.py",
+    "-k",
+    "runnable",
+    "-v"
+  ],
+  "compiler": "Apple clang 21.0.0 arm64-apple-darwin25.6.0",
+  "cause": "Default c++ launch did not find the algorithm standard-library header; no candidate program ran.",
+  "diagnostic": "runtime_period_hints.hpp:5:10: fatal error: 'algorithm' file not found",
+  "next_recipe": "Use explicit coherent SDK libc++ include directory via CXXFLAGS; preserve source and FP flags.",
+  "header_sha256": "15523512b01b9b1d99b728560671f33db9eafdfb97b8398197fc8394b8942a15",
+  "probe_sha256": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+  "scratch": "DSP Lab audio_workspace context removed owned failed-build directory"
+}

@@ -1,0 +1,13 @@
+test_archive_import_has_no_optional_host_analysis_dependencies (test_archive.CaptureArchive.test_archive_import_has_no_optional_host_analysis_dependencies) ... ok
+test_bundle_hashes_are_portable_sorted_and_nonempty (test_archive.CaptureArchive.test_bundle_hashes_are_portable_sorted_and_nonempty) ... ok
+test_changed_input_output_or_bundle_is_rejected (test_archive.CaptureArchive.test_changed_input_output_or_bundle_is_rejected) ... ok
+test_conflicting_dual_hash_and_missing_identity_are_rejected (test_archive.CaptureArchive.test_conflicting_dual_hash_and_missing_identity_are_rejected) ... ok
+test_exact_policy_checks_nested_controls_and_bool_types (test_archive.CaptureArchive.test_exact_policy_checks_nested_controls_and_bool_types) ... ok
+test_invalid_manifest_status_and_arguments (test_archive.CaptureArchive.test_invalid_manifest_status_and_arguments) ... ok
+test_nested_and_flat_manifests_preserve_archived_provenance_and_bytes (test_archive.CaptureArchive.test_nested_and_flat_manifests_preserve_archived_provenance_and_bytes) ... ok
+test_readback_tolerance_types_and_finite_values (test_archive.CaptureArchive.test_readback_tolerance_types_and_finite_values) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.133s
+
+OK

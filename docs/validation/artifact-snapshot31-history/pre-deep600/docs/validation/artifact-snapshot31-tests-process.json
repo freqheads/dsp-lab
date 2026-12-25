@@ -1,0 +1,43 @@
+{
+  "schema": "artifact-snapshot31-focused-process-v1",
+  "stage": "tests",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "started_unix": 1798201402.269717,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "source": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py",
+    "sha256": "80f0840a53e94cc7d54b639e343e41d26c3993556ec2f9d0f59e602e3d9cb68d"
+  },
+  "test_source": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_artifact_snapshot.py",
+    "sha256": "4e6f912d428e2a0d24a5600cbab6c47ed5c666fc1edfdfe5c1eb26789429d643"
+  },
+  "ended_unix": 1798201402.513171,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-tests.log",
+    "sha256": "7ffa55189019199f1d62aa8c83d3df91c9698f3dc7d02c10468ef119ef308ec1"
+  }
+}

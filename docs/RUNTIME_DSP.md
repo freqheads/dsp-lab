@@ -128,6 +128,13 @@ history/readiness, confidence definitions, reset, bounds and allocation. It
 adds no input shaping, audio output or audio buffering. Rolling YIN and all
 existing runtime APIs retain their previous behavior.
 
+`pushWithVerificationScratch` optionally borrows caller-owned pair records for
+one call. It reuses raw and normalized values within each verification, retains
+no pointer or cross-call cache, and takes the full literal path on null or short
+storage. Ordinary `push(double)`, configuration and class storage stay unchanged.
+The API guide specifies setup/lifetime and strict arithmetic limits; kernel
+preservation does not establish consumer quality or callback cost.
+
 ## Causal LPC source/filter primitives
 
 Include `<dsp_lab/runtime_lpc.hpp>` explicitly. `LpcModel`, `analyzeLpc`,

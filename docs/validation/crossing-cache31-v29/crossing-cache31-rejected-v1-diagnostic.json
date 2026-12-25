@@ -1,0 +1,30 @@
+{
+  "schema": "crossing-cache31-rejected-v1-diagnostic-v1",
+  "timed": false,
+  "source_sha256": "fbb4bf4402465ee876091e9d4e14b5aff045706908c3dd01a945daf27de80220",
+  "header_sha256": "15523512b01b9b1d99b728560671f33db9eafdfb97b8398197fc8394b8942a15",
+  "argv": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-Isrc/dsp_lab/include",
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg/v29.hpp\"",
+    "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_diagnostic.cpp",
+    "-o",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg/diagnostic"
+  ],
+  "build_returncode": 0,
+  "build_diagnostics": "",
+  "binary_sha256": "f4ea98f0f3266a93fc0f654adafc4d16a4f3ac65cafe5624782b3cfbca222d23",
+  "returncode": 0,
+  "stdout": "{\"pairs\":26,\"matching_normalized_quotients\":52,\"first_different_sum_j\":13,\"first_fused_bits\":\"3ecabc38dadd98d9\",\"first_separate_bits\":\"3ecabc38dadd98da\",\"old_result_bits\":\"3eb766a710f5df91\",\"cached_result_bits\":\"3eb766a710f5df92\",\"predicted_fused_result_bits\":\"3eb766a710f5df91\",\"predicted_separate_result_bits\":\"3eb766a710f5df92\"}\n",
+  "stderr": "",
+  "scratch_removed_on_return": true
+}

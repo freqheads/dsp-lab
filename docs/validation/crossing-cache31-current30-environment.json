@@ -1,0 +1,76 @@
+{
+  "schema": "crossing-cache31-current30-environment-setup-v1",
+  "created_unix": 1798199895.647477,
+  "environment": "/private/tmp/dsp-lab-crossing-cache31-current30-env",
+  "python_launch": "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+  "python_executable": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+  },
+  "pyvenv_cfg_sha256": "5f01767bbc01e7e34e4ece019231a28ec6016228d7a504c1de497b148d7a35f7",
+  "versions": {
+    "setuptools": "84.2.1",
+    "numpy": "2.5.5",
+    "pip": "25.1.1",
+    "build": "1.6.1",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pyproject_hooks": "1.3.3",
+    "mido": "1.3.3",
+    "wheel": "0.45.1",
+    "freqheads-dsp-lab": "1.2.0.dev31",
+    "scipy": "1.18.1"
+  },
+  "package_install": "isolated editable dev31 working source; not an immutable published Git install",
+  "tool_observations": [
+    {
+      "tool": "exec_command",
+      "chunk_id": "7d37a3",
+      "exit_code": 1,
+      "wall_time_seconds": 8.285589292,
+      "action": "Initial pinned dependency install",
+      "failure": "Sandbox DNS resolution prevented reaching package index; no successful package install was reported. Retained failure, not a test result."
+    },
+    {
+      "tool": "exec_command",
+      "chunk_id": "ed1791",
+      "exit_code": 0,
+      "wall_time_seconds": 13.8290745,
+      "action": "Same pinned dependency install after authorized network escalation",
+      "installed": [
+        "setuptools==84.2.1",
+        "wheel==0.45.1",
+        "build==1.6.1",
+        "numpy==2.5.5",
+        "scipy==1.18.1",
+        "pillow==13.0.0",
+        "mido==1.3.3"
+      ]
+    },
+    {
+      "tool": "exec_command",
+      "chunk_id": "9ca1ed",
+      "exit_code": 0,
+      "wall_time_seconds": 2.201093958,
+      "action": "Local editable package install --no-deps --no-build-isolation",
+      "version": "1.2.0.dev31"
+    },
+    {
+      "tool": "exec_command",
+      "chunk_id": "118a57",
+      "exit_code": 0,
+      "wall_time_seconds": 4.679848583,
+      "action": "tools/build_api_docs.py --output docs",
+      "public_symbols": 86
+    }
+  ],
+  "native_test_execution_started": false,
+  "ARM_or_device_execution": false,
+  "timed": false,
+  "source_preservation": {
+    "original_cache31_header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "ported_cache31_header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "original30_Neumaier_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+    "new_Neumaier_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c"
+  }
+}

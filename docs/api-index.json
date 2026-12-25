@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev30",
+  "version": "1.2.0.dev31",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -212,6 +212,34 @@
       "kind": "function",
       "signature": "(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)",
       "doc": "Read selected schema-1 runtime-profile reports without extracting files.\n\n``prefix`` is an explicit relative POSIX directory in the caller's export.\nOnly its direct ``*.json`` members are read. Paths, symlinks, duplicate names,\nduplicate JSON keys, nonfinite numbers and invalid report envelopes fail.\nBounds are positive integers; compressed streams are read with a byte cap.\nEmpty selections fail. Returns source/member SHA-256 hashes and unmodified\nparsed reports; no averaging or timing/overhead correction is applied.\nCaller owns the ZIP and chooses where a resulting report is written."
+    },
+    {
+      "name": "dsp_lab.provenance.ArtifactSnapshot",
+      "kind": "class",
+      "signature": "()",
+      "doc": "Reuse captured file identities and JSON within one explicit operation.\n\nCreate a new instance for every validation operation, close it before the\nnext child/process operation, and serialize its use. This is a read-only,\noperation-local captured view, not an atomic filesystem snapshot or live\nproof against concurrent writers. Qualified input files must stay quiescent\nthroughout the operation. There is no global, persistent or cross-instance\ncache; directories and directory membership are not cached.\n\nPaths resolve strictly. Each first collection really hashes file content;\nbinary content is streamed in 1 MiB chunks and is not retained. JSON-first\ncalls parse those same hashed bytes. Hash-first then JSON must reread and\nrehash the file and match the prior digest/version before parsing. JSON\ndecoding matches Path.read_text()/json.loads, including default encoding,\nuniversal newlines and errors. Returned identities and JSON are fresh\nordinary dict/list/scalar copies; internal parsed data is immutable.\nContainer conversion uses explicit stacks rather than Python calls per\nnesting level; the JSON decoder retains its own ordinary nesting limits.\n\nDescriptor/path identity and size/mtime/ctime checks reject normal mutation\nor replacement during collection and on reuse; access time is excluded.\nMetadata never substitutes for the first content hash. Missing/unreadable\nfiles and malformed JSON retain their normal exceptions. An inconsistent\nversion raises ValueError. Any failed request poisons the instance without\nretry; later requests raise RuntimeError. close() drops owned memory and\nis idempotent; use after close also raises RuntimeError. No caller file,\nclock, process or environment is changed. No optional dependency is used.",
+      "methods": [
+        {
+          "name": "close",
+          "signature": "(self)",
+          "doc": "Discard all owned file/JSON records; existing caller copies survive."
+        },
+        {
+          "name": "identity",
+          "signature": "(self, path)",
+          "doc": "Return a fresh {'path': canonical absolute path, 'sha256': digest}."
+        },
+        {
+          "name": "read_json",
+          "signature": "(self, path)",
+          "doc": "Return fresh ordinary JSON data parsed from this operation's hashed bytes."
+        },
+        {
+          "name": "sha256",
+          "signature": "(self, path)",
+          "doc": "Return the operation's streamed SHA256 digest for a strict file path."
+        }
+      ]
     },
     {
       "name": "dsp_lab.provenance.bundle_hashes",

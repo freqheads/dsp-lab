@@ -225,3 +225,11 @@ Qualify actual ARM spills/code growth, all pending lengths, quiet/cancellation,
 state/query/ownership/lifecycle and complete consumers before timing. The
 [replay guide](api/neumaier-interleave.md) documents the default-off API and its
 separate kernel/consumer/performance evidence boundaries.
+
+Run `python -m unittest discover -s tests -p test_runtime_period_hints_cache.py -v`
+for optional crossing verification scratch. The reverse projection must retain
+the complete v29 source hash, and default/cached/null/short/alternating paths
+must match its compiled complete state, all candidate bits and FP boundaries.
+Preserve integer-lag reads, failed prepare rollback, pair caps and no processing
+allocation. Keep cache values local to one verification; a kernel gate does not
+establish complete-consumer quality, physical delay or callback throughput.
