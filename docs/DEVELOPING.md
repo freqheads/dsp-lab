@@ -169,3 +169,9 @@ disables certification while data stays usable. Test resets, partial writers,
 stale tokens, quiet/zero stereo and raw output transactions. Do not infer FP
 status equivalence under `-frounding-math` from the production Clang O2 recipe;
 the non-power-of-two threshold-conversion exception scope needs qualification.
+
+### Qualifying compact spline factors
+
+Run `python -m unittest discover -s tests -p test_runtime_spline_compact.py -v` for independent Fraction rounding, frozen-default compatibility, invalidation/lifetime/allocation and runnable-example checks. Require the ordinary method bodies and layout to remain unchanged. Factor setup and optional preparation need not preserve FP flags/trap timing; retain this explicit contract and qualify complete consumers before any performance or admission claim.
+
+Run `python -m unittest discover -s tests -p test_runtime_bounded_exp.py -v` for native transactional/domain/rounding checks, the runnable fallback example and independent Decimal200/240 sampled error/monotonic checks. Preserve the frozen kernel and input domain; failed gates require retaining the failure, not changing thresholds. These shared tests do not qualify the actual SDK FZ1 complete consumer or CPU deadlines.

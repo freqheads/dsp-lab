@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev17",
+  "version": "1.2.0.dev24",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -373,10 +373,22 @@
       "doc": "Validate an explicit external Vital pin and return compiler argv tokens.\n\n``framework_dir`` contains upstream ``poly_values.h``. The installed source\nlock fixes its origin/revision and SHA256; missing or different bytes raise\nValueError before compilation. No file is downloaded, copied or modified.\nThe returned opt-in, exact-header and system-include tokens are passed as a\nlist to a compiler; use shlex.join only when a shell recipe is unavoidable.\nThey add the optional GPL-3.0-or-later dependency to the consuming binary;\nsee docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This\nsetup-only check neither selects a processing stage nor alters FP flags."
     },
     {
+      "name": "dsp_lab.cmsis.compile_f32",
+      "kind": "function",
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f32 FIR kernels; see compile_fir for build policies."
+    },
+    {
       "name": "dsp_lab.cmsis.compile_f64",
       "kind": "function",
-      "signature": "(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)",
-      "doc": "Compile four owned external C sources into a NEW local output directory.\n\nsource is an explicit CMSIS-DSP checkout. No source is fetched or changed.\nexpected_revision optionally requires its exact Git HEAD; selected source,\nheaders and licence hashes are always retained. compiler/flags are argv\nsequences, never shell text. HOST-style __GNUC_PYTHON__ removes a CMSIS\nCore dependency. neon is explicit (never inferred from the build machine).\nC/C++ callers must use the returned defines/includes consistently. This\nfunction neither links nor executes code and does not select CPU targets.\nFailures retain build.json and diagnostics and raise CalledProcessError."
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f64 FIR kernels; see compile_fir for build policies."
+    },
+    {
+      "name": "dsp_lab.cmsis.compile_fir",
+      "kind": "function",
+      "signature": "(source, output, *, sample_type='f64', **kwargs)",
+      "doc": "Compile explicit pinned sources, never fetch or modify them.\n\nsample_type is f32 or f64. compiler and flags are argv sequences; neon and\nloop_unroll are explicit booleans. expected_revision verifies Git HEAD.\nThe returned defines/includes must also be used by the C++ consumer.\nOutput must be fresh. Diagnostics/source/object hashes remain in build.json\non success or failure; caller owns eventual artifact cleanup."
     },
     {
       "name": "dsp_lab.firmware.words.WordFormat",

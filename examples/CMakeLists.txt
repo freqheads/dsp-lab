@@ -5,6 +5,8 @@ add_executable(cpp-prepared-fft cpp_prepared_fft.cpp)
 target_link_libraries(cpp-prepared-fft PRIVATE DSPLab::runtime)
 add_executable(cpp-lpc cpp_lpc.cpp)
 target_link_libraries(cpp-lpc PRIVATE DSPLab::runtime)
+add_executable(cpp-neumaier-policies cpp_neumaier_policies.cpp)
+target_link_libraries(cpp-neumaier-policies PRIVATE DSPLab::runtime)
 add_executable(cpp-burg-lpc cpp_burg_lpc.cpp)
 target_link_libraries(cpp-burg-lpc PRIVATE DSPLab::runtime)
 add_executable(cpp-lpc-conditioning cpp_lpc_conditioning.cpp)
@@ -27,3 +29,12 @@ target_link_libraries(cpp-ui-spectrum PRIVATE DSPLab::analysis)
 
 add_executable(cpp-ui-scalar-widgets cpp_ui_scalar_widgets.cpp)
 target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)
+
+add_executable(cpp-spline-compact cpp_spline_compact.cpp)
+target_link_libraries(cpp-spline-compact PRIVATE DSPLab::runtime)
+
+add_executable(cpp-bounded-exp cpp_bounded_exp.cpp)
+target_link_libraries(cpp-bounded-exp PRIVATE DSPLab::runtime)
+
+add_executable(cpp-exact-unary-cache cpp_exact_unary_cache.cpp)
+target_link_libraries(cpp-exact-unary-cache PRIVATE DSPLab::runtime)

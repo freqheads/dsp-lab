@@ -9,9 +9,15 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
 - [Prepared fractional readers](cpp_resampling.cpp): synthetic periodic
   multisine interpolation and checked DC history reads;
   [API and build](../docs/api/resampling.md).
+- [Optional degree-nine power-basis cache](cpp_cached_power9_history.cpp):
+  Horner/Estrin setup, private session staging and whole-batch original fallback;
+  [API and standalone build](../docs/api/cached-power9.md).
 - [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis,
   supplied all-pass lag bases, and matching inverse/synthesis reconstruction;
   [API and build](../docs/api/lpc.md).
+- [Optional NEON rolling-pitch policies](cpp_neumaier_policies.cpp): separate
+  interleaved/eager TwoSum and separate-storage/deferred8 Neumaier examples;
+  [policy/FP contract and standalone build](../docs/api/neumaier-policies.md).
 - [Optional Burg LPC analysis](cpp_burg_lpc.cpp): chronological sample fitting
   with caller-owned fixed scratch and explicit reflection clipping;
   [API and build](../docs/api/burg-lpc.md).
@@ -129,3 +135,7 @@ The [Faust and Signalsmith study guide](../docs/api/faust.md) provides dependenc
 pins, build/measure commands, arithmetic/reset contracts and retained raw
 results. These examples reuse the public benchmark/provenance APIs and require
 explicit external source trees. They do not enable production backends.
+
+- [Compact exact RNE spline factors](cpp_spline_compact.cpp): explicit setup owner, ordinary-value/derivative checks and [FP lifetime/exception contract](../docs/api/spline-compact.md).
+
+- [Optional bounded exponential](cpp_bounded_exp.cpp): an explicit normal-input attempt with original libm fallback and [FP/domain limits](../docs/api/bounded-exp.md).

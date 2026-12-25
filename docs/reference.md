@@ -964,22 +964,35 @@ They add the optional GPL-3.0-or-later dependency to the consuming binary;
 see docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This
 setup-only check neither selects a processing stage nor alters FP flags.
 
+## dsp_lab.cmsis.compile_f32
+
+```python
+dsp_lab.cmsis.compile_f32(source, output, **kwargs)
+```
+
+Compile the f32 FIR kernels; see compile_fir for build policies.
+
 ## dsp_lab.cmsis.compile_f64
 
 ```python
-dsp_lab.cmsis.compile_f64(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)
+dsp_lab.cmsis.compile_f64(source, output, **kwargs)
 ```
 
-Compile four owned external C sources into a NEW local output directory.
+Compile the f64 FIR kernels; see compile_fir for build policies.
 
-source is an explicit CMSIS-DSP checkout. No source is fetched or changed.
-expected_revision optionally requires its exact Git HEAD; selected source,
-headers and licence hashes are always retained. compiler/flags are argv
-sequences, never shell text. HOST-style __GNUC_PYTHON__ removes a CMSIS
-Core dependency. neon is explicit (never inferred from the build machine).
-C/C++ callers must use the returned defines/includes consistently. This
-function neither links nor executes code and does not select CPU targets.
-Failures retain build.json and diagnostics and raise CalledProcessError.
+## dsp_lab.cmsis.compile_fir
+
+```python
+dsp_lab.cmsis.compile_fir(source, output, *, sample_type='f64', **kwargs)
+```
+
+Compile explicit pinned sources, never fetch or modify them.
+
+sample_type is f32 or f64. compiler and flags are argv sequences; neon and
+loop_unroll are explicit booleans. expected_revision verifies Git HEAD.
+The returned defines/includes must also be used by the C++ consumer.
+Output must be fresh. Diagnostics/source/object hashes remain in build.json
+on success or failure; caller owns eventual artifact cleanup.
 
 ## dsp_lab.firmware.words.WordFormat
 
