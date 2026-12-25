@@ -115,6 +115,14 @@ the oldest window sample once. Each lag retains its rounded newest-add then
 oldest-remove order and compensated accumulator. This changes neither history,
 cadence, precision nor the selected estimate; it does not add a SIMD backend.
 
+## Experimental blocked rolling pitch
+
+The separate experimental
+[`BlockedRollingYin8` API](api/blocked-yin.md) groups positive eight-sample
+difference sums while keeping current-window queries and estimate clocks.
+It deliberately changes accumulation and adds no audio queue. It is not an
+exact replacement or an accepted whole-consumer CPU optimization.
+
 ## Crossing period evidence (opt-in)
 
 Include `<dsp_lab/runtime_period_hints.hpp>` explicitly. `CrossingPeriodHints`

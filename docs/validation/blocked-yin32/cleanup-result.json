@@ -1,0 +1,68 @@
+{
+  "schema": "dsp-lab-blocked32-owned-cmake-cleanup-result-v1",
+  "status": "complete",
+  "started_unix": 1798216153.9069262,
+  "plan_sha256": "2d73bb4edb0bafeef65fa28369acd1d094f229e8ca333ecf089c338e3b25f5e1",
+  "all_saved_entries_revalidated": true,
+  "exact_selected_roots": [
+    "/private/tmp/dsp-lab-blocked-yin33-cmake-build",
+    "/private/tmp/dsp-lab-blocked-yin33-cmake-install"
+  ],
+  "removed": [
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-cmake-build",
+      "files": 1304,
+      "directories_below_root": 282,
+      "symlinks": 0,
+      "regular_file_logical_bytes": 20526628,
+      "regular_file_allocated_bytes": 24842240,
+      "absent_after_removal": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-cmake-install",
+      "files": 66,
+      "directories_below_root": 8,
+      "symlinks": 0,
+      "regular_file_logical_bytes": 476315,
+      "regular_file_allocated_bytes": 626688,
+      "absent_after_removal": true
+    }
+  ],
+  "byte_accounting": "Exact logical bytes of regular-file entries; allocated bytes are stat observations, not a physical free-space claim.",
+  "no_validation_rerun": true,
+  "protected_sources_unchanged": true,
+  "remaining_meaningful_artifacts": [
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/docs/validation/blocked-yin32",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-env",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-proposal",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/cmake/ctest.log",
+      "exists": true
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30",
+      "exists": true
+    }
+  ],
+  "removed_regular_files": 1370,
+  "removed_regular_file_logical_bytes": 21002943,
+  "removed_regular_file_allocated_bytes": 25468928,
+  "ended_unix": 1798216154.145924
+}

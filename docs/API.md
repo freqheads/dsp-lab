@@ -39,6 +39,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Export PCM24 | `pcm.write_pcm24` |
 | Compare renders | `quality.windowed_residual_metrics`, `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
+| Evaluate blocked sample-online YIN | `experimental::BlockedRollingYin8` with explicit eight-divisible window; [nonexact arithmetic and timing contract](api/blocked-yin.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |

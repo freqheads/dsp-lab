@@ -1,0 +1,9 @@
+[ 50%] Building CXX object CMakeFiles/cpp-neumaier-interleave.dir/cpp_neumaier_interleave.cpp.o
+[100%] Linking CXX executable cpp-neumaier-interleave
+[100%] Built target cpp-neumaier-interleave
+[ 50%] Building CXX object CMakeFiles/cpp-crossing-verification-scratch.dir/cpp_crossing_verification_scratch.cpp.o
+[100%] Linking CXX executable cpp-crossing-verification-scratch
+[100%] Built target cpp-crossing-verification-scratch
+[ 50%] Building CXX object CMakeFiles/cpp-blocked-yin.dir/cpp_blocked_yin.cpp.o
+[100%] Linking CXX executable cpp-blocked-yin
+[100%] Built target cpp-blocked-yin

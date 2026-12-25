@@ -1,0 +1,116 @@
+{
+  "schema": "package32-scope-v1",
+  "timed": false,
+  "outer_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx",
+  "outer_workspace_removed": true,
+  "python": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+  },
+  "cmake": {
+    "path": "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "sha256": "c184007ffe4122d32968aec3570036e7f119de12ddf6129942475846ab6909af"
+  },
+  "compiler": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+  },
+  "launcher": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32-run.py",
+    "sha256": "6011452966892ad84241ebbe922f3bf114ed8cb896ee8ca206b292166c5f98f0"
+  },
+  "installed_check": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32-check.py",
+    "sha256": "59147edd22545eb07de5d72be4394f62d925e348b7d8a42224380f018870a909"
+  },
+  "path": "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin:/private/tmp/dsp-lab-magnitude25-tools:/private/tmp/dsp-lab-blocked-yin33-env/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/opt/homebrew/bin/gh",
+  "stages": [
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/build-process.json",
+      "sha256": "dd0bdead58cd294e976aada9be9583db02171535e72c17fdb9d94b7242c7e679"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/venv-process.json",
+      "sha256": "07e23aaab98a07c4b6e02db83e33cca3454eccb07a9a67de5a1b35831ccdcf9a"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/install-wheel-process.json",
+      "sha256": "225ade2ea4414cdcb151804a0d536fd9396931ea5c82c18c6a83ef1424515daf"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/resources-base-import-process.json",
+      "sha256": "c53a98a851fd1402451552c69762cb6896b18403c81cde71d4a9139e9cf8278b"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/installed-helper-process.json",
+      "sha256": "350dde2bff70ff2df6377ad09c7ac5f0992816c63eeed12c31df274148cb1f28"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/base-cli-process.json",
+      "sha256": "875e3030aabba7a12b258303b14fce5be9b07057a9fe49df43136f2abda699d2"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-configure-process.json",
+      "sha256": "89190d42ccf8d6a076fde4be48d27687e9d104c7e4279e09a14047d2b9b6b067"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-build-process.json",
+      "sha256": "c728f6b2fedad9fe5594af2029963f1de0ab6621d7a84de6cf428e824702ced0"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-interleave-process.json",
+      "sha256": "b8647568f1a011562141156217a5f06cd5aecfcb7690c47b74a57434a14ec848"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-crossing-process.json",
+      "sha256": "aba76a931c942abcb9edc9c789abc9ca4ca8dcf497e1940c4b7ba5a57a793355"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-blocked-yin-process.json",
+      "sha256": "5d4f9447ca44ab983a5ab32a5725cf342ea98ca62eee556cb25b12707ccc37b0"
+    }
+  ],
+  "copy_excludes": [
+    ".git",
+    "build",
+    "dist",
+    "__pycache__",
+    "*.egg-info",
+    "docs/validation/shared31-full*",
+    "docs/validation/shared31-cmake*",
+    "docs/validation/shared31-package*",
+    "docs/validation/shared32-full*",
+    "docs/validation/shared32-cmake*",
+    "docs/validation/shared32-package*",
+    "docs/validation/package32*"
+  ],
+  "wheel": {
+    "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/dist/freqheads_dsp_lab-1.2.0.dev32-py3-none-any.whl",
+    "sha256": "5ac438251e616b0912dd1f5e8ef8cbc298e7533e81d8dda17929c4710eadaf98"
+  },
+  "sdist": {
+    "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/dist/freqheads_dsp_lab-1.2.0.dev32.tar.gz",
+    "sha256": "55a040e5e75cbbef72a8833362a307b26a49d3b478ead19b5157abee6d8c7131"
+  },
+  "sdist_member_count": 506,
+  "sdist_required_resources_equal": true,
+  "sdist_header_hashes_equal": 60,
+  "sdist_required_source_hashes": {
+    "tests/test_artifact_snapshot.py": "d25895577543e8b014e6cfa750091e20231051aefa81d32f187a4236b22d1a3b",
+    "src/dsp_lab/provenance.py": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33",
+    "examples/cpp_crossing_verification_scratch.cpp": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+    "examples/cpp_neumaier_interleave.cpp": "f645acbc4d12af03989dcd821e0c8d00206fed03276e68300e2d3c04c87616ff",
+    "tests/cpp/runtime_blocked_yin_test.cpp": "295cf24053c5ac4499ccaa3ad4718ae1867355e60c18498c1d2a5ab97c7b87b8",
+    "tests/cpp/runtime_fft_yin_reference.hpp": "83a76811bf85953bcf9b34fbc6169fa6ffc9d12c619a58ff9980ec468e4d4249",
+    "tests/cpp/allocation_test_attributes.hpp": "92f08eba05b73e9262e4eade57bd6ecf7d28a315bca35f938488d8ce29f3325b",
+    "tests/test_runtime_blocked_yin.py": "58d64f77ee70c192a4820ca7cdf64f94cff0090e9675225d414117d206b60ffe",
+    "examples/cpp_blocked_yin.cpp": "85a20d4a751644ee5f2ff4e1d05de2f4806640e33437cb1e512628122a8b4d00",
+    "docs/api/blocked-yin.md": "155f59ad8f13124e30c1dfbf52052df6e04c0491955a461da0f04d0bcd3416c8"
+  },
+  "expected_resources": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/expected-resources.json",
+    "sha256": "9fbc281e4e15a56265be8720f63f4b49a843d2027b947040e3a389697e6c3a05"
+  },
+  "status": "pass",
+  "finalized_after_outer_cleanup": true
+}

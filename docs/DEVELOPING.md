@@ -120,6 +120,15 @@ Release versions also occur in the root CMake project and packaged
 
 ## Shared audio runtime ownership
 
+For the separate experimental blocked accumulator, run
+`python -m unittest discover -s tests -p test_runtime_blocked_yin.py -v`.
+The [blocked YIN contract](api/blocked-yin.md) deliberately permits different
+summation from existing trackers. Keep those existing APIs unchanged; require
+independent newest-window, phase, lifecycle, allocation and FP checks for the
+new class, followed by the complete consumer's declared signal and callback
+gates. Its CMake tests are `dsp-lab-blocked-yin-default` and
+`dsp-lab-blocked-yin-off`; `dsp-lab-blocked-yin-example` is a runnable example.
+
 Prefer reusable runtime blocks with explicit parameters/policies before adding
 plugin-local algorithms. Generic kernels belong in the C++ runtime; plugin
 sound design, coefficient design, topology, mappings and acceptance stay local.

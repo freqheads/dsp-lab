@@ -1,0 +1,8 @@
+{
+  "scope": "CMake launcher failed before configure/compiler execution",
+  "actual_outer_tool_exit": 1,
+  "exception": "NotADirectoryError: [Errno 20] Not a directory: cmake",
+  "actual_cmake_started": false,
+  "build_directory_created": false,
+  "correction": "Bind the preserved installed CMake/CTest absolute executables; no product/test/source changes."
+}

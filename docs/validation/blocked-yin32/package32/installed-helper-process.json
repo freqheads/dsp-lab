@@ -1,0 +1,37 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "installed-helper",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tests",
+    "-p",
+    "test_artifact_snapshot.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215684.3099709,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215684.575336,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/installed-helper.log",
+    "sha256": "4c073a32e8164545406a564ec5fda216d1ec610be976f6e59d1ca26e798dfb77"
+  }
+}
