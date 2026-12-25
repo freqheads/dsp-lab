@@ -5,6 +5,12 @@ DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
 projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
+The optional [blocked rolling YIN API](api/blocked-yin.md) groups positive
+eight-sample difference sums and reconstructs current-window query edges.
+It deliberately changes accumulation; it neither replaces existing trackers
+nor shortens the configured acquisition history. Select it explicitly and
+qualify the complete consumer before claiming sound or callback improvements.
+
 For bounded, past-only crossing and waveform-repeat evidence, include the
 opt-in [period-hints API](api/period-hints.md). It reports period support and
 ambiguity without selecting a fundamental, shaping input or producing audio.

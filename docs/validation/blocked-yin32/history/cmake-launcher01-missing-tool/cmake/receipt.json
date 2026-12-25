@@ -1,0 +1,9 @@
+{
+  "schema": "dsp-lab-blocked32-cmake-first-check-v1",
+  "status": "failed-retained",
+  "timed": false,
+  "stages": [],
+  "build": "/private/tmp/dsp-lab-blocked-yin33-cmake-build",
+  "install": "/private/tmp/dsp-lab-blocked-yin33-cmake-install",
+  "error": "NotADirectoryError(20, 'Not a directory')"
+}

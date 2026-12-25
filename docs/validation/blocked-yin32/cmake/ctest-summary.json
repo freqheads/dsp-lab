@@ -1,0 +1,618 @@
+{
+  "schema": "dsp-lab-blocked32-retained-ctest-summary-v1",
+  "derived_only_from_existing_log": true,
+  "raw_log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/cmake/ctest.log",
+    "bytes": 250737,
+    "sha256": "1294e0f0ab9b02f4f070976fc32ed66dcb90f8d41b5b0de2e5c9b2645e01e60c"
+  },
+  "raw_log_retained_externally_unchanged": true,
+  "tests": 67,
+  "passed": 67,
+  "failed": 0,
+  "results": [
+    {
+      "ordinal": 1,
+      "of": 67,
+      "test_number": 1,
+      "name": "dsp-lab-prepared-fft-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.32
+    },
+    {
+      "ordinal": 2,
+      "of": 67,
+      "test_number": 2,
+      "name": "dsp-lab-prepared-fft-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.27
+    },
+    {
+      "ordinal": 3,
+      "of": 67,
+      "test_number": 3,
+      "name": "dsp-lab-coordinate-view-api",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 4,
+      "of": 67,
+      "test_number": 4,
+      "name": "dsp-lab-runtime-resampling",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.28
+    },
+    {
+      "ordinal": 5,
+      "of": 67,
+      "test_number": 5,
+      "name": "dsp-lab-runtime-period-hints",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 6,
+      "of": 67,
+      "test_number": 6,
+      "name": "dsp-lab-runtime-lpc",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 7,
+      "of": 67,
+      "test_number": 7,
+      "name": "dsp-lab-burg-lpc-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 8,
+      "of": 67,
+      "test_number": 8,
+      "name": "dsp-lab-burg-lpc-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 9,
+      "of": 67,
+      "test_number": 9,
+      "name": "dsp-lab-lpc-conditioning-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 10,
+      "of": 67,
+      "test_number": 10,
+      "name": "dsp-lab-lpc-conditioning-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 11,
+      "of": 67,
+      "test_number": 11,
+      "name": "dsp-lab-spline-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 12,
+      "of": 67,
+      "test_number": 12,
+      "name": "dsp-lab-spline-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 13,
+      "of": 67,
+      "test_number": 13,
+      "name": "dsp-lab-delayed-last-vector",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 14,
+      "of": 67,
+      "test_number": 14,
+      "name": "dsp-lab-delayed-last-scalar",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 15,
+      "of": 67,
+      "test_number": 15,
+      "name": "dsp-lab-cpu-policies-vector",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.15
+    },
+    {
+      "ordinal": 16,
+      "of": 67,
+      "test_number": 16,
+      "name": "dsp-lab-cpu-policies-scalar",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.15
+    },
+    {
+      "ordinal": 17,
+      "of": 67,
+      "test_number": 17,
+      "name": "dsp-lab-runtime-profile",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.2
+    },
+    {
+      "ordinal": 18,
+      "of": 67,
+      "test_number": 18,
+      "name": "dsp-lab-runtime",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.18
+    },
+    {
+      "ordinal": 19,
+      "of": 67,
+      "test_number": 19,
+      "name": "dsp-lab-fir",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 20,
+      "of": 67,
+      "test_number": 20,
+      "name": "dsp-lab-runtime-pitch",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.62
+    },
+    {
+      "ordinal": 21,
+      "of": 67,
+      "test_number": 21,
+      "name": "dsp-lab-runtime-pitch-contract-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.64
+    },
+    {
+      "ordinal": 22,
+      "of": 67,
+      "test_number": 22,
+      "name": "dsp-lab-negative-difference-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.28
+    },
+    {
+      "ordinal": 23,
+      "of": 67,
+      "test_number": 23,
+      "name": "dsp-lab-negative-difference-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 24,
+      "of": 67,
+      "test_number": 24,
+      "name": "dsp-lab-neumaier-policies-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.15
+    },
+    {
+      "ordinal": 25,
+      "of": 67,
+      "test_number": 25,
+      "name": "dsp-lab-neumaier-policies-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.15
+    },
+    {
+      "ordinal": 26,
+      "of": 67,
+      "test_number": 26,
+      "name": "dsp-lab-neumaier-soa-twosum-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.18
+    },
+    {
+      "ordinal": 27,
+      "of": 67,
+      "test_number": 27,
+      "name": "dsp-lab-neumaier-soa-twosum-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 28,
+      "of": 67,
+      "test_number": 28,
+      "name": "dsp-lab-neumaier-startup-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.88
+    },
+    {
+      "ordinal": 29,
+      "of": 67,
+      "test_number": 29,
+      "name": "dsp-lab-neumaier-startup-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 1.11
+    },
+    {
+      "ordinal": 30,
+      "of": 67,
+      "test_number": 30,
+      "name": "dsp-lab-negative-difference-example",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 31,
+      "of": 67,
+      "test_number": 31,
+      "name": "dsp-lab-ui-plotter",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 32,
+      "of": 67,
+      "test_number": 32,
+      "name": "dsp-lab-ui-spectrum",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 33,
+      "of": 67,
+      "test_number": 33,
+      "name": "dsp-lab-ui-scalar-widgets",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 34,
+      "of": 67,
+      "test_number": 34,
+      "name": "dsp-lab-runtime-pair-vector",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 35,
+      "of": 67,
+      "test_number": 35,
+      "name": "dsp-lab-runtime-pair-scalar",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 36,
+      "of": 67,
+      "test_number": 36,
+      "name": "dsp-lab-rt-resource",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 37,
+      "of": 67,
+      "test_number": 37,
+      "name": "dsp-lab-runtime-blocks",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.2
+    },
+    {
+      "ordinal": 38,
+      "of": 67,
+      "test_number": 38,
+      "name": "dsp-lab-paired-real-fft-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.18
+    },
+    {
+      "ordinal": 39,
+      "of": 67,
+      "test_number": 39,
+      "name": "dsp-lab-paired-real-fft-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 40,
+      "of": 67,
+      "test_number": 40,
+      "name": "dsp-lab-paired-cache-view-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 41,
+      "of": 67,
+      "test_number": 41,
+      "name": "dsp-lab-cached-read-session-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.25
+    },
+    {
+      "ordinal": 42,
+      "of": 67,
+      "test_number": 42,
+      "name": "dsp-lab-paired-cache-view-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 43,
+      "of": 67,
+      "test_number": 43,
+      "name": "dsp-lab-cached-read-session-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.27
+    },
+    {
+      "ordinal": 44,
+      "of": 67,
+      "test_number": 44,
+      "name": "dsp-lab-binary-scale-product-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.24
+    },
+    {
+      "ordinal": 45,
+      "of": 67,
+      "test_number": 45,
+      "name": "dsp-lab-binary-scale-product-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.32
+    },
+    {
+      "ordinal": 46,
+      "of": 67,
+      "test_number": 46,
+      "name": "dsp-lab-certified-periodic-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.21
+    },
+    {
+      "ordinal": 47,
+      "of": 67,
+      "test_number": 47,
+      "name": "dsp-lab-certified-periodic-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.28
+    },
+    {
+      "ordinal": 48,
+      "of": 67,
+      "test_number": 48,
+      "name": "dsp-lab-cached-power9-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.18
+    },
+    {
+      "ordinal": 49,
+      "of": 67,
+      "test_number": 49,
+      "name": "dsp-lab-cached-power9-fallback-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.23
+    },
+    {
+      "ordinal": 50,
+      "of": 67,
+      "test_number": 50,
+      "name": "dsp-lab-cached-power9-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.18
+    },
+    {
+      "ordinal": 51,
+      "of": 67,
+      "test_number": 51,
+      "name": "dsp-lab-cached-power9-fallback-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 52,
+      "of": 67,
+      "test_number": 52,
+      "name": "dsp-lab-cached-push-spans-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.45
+    },
+    {
+      "ordinal": 53,
+      "of": 67,
+      "test_number": 53,
+      "name": "dsp-lab-cached-push-spans-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.55
+    },
+    {
+      "ordinal": 54,
+      "of": 67,
+      "test_number": 54,
+      "name": "dsp-lab-cached-push-spans-rounding-aware",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.48
+    },
+    {
+      "ordinal": 55,
+      "of": 67,
+      "test_number": 55,
+      "name": "dsp-lab-spline-compact-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.36
+    },
+    {
+      "ordinal": 56,
+      "of": 67,
+      "test_number": 56,
+      "name": "dsp-lab-spline-compact-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.35
+    },
+    {
+      "ordinal": 57,
+      "of": 67,
+      "test_number": 57,
+      "name": "dsp-lab-bounded-exp",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 58,
+      "of": 67,
+      "test_number": 58,
+      "name": "dsp-lab-exact-unary-cache-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 59,
+      "of": 67,
+      "test_number": 59,
+      "name": "dsp-lab-exact-unary-cache-fast",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.19
+    },
+    {
+      "ordinal": 60,
+      "of": 67,
+      "test_number": 60,
+      "name": "dsp-lab-bounded-hypot-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 61,
+      "of": 67,
+      "test_number": 61,
+      "name": "dsp-lab-bounded-hypot-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 62,
+      "of": 67,
+      "test_number": 62,
+      "name": "dsp-lab-fft-yin-curve-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 63,
+      "of": 67,
+      "test_number": 63,
+      "name": "dsp-lab-fft-yin-tracker-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 64,
+      "of": 67,
+      "test_number": 64,
+      "name": "dsp-lab-fft-yin-curve-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.16
+    },
+    {
+      "ordinal": 65,
+      "of": 67,
+      "test_number": 65,
+      "name": "dsp-lab-fft-yin-tracker-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.17
+    },
+    {
+      "ordinal": 66,
+      "of": 67,
+      "test_number": 66,
+      "name": "dsp-lab-blocked-yin-default",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.24
+    },
+    {
+      "ordinal": 67,
+      "of": 67,
+      "test_number": 67,
+      "name": "dsp-lab-blocked-yin-off",
+      "status": "Passed",
+      "elapsed_seconds_observed": 0.31
+    }
+  ],
+  "blocked_yin_contracts": [
+    {
+      "test_number": 66,
+      "source_line": 716,
+      "report": {
+        "schema": "dsp-lab-blocked-yin-contracts-v1",
+        "checks": 673659,
+        "failures": 0,
+        "fp_scopes": 2,
+        "block_size": 8,
+        "preserves_accumulator_sequence": false,
+        "compiled_lanes": 4,
+        "oracle_cases": 60,
+        "raw_checks": 187504,
+        "normalized_checks": 26236,
+        "estimate_checks": 1806,
+        "first_ready_cases": 60,
+        "first_ready_phase_mask": 255,
+        "current_phase_mask": 255,
+        "estimate_phase_mask": 255,
+        "allocation_hook_controls": 6,
+        "failed_prepare_injections": 10,
+        "move_controls": 4,
+        "processing_allocations": 0,
+        "processing_frees": 0,
+        "reset_allocations": 0,
+        "reset_frees": 0,
+        "largest_raw_absolute_error": 0,
+        "largest_normalized_absolute_error": 0,
+        "largest_rms_absolute_error": 0,
+        "scope": "bounded independent-literal diagnostics; not old-bit, consumer, CPU or universal error qualification"
+      }
+    },
+    {
+      "test_number": 67,
+      "source_line": 724,
+      "report": {
+        "schema": "dsp-lab-blocked-yin-contracts-v1",
+        "checks": 673659,
+        "failures": 0,
+        "fp_scopes": 2,
+        "block_size": 8,
+        "preserves_accumulator_sequence": false,
+        "compiled_lanes": 4,
+        "oracle_cases": 60,
+        "raw_checks": 187504,
+        "normalized_checks": 26236,
+        "estimate_checks": 1806,
+        "first_ready_cases": 60,
+        "first_ready_phase_mask": 255,
+        "current_phase_mask": 255,
+        "estimate_phase_mask": 255,
+        "allocation_hook_controls": 6,
+        "failed_prepare_injections": 10,
+        "move_controls": 4,
+        "processing_allocations": 0,
+        "processing_frees": 0,
+        "reset_allocations": 0,
+        "reset_frees": 0,
+        "largest_raw_absolute_error": 0,
+        "largest_normalized_absolute_error": 0,
+        "largest_rms_absolute_error": 0,
+        "scope": "bounded independent-literal diagnostics; not old-bit, consumer, CPU or universal error qualification"
+      }
+    }
+  ],
+  "scope": "Native contract checks; elapsed observations do not establish callback CPU or device acceptance."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "wheel-consumer-crossing",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-crossing-verification-scratch"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-crossing-verification-scratch"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215689.126209,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215689.416419,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-crossing.log",
+    "sha256": "04fb796cd389c2e2c702d3a865f45f6b7280525c10f52897f1209228523a7559"
+  }
+}

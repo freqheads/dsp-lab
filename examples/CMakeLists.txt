@@ -44,3 +44,6 @@ target_link_libraries(cpp-bounded-exp PRIVATE DSPLab::runtime)
 
 add_executable(cpp-exact-unary-cache cpp_exact_unary_cache.cpp)
 target_link_libraries(cpp-exact-unary-cache PRIVATE DSPLab::runtime)
+
+add_executable(cpp-blocked-yin cpp_blocked_yin.cpp)
+target_link_libraries(cpp-blocked-yin PRIVATE DSPLab::runtime)

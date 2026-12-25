@@ -1,0 +1,1 @@
+{"schema":"dsp-lab-blocked-yin-example-v1","passed":true,"sample_rate":256,"pushes":1024,"required_history":321,"first_ready":321,"estimates":101,"ready":true,"voiced":true,"rounded_period":16,"block_size":8,"preserves_accumulator_sequence":false,"compiled_lanes":4,"caller_environment_restored":true}

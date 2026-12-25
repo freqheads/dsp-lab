@@ -255,6 +255,13 @@ kernel can match while the complete engine differs under another compiler;
 compare both levels with production flags. A fixed-size shared plan can retain
 the original combined algorithm boundary when smaller helper calls cannot.
 
+The optional [blocked rolling YIN API](docs/api/blocked-yin.md) is an intentional
+summation change, not an exact-preservation extraction. Keep its original
+window, query clocks and full consumer objective explicit; qualify raw output,
+quiet cancellation and pitch/voicing behavior before target timing. Grouped
+arithmetic adds no audio queue and does not shorten pitch acquisition. Never
+infer default or callback admission from a kernel or post-warmup pass.
+
 ## Evaluate generated and external DSP backends
 
 Faust and Signalsmith are optional candidates, not automatic upgrades. Start
