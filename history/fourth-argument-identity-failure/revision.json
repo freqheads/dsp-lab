@@ -1,0 +1,42 @@
+{
+  "schema": "dsp-lab-interleave30-failed-api-revision-v1",
+  "created_unix": 1798191571.652894,
+  "reason": "Original identity gate retains typeid(T).name(); appended fourth template argument changes all prior type names. Preserve original arity and append backend5 instead. Direct new-policy state/FP tests passed; old-name complete traces failed. No audio/consumer execution occurred.",
+  "files": [
+    {
+      "relative": "src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+      "sha256": "4d28d295e7d863f357267086aadc3146956bb488998cc62b516dfaed9a74bebf"
+    },
+    {
+      "relative": "tests/test_runtime_neumaier_interleave.py",
+      "sha256": "cda62973304c0ea2a950e327b6d5d0d2b5477e4f1ec2f1d6216df064c9207dee"
+    },
+    {
+      "relative": "tests/cpp/runtime_neumaier_interleave_test.cpp",
+      "sha256": "180af7dcfc042e01ee1ad2816f218fb785fcffe1f71bdfca68b9dfc620509736"
+    },
+    {
+      "relative": "tests/test_runtime_neumaier_soa_twosum.py",
+      "sha256": "017c1dcb83b2fe233643e5752eda70da4182c62c768d525bbe2e2c059fd14eb3"
+    },
+    {
+      "relative": "examples/cpp_neumaier_interleave.cpp",
+      "sha256": "817e6d4a3d24e76e90d8d840e8544e36876cce4904e25a66bc599cca599de0e0"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/interleave30-new-tests-receipt.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/interleave30-new-tests-receipt.json",
+      "sha256": "8d87b3e2fafd1f2c992ea765c59ad27fd96c7f3734b64fa8443433cb9dda1478"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/interleave30-new-tests-receipt-initial-compile-failure.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/interleave30-new-tests-receipt-initial-compile-failure.json",
+      "sha256": "125569b9931ea301e064d1baeccf940545d5c618cce04564eb3536bdfa7644fc"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-compatibility.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-compatibility.json",
+      "sha256": "767541aef2e891716c081119e8b0bc33c32a097485f16e99f15356bee26eabed"
+    }
+  ]
+}

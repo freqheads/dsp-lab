@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shlex
 import shutil
 import subprocess
@@ -18,6 +19,31 @@ from dsp_lab.cpp import compare_programs, get_include, include_flags
 
 ROOT=Path(__file__).resolve().parents[1]
 OLD_SHA='f2bed3c34ced811598ab2f2dbda5890ab4b165415280c75ff3a42838efb3fdd5'
+V29_SHA='2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8'
+
+
+def interleave29_header(text):
+    """Reverse only marked replay-order additions to the exact published29 source."""
+    pattern=re.compile(r'^[ \t]*// INTERLEAVE30_BEGIN (\w+)\n.*?'
+                       r'^[ \t]*// INTERLEAVE30_END \1\n',re.MULTILINE|re.DOTALL)
+    names=[match.group(1) for match in pattern.finditer(text)]
+    if names!=['backend','enum','policy_guard','traits','kernel',
+               'startup_remove','startup_add','steady']:
+        raise AssertionError('Unexpected replay-order source boundaries: '+repr(names))
+    old_backend='enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };\n'
+    text=pattern.sub(lambda match:old_backend if match.group(1)=='backend' else '',text)
+    additional='Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4'
+    if text.count(additional)!=6:
+        raise AssertionError('Unexpected appended backend dispatch count')
+    text=text.replace(additional,'Backend == RollingYinBackend::neon4SoATwoSum')
+    storage=('Backend == RollingYinBackend::neon4SoATwoSum ||\n'
+             '                                               Backend == RollingYinBackend::neon4SoATwoSumInterleaved4;')
+    if text.count(storage)!=1:
+        raise AssertionError('Unexpected appended backend storage dispatch count')
+    text=text.replace(storage,'Backend == RollingYinBackend::neon4SoATwoSum;')
+    if hashlib.sha256(text.encode()).hexdigest()!=V29_SHA:
+        raise AssertionError('Published29 original bodies/defaults/layout/source changed')
+    return text
 # Reverse only the explicit additive compile-time wiring, retaining old bodies.
 PROJECTION=(
     ('// The appended composition uses separate storage and the existing TwoSum pair.\n'
@@ -49,6 +75,7 @@ PROJECTION=(
 
 def original_header():
     text=(get_include()/'dsp_lab/runtime_pitch_neumaier.hpp').read_text()
+    text=interleave29_header(text)
     for current,old,count in PROJECTION:
         if text.count(current)!=count:
             raise AssertionError('Unexpected source projection count: '+current)

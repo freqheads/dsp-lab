@@ -1,0 +1,870 @@
+--- a/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp
+@@ -25,6 +25,10 @@
+ // Explicit startup schedule. Public readiness, window, publication and history
+ // stay unchanged; deferred8 retains each lag's chronological arithmetic.
+ enum class RollingYinStartupLagUpdate { eager, deferred8 };
++// INTERLEAVE30_BEGIN enum
++// Optional instruction ordering only; serialPairs retains the original path.
++enum class RollingYinReplayOrder { serialPairs, interleaved4 };
++// INTERLEAVE30_END enum
+ // Explicit additive operation only. Ordinary push() retains strict rejection.
+ enum class RollingYinNegativeDifferencePolicy { none, literalWindowRecompute };
+ // Caller-owned, saturating operation counts. No state/member-layout addition.
+@@ -66,9 +70,12 @@
+ #pragma GCC push_options
+ #pragma GCC optimize ("fp-contract=off")
+ #endif
++// INTERLEAVE30_BEGIN template
+ template<RollingYinBackend Backend = RollingYinBackend::scalar,
+          RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager,
+-         RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>
++         RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager,
++         RollingYinReplayOrder ReplayOrder = RollingYinReplayOrder::serialPairs>
++// INTERLEAVE30_END template
+ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
+     static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4 ||
+                   Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA ||
+@@ -91,6 +98,14 @@
+     static_assert(StartupUpdate == RollingYinStartupLagUpdate::eager || deferred,
+                   "Deferred startup requires the deferred8 lag-update policy");
+     static constexpr bool deferredStartup = StartupUpdate == RollingYinStartupLagUpdate::deferred8;
++    // INTERLEAVE30_BEGIN policy_guard
++    static_assert(ReplayOrder == RollingYinReplayOrder::serialPairs ||
++                  ReplayOrder == RollingYinReplayOrder::interleaved4,
++                  "Unsupported RollingYin replay order");
++    static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||
++                  (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),
++                  "Interleaved4 replay requires SoA TwoSum with both deferred8 schedules");
++    // INTERLEAVE30_END policy_guard
+     static constexpr std::size_t batchSize = 8;
+     struct Sum {
+         double high = 0., low = 0.;
+@@ -319,6 +334,16 @@
+     static constexpr RollingYinBackend requestedBackend = Backend;
+     static constexpr RollingYinLagUpdate lagUpdatePolicy = LagUpdate;
+     static constexpr RollingYinStartupLagUpdate startupLagUpdatePolicy = StartupUpdate;
++    // INTERLEAVE30_BEGIN traits
++    static constexpr RollingYinReplayOrder requestedReplayOrder = ReplayOrder;
++    static constexpr RollingYinReplayOrder compiledReplayOrder() noexcept {
++#if defined(__aarch64__)
++        return ReplayOrder;
++#else
++        return RollingYinReplayOrder::serialPairs;
++#endif
++    }
++    // INTERLEAVE30_END traits
+     static constexpr RollingYinLagStorage lagStoragePolicy = separateLagStorage
+         ? RollingYinLagStorage::separate : RollingYinLagStorage::interleaved;
+     static constexpr std::size_t maximumPendingSamples = deferred ? batchSize - 1 : 0;
+@@ -799,6 +824,74 @@
+         vst1q_u64(counts, count);
+         std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+     }
++    // INTERLEAVE30_BEGIN kernel
++    // Two independent two-lag chains share each sample broadcast. Every lane
++    // retains its original chronological term/count/zero-clear operations.
++    // Only complete contiguous four-lag spans use this path; the original
++    // paired routines retain all ring seams and unsupported spans unchanged.
++    template<bool Remove> __attribute__((always_inline)) void replaySeparateFour(std::size_t lag,
++            const double* newestSamples, const double* oldestSamples) noexcept {
++        const auto size = history_.size();
++        const auto newestAge = this->pending_ + lag;
++        auto newestIndex = write_ >= newestAge ? write_ - newestAge : size - (newestAge - write_);
++        const auto oldestAge = newestAge + config_.windowSamples;
++        auto oldestIndex = write_ >= oldestAge ? write_ - oldestAge : size - (oldestAge - write_);
++        if (newestIndex < 3 || this->pending_ > size - newestIndex ||
++                (Remove && (oldestIndex < 3 || this->pending_ > size - oldestIndex))) {
++            if constexpr (Remove) {
++                replaySeparatePair(lag, newestSamples, oldestSamples);
++                replaySeparatePair(lag + 2, newestSamples, oldestSamples);
++            } else {
++                replayStartupAddPair(lag, newestSamples);
++                replayStartupAddPair(lag + 2, newestSamples);
++            }
++            return;
++        }
++        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
++        std::uint64_t counts[4];
++        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
++        auto count0 = vld1q_u64(counts), count1 = vld1q_u64(counts + 2);
++        auto high0 = vld1q_f64(differences_.high.data() + lag);
++        auto low0 = vld1q_f64(differences_.low.data() + lag);
++        auto high1 = vld1q_f64(differences_.high.data() + lag + 2);
++        auto low1 = vld1q_f64(differences_.low.data() + lag + 2);
++        const auto zero = vdupq_n_f64(0.);
++        const auto zeroCount = vdupq_n_u64(0);
++        const auto reverse = [](const double* samples, std::size_t index) noexcept {
++            const auto pair = vld1q_f64(samples + index - 1);
++            return vextq_f64(pair, pair, 1);
++        };
++        for (std::size_t frame = 0; frame < this->pending_; ++frame) {
++            const auto sample = vdupq_n_f64(newestSamples[frame]);
++            const auto newest0 = roundedSquarePair(vsubq_f64(sample, reverse(history_.data(), newestIndex)));
++            const auto newest1 = roundedSquarePair(vsubq_f64(sample, reverse(history_.data(), newestIndex - 2)));
++            addNeumaierPair(high0, low0, newest0);
++            addNeumaierPair(high1, low1, newest1);
++            count0 = vsubq_u64(count0, vcgtq_f64(newest0, zero));
++            count1 = vsubq_u64(count1, vcgtq_f64(newest1, zero));
++            if constexpr (Remove) {
++                const auto oldestSample = vdupq_n_f64(oldestSamples[frame]);
++                const auto oldest0 = roundedSquarePair(vsubq_f64(oldestSample, reverse(history_.data(), oldestIndex)));
++                const auto oldest1 = roundedSquarePair(vsubq_f64(oldestSample, reverse(history_.data(), oldestIndex - 2)));
++                addNeumaierPair(high0, low0, vnegq_f64(oldest0));
++                addNeumaierPair(high1, low1, vnegq_f64(oldest1));
++                count0 = vaddq_u64(count0, vcgtq_f64(oldest0, zero));
++                count1 = vaddq_u64(count1, vcgtq_f64(oldest1, zero));
++                ++oldestIndex;
++            }
++            const auto clear0 = vceqq_u64(count0, zeroCount), clear1 = vceqq_u64(count1, zeroCount);
++            high0 = vbslq_f64(clear0, zero, high0); low0 = vbslq_f64(clear0, zero, low0);
++            high1 = vbslq_f64(clear1, zero, high1); low1 = vbslq_f64(clear1, zero, low1);
++            ++newestIndex;
++        }
++        vst1q_f64(differences_.high.data() + lag, high0);
++        vst1q_f64(differences_.low.data() + lag, low0);
++        vst1q_f64(differences_.high.data() + lag + 2, high1);
++        vst1q_f64(differences_.low.data() + lag + 2, low1);
++        vst1q_u64(counts, count0); vst1q_u64(counts + 2, count1);
++        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
++    }
++    // INTERLEAVE30_END kernel
+     __attribute__((always_inline)) void replayLagStoragePair(std::size_t lag,
+             const double* newestSamples, const double* oldestSamples) noexcept {
+         if constexpr (separateLagStorage)
+@@ -893,9 +986,19 @@
+                 newestSamples[frame] = ago(age);
+                 if (fullRemovalEnd) oldestSamples[frame] = ago(age + window);
+             }
++            // INTERLEAVE30_BEGIN startup_remove
++            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4)
++                for (; lag + 3 <= fullRemovalEnd; lag += 4)
++                    replaySeparateFour<true>(lag, newestSamples, oldestSamples);
++            // INTERLEAVE30_END startup_remove
+             for (; lag + 1 <= fullRemovalEnd; lag += 2)
+                 replayLagStoragePair(lag, newestSamples, oldestSamples);
+             for (; lag <= anyRemovalEnd; ++lag) replayStartupLag(lag);
++            // INTERLEAVE30_BEGIN startup_add
++            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4)
++                for (; lag + 3 <= fullAddEnd; lag += 4)
++                    replaySeparateFour<false>(lag, newestSamples, oldestSamples);
++            // INTERLEAVE30_END startup_add
+             for (; lag + 1 <= fullAddEnd; lag += 2)
+                 replayStartupAddPair(lag, newestSamples);
+         }
+@@ -923,6 +1026,12 @@
+                 newestSamples[frame] = ago(age);
+                 oldestSamples[frame] = ago(age + config_.windowSamples);
+             }
++            // INTERLEAVE30_BEGIN steady
++            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4) {
++                for (; lag + 3 <= maximumLag_ + 1; lag += 4)
++                    replaySeparateFour<true>(lag, newestSamples, oldestSamples);
++            } else
++            // INTERLEAVE30_END steady
+             for (; lag + 3 <= maximumLag_ + 1; lag += 4) {
+                 replayLagStoragePair(lag, newestSamples, oldestSamples);
+                 replayLagStoragePair(lag + 2, newestSamples, oldestSamples);
+--- /dev/null
++++ b/tests/test_runtime_neumaier_interleave.py
+@@ -0,0 +1,224 @@
++"""Exact replay-order qualification against the hash-bound original dev29 owner.
++
++The reference changes namespace only after its original bytes are verified.
++The C++ fixture compares owned high/low/count/history/energy state directly;
++public current queries are never replaced with forced flushes.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import shlex
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++from dsp_lab.cpp import get_include, include_flags
++from dsp_lab.provenance import sha256, write_json
++from test_runtime_neumaier_soa_twosum import interleave29_header
++
++
++ROOT = Path(__file__).resolve().parents[1]
++ORIGINAL_SHA = '2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8'
++POLICIES = ('default', 'off', 'fast')
++
++
++def reference_header():
++    text = interleave29_header((get_include() / 'dsp_lab/runtime_pitch_neumaier.hpp').read_text())
++    if hashlib.sha256(text.encode()).hexdigest() != ORIGINAL_SHA:
++        raise AssertionError('The independent reference is not the original dev29 header')
++    marker = 'namespace dsp_lab::runtime {'
++    if text.count(marker) != 1:
++        raise AssertionError('Unexpected original namespace boundary')
++    return text.replace(marker, 'namespace dsp_lab::runtime29 {\nusing namespace dsp_lab::runtime;', 1)
++
++
++@unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++17 compiler unavailable')
++class NeumaierInterleaveContracts(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.receipt = None
++        cls.receipt_path = os.environ.get('DSP_LAB_INTERLEAVE_RECEIPT')
++        if cls.receipt_path:
++            launch = shutil.which(os.environ.get('CXX', 'c++'))
++            compiler = Path(launch).resolve(strict=True)
++            version = subprocess.run([launch, '--version'], capture_output=True, text=True, timeout=30)
++            paths = [ROOT / 'tests/test_runtime_neumaier_interleave.py',
++                     ROOT / 'tests/cpp/runtime_neumaier_interleave_test.cpp',
++                     ROOT / 'tests/cpp/runtime_neumaier_contracts.cpp',
++                     ROOT / 'tests/cpp/runtime_neumaier_negative_repair_access.hpp',
++                     ROOT / 'tests/test_runtime_neumaier_soa_twosum.py',
++                     ROOT / 'examples/cpp_neumaier_interleave.cpp',
++                     get_include() / 'dsp_lab/runtime_pitch_neumaier.hpp',
++                     get_include() / 'dsp_lab/runtime_pitch.hpp']
++            cls.receipt = {
++                'schema': 'dsp-lab-interleaved-replay30-native-test-receipt-v1',
++                'scope': 'correctness/state/FP/allocation tests; no callback or throughput admission',
++                'compiler': {'launch': launch, 'resolved': str(compiler), 'sha256': sha256(compiler),
++                             'version_argv': [launch, '--version'], 'version_exit': version.returncode,
++                             'version_stdout': version.stdout, 'version_stderr': version.stderr},
++                'python': {'path': os.path.realpath(os.sys.executable),
++                           'sha256': sha256(os.sys.executable), 'version': os.sys.version},
++                'environment': {name: os.environ.get(name) for name in
++                                ('PATH', 'CXX', 'CXXFLAGS', 'PYTHONPATH', 'PYTHONDONTWRITEBYTECODE')},
++                'platform_machine': platform.machine(),
++                'source_hashes': {str(path): sha256(path) for path in paths},
++                'original29_header_sha256': ORIGINAL_SHA,
++                'commands': [],
++            }
++            if platform.system() == 'Darwin':
++                for label, argv in (
++                        ('xcrun_selected_clang', ['xcrun', '--find', 'clang++']),
++                        ('sdk', ['xcrun', '--show-sdk-path'])):
++                    result = subprocess.run(argv, capture_output=True, text=True, timeout=30)
++                    row = {'argv': argv, 'returncode': result.returncode,
++                           'stdout': result.stdout, 'stderr': result.stderr}
++                    if label == 'xcrun_selected_clang' and result.returncode == 0:
++                        selected = Path(result.stdout.strip()).resolve(strict=True)
++                        row.update(resolved=str(selected), sha256=sha256(selected))
++                    cls.receipt['compiler'][label] = row
++                native = Path('/usr/bin/c++').resolve(strict=True)
++                cls.receipt['compiler']['native_launch'] = {'resolved': str(native), 'sha256': sha256(native)}
++            cls.save_receipt()
++
++    @classmethod
++    def save_receipt(cls):
++        if cls.receipt is not None:
++            write_json(cls.receipt_path, cls.receipt)
++
++    def invoke(self, argv, *, input=None, timeout=120, kind='command', artifact=None):
++        result = subprocess.run(argv, input=input, capture_output=True, text=True, timeout=timeout)
++        if self.receipt is not None:
++            row = {'kind': kind, 'argv': [str(value) for value in argv], 'returncode': result.returncode,
++                   'stdout': result.stdout, 'stderr': result.stderr}
++            if input is not None:
++                row['stdin_sha256'] = hashlib.sha256(input.encode()).hexdigest()
++            if artifact is not None and Path(artifact).is_file():
++                row['artifact_sha256_before_cleanup'] = sha256(artifact)
++            type(self).receipt['commands'].append(row)
++            type(self).save_receipt()
++        return result
++
++    def flags(self, policy='default'):
++        flags = ['-std=c++17', '-O2', '-fno-fast-math', '-Wall', '-Wextra', '-Werror', '-pedantic',
++                 *shlex.split(os.environ.get('CXXFLAGS', ''))]
++        if policy != 'default':
++            flags += ['-ffp-contract=' + policy]
++        return flags
++
++    def build(self, source, binary, policy='default', extra=(), overlay=None):
++        includes = ([] if overlay is None else ['-I' + str(overlay)]) + include_flags()
++        result = self.invoke([os.environ.get('CXX', 'c++'), *self.flags(policy), *extra, *includes,
++                              str(source), '-o', str(binary)], kind='build-' + policy, artifact=binary)
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++
++    def test_original29_state_queries_frontiers_lifecycle_and_fp(self):
++        with tempfile.TemporaryDirectory(prefix='neumaier interleave contracts ') as directory:
++            root = Path(directory)
++            (root / 'dsp_lab').mkdir()
++            (root / 'dsp_lab/runtime_pitch_neumaier29.hpp').write_text(reference_header())
++            for policy in POLICIES:
++                with self.subTest(policy=policy):
++                    binary = root / policy
++                    self.build(ROOT / 'tests/cpp/runtime_neumaier_interleave_test.cpp', binary,
++                               policy, overlay=root)
++                    ran = self.invoke([str(binary)], timeout=180, kind='direct-state-' + policy,
++                                      artifact=binary)
++                    self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
++                    record = json.loads(ran.stdout)
++                    self.assertEqual(record['failures'], 0, record)
++                    self.assertGreater(record['queries'], 10000)
++                    self.assertEqual(record['pending_seen'], [True] * 8)
++                    self.assertEqual(record['forced_flush_seen'], [True] * 8)
++                    self.assertEqual(record['tiny_window_pending_seen'], [[True] * 8, [True] * 8])
++                    self.assertEqual(record['full_rate'], 44100)
++                    self.assertEqual((record['full_window'], record['full_cadence']), (704, 29))
++                    self.assertEqual(record['drift_samples'], 150000)
++                    self.assertEqual(record['processing_allocations'], 0)
++                    self.assertEqual(record['processing_frees'], 0)
++                    self.assertEqual(record['candidate_bytes'], record['original_bytes'])
++                    self.assertEqual(record['candidate_alignment'], record['original_alignment'])
++                    self.assertEqual(record['requested_replay'], 1)
++                    arm = platform.machine().lower() in ('aarch64', 'arm64')
++                    self.assertEqual(record['compiled_replay'], 1 if arm else 0)
++                    self.assertEqual(record['native_arm_fz_scopes'], 2 if arm else 0)
++            # Deliberately perturb a retained low component: exact state coverage
++            # must detect it even when the main sum or public pitch is unchanged.
++            fault = root / 'fault'
++            self.build(ROOT / 'tests/cpp/runtime_neumaier_interleave_test.cpp', fault,
++                       extra=['-DDSP_LAB_INTERLEAVE_TEST_CORRUPT=1'], overlay=root)
++            ran = self.invoke([str(fault)], timeout=180, kind='intentional-low-component-fault', artifact=fault)
++            self.assertNotEqual(ran.returncode, 0)
++            self.assertGreater(json.loads(ran.stdout)['failures'], 0)
++            self.assertIn('DIFFERENCE', ran.stderr)
++
++    def test_existing_independent_mathematical_contracts(self):
++        # Reuse the original oracle/drift/lifecycle/allocation contract bodies.
++        # Only their selected owner alias changes; no second oracle is invented.
++        source = (ROOT / 'tests/cpp/runtime_neumaier_contracts.cpp').read_text()
++        start = source.index('using RollingYin=dsp_lab::runtime::NeumaierRollingYin<')
++        end = source.index('using dsp_lab::runtime::RollingYinConfig;', start)
++        source = source[:start] + (
++            'using RollingYin=dsp_lab::runtime::NeumaierRollingYin<\n'
++            ' dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum,\n'
++            ' dsp_lab::runtime::RollingYinLagUpdate::deferred8,\n'
++            ' dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8,\n'
++            ' dsp_lab::runtime::RollingYinReplayOrder::interleaved4>;\n') + source[end:]
++        with tempfile.TemporaryDirectory(prefix='neumaier interleave original oracle ') as directory:
++            root = Path(directory)
++            staged = root / 'original-contracts-interleaved.cpp'
++            staged.write_text(source)
++            for policy in POLICIES:
++                with self.subTest(policy=policy):
++                    binary = root / policy
++                    self.build(staged, binary, policy)
++                    ran = self.invoke([str(binary)], timeout=180, kind='existing-oracle-' + policy,
++                                      artifact=binary)
++                    self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
++                    for name in ('configuration', 'oracle', 'reset', 'cadence', 'moves', 'signals',
++                                 'drift', 'allocation'):
++                        self.assertIn(name + ' passed', ran.stdout)
++
++    def test_invalid_replay_policies_are_compile_errors(self):
++        prefix = '#include <dsp_lab/runtime_pitch_neumaier.hpp>\nnamespace rt=dsp_lab::runtime;\n'
++        rows = (
++            ('neon4SoATwoSum', 'deferred8', 'deferred8', 'interleaved4', True),
++            ('neon4SoATwoSum', 'deferred8', 'deferred8', 'static_cast<rt::RollingYinReplayOrder>(2)', False),
++            ('scalar', 'deferred8', 'deferred8', 'interleaved4', False),
++            ('neon4', 'deferred8', 'deferred8', 'interleaved4', False),
++            ('neon4SoA', 'deferred8', 'deferred8', 'interleaved4', False),
++            ('neon4SoATwoSum', 'eager', 'eager', 'interleaved4', False),
++            ('neon4SoATwoSum', 'deferred8', 'eager', 'interleaved4', False),
++        )
++        for backend, update, startup, replay, valid in rows:
++            with self.subTest(backend=backend, update=update, startup=startup, replay=replay):
++                replay = replay if replay.startswith('static_cast') else 'rt::RollingYinReplayOrder::' + replay
++                source = prefix + (
++                    'static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::' + backend +
++                    ',rt::RollingYinLagUpdate::' + update + ',rt::RollingYinStartupLagUpdate::' + startup +
++                    ',' + replay + '>)>0);\n')
++                built = self.invoke([os.environ.get('CXX', 'c++'), *self.flags(), *include_flags(),
++                                     '-fsyntax-only', '-x', 'c++', '-'], input=source, timeout=60,
++                                    kind='policy-valid' if valid else 'policy-intentional-rejection')
++                if valid:
++                    self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
++                else:
++                    self.assertNotEqual(built.returncode, 0)
++                    self.assertIn('static assertion', built.stderr)
++
++    def test_runnable_explicit_interleaved_example(self):
++        with tempfile.TemporaryDirectory(prefix='neumaier interleave example ') as directory:
++            binary = Path(directory) / 'example'
++            self.build(ROOT / 'examples/cpp_neumaier_interleave.cpp', binary)
++            ran = self.invoke([str(binary)], timeout=30, kind='runnable-example', artifact=binary)
++            self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
++            record = json.loads(ran.stdout)
++            self.assertEqual(record['requested_replay'], 1)
++            self.assertEqual(record['first_ready'], record['required_history'])
++            self.assertLessEqual(record['maximum_pending'], 7)
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ b/tests/cpp/runtime_neumaier_interleave_test.cpp
+@@ -0,0 +1,372 @@
++// SPDX-License-Identifier: MIT
++// Direct complete-owner comparison against the hash-bound original dev29 header.
++#include "runtime_neumaier_negative_repair_access.hpp"
++#if defined(__clang__)
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wkeyword-macro"
++#endif
++#define private public
++#if defined(__clang__)
++#pragma clang diagnostic pop
++#endif
++#include <dsp_lab/runtime_pitch_neumaier29.hpp>
++#undef private
++#include <cfenv>
++#include <memory>
++#if defined(__SSE__)
++#include <xmmintrin.h>
++#endif
++
++namespace {
++namespace rt = dsp_lab::runtime;
++namespace old = dsp_lab::runtime29;
++using Candidate = rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,
++    rt::RollingYinLagUpdate::deferred8, rt::RollingYinStartupLagUpdate::deferred8,
++    rt::RollingYinReplayOrder::interleaved4>;
++using Serial = rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,
++    rt::RollingYinLagUpdate::deferred8, rt::RollingYinStartupLagUpdate::deferred8>;
++using Original = old::NeumaierRollingYin<old::RollingYinBackend::neon4SoATwoSum,
++    old::RollingYinLagUpdate::deferred8, old::RollingYinStartupLagUpdate::deferred8>;
++static_assert(std::is_same<Serial, rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,
++    rt::RollingYinLagUpdate::deferred8, rt::RollingYinStartupLagUpdate::deferred8,
++    rt::RollingYinReplayOrder::serialPairs>>::value, "old arity retains serial pairs");
++static_assert(sizeof(Candidate) == sizeof(Original) && alignof(Candidate) == alignof(Original),
++              "replay order adds no owner storage or alignment");
++static_assert(sizeof(Serial) == sizeof(Original) && alignof(Serial) == alignof(Original));
++static_assert(Candidate::requestedReplayOrder == rt::RollingYinReplayOrder::interleaved4);
++static_assert(Serial::requestedReplayOrder == rt::RollingYinReplayOrder::serialPairs);
++static_assert(int(rt::RollingYinReplayOrder::serialPairs) == 0 &&
++              int(rt::RollingYinReplayOrder::interleaved4) == 1);
++static_assert(std::is_nothrow_move_constructible<Candidate>::value &&
++              std::is_nothrow_move_assignable<Candidate>::value &&
++              !std::is_copy_constructible<Candidate>::value);
++#if defined(__aarch64__)
++static_assert(Candidate::compiledReplayOrder() == rt::RollingYinReplayOrder::interleaved4);
++static_assert(Candidate::compiledBackend() == rt::RollingYinBackend::neon4TwoSum);
++#else
++static_assert(Candidate::compiledReplayOrder() == rt::RollingYinReplayOrder::serialPairs);
++static_assert(Candidate::compiledBackend() == rt::RollingYinBackend::scalar);
++#endif
++static_assert(Serial::compiledReplayOrder() == rt::RollingYinReplayOrder::serialPairs);
++bool monitoring = false;
++std::uint64_t allocations = 0, frees = 0, checks = 0, failures = 0, queries = 0;
++std::uint64_t pendingSeen[8]{}, forcedSeen[8]{};
++bool tinyPendingSeen[2][8]{}, maximumLagParitySeen[2]{};
++std::size_t currentFrame = 0;
++std::uint64_t bits(double value) { std::uint64_t out; std::memcpy(&out, &value, sizeof out); return out; }
++void check(bool ok, const char* label) {
++    ++checks;
++    if (!ok && ++failures <= 16) std::fprintf(stderr, "DIFFERENCE %s frame=%zu\n", label, currentFrame);
++}
++void exact(double a, double b, const char* label, std::size_t lag = 0) {
++    ++checks;
++    if (bits(a) != bits(b) && ++failures <= 16)
++        std::fprintf(stderr, "DIFFERENCE %s frame=%zu lag=%zu old=%016llx new=%016llx\n",
++            label, currentFrame, lag, static_cast<unsigned long long>(bits(a)),
++            static_cast<unsigned long long>(bits(b)));
++}
++void resultEqual(const rt::RollingYinResult& a, const rt::RollingYinResult& b) {
++    check(a.ready == b.ready && a.updated == b.updated && a.voiced == b.voiced &&
++        a.samplesSeen == b.samplesSeen && a.estimateSample == b.estimateSample,
++        "complete result flags and publication clocks");
++    exact(a.frequencyHz, b.frequencyHz, "frequency"); exact(a.periodSamples, b.periodSamples, "period");
++    exact(a.confidence, b.confidence, "confidence"); exact(a.rms, b.rms, "RMS");
++}
++template<class T> T clone(const T& a) {
++    T b; b.config_ = a.config_; b.result_ = a.result_; b.history_ = a.history_;
++    b.normalized_ = a.normalized_; b.differences_ = a.differences_; b.nonzeroPairs_ = a.nonzeroPairs_;
++    b.energy_ = a.energy_; b.minimumLag_ = a.minimumLag_; b.maximumLag_ = a.maximumLag_;
++    b.required_ = a.required_; b.write_ = a.write_; b.count_ = a.count_; b.sinceEstimate_ = a.sinceEstimate_;
++    b.nonzeroEnergy_ = a.nonzeroEnergy_; b.maximumInput_ = a.maximumInput_; b.prepared_ = a.prepared_;
++    b.pending_ = a.pending_; return b;
++}
++template<class A, class B> void stateEqual(const A& a, const B& b) {
++    resultEqual(a.result_, b.result_);
++    exact(a.config_.sampleRate, b.config_.sampleRate, "config rate");
++    exact(a.config_.minHz, b.config_.minHz, "config min Hz");
++    exact(a.config_.maxHz, b.config_.maxHz, "config max Hz");
++    exact(a.config_.threshold, b.config_.threshold, "config threshold");
++    exact(a.config_.silenceRms, b.config_.silenceRms, "config silence");
++    check(a.config_.windowSamples == b.config_.windowSamples &&
++          a.config_.estimateCadence == b.config_.estimateCadence, "config window/cadence");
++    check(a.write_ == b.write_ && a.count_ == b.count_ && a.pending_ == b.pending_ &&
++        a.sinceEstimate_ == b.sinceEstimate_ && a.nonzeroEnergy_ == b.nonzeroEnergy_ &&
++        a.minimumLag_ == b.minimumLag_ && a.maximumLag_ == b.maximumLag_ &&
++        a.required_ == b.required_ && a.prepared_ == b.prepared_, "complete owner scalar state");
++    exact(a.maximumInput_, b.maximumInput_, "input bound");
++    exact(a.energy_.high, b.energy_.high, "energy high"); exact(a.energy_.low, b.energy_.low, "energy low");
++    check(a.history_.size() == b.history_.size() && a.normalized_.size() == b.normalized_.size() &&
++        a.nonzeroPairs_.size() == b.nonzeroPairs_.size(), "owner array extents");
++    if (a.history_.size() != b.history_.size() || a.normalized_.size() != b.normalized_.size() ||
++        a.nonzeroPairs_.size() != b.nonzeroPairs_.size()) return;
++    for (std::size_t i = 0; i < a.history_.size(); ++i) exact(a.history_[i], b.history_[i], "history", i);
++    for (std::size_t i = 0; i < a.normalized_.size(); ++i) exact(a.normalized_[i], b.normalized_[i], "normalized", i);
++    for (std::size_t i = 0; i < a.nonzeroPairs_.size(); ++i) {
++        exact(a.differences_[i].high, b.differences_[i].high, "lag high", i);
++        exact(a.differences_[i].low, b.differences_[i].low, "lag low", i);
++        check(a.nonzeroPairs_[i] == b.nonzeroPairs_[i], "nonzero pair count");
++    }
++}
++void clearFlags() {
++    (void)std::feclearexcept(FE_ALL_EXCEPT);
++#if defined(__aarch64__)
++    __asm__ volatile("msr fpsr, %0" :: "r"(std::uint64_t(0)) : "memory");
++#endif
++}
++std::uint64_t flags() {
++#if defined(__aarch64__)
++    std::uint64_t out; __asm__ volatile("mrs %0, fpsr" : "=r"(out)); return out;
++#else
++    return std::uint64_t(std::fetestexcept(FE_ALL_EXCEPT));
++#endif
++}
++template<class T> void historyGeometry(const T& tracker) {
++    check(tracker.history_.size() == tracker.config_.windowSamples + tracker.maximumLag_ + 10,
++          "deferred history includes the complete eight-sample retention margin");
++    maximumLagParitySeen[tracker.maximumLag_ % 2] = true;
++    if (!tracker.pending_) return;
++    check(tracker.pending_ <= 8, "private replay pending is in one through eight");
++    if (tracker.config_.windowSamples == 2 || tracker.config_.windowSamples == 3)
++        tinyPendingSeen[tracker.config_.windowSamples - 2][tracker.pending_ - 1] = true;
++    for (std::size_t lag = 1; lag + 3 <= tracker.maximumLag_ + 1; lag += 4) {
++        const auto newestAge = tracker.pending_ + lag;
++        const auto oldestAge = newestAge + tracker.config_.windowSamples;
++        check(newestAge < tracker.history_.size() && oldestAge < tracker.history_.size(),
++              "four-lag first-lane ages remain strictly within history even at tiny windows");
++        check(tracker.pending_ + lag + 3 + tracker.config_.windowSamples < tracker.history_.size(),
++              "four-lag last-lane complete old age fits the retained history");
++    }
++}
++void push(Original& a, Candidate& b, double value, bool fullState) {
++    clearFlags(); monitoring = true; const auto ar = a.push(value); const auto af = flags(); monitoring = false;
++    clearFlags(); monitoring = true; const auto br = b.push(value); const auto bf = flags(); monitoring = false;
++    check(af == bf, "same complete-push exception flags"); resultEqual(ar, br);
++    check(a.pending_ == b.pending_ && b.pending_ <= 7, "same pending bound"); ++pendingSeen[b.pending_];
++    historyGeometry(b);
++#if defined(DSP_LAB_INTERLEAVE_TEST_CORRUPT) && DSP_LAB_INTERLEAVE_TEST_CORRUPT
++    if (currentFrame == 21 && b.nonzeroPairs_.size() > 4) b.differences_.low[4] = 0x1p-100;
++#endif
++    if (fullState) stateEqual(a, b);
++}
++void flush(Original& a, Candidate& b) {
++    clearFlags(); monitoring = true; a.flushPendingLagSums(); const auto af = flags(); monitoring = false;
++    clearFlags(); monitoring = true; b.flushPendingLagSums(); const auto bf = flags(); monitoring = false;
++    check(af == bf, "same explicit-flush exception flags"); stateEqual(a, b);
++}
++void queriesEqual(const Original& a, const Candidate& b) {
++    for (std::size_t lag = 0; lag <= a.maximumLag() + 2; ++lag) {
++        clearFlags(); monitoring = true; const double av = a.differenceAtLag(lag); const auto af = flags(); monitoring = false;
++        clearFlags(); monitoring = true; const double bv = b.differenceAtLag(lag); const auto bf = flags(); monitoring = false;
++        exact(av, bv, "current query", lag); check(af == bf, "same current-query exception flags");
++        exact(a.normalizedDifferenceAtLag(lag), b.normalizedDifferenceAtLag(lag), "published curve query", lag);
++        ++queries;
++    }
++    // Reference queries are immutable; direct original-owner equality after
++    // candidate queries witnesses that no pending state was materialized.
++    stateEqual(a, b);
++}
++struct Environment {
++    std::fenv_t saved{};
++#if defined(__aarch64__)
++    std::uint64_t fpcr = 0, fpsr = 0, nearest = 0;
++#elif defined(__SSE__)
++    unsigned csr = 0, nearest = 0;
++#endif
++    Environment() {
++#if defined(__aarch64__)
++        __asm__ volatile("mrs %0,fpcr" : "=r"(fpcr)); __asm__ volatile("mrs %0,fpsr" : "=r"(fpsr));
++#elif defined(__SSE__)
++        csr = _mm_getcsr();
++#endif
++        check(std::feholdexcept(&saved) == 0 && std::fesetround(FE_TONEAREST) == 0, "masked nearest environment");
++#if defined(__aarch64__)
++        __asm__ volatile("mrs %0,fpcr" : "=r"(nearest));
++#elif defined(__SSE__)
++        nearest = _mm_getcsr();
++#endif
++    }
++    void select(int fz) {
++#if defined(__aarch64__)
++        const auto value = (nearest & ~(std::uint64_t(1) << 24)) | (std::uint64_t(fz) << 24);
++        __asm__ volatile("msr fpcr,%0\n\tisb" :: "r"(value) : "memory");
++        std::uint64_t actual; __asm__ volatile("mrs %0,fpcr" : "=r"(actual)); check(actual == value, "actual ARM FZ scope");
++#elif defined(__SSE__)
++        const auto value = (nearest & ~((1u << 15) | (1u << 6))) | (unsigned(fz) << 15);
++        _mm_setcsr(value); check(_mm_getcsr() == value, "actual SSE FTZ scope, DAZ off");
++#else
++        (void)fz;
++#endif
++    }
++    ~Environment() {
++        (void)std::fesetenv(&saved);
++#if defined(__aarch64__)
++        __asm__ volatile("msr fpcr,%0\n\tisb" :: "r"(fpcr) : "memory");
++        __asm__ volatile("msr fpsr,%0" :: "r"(fpsr) : "memory");
++#elif defined(__SSE__)
++        _mm_setcsr(csr);
++#endif
++    }
++};
++void exercise(std::size_t window, int scenario, bool full, bool odd = false) {
++    rt::RollingYinConfig cfg; cfg.sampleRate = full ? 44100. : 8000.;
++    cfg.minHz = full ? 65. : odd ? 520. : 500.; cfg.maxHz = full ? 1000. : 2000.;
++    cfg.windowSamples = window; cfg.estimateCadence = 29; cfg.silenceRms = 1.e-7;
++    Original a; Candidate b; a.prepare(cfg); b.prepare(cfg); stateEqual(a, b);
++    const auto required = a.requiredHistorySamples();
++    const auto count = required + (full ? 768 : 320);
++    std::uint32_t random = 913; std::uint64_t firstReady = 0;
++    for (std::size_t frame = 0; frame < count; ++frame) {
++        currentFrame = frame; random = 1664525u * random + 1013904223u;
++        double x = double(int(random >> 16) - 32768) * 0x1p-19;
++        if (scenario == 1) x = .125 * std::sin(.173 * double(frame));
++        if (scenario == 2) x = frame % 3 ? 0x1p-520 : -0x1p-530;
++        if (scenario == 3) x = frame % 5 == 0 ? .5 : frame % 5 == 1 ? -0x1p-40 : 0.;
++        if (scenario == 4 && frame == required + 5) x = std::numeric_limits<double>::quiet_NaN();
++        if (scenario == 4 && frame == required + 11) x = std::numeric_limits<double>::infinity();
++        if (!full && frame > required + 128) x = 0.;
++        if (full) x = .1 * std::sin(6.2831853071795864769 * 800. * double(frame) / cfg.sampleRate)
++                       + .025 * std::cos(6.2831853071795864769 * 1600. * double(frame) / cfg.sampleRate);
++        push(a, b, x, true);
++        if (a.result().ready && !firstReady) firstReady = a.result().samplesSeen;
++        if (!full || a.result().updated || frame % 29 == 0 || b.write_ < 8) queriesEqual(a, b);
++        if (b.pending_ && (!forcedSeen[b.pending_ - 1] || frame % 127 == 0)) {
++            const auto length = b.pending_; auto ac = clone(a); auto bc = clone(b);
++            flush(ac, bc); ++forcedSeen[length - 1];
++            for (std::size_t lag = 0; lag <= a.maximumLag() + 1; ++lag)
++                exact(b.differenceAtLag(lag), bc.differenceAtLag(lag), "current query versus selected materialization", lag);
++            stateEqual(a, b);
++        }
++        if (frame == required + 3) {
++            Original movedA(std::move(a)); Candidate movedB(std::move(b));
++            check(!a.prepared() && !b.prepared(), "move leaves both sources unprepared");
++            a = std::move(movedA); b = std::move(movedB);
++            check(!movedA.prepared() && !movedB.prepared(), "move assignment leaves sources unprepared"); stateEqual(a, b);
++        }
++    }
++    if (scenario != 4) check(firstReady == required, "same exact first readiness sample");
++    auto beforeA = clone(a); auto beforeB = clone(b); auto invalid = cfg; invalid.sampleRate = 0.;
++    bool rejectedA = false, rejectedB = false;
++    try { a.prepare(invalid); } catch (const std::invalid_argument&) { rejectedA = true; }
++    try { b.prepare(invalid); } catch (const std::invalid_argument&) { rejectedB = true; }
++    check(rejectedA && rejectedB, "invalid prepare rejected transactionally");
++    stateEqual(a, beforeA); stateEqual(b, beforeB); stateEqual(a, b);
++    monitoring = true; a.reset(); b.reset(); monitoring = false; stateEqual(a, b);
++    check(!a.ready() && !b.ready() && b.pending_ == 0 && b.result().samplesSeen == 0, "reset clears complete publication/pending state");
++}
++void forcedEight(std::size_t window = 31, bool odd = false) {
++    rt::RollingYinConfig cfg; cfg.sampleRate = 8000; cfg.minHz = odd ? 520. : 500.; cfg.maxHz = 2000;
++    cfg.windowSamples = window; cfg.estimateCadence = 29;
++    Original a; Candidate b; a.prepare(cfg); b.prepare(cfg);
++    for (std::size_t n = 0; n < a.requiredHistorySamples(); ++n) {
++        currentFrame = n; push(a, b, .125 * std::sin(.173 * double(n)), false);
++    }
++    check(a.pending_ == 0 && a.sinceEstimate_ == 0, "first publication flush is an exact batch origin");
++    auto priorA = clone(a); auto priorB = clone(b);
++    for (std::size_t n = 0; n < 8; ++n) {
++        currentFrame = n; push(a, b, .0625 * std::cos(.227 * double(n)), true);
++    }
++    check(a.pending_ == 0 && b.pending_ == 0, "automatic full-eight replay completed");
++    auto stagedA = clone(a); auto stagedB = clone(b);
++    // Recreate the exact pre-replay state at eight: live history/energy/results
++    // are already the post-push values, only lag storage and pending differ.
++    stagedA.differences_ = priorA.differences_; stagedB.differences_ = priorB.differences_;
++    stagedA.nonzeroPairs_ = priorA.nonzeroPairs_; stagedB.nonzeroPairs_ = priorB.nonzeroPairs_;
++    stagedA.pending_ = stagedB.pending_ = 8;
++    historyGeometry(stagedB);
++    flush(stagedA, stagedB); stateEqual(a, stagedA); stateEqual(b, stagedB); ++forcedSeen[7];
++}
++void drift() {
++    // Same procedural stream as the existing independent mathematical contract.
++    // That contract is also compiled unchanged except for its owner alias.
++    rt::RollingYinConfig cfg; cfg.sampleRate = 8000.; cfg.minHz = 125.; cfg.maxHz = 1000.;
++    cfg.windowSamples = 127; cfg.estimateCadence = 13; cfg.silenceRms = 1.e-14;
++    Original a; Candidate b; a.prepare(cfg); b.prepare(cfg);
++    for (std::size_t n = 0; n < 150000; ++n) {
++        currentFrame = n;
++        const double x = n < 50000 ? .8 * std::sin(.171 * double(n)) + .13 * std::cos(.071 * double(n))
++            : n < 100000 ? .25 + 1.e-10 * std::sin(6.2831853071795864769 * 250. * double(n) / cfg.sampleRate) : .25;
++        push(a, b, x, n % 997 == 0 || n + 1 == 150000);
++        if (n % 997 == 0) queriesEqual(a, b);
++        if (n > 100300 && a.result().updated) check(!a.result().voiced && !b.result().voiced, "constant drift tail remains unvoiced");
++    }
++    flush(a, b); stateEqual(a, b);
++}
++} // namespace
++
++void* operator new(std::size_t n) { if (monitoring) ++allocations; if (auto* p = std::malloc(n ? n : 1)) return p; throw std::bad_alloc(); }
++void operator delete(void* p) noexcept { if (monitoring && p) ++frees; std::free(p); }
++void* operator new[](std::size_t n) { return ::operator new(n); }
++void operator delete[](void* p) noexcept { ::operator delete(p); }
++void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
++void operator delete[](void* p, std::size_t) noexcept { ::operator delete(p); }
++
++int main() {
++    require(Candidate::requestedReplayOrder == rt::RollingYinReplayOrder::interleaved4,
++            "the fixture exercises the explicitly requested interleaved policy");
++    const auto rounding = std::fegetround();
++#if defined(__aarch64__)
++    std::uint64_t originalFpcr, originalFpsr;
++    __asm__ volatile("mrs %0,fpcr" : "=r"(originalFpcr)); __asm__ volatile("mrs %0,fpsr" : "=r"(originalFpsr));
++    constexpr int armScopes = 2;
++#else
++    constexpr int armScopes = 0;
++#endif
++#if defined(__SSE__)
++    const auto originalCsr = _mm_getcsr();
++#endif
++#if defined(__aarch64__) || defined(__SSE__)
++    constexpr int scopes = 2;
++#else
++    constexpr int scopes = 1;
++#endif
++    {
++        Environment environment;
++        for (int fz = 0; fz < scopes; ++fz) {
++            environment.select(fz);
++            for (std::size_t window : {std::size_t(2), std::size_t(3), std::size_t(7), std::size_t(8), std::size_t(31)})
++                for (int scenario = 0; scenario < 5; ++scenario) exercise(window, scenario, false);
++            exercise(2, 3, false, true); exercise(3, 2, false, true);
++            exercise(704, 0, true); forcedEight();
++            for (std::size_t window : {std::size_t(2), std::size_t(3)}) {
++                forcedEight(window); forcedEight(window, true);
++            }
++            drift();
++        }
++    }
++    check(std::fegetround() == rounding, "caller rounding restored");
++#if defined(__aarch64__)
++    std::uint64_t finalFpcr, finalFpsr;
++    __asm__ volatile("mrs %0,fpcr" : "=r"(finalFpcr)); __asm__ volatile("mrs %0,fpsr" : "=r"(finalFpsr));
++    check(finalFpcr == originalFpcr && finalFpsr == originalFpsr, "caller FPCR/FPSR restored exactly");
++#elif defined(__SSE__)
++    check(_mm_getcsr() == originalCsr, "caller MXCSR restored exactly");
++#endif
++    for (auto value : pendingSeen) check(value > 0, "every pending length zero through seven observed");
++    for (auto value : forcedSeen) check(value > 0, "every explicit flush length one through eight observed");
++    for (const auto& window : tinyPendingSeen)
++        for (bool value : window) check(value, "tiny windows two/three each cover private pending one through eight");
++    check(maximumLagParitySeen[0] && maximumLagParitySeen[1], "odd and even maximum lag geometries observed");
++    check(allocations == 0 && frees == 0, "processing/query/flush/reset allocation and free counts");
++    const auto processingAllocations = allocations, processingFrees = frees;
++    monitoring = true; void* witness = ::operator new(32); ::operator delete(witness); monitoring = false;
++    check(allocations == processingAllocations + 1 && frees == processingFrees + 1, "allocation positive control");
++    std::printf("{\"checks\":%llu,\"failures\":%llu,\"queries\":%llu,\"pending_seen\":[",
++        static_cast<unsigned long long>(checks), static_cast<unsigned long long>(failures), static_cast<unsigned long long>(queries));
++    for (int i = 0; i < 8; ++i) std::printf("%s%s", i ? "," : "", pendingSeen[i] ? "true" : "false");
++    std::printf("],\"forced_flush_seen\":[");
++    for (int i = 0; i < 8; ++i) std::printf("%s%s", i ? "," : "", forcedSeen[i] ? "true" : "false");
++    std::printf("],\"tiny_window_pending_seen\":[");
++    for (int w = 0; w < 2; ++w) {
++        std::printf("%s[", w ? "," : "");
++        for (int p = 0; p < 8; ++p) std::printf("%s%s", p ? "," : "", tinyPendingSeen[w][p] ? "true" : "false");
++        std::printf("]");
++    }
++    std::printf("],\"full_rate\":44100,\"full_window\":704,\"full_cadence\":29,\"drift_samples\":150000,"
++        "\"requested_replay\":%d,\"compiled_replay\":%d,\"native_arm_fz_scopes\":%d,\"environment_scopes\":%d,"
++        "\"candidate_bytes\":%zu,\"candidate_alignment\":%zu,\"original_bytes\":%zu,\"original_alignment\":%zu,"
++        "\"processing_allocations\":%llu,\"processing_frees\":%llu}\n",
++        int(Candidate::requestedReplayOrder), int(Candidate::compiledReplayOrder()), armScopes, scopes,
++        sizeof(Candidate), alignof(Candidate), sizeof(Original), alignof(Original),
++        static_cast<unsigned long long>(processingAllocations), static_cast<unsigned long long>(processingFrees));
++    return failures ? 1 : 0;
++}
+--- a/tests/test_runtime_neumaier_soa_twosum.py
++++ b/tests/test_runtime_neumaier_soa_twosum.py
+@@ -8,6 +8,7 @@
+ import os
+ from pathlib import Path
+ import platform
++import re
+ import shlex
+ import shutil
+ import subprocess
+@@ -18,6 +19,24 @@
+ 
+ ROOT=Path(__file__).resolve().parents[1]
+ OLD_SHA='f2bed3c34ced811598ab2f2dbda5890ab4b165415280c75ff3a42838efb3fdd5'
++V29_SHA='2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8'
++
++
++def interleave29_header(text):
++    """Reverse only marked replay-order additions to the exact published29 source."""
++    pattern=re.compile(r'^[ \t]*// INTERLEAVE30_BEGIN (\w+)\n.*?'
++                       r'^[ \t]*// INTERLEAVE30_END \1\n',re.MULTILINE|re.DOTALL)
++    names=[match.group(1) for match in pattern.finditer(text)]
++    if names!=['enum','template','policy_guard','traits','kernel',
++               'startup_remove','startup_add','steady']:
++        raise AssertionError('Unexpected replay-order source boundaries: '+repr(names))
++    old_template=('template<RollingYinBackend Backend = RollingYinBackend::scalar,\n'
++                  '         RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager,\n'
++                  '         RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>\n')
++    text=pattern.sub(lambda match:old_template if match.group(1)=='template' else '',text)
++    if hashlib.sha256(text.encode()).hexdigest()!=V29_SHA:
++        raise AssertionError('Published29 original bodies/defaults/layout/source changed')
++    return text
+ # Reverse only the explicit additive compile-time wiring, retaining old bodies.
+ PROJECTION=(
+     ('// The appended composition uses separate storage and the existing TwoSum pair.\n'
+@@ -49,6 +68,7 @@
+ 
+ def original_header():
+     text=(get_include()/'dsp_lab/runtime_pitch_neumaier.hpp').read_text()
++    text=interleave29_header(text)
+     for current,old,count in PROJECTION:
+         if text.count(current)!=count:
+             raise AssertionError('Unexpected source projection count: '+current)
+--- /dev/null
++++ b/examples/cpp_neumaier_interleave.cpp
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: MIT
++#include <dsp_lab/runtime_pitch_neumaier.hpp>
++#include <cmath>
++#include <cstdio>
++
++int main() {
++    namespace rt = dsp_lab::runtime;
++    using Tracker = rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,
++        rt::RollingYinLagUpdate::deferred8, rt::RollingYinStartupLagUpdate::deferred8,
++        rt::RollingYinReplayOrder::interleaved4>;
++    Tracker tracker;
++    rt::RollingYinConfig config;
++    config.sampleRate = 44100.; config.minHz = 65.; config.maxHz = 1000.;
++    config.windowSamples = 704; config.estimateCadence = 29;
++    tracker.prepare(config);
++    std::size_t firstReady = 0;
++    for (std::size_t block = 0; block < 32; ++block)
++        for (std::size_t i = 0; i < 128; ++i) {
++            const auto frame = block * 128 + i;
++            const auto result = tracker.push(.125 * std::sin(.031 * double(frame)));
++            if (result.ready && !firstReady) firstReady = result.samplesSeen;
++        }
++    std::printf("{\"requested_replay\":%d,\"compiled_replay\":%d,\"first_ready\":%zu,\"required_history\":%zu,\"maximum_pending\":%zu}\n",
++        int(Tracker::requestedReplayOrder), int(Tracker::compiledReplayOrder()),
++        firstReady, tracker.requiredHistorySamples(), Tracker::maximumPendingSamples);
++    return firstReady == tracker.requiredHistorySamples() ? 0 : 1;
++}
+--- /dev/null
++++ b/tests/cpp/runtime_neumaier_interleave_assembly.cpp
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: MIT
++// Compile-only inspection wrappers. No signal, timing or device execution.
++#include "runtime_neumaier_negative_repair_access.hpp"
++using SerialReplay=NeumaierRollingYin<RollingYinBackend::neon4SoATwoSum,
++    RollingYinLagUpdate::deferred8,RollingYinStartupLagUpdate::deferred8>;
++using FourReplay=NeumaierRollingYin<RollingYinBackend::neon4SoATwoSum,
++    RollingYinLagUpdate::deferred8,RollingYinStartupLagUpdate::deferred8,
++    RollingYinReplayOrder::interleaved4>;
++#if defined(__aarch64__)
++extern "C" __attribute__((noinline)) void serial_four(SerialReplay* tracker,std::size_t lag,
++        const double* newest,const double* oldest) {
++    tracker->replaySeparatePair(lag,newest,oldest);
++    tracker->replaySeparatePair(lag+2,newest,oldest);
++}
++extern "C" __attribute__((noinline)) void interleaved_four(FourReplay* tracker,std::size_t lag,
++        const double* newest,const double* oldest) {
++    tracker->replaySeparateFour<true>(lag,newest,oldest);
++}
++#endif
++extern "C" __attribute__((noinline)) void serial_flush(SerialReplay* tracker) {
++    tracker->flushPendingLagSums();
++}
++extern "C" __attribute__((noinline)) void interleaved_flush(FourReplay* tracker) {
++    tracker->flushPendingLagSums();
++}
