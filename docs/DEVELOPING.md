@@ -146,6 +146,17 @@ comparisons under production arithmetic flags when extending this family:
 adding a new inline context can change generated arithmetic despite identical
 expressions. No kernel measurement transfers to a whole-plugin CPU claim.
 
+For cache push traversal, also run
+`python -m unittest discover -s tests -p test_runtime_cached_push_spans.py -v`.
+Its frozen dev25 header is hash-bound and used only in reference include
+precedence. Preserve it unchanged. The fixture emits every scalar status,
+value-bit pattern and exception mask; `compare_programs` compares the complete
+stream under each recipe separately. An injected observation-bit change must
+be detected. Four rounding modes and native AArch64 FZ scopes run with masked
+traps and restored caller environment; compiler support and complete-consumer
+checks remain separate. Respect `CXX`/`CXXFLAGS` and use one coherent SDK header
+tree on macOS. Do not infer timing gains from this preservation test.
+
 
 ### Qualifying optional paired real transforms
 

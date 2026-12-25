@@ -260,30 +260,44 @@ public:
         if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis)for(auto& p:packedFloat)p=vdupq_n_f32(0.f);
 #endif
         const auto& coefficients=plan_.coefficients();
-        for(std::size_t tap=0;tap<Taps;++tap){
-            Values samples{};
+        // Each borrowed window contains exactly Taps samples in at most two
+        // reverse spans. Zip their common contiguous runs before the tap loop;
+        // retain ascending tap/channel order and every original FP operation.
+        // Borrows outlive all raw pointers and forbid history mutation here.
+        std::size_t tap=0;
+        while(tap<Taps){
+            std::size_t spanTaps=Taps-tap;
             for(std::size_t c=0;c<Channels;++c){
                 if(positions[c]==0){if(!windows[c].readNextSpan(spans[c]))return false;positions[c]=spans[c].size;}
-                const float sample=spans[c].data[--positions[c]];
-                if constexpr(Float32Basis)
-                    if(sample!=0.f&&std::abs(sample)<minimumFloatInputMagnitude)return false;
-                samples[c]=double(sample);
+                if(positions[c]<spanTaps)spanTaps=positions[c];
             }
-#if defined(__aarch64__)
-            if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis){
-                const std::array<float,4> values{float(samples[0]),float(samples[1]),float(samples[0]),float(samples[1])};
-                const auto pair=vld1q_f32(values.data());
-                for(std::size_t g=0;g<(Degree+2)/2;++g)
-                    packedFloat[g]=vfmaq_f32(packedFloat[g],pair,vld1q_f32(floatCoefficients_[tap][g].data()));
-            }else if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
-                const auto pair=vld1q_f64(samples.data());
-                for(std::size_t k=0;k<=Degree;++k)packed[k]=vfmaq_n_f64(packed[k],pair,coefficients[tap][k]);
-            }else
-#endif
-            for(std::size_t k=0;k<=Degree;++k)for(std::size_t c=0;c<Channels;++c){
-                if constexpr(Float32Basis)
-                    sums[k][c]=std::fma(floatCoefficients_[tap][k/2][(k%2)*2],float(samples[c]),sums[k][c]);
-                else sums[k][c]=std::fma(coefficients[tap][k],samples[c],sums[k][c]);
+            // A successful readNextSpan is nonempty. spanTaps is positive and
+            // no larger than Taps-tap, so stop cannot overflow or exceed Taps.
+            const std::size_t stop=tap+spanTaps;
+            for(;tap<stop;++tap){
+                Values samples{};
+                for(std::size_t c=0;c<Channels;++c){
+                    const float sample=spans[c].data[--positions[c]];
+                    if constexpr(Float32Basis)
+                        if(sample!=0.f&&std::abs(sample)<minimumFloatInputMagnitude)return false;
+                    samples[c]=double(sample);
+                }
+    #if defined(__aarch64__)
+                if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis){
+                    const std::array<float,4> values{float(samples[0]),float(samples[1]),float(samples[0]),float(samples[1])};
+                    const auto pair=vld1q_f32(values.data());
+                    for(std::size_t g=0;g<(Degree+2)/2;++g)
+                        packedFloat[g]=vfmaq_f32(packedFloat[g],pair,vld1q_f32(floatCoefficients_[tap][g].data()));
+                }else if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
+                    const auto pair=vld1q_f64(samples.data());
+                    for(std::size_t k=0;k<=Degree;++k)packed[k]=vfmaq_n_f64(packed[k],pair,coefficients[tap][k]);
+                }else
+    #endif
+                for(std::size_t k=0;k<=Degree;++k)for(std::size_t c=0;c<Channels;++c){
+                    if constexpr(Float32Basis)
+                        sums[k][c]=std::fma(floatCoefficients_[tap][k/2][(k%2)*2],float(samples[c]),sums[k][c]);
+                    else sums[k][c]=std::fma(coefficients[tap][k],samples[c],sums[k][c]);
+                }
             }
         }
 #if defined(__aarch64__)

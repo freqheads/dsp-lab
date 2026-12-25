@@ -194,3 +194,10 @@ The optional bounded hypotenuse API is header-only and needs no extra package
 or link library. Include `<dsp_lab/runtime_bounded_hypot.hpp>` explicitly and
 use the [documented FP/domain contract](api/bounded-hypot.md). With examples
 and tests enabled, CMake builds its example and default/off contract probes.
+
+The cached-history push traversal uses the existing headers/targets and adds
+no runtime dependency or API option. With `DSP_LAB_BUILD_TESTS=ON`, the
+`dsp-lab-cached-push-spans-{default,off,rounding-aware}` tests compare frozen
+dev25 and current complete observation streams; the latter two recipes require
+Clang/GNU. Rebuild a consumer only after explicitly upgrading its immutable
+pin. These preservation checks do not qualify whole-plugin quality or CPU cost.

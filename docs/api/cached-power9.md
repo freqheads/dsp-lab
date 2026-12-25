@@ -91,6 +91,13 @@ publication checks. A failed push may advance or invalidate derived metadata;
 it never modifies raw samples. Keep calling the original reader when the cache
 is unavailable.
 
+This delegates to the ordinary cache's contiguous reverse-span traversal.
+Span-boundary checks occur between common runs; tap/FMA order, coefficients,
+precision, owner guards and publication remain unchanged. The frozen-dev25
+[preservation tests](../RUNTIME_DSP.md#cached-chebyshev-fir-history-and-coordinate-policy-views)
+compare complete scalar/status/FP-flag streams per compiler recipe. This
+internal traversal change adds no selector, layout change or CPU claim.
+
 `bool tryRead(const Histories&, double ageSamples, Values&) const noexcept`
 checks both current owners and cached frame state before evaluation. Age is in
 **samples**, with age one naming the newest written raw sample. A finite age

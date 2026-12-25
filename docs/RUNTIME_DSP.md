@@ -1172,6 +1172,29 @@ lock or I/O occurs. Cache copy/move are deleted; histories are also nonmovable.
 No raw samples are duplicated. Only derived FIR values, epochs and a plan are
 cached. No borrowed span survives a push/read call.
 
+Push traverses the existing checked reverse spans in common contiguous runs.
+This moves span-boundary tests outside the tap loop while retaining tap order,
+channel loads/conversions, coefficient/FMA order, borrow lifetimes and final
+frame classification/publication. Different channel seam positions are supported.
+There is no API, class layout, precision, coefficient, history, cadence or
+floating-environment change, and no new option to select. The power-cache owner
+delegates to this same traversal. Fewer source-level boundary tests do not
+establish a CPU improvement; complete consumers need their own quality/callback
+qualification after an explicit dependency upgrade.
+
+`tests/test_runtime_cached_push_spans.py` compares complete scalar observation
+streams against the exact frozen dev25 header under compiler-default,
+contraction-off and rounding-aware recipes. Each comparison keeps one recipe on
+both sides; different recipes can produce different results in both versions.
+The fixture covers stereo power/portable caches, mono/three-channel double and
+stereo float32 caches, physical seams, lifecycle/rejection/session behavior and
+tracked processing allocations. It records output bits and `FE_ALL_EXCEPT`
+masks, checks four rounding modes and native AArch64 FZ0/1, and restores the
+masked test environment. This is finite same-platform evidence, without a
+trap-enabled or universal raw-FPSR parity promise. The observation-bit fault
+control checks comparison sensitivity; API rejection controls do not calibrate
+an audio-quality tolerance. CMake provides the same three comparison recipes.
+
 Reset invalidates all derived frames, retains the allocation/plan and records
 current owner epochs. It must follow raw resets. A raw reset without cache reset
 still fails stale-frame checks through `discontinuityEpoch()`. The marker is

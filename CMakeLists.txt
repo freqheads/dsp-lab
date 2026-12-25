@@ -402,6 +402,42 @@ if(DSP_LAB_BUILD_TESTS)
   endforeach()
 endif()
 
+# Internal cache traversal: exact frozen dev25/reference comparison, no selector.
+if(DSP_LAB_BUILD_TESTS)
+  set(cache_span_frozen "${CMAKE_CURRENT_SOURCE_DIR}/tests/cpp/frozen_dev25")
+  file(SHA256 "${cache_span_frozen}/dsp_lab/runtime_cached_chebyshev_history.hpp" cache_span_frozen_sha)
+  if(NOT cache_span_frozen_sha STREQUAL "0c0ca1ac5bd567492025d25486573c5c042acda7d44b47c61ce268fe0ce6e6f2")
+    message(FATAL_ERROR "Frozen dev25 cached history source identity changed")
+  endif()
+  set(cache_span_recipes default)
+  if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    list(APPEND cache_span_recipes off rounding-aware)
+  endif()
+  foreach(cache_span_recipe IN LISTS cache_span_recipes)
+    foreach(cache_span_variant IN ITEMS reference candidate)
+      set(cache_span_target dsp-lab-cached-push-spans-${cache_span_recipe}-${cache_span_variant})
+      add_executable(${cache_span_target} tests/cpp/runtime_cached_push_spans_test.cpp)
+      target_link_libraries(${cache_span_target} PRIVATE DSPLab::runtime)
+      if(cache_span_variant STREQUAL "reference")
+        target_include_directories(${cache_span_target} BEFORE PRIVATE "${cache_span_frozen}")
+      endif()
+      if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(${cache_span_target} PRIVATE -O2 -Wall -Wextra -Werror -pedantic)
+        if(cache_span_recipe STREQUAL "off")
+          target_compile_options(${cache_span_target} PRIVATE -ffp-contract=off)
+        elseif(cache_span_recipe STREQUAL "rounding-aware")
+          target_compile_options(${cache_span_target} PRIVATE -fno-fast-math -frounding-math)
+        endif()
+      endif()
+    endforeach()
+    add_test(NAME dsp-lab-cached-push-spans-${cache_span_recipe}
+      COMMAND ${CMAKE_COMMAND}
+        -DREFERENCE=$<TARGET_FILE:dsp-lab-cached-push-spans-${cache_span_recipe}-reference>
+        -DCANDIDATE=$<TARGET_FILE:dsp-lab-cached-push-spans-${cache_span_recipe}-candidate>
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/cpp/compare_cached_push_spans.cmake")
+  endforeach()
+endif()
+
 # Optional exact stationary RNE factors; ordinary spline defaults stay selected.
 if(DSP_LAB_BUILD_EXAMPLES)
   add_executable(dsp-lab-spline-compact-example examples/cpp_spline_compact.cpp)
