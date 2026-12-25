@@ -1,0 +1,14 @@
+{
+  "schema": "dsp-lab-blocked32-ci-gcc-fixture-correction-v1",
+  "failed_head": "7ae138945ead15f21852f633dc449cf42b5d6deb",
+  "run": 51815315366,
+  "failed_job": "ubuntu-22.04 / Python3.9",
+  "actual_failure": "GCC -Werror=misleading-indentation in test allocation hook before generic contract binary execution",
+  "other_matrix_jobs": "canceled by fail-fast; not independent numerical failures",
+  "correction": "Explicit braces around successful malloc return; unconditional bad_alloc throw stays identical in meaning.",
+  "runtime_header_changed": false,
+  "thresholds_or_compiler_flags_changed": false,
+  "old_test_sha256": "295cf24053c5ac4499ccaa3ad4718ae1867355e60c18498c1d2a5ab97c7b87b8",
+  "new_test_sha256": "07a067894abf49af050a31e584f7945a243be7a8b8a102406977d073e4844da4",
+  "raw_ci_log_sha256": "ee71113175e3c32b9d90dc69943fa2e1c732a6637d91c83d2d0748530e2fa651"
+}

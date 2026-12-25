@@ -386,7 +386,10 @@ void processingAllocationControls(){
 DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new(std::size_t bytes){
     if(memoryPhase!=Phase::none)++allocations[unsigned(memoryPhase)];
     if(failCountdown&&!--failCountdown){++allocationFailureHits;throw std::bad_alloc();}
-    if(auto* p=std::malloc(bytes?bytes:1))return p;throw std::bad_alloc();
+    if(auto* p=std::malloc(bytes?bytes:1)) {
+        return p;
+    }
+    throw std::bad_alloc();
 }
 DSP_LAB_TEST_ALLOCATION_NOINLINE void* operator new[](std::size_t bytes){return ::operator new(bytes);}
 DSP_LAB_TEST_ALLOCATION_NOINLINE void operator delete(void* p) noexcept {if(p&&memoryPhase!=Phase::none)++frees[unsigned(memoryPhase)];std::free(p);}
