@@ -1,5 +1,18 @@
 # Runtime DSP API (C++17)
 
+The additive [experimental causal FFT-YIN family](api/fft-yin.md) provides an
+explicit binary64 accumulator, raw full-lag difference curves, generic
+CMNDF/first-threshold resolver and configured tracker. Include
+`runtime_fft_yin.hpp` explicitly. `configureFftYinOptions<MaxFft,MaxHistory,
+MaxComputedLag>(config,base,output)` derives bounded geometry transactionally
+from caller-selected W/range/cadence; it does not copy consumer tuning.
+Uncertified/ambiguous data is explicit, with retained raw values and literal
+work caps. A query may be ready and unvoiced with a NaN normalized curve while
+still publishing valid original uncentered rolling RMS. Existing ordinary
+RollingYin/Neumaier APIs and umbrella/defaults are untouched. No error
+certificate, sound admission or CPU claim is implied; see the full contract,
+source provenance, runnable example and affected native tests in that guide.
+
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
 filters, smoothing, delays, compression, clipping, and lookahead limiting.
 FATSTACK, Focus DX, Virion and VoxShift compose these primitives while retaining

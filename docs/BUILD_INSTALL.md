@@ -201,3 +201,12 @@ no runtime dependency or API option. With `DSP_LAB_BUILD_TESTS=ON`, the
 dev25 and current complete observation streams; the latter two recipes require
 Clang/GNU. Rebuild a consumer only after explicitly upgrading its immutable
 pin. These preservation checks do not qualify whole-plugin quality or CPU cost.
+
+Experimental FFT-YIN is header-only with no external FFT/backend dependency.
+Use the immutable pin containing `runtime_fft_yin.hpp`, explicit setup options,
+and [the API example](api/fft-yin.md). Enabling examples/tests adds
+`dsp-lab-fft-yin-example` and `dsp-lab-fft-yin-{curve,tracker}-{default,off}`
+contracts. Local Clang/GCC contraction controls require those compilers;
+tests honor `CXX`/`CXXFLAGS` and the active installed/source include resource.
+Rebuild consumers after an explicit pin upgrade; no Python/shared runtime is
+needed in the released plugin. No ordinary tracker alias changes automatically.

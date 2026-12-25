@@ -130,6 +130,17 @@ plugin wrapper checks. Document contracts and run the native tests, full Python
 suite, CMake install and installed-wheel consumer checks. The tests use original
 procedural signals; native/device and listening claims need separate evidence.
 
+For the additive experimental FFT-YIN family, run
+`python -m unittest discover -s tests -p test_runtime_fft_yin.py -v`.
+Keep ordinary rolling headers/methods untouched. The native checks cover raw
+independent windows, generic resolver/finite ordinary dyadic traces, explicit
+multi-rate setup, uncentered RMS on computed unavailable/held queries, guards,
+budget and query chronology under default/off contraction and native ARM FZ.
+Clang/GCC local contraction policy is part of the experimental API; a broad
+ordinary-wrapper extraction/default-preservation claim requires separate frozen
+complete traces. Retain rejected curves/work counts and wrong/skipped evidence
+controls. Do not infer consumer quality or CPU admission from these contracts.
+
 Optional CMSIS FIR changes also require `tests/cpp/fir_test.cpp` compiled with
 `DSP_LAB_TEST_CMSIS`, the external pinned CMSIS headers and all four f64 FIR C
 objects. Run with the same strict floating-point flags across C and C++, and

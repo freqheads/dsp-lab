@@ -196,3 +196,9 @@ For explicit normal-domain magnitude approximation, include
 [bounded hypot contract](api/bounded-hypot.md). CMake builds the standalone
 `dsp-lab-bounded-hypot-example` when examples are enabled. The aggregate runtime
 header and existing magnitude operations remain unchanged.
+
+For explicit causal FFT raw differences and experimental pitch resolution,
+include `<dsp_lab/runtime_fft_yin.hpp>` and read the [FFT-YIN contract](api/fft-yin.md).
+`cpp_fft_yin.cpp` uses a setup-derived explicit owner and no Python runtime.
+The CMake example target is `dsp-lab-fft-yin-example`; ordinary tracker and
+aggregate runtime headers do not opt in automatically.

@@ -286,3 +286,7 @@ The [optional compact RNE spline factors](api/spline-compact.md) document explic
 The [experimental bounded exponential API](api/bounded-exp.md) describes optional normal-input attempts, FP environment rejection, retained original APIs and Decimal sample gates.
 
 Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+The additive [experimental causal FFT-YIN API](api/fft-yin.md) documents raw
+curves, generic resolution, explicit setup/collector policies, ambiguity and
+unavailable-query RMS. Existing rolling tracker entry points remain unchanged.
