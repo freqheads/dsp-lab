@@ -190,3 +190,9 @@ The [compact RNE spline API](api/spline-compact.md) adds an explicit fixed-stora
 The optional [bounded normal-input exponential](api/bounded-exp.md) is a separate experimental header. It requires native binary64, explicit failure fallback and reviewed FP settings; it is not included as a default math backend.
 
 Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+For explicit normal-domain magnitude approximation, include
+`<dsp_lab/runtime_bounded_hypot.hpp>` and follow the
+[bounded hypot contract](api/bounded-hypot.md). CMake builds the standalone
+`dsp-lab-bounded-hypot-example` when examples are enabled. The aggregate runtime
+header and existing magnitude operations remain unchanged.

@@ -20,10 +20,7 @@ class NeumaierStartupContracts(unittest.TestCase):
         flags = [os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-fno-fast-math',
                  '-Wall', '-Wextra', '-Werror', '-pedantic',
                  *shlex.split(os.environ.get('CXXFLAGS', '')),
-                 '-I' + str(ROOT / 'src/dsp_lab/include'), *include_flags()]
-        if platform.system() == 'Darwin':
-            sdk = Path(subprocess.check_output(['xcrun', '--show-sdk-path'], text=True).strip())
-            flags += ['-isystem', str(sdk / 'usr/include/c++/v1')]
+                 *include_flags()]
         return flags
 
     def test_current_header_default_explicit_eager_and_deferred_startup(self):

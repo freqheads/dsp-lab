@@ -189,3 +189,8 @@ code and need neither this package nor Python on the user's MPC/DAW machine.
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+The optional bounded hypotenuse API is header-only and needs no extra package
+or link library. Include `<dsp_lab/runtime_bounded_hypot.hpp>` explicitly and
+use the [documented FP/domain contract](api/bounded-hypot.md). With examples
+and tests enabled, CMake builds its example and default/off contract probes.

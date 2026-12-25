@@ -1692,3 +1692,14 @@ signal response. No admission or default change is implied.
 ### Experimental normal-input bounded exponential
 
 `runtime_bounded_exp.hpp` supplies explicit transactional `experimental::tryNormalDomainExp<9/11>` attempts with the [native-binary64 domain, checked FP environment, original fallback and retained API contract](api/bounded-exp.md). It adds no default replacement or speed/quality admission.
+
+## Optional bounded normal-domain hypotenuse
+
+`<dsp_lab/runtime_bounded_hypot.hpp>` explicitly exposes
+`experimental::boundedNormalHypot(double,double,experimental::HypotRnePolicy)`
+returning `{double value; bool fastUsed;}`. The eligible normal-domain path uses
+rounded multiply, FMA and square root; other values call literal `std::hypot`.
+It is a bounded approximation, not exact library-output reuse. The explicit tag
+promises stable IEEE RNE with masked traps; the API does not set/check FP modes.
+See the [domain, error proof, fallback and runnable example](api/bounded-hypot.md).
+It adds no allocation, state or audio queue and changes no existing default.
