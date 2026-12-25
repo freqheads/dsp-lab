@@ -19,12 +19,18 @@ namespace dsp_lab::runtime {
 // Append-only: scalar=0/neon4=1 retain their identities and defaults.
 // TwoSum uses interleaved storage; SoA retains ordinary Neumaier arithmetic.
 // The appended composition uses separate storage and the existing TwoSum pair.
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
+// INTERLEAVE30_BEGIN backend
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum, neon4SoATwoSumInterleaved4 };
+// INTERLEAVE30_END backend
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 // Explicit startup schedule. Public readiness, window, publication and history
 // stay unchanged; deferred8 retains each lag's chronological arithmetic.
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
+// INTERLEAVE30_BEGIN enum
+// Optional instruction ordering only; serialPairs retains the original path.
+enum class RollingYinReplayOrder { serialPairs, interleaved4 };
+// INTERLEAVE30_END enum
 // Explicit additive operation only. Ordinary push() retains strict rejection.
 enum class RollingYinNegativeDifferencePolicy { none, literalWindowRecompute };
 // Caller-owned, saturating operation counts. No state/member-layout addition.
@@ -72,7 +78,7 @@ template<RollingYinBackend Backend = RollingYinBackend::scalar,
 class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static_assert(Backend == RollingYinBackend::scalar || Backend == RollingYinBackend::neon4 ||
                   Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA ||
-                  Backend == RollingYinBackend::neon4SoATwoSum,
+                  Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4,
                   "Unsupported RollingYin backend");
     static_assert(LagUpdate == RollingYinLagUpdate::eager ||
                   LagUpdate == RollingYinLagUpdate::deferred8,
@@ -83,7 +89,8 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
                   LagUpdate == RollingYinLagUpdate::eager,
                   "RollingYin neon4TwoSum requires the eager lag update policy");
     static constexpr bool separateLagStorage = Backend == RollingYinBackend::neon4SoA ||
-                                               Backend == RollingYinBackend::neon4SoATwoSum;
+                                               Backend == RollingYinBackend::neon4SoATwoSum ||
+                                               Backend == RollingYinBackend::neon4SoATwoSumInterleaved4;
     static constexpr bool deferred = LagUpdate == RollingYinLagUpdate::deferred8;
     static_assert(StartupUpdate == RollingYinStartupLagUpdate::eager ||
                   StartupUpdate == RollingYinStartupLagUpdate::deferred8,
@@ -91,6 +98,14 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static_assert(StartupUpdate == RollingYinStartupLagUpdate::eager || deferred,
                   "Deferred startup requires the deferred8 lag-update policy");
     static constexpr bool deferredStartup = StartupUpdate == RollingYinStartupLagUpdate::deferred8;
+    // INTERLEAVE30_BEGIN policy_guard
+    static constexpr RollingYinReplayOrder ReplayOrder =
+        Backend == RollingYinBackend::neon4SoATwoSumInterleaved4
+            ? RollingYinReplayOrder::interleaved4 : RollingYinReplayOrder::serialPairs;
+    static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||
+                  (Backend == RollingYinBackend::neon4SoATwoSumInterleaved4 && deferred && deferredStartup),
+                  "Interleaved4 replay requires SoA TwoSum with both deferred8 schedules");
+    // INTERLEAVE30_END policy_guard
     static constexpr std::size_t batchSize = 8;
     struct Sum {
         double high = 0., low = 0.;
@@ -162,7 +177,7 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
 #pragma clang fp contract(off)
 #endif
         if constexpr (Backend == RollingYinBackend::neon4TwoSum ||
-                      Backend == RollingYinBackend::neon4SoATwoSum) {
+                      Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4) {
             addTwoSumPair(high, low, value);
             return;
         }
@@ -319,12 +334,22 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
     static constexpr RollingYinBackend requestedBackend = Backend;
     static constexpr RollingYinLagUpdate lagUpdatePolicy = LagUpdate;
     static constexpr RollingYinStartupLagUpdate startupLagUpdatePolicy = StartupUpdate;
+    // INTERLEAVE30_BEGIN traits
+    static constexpr RollingYinReplayOrder requestedReplayOrder = ReplayOrder;
+    static constexpr RollingYinReplayOrder compiledReplayOrder() noexcept {
+#if defined(__aarch64__)
+        return ReplayOrder;
+#else
+        return RollingYinReplayOrder::serialPairs;
+#endif
+    }
+    // INTERLEAVE30_END traits
     static constexpr RollingYinLagStorage lagStoragePolicy = separateLagStorage
         ? RollingYinLagStorage::separate : RollingYinLagStorage::interleaved;
     static constexpr std::size_t maximumPendingSamples = deferred ? batchSize - 1 : 0;
     static constexpr RollingYinBackend compiledBackend() noexcept {
 #if defined(__aarch64__)
-        if constexpr (Backend == RollingYinBackend::neon4SoATwoSum)
+        if constexpr (Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4)
             return RollingYinBackend::neon4TwoSum;
         else if constexpr (separateLagStorage) return RollingYinBackend::neon4;
         else return Backend;
@@ -455,7 +480,7 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
 #if defined(__aarch64__)
             if constexpr (Backend == RollingYinBackend::neon4 ||
                           Backend == RollingYinBackend::neon4TwoSum || Backend == RollingYinBackend::neon4SoA ||
-                          Backend == RollingYinBackend::neon4SoATwoSum) {
+                          Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4) {
                 updateNeumaierRange<true>(1, removable, sample, oldestSample, window);
                 updateNeumaierRange<false>(removable + 1, available, sample, oldestSample, window);
             } else
@@ -799,6 +824,74 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         vst1q_u64(counts, count);
         std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
     }
+    // INTERLEAVE30_BEGIN kernel
+    // Two independent two-lag chains share each sample broadcast. Every lane
+    // retains its original chronological term/count/zero-clear operations.
+    // Only complete contiguous four-lag spans use this path; the original
+    // paired routines retain all ring seams and unsupported spans unchanged.
+    template<bool Remove> __attribute__((always_inline)) void replaySeparateFour(std::size_t lag,
+            const double* newestSamples, const double* oldestSamples) noexcept {
+        const auto size = history_.size();
+        const auto newestAge = this->pending_ + lag;
+        auto newestIndex = write_ >= newestAge ? write_ - newestAge : size - (newestAge - write_);
+        const auto oldestAge = newestAge + config_.windowSamples;
+        auto oldestIndex = write_ >= oldestAge ? write_ - oldestAge : size - (oldestAge - write_);
+        if (newestIndex < 3 || this->pending_ > size - newestIndex ||
+                (Remove && (oldestIndex < 3 || this->pending_ > size - oldestIndex))) {
+            if constexpr (Remove) {
+                replaySeparatePair(lag, newestSamples, oldestSamples);
+                replaySeparatePair(lag + 2, newestSamples, oldestSamples);
+            } else {
+                replayStartupAddPair(lag, newestSamples);
+                replayStartupAddPair(lag + 2, newestSamples);
+            }
+            return;
+        }
+        static_assert(sizeof(std::size_t) == sizeof(std::uint64_t), "ARM64 count width");
+        std::uint64_t counts[4];
+        std::memcpy(counts, nonzeroPairs_.data() + lag, sizeof(counts));
+        auto count0 = vld1q_u64(counts), count1 = vld1q_u64(counts + 2);
+        auto high0 = vld1q_f64(differences_.high.data() + lag);
+        auto low0 = vld1q_f64(differences_.low.data() + lag);
+        auto high1 = vld1q_f64(differences_.high.data() + lag + 2);
+        auto low1 = vld1q_f64(differences_.low.data() + lag + 2);
+        const auto zero = vdupq_n_f64(0.);
+        const auto zeroCount = vdupq_n_u64(0);
+        const auto reverse = [](const double* samples, std::size_t index) noexcept {
+            const auto pair = vld1q_f64(samples + index - 1);
+            return vextq_f64(pair, pair, 1);
+        };
+        for (std::size_t frame = 0; frame < this->pending_; ++frame) {
+            const auto sample = vdupq_n_f64(newestSamples[frame]);
+            const auto newest0 = roundedSquarePair(vsubq_f64(sample, reverse(history_.data(), newestIndex)));
+            const auto newest1 = roundedSquarePair(vsubq_f64(sample, reverse(history_.data(), newestIndex - 2)));
+            addNeumaierPair(high0, low0, newest0);
+            addNeumaierPair(high1, low1, newest1);
+            count0 = vsubq_u64(count0, vcgtq_f64(newest0, zero));
+            count1 = vsubq_u64(count1, vcgtq_f64(newest1, zero));
+            if constexpr (Remove) {
+                const auto oldestSample = vdupq_n_f64(oldestSamples[frame]);
+                const auto oldest0 = roundedSquarePair(vsubq_f64(oldestSample, reverse(history_.data(), oldestIndex)));
+                const auto oldest1 = roundedSquarePair(vsubq_f64(oldestSample, reverse(history_.data(), oldestIndex - 2)));
+                addNeumaierPair(high0, low0, vnegq_f64(oldest0));
+                addNeumaierPair(high1, low1, vnegq_f64(oldest1));
+                count0 = vaddq_u64(count0, vcgtq_f64(oldest0, zero));
+                count1 = vaddq_u64(count1, vcgtq_f64(oldest1, zero));
+                ++oldestIndex;
+            }
+            const auto clear0 = vceqq_u64(count0, zeroCount), clear1 = vceqq_u64(count1, zeroCount);
+            high0 = vbslq_f64(clear0, zero, high0); low0 = vbslq_f64(clear0, zero, low0);
+            high1 = vbslq_f64(clear1, zero, high1); low1 = vbslq_f64(clear1, zero, low1);
+            ++newestIndex;
+        }
+        vst1q_f64(differences_.high.data() + lag, high0);
+        vst1q_f64(differences_.low.data() + lag, low0);
+        vst1q_f64(differences_.high.data() + lag + 2, high1);
+        vst1q_f64(differences_.low.data() + lag + 2, low1);
+        vst1q_u64(counts, count0); vst1q_u64(counts + 2, count1);
+        std::memcpy(nonzeroPairs_.data() + lag, counts, sizeof(counts));
+    }
+    // INTERLEAVE30_END kernel
     __attribute__((always_inline)) void replayLagStoragePair(std::size_t lag,
             const double* newestSamples, const double* oldestSamples) noexcept {
         if constexpr (separateLagStorage)
@@ -882,7 +975,7 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         std::size_t lag = 1;
 #if defined(__aarch64__)
         if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA ||
-                      Backend == RollingYinBackend::neon4SoATwoSum) {
+                      Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4) {
             const auto firstPrevious = count_ - this->pending_, window = config_.windowSamples;
             const auto fullRemovalEnd = firstPrevious > window ? std::min(lastLag, firstPrevious - window) : 0;
             const auto anyRemovalEnd = lastPrevious > window ? std::min(lastLag, lastPrevious - window) : 0;
@@ -893,9 +986,19 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
                 newestSamples[frame] = ago(age);
                 if (fullRemovalEnd) oldestSamples[frame] = ago(age + window);
             }
+            // INTERLEAVE30_BEGIN startup_remove
+            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4)
+                for (; lag + 3 <= fullRemovalEnd; lag += 4)
+                    replaySeparateFour<true>(lag, newestSamples, oldestSamples);
+            // INTERLEAVE30_END startup_remove
             for (; lag + 1 <= fullRemovalEnd; lag += 2)
                 replayLagStoragePair(lag, newestSamples, oldestSamples);
             for (; lag <= anyRemovalEnd; ++lag) replayStartupLag(lag);
+            // INTERLEAVE30_BEGIN startup_add
+            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4)
+                for (; lag + 3 <= fullAddEnd; lag += 4)
+                    replaySeparateFour<false>(lag, newestSamples, oldestSamples);
+            // INTERLEAVE30_END startup_add
             for (; lag + 1 <= fullAddEnd; lag += 2)
                 replayStartupAddPair(lag, newestSamples);
         }
@@ -914,7 +1017,7 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
         std::size_t lag = 1;
 #if defined(__aarch64__)
         if constexpr (Backend == RollingYinBackend::neon4 || Backend == RollingYinBackend::neon4SoA ||
-                      Backend == RollingYinBackend::neon4SoATwoSum) {
+                      Backend == RollingYinBackend::neon4SoATwoSum || Backend == RollingYinBackend::neon4SoATwoSumInterleaved4) {
             // Fixed stack workspace, no allocation or retained second audio ring.
             double newestSamples[batchSize];
             double oldestSamples[batchSize];
@@ -923,6 +1026,12 @@ class NeumaierRollingYin : private detail::RollingYinPendingState<LagUpdate> {
                 newestSamples[frame] = ago(age);
                 oldestSamples[frame] = ago(age + config_.windowSamples);
             }
+            // INTERLEAVE30_BEGIN steady
+            if constexpr (ReplayOrder == RollingYinReplayOrder::interleaved4) {
+                for (; lag + 3 <= maximumLag_ + 1; lag += 4)
+                    replaySeparateFour<true>(lag, newestSamples, oldestSamples);
+            } else
+            // INTERLEAVE30_END steady
             for (; lag + 3 <= maximumLag_ + 1; lag += 4) {
                 replayLagStoragePair(lag, newestSamples, oldestSamples);
                 replayLagStoragePair(lag + 2, newestSamples, oldestSamples);

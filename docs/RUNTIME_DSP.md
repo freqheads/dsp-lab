@@ -705,10 +705,11 @@ consumers that select these types and qualify their complete compiled output.
 ### `runtime_pitch_neumaier.hpp`
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum, neon4SoATwoSumInterleaved4 };
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
+enum class RollingYinReplayOrder { serialPairs, interleaved4 };
 template<RollingYinBackend Backend = RollingYinBackend::scalar,
          RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager,
          RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>
@@ -719,9 +720,9 @@ Only these closed values are supported; unknown cast values fail at template
 instantiation. `requestedBackend`, `lagUpdatePolicy`, `startupLagUpdatePolicy`,
 `lagStoragePolicy` and `maximumPendingSamples` are static constants. `compiledBackend()` reports the
 arithmetic backend: on AArch64 it returns the request except that `neon4SoA`
-reports `neon4` and `neon4SoATwoSum` reports `neon4TwoSum`; on other targets
+reports `neon4` and both `neon4SoATwoSum` requests report `neon4TwoSum`; on other targets
 every request reports the existing `scalar` fallback. `lagStoragePolicy`
-reports `separate` for both SoA requests, including their non-AArch64 scalar
+reports `separate` for every SoA request, including its non-AArch64 scalar
 fallback; all other requests report `interleaved`.
 A request does not prove emitted instructions or a CPU improvement. The backend uses four independent lag lanes,
 not a horizontal combination of lag evidence. The implementation requires the
@@ -758,6 +759,21 @@ Neumaier; retain any strict query/materialization or FZ failure. Its
 [method references and source-only qualification scope](api/neumaier-policies.md#method-references)
 provide no new algorithm or CPU/deadline claim. Measure actual target
 size/alignment equality with ordinary SoA before a performance comparison.
+
+The appended backend `neon4SoATwoSumInterleaved4=5` selects
+[four-lag replay ordering](api/neumaier-interleave.md) only with both schedules
+explicitly `deferred8`. Existing values 0–4 retain `serialPairs` and their original
+bodies, three-argument template arity, type identities and defaults. On AArch64, two independent lag
+pairs advance through each pending frame together when all history spans are
+contiguous; the original pair path handles wraps and remaining pairs, and
+startup frontiers/scalar tails stay unchanged. `requestedReplayOrder` records
+the request; `compiledReplayOrder()` reports it on AArch64 and `serialPairs` on
+other targets, which retain their original scalar fallback. This adds no data
+members, buffers, preparation work, allocation, output queue or changed clock.
+The per-lag arithmetic and count/clear order are retained; inter-lag instruction
+and masked FP exception timing can differ. This source prototype has no CPU or
+complete-consumer qualification. Rebuild consumers selecting the new distinct
+type; this source prototype makes no general C++ binary ABI guarantee.
 
 The public preparation/push/query signatures use existing `RollingYinConfig`
 and `RollingYinResult`:

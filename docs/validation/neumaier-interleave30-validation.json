@@ -1,0 +1,415 @@
+{
+  "schema": "dsp-lab-neumaier-interleave30-validation-v1",
+  "created_unix": 1798193555.209413,
+  "status": "local_shared_qualification_passed_ready_for_root_review",
+  "candidate_version": "1.2.0.dev30",
+  "base_dependency": {
+    "commit": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+    "pull_request": "https://github.com/freqheads/dsp-lab/pull/22",
+    "stacking": "Requires this unmerged dev29 parent; do not describe as independent main-based change"
+  },
+  "branch": "codex/lag-interleave30",
+  "published": false,
+  "root_owns_commit_publication_and_next_consumer_device_phase": true,
+  "source_manifest": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/active-source-interleave30.json",
+    "sha256": "4de3dff37a78393a1a56c19706b2e66260f18c134bf59e494e83783ff1fcf4e5",
+    "active_source_doc_file_count": 17,
+    "exact_files_sha256": {
+      "CMakeLists.txt": "7ef4060bd8912caa7abb781aaff719c1ee1621fc2aba1b59f0c774e153717c49",
+      "MANIFEST.in": "786516d5be7dc5c75d9199b0f327a701c892e4e29f5a14259d0544beeb9f029c",
+      "pyproject.toml": "9678e678d610f429272c3f6c86648f1f7b54359a10e1d33a8e78757ae72a4ae5",
+      "src/dsp_lab/__init__.py": "340c0bc293e46a596ac406673d12b24e2ff131e2b67b906920799659c18cde9d",
+      "src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+      "docs/DEVELOPING.md": "d06f7cc21c2e6d5324acddaeca1c568673a3570220cb186f3ab8e46453a8d3d9",
+      "docs/RUNTIME_DSP.md": "4b891066fb3c5f9b59c057f3e98a8f3fd8a425a630c86b08e275727a027c1ec6",
+      "docs/api/neumaier-policies.md": "6adc1f5774621e354908b02021fb5909763f567da7f8c8aefe03448cfa09b956",
+      "docs/api/neumaier-interleave.md": "6130890e6ce6ac39970571bce4e567ffa38d2d1e0190b7dbfa668154193e054c",
+      "examples/CMakeLists.txt": "d5bee3a9b5add78f86d9c68432a892f41a67490d7a4152e4526fe43eab70def7",
+      "examples/cpp_neumaier_interleave.cpp": "f645acbc4d12af03989dcd821e0c8d00206fed03276e68300e2d3c04c87616ff",
+      "tests/test_runtime_neumaier_soa_twosum.py": "03b9c5bae64bfcba5d74a1152b65db24bd29f3d0f5b77ec81450af90a62fd200",
+      "tests/test_runtime_neumaier_interleave.py": "0be1e470a2d16a6f8a319394695ed29c5a598b2490ae0a04319006ce404c1422",
+      "tests/cpp/runtime_neumaier_interleave_test.cpp": "e1dee32e7b900fe8d312de1e539b98321dd1335784fa1df189873503a8f66689",
+      "tests/cpp/runtime_neumaier_interleave_assembly.cpp": "d5a655afca514b2bc34c5e07542bc82818eff6886bbd0a568d1b9b58a29227d6",
+      "tests/cpp/runtime_neumaier_policies_test.cpp": "ddd5e5deb5ec59cd223dd9841415e2142d801838db35d3d4fd296b028e9154a0",
+      "CHANGELOG.md": "39829e66fad505048f60dbd189a6ff04a69428886107bce98d685a2a888256a2"
+    }
+  },
+  "source_patch": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/interleave30-source.patch",
+    "sha256": "d59a406b6824a7a6ccceb39689e9b01061792a06d33e6c85a66c08af740f445e"
+  },
+  "runtime_header": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+    "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+    "published29_projection_sha256": "2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8",
+    "other_runtime_headers_exact": 58,
+    "total_runtime_headers": 59
+  },
+  "api": {
+    "new_backend": "RollingYinBackend::neon4SoATwoSumInterleaved4",
+    "ordinal": 5,
+    "template_arguments": 3,
+    "required_schedules": [
+      "deferred8",
+      "deferred8"
+    ],
+    "arm_compiled_arithmetic_backend": 2,
+    "original_0_through_4_identity_and_default_paths": "preserved; unchanged type-name/full-trace gate passed",
+    "replay_traits": [
+      "requestedReplayOrder",
+      "compiledReplayOrder()"
+    ]
+  },
+  "kernel_exact_results": {
+    "direct-state-default": {
+      "checks": 38004386,
+      "failures": 0,
+      "queries": 531076,
+      "pending_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forced_flush_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tiny_window_pending_seen": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "full_rate": 44100,
+      "full_window": 704,
+      "full_cadence": 29,
+      "drift_samples": 150000,
+      "requested_backend": 5,
+      "compiled_backend": 2,
+      "requested_replay": 1,
+      "compiled_replay": 1,
+      "native_arm_fz_scopes": 2,
+      "environment_scopes": 2,
+      "candidate_bytes": 328,
+      "candidate_alignment": 8,
+      "original_bytes": 328,
+      "original_alignment": 8,
+      "processing_allocations": 0,
+      "processing_frees": 0
+    },
+    "direct-state-off": {
+      "checks": 38004386,
+      "failures": 0,
+      "queries": 531076,
+      "pending_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forced_flush_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tiny_window_pending_seen": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "full_rate": 44100,
+      "full_window": 704,
+      "full_cadence": 29,
+      "drift_samples": 150000,
+      "requested_backend": 5,
+      "compiled_backend": 2,
+      "requested_replay": 1,
+      "compiled_replay": 1,
+      "native_arm_fz_scopes": 2,
+      "environment_scopes": 2,
+      "candidate_bytes": 328,
+      "candidate_alignment": 8,
+      "original_bytes": 328,
+      "original_alignment": 8,
+      "processing_allocations": 0,
+      "processing_frees": 0
+    },
+    "direct-state-fast": {
+      "checks": 38004386,
+      "failures": 0,
+      "queries": 531076,
+      "pending_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forced_flush_seen": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tiny_window_pending_seen": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "full_rate": 44100,
+      "full_window": 704,
+      "full_cadence": 29,
+      "drift_samples": 150000,
+      "requested_backend": 5,
+      "compiled_backend": 2,
+      "requested_replay": 1,
+      "compiled_replay": 1,
+      "native_arm_fz_scopes": 2,
+      "environment_scopes": 2,
+      "candidate_bytes": 328,
+      "candidate_alignment": 8,
+      "original_bytes": 328,
+      "original_alignment": 8,
+      "processing_allocations": 0,
+      "processing_frees": 0
+    }
+  },
+  "full_python": {
+    "tests": 237,
+    "passed": true,
+    "skipped_at_first_complete_run": 6,
+    "skipped_lines": [
+      "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... skipped 'CMake unavailable'",
+      "test_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... skipped 'CMake unavailable'",
+      "test_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'",
+      "test_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... skipped 'CMake unavailable'",
+      "test_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'",
+      "test_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'"
+    ],
+    "supplemental_cmake_modules_stderr": "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... ok\ntest_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... ok\ntest_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'\ntest_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok\ntest_default_header_does_not_require_or_enable_vital (test_vital_api.VitalRuntime.test_default_header_does_not_require_or_enable_vital) ... ok\ntest_direct_optional_header_requires_explicit_opt_in (test_vital_api.VitalRuntime.test_direct_optional_header_requires_explicit_opt_in) ... ok\ntest_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'\ntest_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'\ntest_python_setup_rejects_missing_or_unqualified_header (test_vital_api.VitalRuntime.test_python_setup_rejects_missing_or_unqualified_header) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.551s\n\nOK (skipped=3)\n",
+    "remaining_optional_skips": [
+      "test_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'",
+      "test_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'",
+      "test_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'"
+    ]
+  },
+  "cmake": {
+    "ctest_passed": 65,
+    "full_build": true,
+    "install_headers_exact": 59,
+    "installed_example_passed": true
+  },
+  "distribution": {
+    "wheel_and_sdist": [
+      {
+        "name": "freqheads_dsp_lab-1.2.0.dev30-py3-none-any.whl",
+        "sha256": "585a8a43e652da291370d5384346ff3235c54041ce9bc16d05466bc9cfda28aa",
+        "bytes": 225703,
+        "removed_after_validation": true
+      },
+      {
+        "name": "freqheads_dsp_lab-1.2.0.dev30.tar.gz",
+        "sha256": "8d2f1f1a728cda7e03a27c9e36bb24d3102974f4404535e6cddb5e810a412f39",
+        "bytes": 741052,
+        "removed_after_validation": true
+      }
+    ],
+    "all_59_headers_exact": true,
+    "fresh_isolated_wheel_install_and_compiled_example": true,
+    "existing_environments_not_mutated": true
+  },
+  "arm_assembly": {
+    "source_bound_to_final_header": true,
+    "native_default_off_fast_and_a55_cross_compile": true,
+    "wrapper_stack_accesses": 0,
+    "apple_arm64_static_instructions": {
+      "serial_four": 181,
+      "guarded_interleaved_four": 296,
+      "serial_flush": 406,
+      "interleaved_flush": 531,
+      "serial_startup": 270,
+      "interleaved_startup": 795
+    },
+    "a55_cross_static_instructions": {
+      "serial_four": 181,
+      "guarded_interleaved_four": 298,
+      "serial_flush": 483,
+      "interleaved_flush": 610,
+      "serial_startup": 358,
+      "interleaved_startup": 884
+    },
+    "interpretation": "Guard/fallback code growth is retained as a risk. Static instruction/stack records do not establish throughput or callback admission."
+  },
+  "receipts": {
+    "kernel": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/interleave30-backend5-tests-receipt.json",
+      "sha256": "57e7f0c4117f77834f309dc157289bcecf68e95f2afc85022f22bb5d6ea5bb93"
+    },
+    "old_policy_compatibility": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-compatibility-backend5.json",
+      "sha256": "bc3943e901f302e00baf412af5e7665a21885e6306a3070ff27fb18b36004071"
+    },
+    "full_python": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-full-python-bound.json",
+      "sha256": "c8607e9e1d72b007e3a959f5ccd0a59b477a6d4c59d836d779c9761c774cd551"
+    },
+    "cmake": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-cmake.json",
+      "sha256": "379cc8d1f85fe38668608b5ac36cbd18f294e7b7374721dcd9ac76e7a59ae422"
+    },
+    "distribution": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-distribution.json",
+      "sha256": "4a0b0531423bbcd5c18f7faf4259ca47d1ffbdbc13649ebf7c1b44c8748ea418"
+    },
+    "arm_assembly": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-assembly-backend5.json",
+      "sha256": "9cb4187ddfc630ed448e1be0a5e0cab3eca001d6bc2e76af6472d81a5ec4b733"
+    },
+    "cleanup": {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-cleanup.json",
+      "sha256": "4d58d2ced6fb652276474af8c0634cc2fa43e02b5be94c5655d1d625d3579368"
+    }
+  },
+  "retained_failures": [
+    {
+      "kind": "fourth-template-argument old RTTI identity mismatch; rejected API revision",
+      "receipt": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-compatibility.json",
+        "sha256": "767541aef2e891716c081119e8b0bc33c32a097485f16e99f15356bee26eabed"
+      },
+      "source_patch": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/source.patch",
+        "sha256": "740a04a0442c44bdb908fda83ab6c3ef552eaaa17cfefe6f67b5849c21a508e8"
+      },
+      "source_patch_metadata": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/source-patch.json",
+        "sha256": "a0977f52f856c011f1cb4304017988cba265067fdbeb71d50d15dc4f69a7228d"
+      }
+    },
+    {
+      "kind": "initial unused static test helper under -Werror; before DSP execution",
+      "receipt": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/interleave30-new-tests-receipt-initial-compile-failure.json",
+        "sha256": "125569b9931ea301e064d1baeccf940545d5c618cce04564eb3536bdfa7644fc"
+      },
+      "source_reconstruction_patch": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/initial-compile-control.patch",
+        "sha256": "50b04bd3ab35943f59a0f4528b9c891cffdf404c45f76b84e0e202369537b1a9"
+      }
+    },
+    {
+      "kind": "A55 compiler rejected cache command option before C++ compilation; replaced by owned cache environment variables",
+      "receipt": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-a55-cache-option-failure.json",
+        "sha256": "e039a0f4d5f98b0bd2335c61420540939cfee62d409fb3905cb0aad3e31066a2"
+      }
+    },
+    {
+      "kind": "first full suite used unwrapped bare c++ paths and stale unknown-backend5 negative sentinel; corrected PATH and unknown6 without relaxing gates",
+      "receipt": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-full-python.json",
+        "sha256": "ca05e9cc5cd63479045ae170e8d898b9745b0c1bc89257a0b506634bffce7599"
+      },
+      "analysis": {
+        "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-full-python-failure-analysis.json",
+        "sha256": "f767320dcc7fe781c06dfafc2db65f8bd92a1f7547f59e4135ec0944aa1e6549"
+      }
+    }
+  ],
+  "cleanup_status": {
+    "all_owned_test_binaries_and_temporary_headers_removed": true,
+    "wheel_sdist_fresh_venv_build_cache_install_scratch_removed": true,
+    "raw_assembly_removed_after_scalar_hash_evidence": true,
+    "failed_full_header_copies_replaced_by_hash_verified_reproducible_patch": true,
+    "active_source_patch_and_original_base_clone_preserved": true
+  },
+  "scope_limits": [
+    "Local Apple ARM64 execution and A55 cross-assembly only; no device runtime or timing by this worker",
+    "Linux/GCC and remote CI remain root-owned publication qualification",
+    "Consumer SDK/wrapper, complete quality, actual 44.1kHz/128-frame callbacks/headroom/tails and listening/physical latency remain separate",
+    "No default, pin, deployment, merge, commit or publication action by this worker"
+  ],
+  "quiet_window": {
+    "ready": true,
+    "heavy_jobs": 0,
+    "new_heavy_jobs_held_until_root_END": true
+  }
+}

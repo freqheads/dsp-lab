@@ -5,10 +5,11 @@ Choose the policy before preparing the tracker. Preparation and moves belong
 outside processing; every operation on an instance must be serialized.
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum, neon4SoATwoSumInterleaved4 };
 enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
 enum class RollingYinStartupLagUpdate { eager, deferred8 };
+enum class RollingYinReplayOrder { serialPairs, interleaved4 };
 template<RollingYinBackend Backend = RollingYinBackend::scalar,
          RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager,
          RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>
@@ -24,6 +25,11 @@ choices, without state conversion or runtime policy switching. Unknown backend
 or update values fail at template instantiation. Exhaustive switches over the
 backend enum must handle its appended values.
 
+The [appended backend 5](neumaier-interleave.md) requests interleaved four-lag
+replay only with explicit deferred8/startup8 schedules. Existing backend values
+0–4 retain their original `serialPairs` path, three-argument template arity,
+type identities and defaults. No existing type is renamed to select this option.
+
 | Backend ordinal | Request | Lag storage | AArch64 paired lag residual | Schedules | `compiledBackend()` on AArch64 |
 | --- | --- | --- | --- | --- | --- |
 | 0 | `scalar` | interleaved `Sum` | scalar Neumaier | eager, deferred8 | `scalar` |
@@ -31,10 +37,11 @@ backend enum must handle its appended values.
 | 2 | `neon4TwoSum` | interleaved `Sum` | TwoSum | eager only | `neon4TwoSum` |
 | 3 | `neon4SoA` | separate double high/low vectors | magnitude-selected Neumaier | eager, deferred8 | `neon4` |
 | 4 | `neon4SoATwoSum` | separate double high/low vectors | existing TwoSum helper | eager, deferred8 | `neon4TwoSum` |
+| 5 | `neon4SoATwoSumInterleaved4` | separate double high/low vectors | same TwoSum, four-lag replay | deferred8 plus startup deferred8 only | `neon4TwoSum` |
 
 `requestedBackend` retains the exact request. `compiledBackend()` reports the
 arithmetic backend, so ordinary SoA reports `neon4` and SoA/TwoSum reports
-`neon4TwoSum`, with storage reported separately
+`neon4TwoSum` (including appended backend 5), with storage reported separately
 by `lagStoragePolicy`. On other targets every request reports `scalar` and uses
 the existing scalar arithmetic fallback; an SoA request still owns separate
 storage and reports `RollingYinLagStorage::separate`. Other requests report

@@ -216,3 +216,12 @@ current query or force a flush to hide an arithmetic mismatch. Confirm actual
 target size/alignment against ordinary SoA and backend/storage/schedule receipts
 before complete-consumer quality and callback qualification. Method citations
 are maintained in [the policy guide](api/neumaier-policies.md#method-references).
+
+For optional four-lag replay ordering, run
+`python -m unittest discover -s tests -p test_runtime_neumaier_interleave.py -v`.
+Keep the default serial-pair bodies and exact published29 source projection,
+per-lag chronology, pending/frontier/wrap fallbacks and caller FP contract.
+Qualify actual ARM spills/code growth, all pending lengths, quiet/cancellation,
+state/query/ownership/lifecycle and complete consumers before timing. The
+[replay guide](api/neumaier-interleave.md) documents the default-off API and its
+separate kernel/consumer/performance evidence boundaries.
