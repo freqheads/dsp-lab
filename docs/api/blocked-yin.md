@@ -40,6 +40,34 @@ or history geometry throws `std::length_error`; allocation failure propagates
 `std::bad_alloc`. Failed preparation preserves the previous complete instance.
 Successful preparation starts with empty history and results.
 
+`void prepareWithEstimateGrid(const RollingYinConfig& config,
+BlockedYinEstimateGrid grid)` is a separate setup entry point with the same
+allocation/transaction contract. Invalid grid values throw
+`std::invalid_argument` without changing an existing owner. The original
+single-argument `prepare` signature and behavior remain intact.
+
+| Explicit grid | First publication | Subsequent publication schedule |
+| --- | --- | --- |
+| `sampleCadence` | At required history | Exactly the configured sample cadence; this is what `prepare` selects. |
+| `nextBlockBoundary` | First eight-sample boundary at or after readiness | Fixed interval `8 * ceil(estimateCadence/8)` from each actual publication. A cadence of 29 becomes 32. |
+| `nominalCadenceAtBlockBoundary` | First boundary at or after readiness | Nominal requests stay at `requiredHistory + k * estimateCadence`; pending requests publish at the next eight-sample boundary. Cadence 29 produces 24/32-sample gaps with average 29. Requests within one block coalesce into one estimate. |
+
+An aligned request waits zero through seven extra input samples for its block
+boundary. This is not a universal bound on estimate age, pitch acquisition,
+transformed response or a comparison with the Nth fixed-interval estimate.
+`estimateSample` records the actual publication/history sample, never the old
+nominal request. The normalized curve is evaluated from the actual current
+window, not held back and relabeled. A ready aligned owner can have an
+uncomputed normalized curve until the first boundary. Raw current-window
+queries retain their ordinary semantics at every phase. No audio samples are
+queued by a grid selection.
+
+Use `BlockedYinEstimateGrid estimateGrid() const noexcept` to inspect the mode.
+Reset retains it and clears pending requests along with history/clocks; moves
+transfer it. These intentional timing changes require complete-consumer
+pitch, timbre, transient, stereo, mixed dry/wet and response checks. Passing
+same-platform default-mode preservation does not qualify an aligned mode.
+
 Serialize every operation on an instance. Prepare, move, destroy and release
 storage while processing is suspended. Copying is disabled; moves transfer the
 owner and leave the source unprepared. Move assignment can free the target's
@@ -73,7 +101,8 @@ The result uses the ordinary `RollingYinResult` fields: sample/estimate clocks
 in samples, frequency in Hz, period in samples, confidence in `[0,1]` and RMS in
 input-amplitude units. RMS includes DC. `updated` is true only on an estimate;
 between estimates the previous estimate is held. The first estimate occurs at
-readiness; later estimates follow `estimateCadence`. Querying never advances
+readiness with ordinary `prepare`; later estimates follow `estimateCadence`.
+The explicit grids above have their separately declared clocks. Querying never advances
 an estimate, flushes another owner or moves the block grid.
 
 Normalized index zero is conventionally one on a valid estimate. A numerical
@@ -91,6 +120,16 @@ samples, each lag forms positive incoming and outgoing block sums in chronologic
 order, then applies two double compensated updates. The outgoing block is
 recomputed from the retained input history. Structural nonzero-block counts
 clear a truly empty total.
+
+A complete physical-history nonzero counter permits an exact-zero work shortcut.
+It counts original samples rather than squared samples, because squares can
+underflow. The energy window alone omits lag and partial-block support and is
+insufficient proof. Only after every stored sample is exactly zero may redundant
+lag commits be skipped; pending sums are cleared and the next scheduled
+estimate publishes the ordinary all-ones normalized curve. Sample storage,
+phase, readiness, energy and estimate clocks still advance. Any nonzero input
+immediately resumes ordinary updates. No amplitude threshold, filter reset,
+faint-input truncation or approximate silence classification is introduced.
 
 At an estimate/query between block boundaries, a temporary sum removes the
 whole oldest rounded block and rebuilds its surviving tail and the new head
