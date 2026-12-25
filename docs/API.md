@@ -56,6 +56,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
 | Evaluate optional four-lane Vital float interpolation | `runtime_vital.hpp`, `vitalInterpolate4`, and explicit `DSPLab::vital_runtime` opt-in; [external pin and GPL contract](VITAL_RUNTIME.md) |
+| Evaluate optional degree-nine power-basis cached histories | `<dsp_lab/runtime_cached_power9_history.hpp>` and explicit `CachedPower9History`; [setup, session, fallback and numerical contract](api/cached-power9.md) |
 | Compute scalar meter/bar rectangles | `<dsp_lab/ui_scalar_widgets.hpp>` and `dsp_lab::ui::{scalarMeterCapGeometry,scalarColourBarGeometry}` |
 | Release optional worker-owned storage safely | `<dsp_lab/rt_resource.hpp>` and `dsp_lab::rt::SpscResource<T>` |
 | Compute generic line/fill geometry | `<dsp_lab/ui_plotter.hpp>` and `dsp_lab::ui::scalarPlotterGeometry` (not an MPC scalar model) |
@@ -279,3 +280,13 @@ bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
 
 For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurements on exact caller-supplied supports, use [`quality.windowed_residual_metrics`](api/quality.md). Floors and all acceptance thresholds remain caller policy.
+
+The [optional compact RNE spline factors](api/spline-compact.md) document explicit owner/preparation APIs, independent factor oracles and FP lifetime/exception-timing limits.
+
+The [experimental bounded exponential API](api/bounded-exp.md) describes optional normal-input attempts, FP environment rejection, retained original APIs and Decimal sample gates.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+The additive [experimental causal FFT-YIN API](api/fft-yin.md) documents raw
+curves, generic resolution, explicit setup/collector policies, ambiguity and
+unavailable-query RMS. Existing rolling tracker entry points remain unchanged.

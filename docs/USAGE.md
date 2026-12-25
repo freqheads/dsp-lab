@@ -240,6 +240,13 @@ latency and target callback budget before adopting it.
 
 `CachedChebyshevHistory::beginReadSession` can amortize owner/configuration checks across a caller-staged batch. Each query is tentative; validate the full scope before publishing any result, and recompute the whole original batch if validation fails. See [runtime sessions](RUNTIME_DSP.md#cached-history-read-sessions) and the complete `examples/cpp_cached_read_session.cpp`. This adds no queue or automatic CPU guarantee.
 
+For explicit alternate paired-step arithmetic, run
+[`examples/cpp_paired_cache_view.cpp`](../examples/cpp_paired_cache_view.cpp) or
+CMake target `dsp-lab-paired-cache-view-example`. The example covers private
+staging, final owner validation, complete original fallback and failed-batch
+publication. Read the [paired-view numerical and lifetime contract](RUNTIME_DSP.md#explicit-paired-step-cached-history-evaluation-view)
+before opting in; no throughput or callback claim follows from the example.
+
 
 ### Prepared normal-domain binary scaling
 
@@ -250,3 +257,13 @@ Optional fixed-capacity producer-certified periodic float tables can share
 coordinate/weight work across channels. See `CertifiedFloatPeriodicTable` in
 [RUNTIME_DSP.md](RUNTIME_DSP.md) and `examples/cpp_certified_periodic.cpp`.
 Use complete original per-channel mixed fallbacks for ineligible data.
+
+
+For an explicit RNE-lifetime coefficient interpolation policy, use
+`PreparedFloatDeltaSincReader` from `<dsp_lab/runtime_resampling_float.hpp>`.
+It prepares adjacent Float32 coefficient differences outside processing and
+retains the ordinary reader and complete fallbacks. Read the
+[arithmetic and lifetime contract](RUNTIME_DSP.md#prepared-normal-domain-float32-coefficient-differences)
+and run `examples/cpp_prepared_float_deltas.cpp`. Extra table/cache cost and
+shifted floating-point exception timing require consumer qualification; this
+is not a callback-deadline or default-change claim.

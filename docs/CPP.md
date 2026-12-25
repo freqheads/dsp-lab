@@ -182,3 +182,23 @@ display bandwidth, power/dB units, or a temporal response. See the
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+## Optional compact spline preparation
+
+The [compact RNE spline API](api/spline-compact.md) adds an explicit fixed-storage factor owner to `runtime_spline.hpp`. Use [cpp_spline_compact.cpp](../examples/cpp_spline_compact.cpp) for a standalone example. No target flag, external library or automatic replacement is introduced; ordinary spline defaults remain unchanged.
+
+The optional [bounded normal-input exponential](api/bounded-exp.md) is a separate experimental header. It requires native binary64, explicit failure fallback and reviewed FP settings; it is not included as a default math backend.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+For explicit normal-domain magnitude approximation, include
+`<dsp_lab/runtime_bounded_hypot.hpp>` and follow the
+[bounded hypot contract](api/bounded-hypot.md). CMake builds the standalone
+`dsp-lab-bounded-hypot-example` when examples are enabled. The aggregate runtime
+header and existing magnitude operations remain unchanged.
+
+For explicit causal FFT raw differences and experimental pitch resolution,
+include `<dsp_lab/runtime_fft_yin.hpp>` and read the [FFT-YIN contract](api/fft-yin.md).
+`cpp_fft_yin.cpp` uses a setup-derived explicit owner and no Python runtime.
+The CMake example target is `dsp-lab-fft-yin-example`; ordinary tracker and
+aggregate runtime headers do not opt in automatically.

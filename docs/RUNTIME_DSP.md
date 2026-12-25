@@ -1,5 +1,18 @@
 # Runtime DSP API (C++17)
 
+The additive [experimental causal FFT-YIN family](api/fft-yin.md) provides an
+explicit binary64 accumulator, raw full-lag difference curves, generic
+CMNDF/first-threshold resolver and configured tracker. Include
+`runtime_fft_yin.hpp` explicitly. `configureFftYinOptions<MaxFft,MaxHistory,
+MaxComputedLag>(config,base,output)` derives bounded geometry transactionally
+from caller-selected W/range/cadence; it does not copy consumer tuning.
+Uncertified/ambiguous data is explicit, with retained raw values and literal
+work caps. A query may be ready and unvoiced with a NaN normalized curve while
+still publishing valid original uncentered rolling RMS. Existing ordinary
+RollingYin/Neumaier APIs and umbrella/defaults are untouched. No error
+certificate, sound admission or CPU claim is implied; see the full contract,
+source provenance, runnable example and affected native tests in that guide.
+
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
 filters, smoothing, delays, compression, clipping, and lookahead limiting.
 FATSTACK, Focus DX, Virion and VoxShift compose these primitives while retaining
@@ -75,6 +88,17 @@ references to each other.
 Invalid-input behavior is specified per API. Low-level FFT/filter/smoothing
 kernels assume valid arguments rather than silently imposing plugin-specific
 clamps. Nonfinite containment and reset policy remain explicit in the adapter.
+
+## Optional exact unary value cache
+
+`ExactUnaryCache<Float>` in `<dsp_lab/runtime_exact_unary_cache.hpp>` reuses the
+exact finite result bits of one pure unary function when its complete input
+bits repeat. Signed zeros are distinct. It never caches nonfinite input/output.
+The caller dedicates each instance to an unchanged function/context and stable
+floating-point environment, and explicitly resets it when any of those change.
+It skips function side effects on hits and adds no audio queue. See the
+[API, lifecycle, example and validation limits](api/exact-unary-cache.md).
+No whole-consumer CPU improvement or default change is implied.
 
 ## Rolling pitch analysis (opt-in prototype)
 
@@ -681,22 +705,59 @@ consumers that select these types and qualify their complete compiled output.
 ### `runtime_pitch_neumaier.hpp`
 
 ```cpp
-enum class RollingYinBackend { scalar, neon4 };
+enum class RollingYinBackend { scalar, neon4, neon4TwoSum, neon4SoA, neon4SoATwoSum };
+enum class RollingYinLagStorage { interleaved, separate };
 enum class RollingYinLagUpdate { eager, deferred8 };
+enum class RollingYinStartupLagUpdate { eager, deferred8 };
 template<RollingYinBackend Backend = RollingYinBackend::scalar,
-         RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager>
+         RollingYinLagUpdate LagUpdate = RollingYinLagUpdate::eager,
+         RollingYinStartupLagUpdate StartupUpdate = RollingYinStartupLagUpdate::eager>
 class NeumaierRollingYin;
 ```
 
 Only these closed values are supported; unknown cast values fail at template
-instantiation. `requestedBackend`, `lagUpdatePolicy` and
-`maximumPendingSamples` are static constants. `compiledBackend()` returns the
-request on AArch64 and `scalar` on other targets. A request does not prove emitted
-instructions or a CPU improvement. The backend uses four independent lag lanes,
+instantiation. `requestedBackend`, `lagUpdatePolicy`, `startupLagUpdatePolicy`,
+`lagStoragePolicy` and `maximumPendingSamples` are static constants. `compiledBackend()` reports the
+arithmetic backend: on AArch64 it returns the request except that `neon4SoA`
+reports `neon4` and `neon4SoATwoSum` reports `neon4TwoSum`; on other targets
+every request reports the existing `scalar` fallback. `lagStoragePolicy`
+reports `separate` for both SoA requests, including their non-AArch64 scalar
+fallback; all other requests report `interleaved`.
+A request does not prove emitted instructions or a CPU improvement. The backend uses four independent lag lanes,
 not a horizontal combination of lag evidence. The implementation requires the
 same Clang/GCC local contraction controls as `RollingYin`; compile without
 fast-math or reassociation. Scalar squares materialize their binary64 rounding;
 NEON squares retain the reviewed explicit FMUL boundary.
+
+Backend values `scalar=0` and `neon4=1`, existing two-argument source use and the
+`scalar,eager` defaults retain their existing identities. The added third
+argument defaults to eager startup. Appended value
+`neon4TwoSum=2` selects interleaved lag storage and an optional AArch64 paired
+TwoSum residual for eager updates only. `neon4TwoSum,deferred8` fails a
+compile-time assertion on every target. Appended `neon4SoA=3` selects separate
+double high/low lag vectors with ordinary Neumaier arithmetic and supports both
+eager and deferred8. Appended `neon4SoATwoSum=4` combines existing separate
+storage with the existing paired TwoSum helper. Explicit deferred8/startup8
+selection keeps those schedules; eager/eager remains the template default.
+Old scalar/neon4 and interleaved TwoSum specializations retain `std::vector<Sum>` itself; only SoA adds a vector
+control object and a prepare allocation. Preparation remains transactional;
+processing, queries, reset and repair allocate nothing.
+
+The policies preserve history precision, rounded squares, scalar seams, energy,
+normalization, full lag coverage, counters, clocks and state rules. TwoSum's
+bounded separate-prototype qualification used RNE, masked traps, FZ off/on and
+contraction off/fast on Apple AArch64 without fast-math. The tracker neither
+checks nor changes that FP environment. Separate SoA eager/deferred8 prototype
+checks also passed in that cohort. Fresh source-bound compiled/default/state
+and consumer checks remain required for this merged header. The active VoxShift
+profile3 schedule is deferred8, so its relevant SoA path includes the complete
+flush; eager isolated instruction counts do not describe that baseline.
+See the [policy contract and runnable example](api/neumaier-policies.md).
+The new composition's scalar seams, current-query replay and energy remain
+Neumaier; retain any strict query/materialization or FZ failure. Its
+[method references and source-only qualification scope](api/neumaier-policies.md#method-references)
+provide no new algorithm or CPU/deadline claim. Measure actual target
+size/alignment equality with ordinary SoA before a performance comparison.
 
 The public preparation/push/query signatures use existing `RollingYinConfig`
 and `RollingYinResult`:
@@ -730,14 +791,22 @@ binary64 history plus binary64 lag high/low sums, energy and normalized curves.
 
 Each accepted sample adds its separately rounded newest squared difference,
 then removes its separately rounded oldest squared difference at every live
-lag. Neumaier updates retain the magnitude-selected high/low expression order.
+lag. Ordinary scalar/neon4/SoA Neumaier updates retain the magnitude-selected
+high/low expression order. Explicit eager `neon4TwoSum` changes only the paired
+lag residual to its documented expression, without low renormalization.
 Nonzero counters clear empty sums to positive zero. Numerically invalid or
 negative evidence is rejected rather than clamped. Pitch search, interpolation,
 readiness and estimate clocks follow the existing tracker contract.
 
 Eager has no pending-count storage. Deferred8 retains eight extra binary64
-history slots and a pending count. Startup stays eager through the first ready
-estimate. Later pushes carry at most seven chronological lag updates and flush
+history slots and a pending count. With the default startup policy, startup
+stays eager through the first ready estimate. Explicit
+`RollingYinStartupLagUpdate::deferred8` also batches valid observed pairs during
+startup; it requires `RollingYinLagUpdate::deferred8` and flushes before the
+unchanged first ready estimate. It adds no storage beyond that deferred owner.
+The [startup contract and runnable example](api/neumaier-startup.md) specify
+partial-history support, queries, floating-point preconditions and validation
+limits. Later pushes carry at most seven chronological lag updates and flush
 at eight or immediately before each original estimate. Energy, accepted-sample
 clock, readiness and estimate publication stay on the original input clock.
 No audio output or audio queue exists. `requiredHistorySamples()` reports the
@@ -766,6 +835,113 @@ the scalar branch. No general flag, trap or errno parity is promised. The blocks
 never change rounding, FPCR/MXCSR, exception masks or FTZ/DAZ. Qualification uses
 a declared rounding/denormal environment with masked traps. Trap-enabled
 execution and long tiny-tail acceptance remain separate evidence.
+
+#### Explicit finite-negative lag repair
+
+The same header provides an additive, explicit arithmetic policy. Ordinary
+`push()` never invokes it; the default/strict path still rejects negative
+evidence. The tracker owns no repair policy, budget or statistics.
+
+```cpp
+enum class RollingYinNegativeDifferencePolicy { none, literalWindowRecompute };
+struct RollingYinNegativeDifferenceStatistics {
+    std::uint64_t lagRepairAttempts = 0, lagRepairs = 0;
+    std::uint64_t estimateRecomputations = 0, rejectedCalls = 0;
+    std::uint64_t pairEvaluations = 0, budgetRejectedCalls = 0;
+};
+struct RollingYinLiteralLagRepair {
+    std::size_t lag = 0, nonzeroPairs = 0;
+    double high = 0., low = 0.;
+};
+RollingYinResult applyNegativeDifferencePolicy(
+    RollingYinNegativeDifferencePolicy policy,
+    RollingYinNegativeDifferenceStatistics& statistics,
+    RollingYinLiteralLagRepair* scratch,
+    std::size_t scratchCapacity,
+    std::size_t maxPairEvaluations) noexcept;
+```
+
+`none` and unknown enum values are literal no-ops, including counters. Select
+`literalWindowRecompute` immediately after this sample's ordinary updated,
+ready, unvoiced `push()` and before consuming that result. The estimate must
+name the current accepted-sample clock (`estimateSample==samplesSeen`). Deferred8
+must have zero pending samples; ordinary `push()` flushes them before every
+estimate. The operation never pushes, flushes, replays, advances a clock,
+changes cadence/readiness or acquires additional history. Other eligibility
+states return the cached result unchanged. A finite current normalized curve
+also returns immediately: ordinary silence or threshold rejection needs no
+lag scan. The ordinary estimator invalidates the whole curve on numerical
+failure, including any negative raw lag or invalid energy.
+
+For each finite-negative raw sum in lags `1..maximumLag()+1`, reconstruction
+uses exactly `W=windowSamples` retained pairs at the current clock:
+`sum(age=1..W, square(x[n-age+1]-x[n-age+1-lag]))`. The final lag is interpolation
+support, even when outside the pitch search. There is no selected-lag exception,
+epsilon/clamp, magnitude tolerance, gain fit, history shortening or threshold
+change. Each square rounds to binary64 before the existing Neumaier positive-term
+sum; history, arithmetic and staged high/low values stay binary64. The original
+estimator then runs at the same clock and may still reject voicing.
+
+`scratchCapacity` counts `RollingYinLiteralLagRepair` records, not bytes.
+Allocate/resize scratch outside processing; `maximumLag()+1` records cover
+every possible negative lag. A smaller capacity is permitted but rejects the
+whole call when insufficient. Scratch must be exclusively writable, must not
+overlap tracker storage or statistics, and must remain alive for the entire
+call. The tracker retains no scratch pointer. Serialize all operations and
+keep tracker/statistics/scratch alive and stable during the call; this is not a
+thread-safety or alias-detection facility.
+
+`maxPairEvaluations` counts literal squared pairs per call. Before evaluating
+any pair, the operation checks multiplication overflow and requires
+`negativeLagCount*W <= maxPairEvaluations`. Zero permits no repair. Overflow or
+excess budget increments both rejection counters and evaluates zero pairs.
+This bounds reconstruction work, not complete callback time: numerical-failure
+calls also scan the full raw curve, retained history and prospective normalized
+curve. The operation allocates nothing, takes no locks and performs no I/O.
+
+All raw lags must be finite, energy finite/nonnegative and the entire required
+retained sample support finite and within the tracker's existing square-safe
+input bound. Any NaN/Inf, unsafe history, nonfinite literal sum, insufficient or
+null scratch, or nonfinite prospective normalization rejects conservatively.
+All reconstructed lags/counts are staged, then the entire prospective curve is
+preflighted with the original normalization expression before any tracker edit.
+A failure preserves every tracker accumulator, count, result, curve and clock;
+scratch and caller statistics may change. Successful commit replaces all
+negative sums/nonzero counts together and re-estimates once. No partial repair
+is published. Ordinary nonfinite-input reset/discard behavior is unchanged.
+
+Counters saturate at `uint64_t` maximum. `lagRepairAttempts` counts literal lag
+reconstructions started, `lagRepairs` counts committed lag replacements,
+`estimateRecomputations` counts successful same-clock re-estimates,
+`pairEvaluations` counts actual evaluated pairs, `rejectedCalls` counts eligible
+repair preflight/reconstruction failures, and `budgetRejectedCalls` counts its
+overflow/excess-budget subset. Ineligible/no-negative calls leave counters
+unchanged. The caller owns aggregation and reset policy; tracker `reset()`,
+`prepare()` and moves neither retain nor clear external statistics or scratch.
+Repair adds no tracker members and changes no move/reset lifetime contract.
+
+See [the complete original synthetic example](../examples/cpp_negative_difference_repair.cpp).
+Its setup allocates `std::vector<RollingYinLiteralLagRepair>(maximumLag()+1)`;
+processing calls `push(sample)` and, on an updated unvoiced result, explicitly
+calls the policy with that workspace and a caller-chosen pair budget. Selecting
+`none` retains strict behavior. Prepared repair adds no audio output queue or
+sample delay; acquisition length, estimate age, renderer response and callback
+execution time remain separate quantities. Extra cold CPU work requires complete
+consumer callback/deadline/tail measurements; a pair budget is not an admission
+claim. Sound topology, acceptance thresholds and callback counter policies stay
+with the consumer.
+
+Run `python -m unittest discover -s tests -p test_runtime_optional_precision.py
+-v` or CMake tests `dsp-lab-negative-difference-off`,
+`dsp-lab-negative-difference-fast` and `dsp-lab-negative-difference-example`.
+The maintained tests use independent synthetic arithmetic-failure injection,
+not consumer input history. They cover both eager/deferred success, explicit
+none, exact pair/counter/clock accounting, budget overflow/zero/W-minus-one,
+scratch capacity/null, pending/current-estimate guards, NaN/Inf/unsafe support,
+multi-lag and normalization-overflow transactions, saturation, caller-owned
+reset/move behavior, no duplicate repair, continuation cadence, valid unvoiced
+curves and allocation-free calls. These are API contracts; complete consumer
+quality, target hardware CPU and listening acceptance require separate evidence.
 
 ### `runtime_certified_history.hpp`
 
@@ -986,8 +1162,13 @@ channels or four float lanes across adjacent basis values and two channels.
 Other platforms/channel counts use portable FMA; `compiledBackend()` reports
 that fallback. Portable `std::fma` can call a library, with no x86 speed claim.
 
-`ChebyshevSincBasisPlan<Degree,Taps,Phases,ProjectionNodes>` exports/project the
-existing double normalized linear bank from either public reader. Its double
+`ChebyshevSincBasisPlan<Degree,Taps,Phases,ProjectionNodes>` exports/projects the
+existing double normalized linear bank through typed `prepare` overloads for
+`WindowedSincReader<double,Taps,Phases>`,
+`FloatStoredSincReader<double,Taps,Phases,PreparedPhases>` and
+`PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>`. The last
+overload lets `CachedChebyshevHistory::prepare` accept the separate prepared
+difference owner without a second reader or a narrowed coefficient export. Its double
 projection and coefficient convention remain `c0 + sum(ck*T_k(2*fraction-1))`.
 `coefficients()`, `absoluteCoefficientSum()`, `ready()` and
 `coefficient(tap,fraction)` are available; the latter requires a ready plan,
@@ -995,7 +1176,7 @@ tap below Taps and finite fraction in [0,1]. No signal/error fitting occurs.
 An extreme projection grid that rounds a node to an endpoint refuses setup
 before indexing phase+1. The standard frozen1024 projection is unchanged.
 
-Both public readers expose
+All three public readers expose
 `bool exportLinearCoefficientBank(array<double,(Phases+1)*Taps>&) const noexcept`.
 It copies the retained FULL double bank, even when the float prepared grid is
 smaller. Unprepared/nearest mode returns false without touching output. Export
@@ -1011,6 +1192,29 @@ call it outside the callback with adequate setup stack. No processing allocation
 lock or I/O occurs. Cache copy/move are deleted; histories are also nonmovable.
 No raw samples are duplicated. Only derived FIR values, epochs and a plan are
 cached. No borrowed span survives a push/read call.
+
+Push traverses the existing checked reverse spans in common contiguous runs.
+This moves span-boundary tests outside the tap loop while retaining tap order,
+channel loads/conversions, coefficient/FMA order, borrow lifetimes and final
+frame classification/publication. Different channel seam positions are supported.
+There is no API, class layout, precision, coefficient, history, cadence or
+floating-environment change, and no new option to select. The power-cache owner
+delegates to this same traversal. Fewer source-level boundary tests do not
+establish a CPU improvement; complete consumers need their own quality/callback
+qualification after an explicit dependency upgrade.
+
+`tests/test_runtime_cached_push_spans.py` compares complete scalar observation
+streams against the exact frozen dev25 header under compiler-default,
+contraction-off and rounding-aware recipes. Each comparison keeps one recipe on
+both sides; different recipes can produce different results in both versions.
+The fixture covers stereo power/portable caches, mono/three-channel double and
+stereo float32 caches, physical seams, lifecycle/rejection/session behavior and
+tracked processing allocations. It records output bits and `FE_ALL_EXCEPT`
+masks, checks four rounding modes and native AArch64 FZ0/1, and restores the
+masked test environment. This is finite same-platform evidence, without a
+trap-enabled or universal raw-FPSR parity promise. The observation-bit fault
+control checks comparison sensitivity; API rejection controls do not calibrate
+an audio-quality tolerance. CMake provides the same three comparison recipes.
 
 Reset invalidates all derived frames, retains the allocation/plan and records
 current owner epochs. It must follow raw resets. A raw reset without cache reset
@@ -1082,6 +1286,16 @@ T. I. Laakso, ICASSP2000, DOI10.1109/ICASSP.2000.860248, and C. W. Farrow,
 ISCAS1988, DOI10.1109/ISCAS.1988.15483. The deterministic Chebyshev projection,
 numeric policies and derived-frame cache are this implementation's choices;
 no performance or sound-quality result is imported from those papers.
+
+The ordinary Chebyshev evaluator uses Clenshaw recurrence; its original
+reference is C. W. Clenshaw, “A note on the summation of Chebyshev series,”
+Mathematics of Computation 9(51), 118–120 (1955),
+[DOI:10.1090/S0025-5718-1955-0071856-0](https://doi.org/10.1090/S0025-5718-1955-0071856-0).
+Publisher-deposited bibliographic metadata was checked; the original paper's
+full text was not reviewed. The optional
+[paired-step view](#explicit-paired-step-cached-history-evaluation-view)
+is a local algebraic recombination with a separate arithmetic contract,
+not a speed or numerical-bound claim imported from the 1955 reference.
 
 Optional new cache objects have no fixed ABI/sizeof promise. In particular the
 float-coefficient placeholder can introduce padding even under double precision;
@@ -1206,6 +1420,82 @@ allocation, tiny-token exhaustion, quiet/subnormal/stereo/generic channels,
 processing allocation and lifetime compile guards. The complete example is
 `examples/cpp_cached_read_session.cpp`. Complete-consumer quality, actual target
 execution and whole-callback deadline/headroom/tails remain separate gates.
+
+
+### Explicit paired-step cached-history evaluation view
+
+```cpp
+// Explicit alternate arithmetic; the ordinary reader remains the default.
+auto view=doubleCache.beginPairedEvaluationView(histories); // const lvalue only
+bool hit=view.tryReadTentative(ageSamples,privateStaging);
+// A miss uses the consumer's original complete reader.
+// Publish the whole private batch only after view.validate() succeeds;
+// otherwise discard it and recompute through the original complete path.
+```
+
+`PairedEvaluationView` is a copyable, nonowning view for `doubleFma` caches.
+`float32Fma`, unavailable sessions and wrong owners return an empty view;
+false queries preserve the complete output. The cache and every raw owner must
+remain alive at stable addresses, with serialized access. The view wraps the
+existing `ReadSession` token and validation. Successful push/reset/reprepare
+invalidates it; raw-only mutations require the final owner/epoch validation
+even when a tentative query succeeds. Token exhaustion remains permanent for
+the cache lifetime. Failed setup/reset retains the existing session semantics.
+
+The alternate reads the same cached basis frame, support and phase coordinate.
+It combines pairs of adjacent Clenshaw recurrence steps, using explicit double FMA and the
+selected portable/two-channel ARM64 NEON backend (other channel counts fall
+back to portable arithmetic). It deliberately changes rounding; the final
+normal-or-zero gate remains transactional. No projection, raw/derived storage,
+cadence, setup work or output queue is added. Only the caller's small borrowed
+view is new. Existing class template arguments, owner layout, ordinary `tryRead`
+and `ReadSession` methods remain unchanged by this addition.
+
+This opt-in arithmetic requires independent compiler/default-API, complete
+consumer quality and actual-target callback qualification. The degree9
+double-basis kernel screen alone establishes neither integrated cache quality
+nor throughput. No float-basis, arbitrary rounding/FZ/trap, deadline, response
+or device-performance claim follows from this API.
+The finite numerical review covers the declared 64-tap, 1,024-phase/projection,
+round-to-nearest and FZ0 configuration. The template surface alone does not
+extend that error bound to arbitrary tap/projection sizes or floating-point
+environments. Nonfinite or subnormal final values reject transactionally;
+consumers must retain their complete original fallback.
+
+The runnable [paired-view example](../examples/cpp_paired_cache_view.cpp) keeps
+raw/cache owners stable, stages a whole private batch, validates before publishing
+and recomputes every original paired read after a raw-only invalidation. It also
+checks that an original-reader failure leaves the published batch unchanged.
+Build CMake target `dsp-lab-paired-cache-view-example` with
+`DSP_LAB_BUILD_EXAMPLES=ON`, or run
+`python -m unittest discover -s tests -p test_runtime_cached_read_session.py -v`
+for the maintained view contracts and example under contraction off/fast.
+These synthetic checks establish no consumer quality, response or CPU admission.
+
+
+### Separate degree-nine power-basis history
+
+`<dsp_lab/runtime_cached_power9_history.hpp>` adds the explicit
+`CachedPower9History<Evaluation,Backend,Taps=64,Phases=1024,
+ProjectionNodes=1024,Epoch=std::uint64_t,SessionEpoch=std::uint64_t>` owner.
+`CachedPower9Evaluation::{hornerFma,estrinFma}` select distinct arithmetic; degree
+nine, double derived values, two channels and float raw storage are fixed. Setup
+converts the projected FIR coefficients once. Push forms new power FIR frames
+directly in the existing derived-ring architecture; reads never convert old
+Chebyshev frames. Ordinary cached readers remain separately selectable.
+
+The [power-history API contract](api/cached-power9.md) documents checked setup,
+coefficient/range and round-to-nearest requirements, processing and original
+fallback, tentative sessions, backend reporting, conversion bounds and remaining
+numerical/FENV limits. The [complete example](../examples/cpp_cached_power9_history.cpp)
+stages a whole batch and recomputes it after raw-only invalidation. These are
+optional mechanisms, not consumer sound, latency or CPU admission.
+
+The existing projection plan also adds
+`bool prepare(const ChebyshevSincBasisPlan& source) noexcept`: it copies an
+already-ready projected plan without reprojecting. An unready source returns
+false and preserves the destination. No ordinary cache evaluation body or
+previous method signature changes.
 
 
 ## Normal-domain prepared binary scale products
@@ -1344,3 +1634,116 @@ int main(){
 See [adaptive runtime contracts](ADAPTIVE_RUNTIME.md) for Float FIR, exact-plan
 history handover, finite-difference models, lived extrema and nonowning output
 views. These additions do not alter existing runtime defaults.
+
+## Prepared normal-domain Float32 coefficient differences
+
+`<dsp_lab/runtime_resampling_float.hpp>` provides a separate optional owner:
+
+```cpp
+enum class SincFloatDeltaPolicy { roundToNearestLifetime };
+template<class Output=double, std::size_t Taps=64,
+         std::size_t FallbackPhases=1024,
+         std::size_t FloatPhases=FallbackPhases>
+class PreparedFloatDeltaSincReader;
+bool prepareFloatNormalOrZeroDelta(float first,float second,float& output) noexcept;
+```
+
+`PreparedFloatDeltaSincReader` has the same output/tap/grid bounds and typed
+strict, mixed, certified-history and certified-periodic read signatures as
+`FloatStoredSincReader`. It owns that unchanged ordinary reader plus an inline
+adjacent-row difference bank and readiness flag. There is no sample owner,
+self pointer, lazy setup, lock, allocation or output queue. Memberwise copying
+or moving copies both banks; a view borrows its current owner and must not
+outlive it. Serialize preparation, copying/moving and all reads. Existing views
+observe successful re-preparation of their owner. A view cannot be obtained
+from an rvalue owner. Large preparation temporaries, readers and copies belong
+outside processing, with the consumer's setup stack/memory budget.
+
+Preparation requires the explicit policy argument:
+
+```cpp
+reader.prepare(cutoff, SincPhaseInterpolation::linear,
+               SincFloatDeltaPolicy::roundToNearestLifetime);
+```
+
+Cutoff and interpolation retain the ordinary bounds and design/normalization.
+Invalid policy, cutoff or interpolation returns false and preserves the entire
+old owner. Successful preparation retains the original full double fallback
+bank and same narrowed nested float rows. It checks `fegetround()` once during
+setup. In `FE_TONEAREST`, eligible adjacent Float32 rows produce their original
+rounded `second-first` once at setup. Non-RNE setup, ineligible mixed settings,
+subnormal/nonfinite operands, overflow or nonzero tiny differences decline the
+prepared route and retain the ordinary checked Float32 route. Partially written
+inactive slopes are never read. Reduced-grid nearest selection keeps the full
+original double-bank fallback.
+
+`preparedFloatDeltasReady()` reports bank eligibility;
+`preparedDeltasRequireRoundToNearest` is true, and `preparedDeltaBytes` reports
+`FloatPhases*Taps*sizeof(float)` payload bytes. At 64 taps/256 float phases this
+is 65,536 extra payload bytes; the separate owner also stores its readiness flag
+and ABI padding. `coefficientBytes`, `taps`, `phases`, `preparedPhases`, support
+constants, `compiledBackend` and `exportLinearCoefficientBank` retain ordinary
+meaning. No ordinary reader's type arity, data members, coefficient bank or
+literal original `weight`/`convolve` implementation is replaced.
+
+When slopes are ready, **the caller must maintain `FE_TONEAREST` during all
+processing**, with ordinary IEEE binary32/binary64, non-fast-math arithmetic.
+A mode change invalidates this precondition: stop processing and re-prepare
+under the intended mode, or use the ordinary owner. There is no per-read
+floating-point mode query and no FPCR/control-mode mutation. This policy does
+not promise FP flags, traps or errno observation timing: row subtraction and
+its possible `FE_INEXACT` move from reads into setup, and the eligibility proof
+also performs setup arithmetic. Do not select it when exact exception timing
+is part of the consumer contract. Arbitrary-mode processing of an RNE-prepared
+bank is outside this API's supported domain.
+
+The setup helper requires RNE and leaves output unchanged on refusal. Bit
+classification rejects subnormal/nonfinite operands before arithmetic. A
+double difference rejects nonzero differences below the Float32 normal minimum
+or above its maximum before Float32 subtraction. Close cancellation at the
+tiny boundary is exact in binary64 by Sterbenz; distant exponents cannot
+produce a tiny difference. The rounded result must be normal or signed zero.
+These guards keep accepted subtraction independent of ARM flush-to-zero for
+subnormal inputs/results. Signed-zero subtraction follows the RNE rule.
+
+Reads select the original or prepared convolution once per complete call.
+Prepared scalar interpolation remains `std::fma(mix,delta,first)`; AArch64
+four-lane interpolation remains `vfmaq_n_f32(first,delta,mix)`. Tap order,
+convolution FMA order, chunk seams, scalar tails, NEON reduction, coordinate
+precision and complete-call fallback stay unchanged. Mix zero or the final row
+returns the first row without reading a delta or following row. Existing output
+transactions, complete original checked Float32 fallback and then double
+fallback remain intact. No fallback recovers discarded Float32 source bits.
+`withCoordinatePolicies<Geometry,Wrap>()` composes the existing explicit
+geometry/wrap choices with this policy, without changing them implicitly.
+
+The ordinary reader remains the default. The optional loop is intentionally
+separate from its literal original numerical boundary; behavioral tests guard
+against future drift. Run the focused contracts through the existing
+`tests/test_runtime_optional_precision.py` runner, and see the complete
+`examples/cpp_prepared_float_deltas.cpp`. No new mandatory package dependency is
+required. Instruction removal alone is not a performance result: the larger
+bank and code can hurt caches. Complete consumer unfitted output, FP contract,
+ABI/state and 44.1-kHz/128-frame callback wall/CPU/headroom/untrimmed-tail/deadline
+qualification remain consumer responsibilities. This mechanism adds no queued
+audio; it does not by itself change history support, acquisition or transformed
+signal response. No admission or default change is implied.
+
+### Optional compact RNE spline factors
+
+`UniformNaturalCubicSplineCompactRneFactors<16, Float>` and `prepareWithCompactRneFactors` reuse a bitwise-verified stationary recurrence through an explicit owner. See the [full bounds, FP lifetime and exception-timing contract](api/spline-compact.md) and [runnable example](../examples/cpp_spline_compact.cpp). Ordinary spline methods/layout/defaults remain literal; no consumer speed or admission follows.
+
+### Experimental normal-input bounded exponential
+
+`runtime_bounded_exp.hpp` supplies explicit transactional `experimental::tryNormalDomainExp<9/11>` attempts with the [native-binary64 domain, checked FP environment, original fallback and retained API contract](api/bounded-exp.md). It adds no default replacement or speed/quality admission.
+
+## Optional bounded normal-domain hypotenuse
+
+`<dsp_lab/runtime_bounded_hypot.hpp>` explicitly exposes
+`experimental::boundedNormalHypot(double,double,experimental::HypotRnePolicy)`
+returning `{double value; bool fastUsed;}`. The eligible normal-domain path uses
+rounded multiply, FMA and square root; other values call literal `std::hypot`.
+It is a bounded approximation, not exact library-output reuse. The explicit tag
+promises stable IEEE RNE with masked traps; the API does not set/check FP modes.
+See the [domain, error proof, fallback and runnable example](api/bounded-hypot.md).
+It adds no allocation, state or audio queue and changes no existing default.

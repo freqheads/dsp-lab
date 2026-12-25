@@ -1,0 +1,23 @@
+{
+  "schema": "dsp-lab-neumaier-soa-twosum-source-preparation-v1",
+  "status": "source-only-not-compiled-or-executed",
+  "worktree": "/private/tmp/dsp-lab-rolling-twosum29",
+  "original_neumaier_header_sha256": "f2bed3c34ced811598ab2f2dbda5890ab4b165415280c75ff3a42838efb3fdd5",
+  "requested_backend": {"name": "neon4SoATwoSum", "ordinal": 4},
+  "selected_composition": {"lag_storage": "separate", "lag_update": "deferred8", "startup_update": "deferred8"},
+  "actual_arithmetic_receipt": {"aarch64": "neon4TwoSum=2", "other_targets": "scalar=0, ordinary Neumaier fallback"},
+  "scope": "Append-only policy wiring around the existing TwoSum helper and SoA owner; no copied kernel or new summation algorithm.",
+  "template_arity_changed": false,
+  "old_enum_ordinals_or_defaults_changed": false,
+  "old_twoSum_deferred_rejection_retained": true,
+  "new_data_members_added": false,
+  "existing_twoSum_or_neumaier_arithmetic_bodies_changed": false,
+  "square_rounding_fp_flags_history_window_counts_cadence_readiness_or_publication_changed": false,
+  "scalar_seams_current_query_energy_normalization": "Existing Neumaier remains literal; exact agreement with selected vector materialization must be qualified.",
+  "wiring": ["backend validation", "existing separate lag storage", "existing addNeumaierPair dispatch to addTwoSumPair", "honest compiledBackend receipt", "eager vector eligibility", "steady deferred vector eligibility", "startup deferred vector eligibility"],
+  "tests_prepared": ["reverse-source projection to exact original header", "ten old-specialization complete output/API/type-name/size/alignment traces with observation fault control", "direct current-query and selected-materialization comparisons for every pending length0..7", "materialized high/low/count versus eager selected policy", "small windows and startup add/removal frontiers, ring seams and odd lag tails", "quiet/subnormal/cancellation/nonfinite/reset/reprepare-failure/move coverage", "native RNE/FZ0/FZ1 and default/off recipes", "processing allocation/free hooks with positive control", "explicit composition example"],
+  "pending": ["Root independent source review", "Compile and run exact source-bound tests; report any query or FZ mismatch without changing the contract", "Actual sizeof/alignof new composite versus ordinary SoA under every target/compiler", "Old-specialization compiled/default preservation and full shared/CMake/API/package/installed-resource checks", "Immutable-pin consumer correctness and retained quality gates", "Only after correctness/quality, separate complete target callback qualification"],
+  "references": ["https://doi.org/10.1002/zamm.19740540106", "https://doi.org/10.1137/030601818"],
+  "not_performed": ["compiler or test execution", "numerical/performance arrays", "package/build/network/Git/publication", "consumer/device changes", "private worker070/094/060 access", "child agents"],
+  "limits": ["No API layout equality measurement or numerical pass claimed from unexecuted assertions.", "A magnitude-selected residual and TwoSum need explicit quiet/FZ/query qualification; retain failures.", "No prospective CPU gain, deadline admission, listening, output-delay or consumer-default claim."]
+}

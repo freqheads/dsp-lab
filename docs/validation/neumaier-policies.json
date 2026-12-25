@@ -1,0 +1,220 @@
+{
+  "worker": "081",
+  "completed": true,
+  "status": "shared_dev21_delivery_gates_pass_no_admission",
+  "finished_utc": "2026-12-24T19:57:01.555045+00:00",
+  "concrete_finding": "Root CMake initially omitted new policy API test/example. Root applied owned registration patch and doc-only target instruction patch; all frozen source/package/native/CMake delivery gates pass.",
+  "source_freeze": {
+    "initial": {
+      "path": "/private/tmp/voxshift-latency2/workers/081/source-freeze001.json",
+      "sha256": "d07dcddd8dd158aa051bfd2517a42af06bb1012ac7bc721e860744a80c8f475f"
+    },
+    "suite": {
+      "path": "/private/tmp/voxshift-latency2/workers/081/source-freeze002.json",
+      "sha256": "0241945bc4e75c8410ef800f9ecc01d61347b3667270122ab5a2f0875eddaba6"
+    },
+    "final": {
+      "path": "/private/tmp/voxshift-latency2/workers/081/source-freeze003.json",
+      "sha256": "f2cfd9192e221cbbef5216da99587fea0f01a51eaaaa394e42341d8bfc5fb885"
+    },
+    "git_head": "7c6dd6ec93fda02e96fc8dbef047d3fb803bd9cf",
+    "files": 310,
+    "suite_to_final_delta": {
+      "delta": {
+        "docs/api/neumaier-policies.md": {
+          "suite_freeze": "6c8b342054878d13f030da23928cafac2da39669a75972f6cd58e05576dfbcde",
+          "final": "4b8f1aadb1df5c8635be4892b573c83611f219b97a71406475d0270e57cf249c"
+        }
+      },
+      "full_suite_not_repeated_because": "Only documentation text changed; runtime/CMake/tests/source unchanged",
+      "head": "7c6dd6ec93fda02e96fc8dbef047d3fb803bd9cf",
+      "files": 310,
+      "binding_sha256": "f2cfd9192e221cbbef5216da99587fea0f01a51eaaaa394e42341d8bfc5fb885",
+      "diff_sha256": "62ecb6652aee0707d3eb1076d178dff745ba1e8771f36b5c49274a48c8d1f18a"
+    },
+    "tracked_head_diff": {
+      "path": "/private/tmp/voxshift-latency2/workers/081/final-source-head.diff",
+      "sha256": "62ecb6652aee0707d3eb1076d178dff745ba1e8771f36b5c49274a48c8d1f18a",
+      "note": "git diff excludes untracked new files; all 310 tracked and new source files are separately frozen and hash-bound in final binding"
+    },
+    "guard": {
+      "worker": "081",
+      "maintained_matches_final_freeze": true,
+      "final_freeze_unchanged": true,
+      "suite_freeze_unchanged": true,
+      "same_head": true,
+      "same_tracked_diff": true,
+      "git_head": "7c6dd6ec93fda02e96fc8dbef047d3fb803bd9cf",
+      "files": 310,
+      "final_binding_sha256": "f2cfd9192e221cbbef5216da99587fea0f01a51eaaaa394e42341d8bfc5fb885",
+      "suite_binding_sha256": "0241945bc4e75c8410ef800f9ecc01d61347b3667270122ab5a2f0875eddaba6",
+      "header_sha256": {
+        "runtime_pitch_neumaier.hpp": "29673245a53cd6b9dd87a694230f569e0a258388833fb3dd9147afead32c0f94",
+        "runtime_cached_chebyshev_history.hpp": "0c0ca1ac5bd567492025d25486573c5c042acda7d44b47c61ce268fe0ce6e6f2",
+        "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd"
+      }
+    }
+  },
+  "executed": {
+    "shared_suite": {
+      "tests": 207,
+      "passed": 204,
+      "skipped": 3,
+      "failures": 0,
+      "skip_reason": "Optional external pinned Vital header not supplied",
+      "receipt": "/private/tmp/voxshift-latency2/workers/081/suite001/result.json",
+      "new_method_check": "Explicit policy API/lifecycle; two expected compile rejections per contraction; TwoSum, SoA eager/deferred configuration/reset/moves/allocation; example; contraction off/fast all pass within the suite"
+    },
+    "api": {
+      "public_symbols": 84,
+      "generated_docs_check_pass": true
+    },
+    "distribution": {
+      "version": "1.2.0.dev21",
+      "packages": [
+        {
+          "path": "/private/tmp/voxshift-latency2/workers/081/build001/dist/freqheads_dsp_lab-1.2.0.dev21-py3-none-any.whl",
+          "bytes": 191021,
+          "sha256": "bb9f0f5c59c8f8589694a2350e76d357bcee3dfdf982a876aad88f4b22ea2fc8"
+        },
+        {
+          "path": "/private/tmp/voxshift-latency2/workers/081/build001/dist/freqheads_dsp_lab-1.2.0.dev21.tar.gz",
+          "bytes": 583245,
+          "sha256": "a2411648023bdd55673cf8fdcebf81c976840605954187e748197268eb6cb714"
+        }
+      ],
+      "runtime_resources_matching_wheel_and_sdist": 49,
+      "new_method_sdist_resources_matching_frozen_source": 13,
+      "all_fresh_wheel_headers_matching_frozen_source": 42,
+      "fresh_install": "New owned venv; --no-deps --no-index; no PYTHONPATH override; version checked dev21"
+    },
+    "fresh_wheel_native": {
+      "positive_binaries": 10,
+      "positive_executions": 28,
+      "expected_compile_rejections": 4,
+      "contraction": [
+        "off",
+        "fast"
+      ],
+      "coverage": "New policy public API; TwoSum and SoA eager/deferred lifecycle; example, all compiled against actual fresh installed wheel. Existing negative repair contracts/example additionally pass in base wheel stage."
+    },
+    "cmake": {
+      "tests_passed": 47,
+      "failed": 0,
+      "new_policy_ctests": [
+        "dsp-lab-neumaier-policies-off",
+        "dsp-lab-neumaier-policies-fast"
+      ],
+      "root_examples_built": true,
+      "new_root_policy_example_executed": true,
+      "power9_example_executed": true,
+      "install_pass": true,
+      "all_installed_header_hashes_match": 42,
+      "separate_consumer_examples": "All examples/CMakeLists targets built against root CMake install; new cpp-neumaier-policies executable run"
+    },
+    "docs": {
+      "local_links_checked": 56,
+      "no_missing_local_link_paths": true
+    }
+  },
+  "receipts": [
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/suite001/result.json",
+      "sha256": "9ae6b2ddbe3dce4b9e5291c6632cd006c56bca7a4fd5b1ef4abecbd6714fa532",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/api001/result.json",
+      "sha256": "476250f1d193a895cd099a6c4c9705ebb3fea83e96d57374aaacb8aede16fbd5",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/build001/result.json",
+      "sha256": "04106820daa41fd386dc33c4949788e4026bb6323e5eb43a5ab103fdd92aef37",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/wheel001/result.json",
+      "sha256": "d3357f005a1b884cc3313157254554ff88968a03d87a1c146b14000be168e76c",
+      "status": "passed",
+      "commands": 9
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/cmake001/result.json",
+      "sha256": "d1d5a6079e5d8ed423e54e5a30a0c608753adc85a8530e7ea32f8f86bd393b3b",
+      "status": "passed",
+      "commands": 6
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/wheel-dev21-supplement001/result.json",
+      "sha256": "8a6723498dabbfb28ee3a51fb96eeb44b18b5ab4c9c2f7e713be3b138cdba8cc",
+      "status": "passed",
+      "commands": 43
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/cmake-dev21-supplement001/result.json",
+      "sha256": "ad5bbefa4ddd494c2dfbebede67278fd33ef1eea3f44827ac33cedce0c60b200",
+      "status": "passed",
+      "commands": 5
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/docs-dev21-supplement001/result.json",
+      "sha256": "4b51b2559d2a46bdae89c455c49df2f24333eef31c750d9273cd9912306aea2d",
+      "status": "passed",
+      "commands": 0
+    }
+  ],
+  "fixes": [
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/root-cmake-neumaier-registration.patch",
+      "sha256": "43674004eb102425e1abb8098e8a685e2ce6989679795316cd7954aea1e96dc8",
+      "application_root": "/private/tmp/dsp-lab-latency-round2",
+      "applied_by": "root",
+      "scope": "Root new example target and off/fast new policy contract CTests"
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/081/neumaier-doc-registration.patch",
+      "sha256": "49b8b65bb399e09b64cc04dba5aa504612c3b42ace9cd280515f4b74a7cea7ac",
+      "application_root": "/private/tmp/dsp-lab-latency-round2",
+      "applied_by": "root",
+      "scope": "Documentation only; target registration and exact-header validation instruction"
+    }
+  ],
+  "artifact_manifest": {
+    "path": "/private/tmp/voxshift-latency2/workers/081/artifact-hashes.json",
+    "sha256": "457338b34f87073ba559be2556a1eabf64859d54111cec6d76c473d35609ce4a",
+    "count": 113
+  },
+  "retained_failures": "None in delivery gates; four intended compile failures are asserted negative API contracts and retained. All pre-patch snapshots retained.",
+  "actually_not_executed": [
+    "callback/CPU timing",
+    "complete VoxShift consumer quality or rendering",
+    "device/hardware",
+    "network",
+    "private audio",
+    "maintained writes",
+    "Git mutations",
+    "old environment mutations",
+    "production release/device installation/host restart/deployment/default changes"
+  ],
+  "validation_needed": [
+    "Root review/commit/publish immutable shared source and fresh Git pin integration",
+    "Source-bound complete consumer quality and actual 44.1-kHz/128-frame whole callback deadline/headroom/tail gates",
+    "Independent transformed response/model age and listening/physical delay qualification"
+  ],
+  "limitations": [
+    "macOS ARM64 local source/package/native synthetic cohort only",
+    "Finite contracts are not universal arithmetic/FENV proofs",
+    "Three external Vital-header tests skipped",
+    "Unittest temporary compiler outputs are deleted by existing helpers; explicit native/CMake executables are retained",
+    "No callback throughput, quality, latency, admission or default claim"
+  ],
+  "all_worker_CPU_heavy_jobs_stopped": true,
+  "admission_change": false,
+  "default_change": false
+}

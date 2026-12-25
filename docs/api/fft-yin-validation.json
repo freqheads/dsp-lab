@@ -1,0 +1,136 @@
+{
+  "schema": "dsp-lab-fft-yin-dev27-local-validation-v1",
+  "python": {
+    "run": 229,
+    "passed": 226,
+    "expected_skips": 3
+  },
+  "cmake_ctest": {
+    "passed": 63,
+    "failed": 0
+  },
+  "api_check": true,
+  "wheel_sdist_build": true,
+  "commands": [
+    {
+      "argv": [
+        "/private/tmp/voxshift-span-published26-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-0.log"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        "/private/tmp/dsp-lab-rolling-startup",
+        "-B",
+        "/private/tmp/dsp-lab-fft27-build",
+        "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DDSP_LAB_BUILD_TESTS=ON",
+        "-DDSP_LAB_BUILD_EXAMPLES=ON"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-1.log"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "/private/tmp/dsp-lab-fft27-build",
+        "-j",
+        "3"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-2.log"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/private/tmp/dsp-lab-fft27-build",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-3.log"
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-span-published26-env/bin/python",
+        "tools/build_api_docs.py",
+        "--output",
+        "docs"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-4.log"
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-span-published26-env/bin/python",
+        "tools/build_api_docs.py",
+        "--output",
+        "docs",
+        "--check"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-5.log"
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/python",
+        "-m",
+        "build",
+        "--no-isolation",
+        "--outdir",
+        "/private/tmp/dsp-lab-fft27-dist"
+      ],
+      "returncode": 0,
+      "log": "/private/tmp/dsp-lab-fft27-check-6.log"
+    }
+  ],
+  "package_verification": {
+    "wheel_sha256": "f4ac5f08563097d6003ef67f99eb33bb0e1a6ed8fe14e89060faf9156055212d",
+    "header_count": 59,
+    "source_installed_headers_exact": true,
+    "example_output": "1383 2 0.25",
+    "linux_x86_compile_only": [
+      {
+        "stem": "runtime_fft_yin_curve_test",
+        "contraction": "compiler-default",
+        "object_sha256": "d522e900945f263089c256e86b6c56ca4dcdc5d8051f8bf84f1cd42450bf050a",
+        "execution_claim": false
+      },
+      {
+        "stem": "runtime_fft_yin_curve_test",
+        "contraction": "off",
+        "object_sha256": "e92cf39e0c737316c6351f1175bb25eb829c053f77279adf7244a4b9b48b5723",
+        "execution_claim": false
+      },
+      {
+        "stem": "runtime_fft_yin_test",
+        "contraction": "compiler-default",
+        "object_sha256": "e29dd060e4a66bb74918f4e464b86daff9d631c61523aca6841db2ee4172bb0c",
+        "execution_claim": false
+      },
+      {
+        "stem": "runtime_fft_yin_test",
+        "contraction": "off",
+        "object_sha256": "744ae69d14a48d99415e046d9bd066a4c330194f060ec37fdf98b106baadc3c7",
+        "execution_claim": false
+      }
+    ]
+  },
+  "old55_headers_exact": true,
+  "limits": [
+    "Local macOS execution only; Linux x86 objects were compiled but not executed.",
+    "No complete-consumer quality, callback timing, device or production qualification is inferred.",
+    "Existing ordinary headers and defaults remain unchanged."
+  ]
+}
