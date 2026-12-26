@@ -1,0 +1,12 @@
+{
+  "schema": "dsp-lab36-generated-api-ci-correction-v1",
+  "unix": 1798243480.687201,
+  "failed_commit": "7c0f17a3e4654168d47b8e6eefb9916699415b96",
+  "failed_run": "https://github.com/freqheads/dsp-lab/actions/runs/51864690764",
+  "failed_step": "Check generated API reference",
+  "cause": "api-index.json retained1.2.0.dev32 after package version moved to1.2.0.dev36",
+  "correction": "Run tools/build_api_docs.py --output docs; --check nowpasses87publicsymbols. Only generated version field changed.",
+  "runtime_or_test_code_changed": false,
+  "failed_log_sha256": "28d2badd70742f6c03439b9c875e39c733d5e6cdd95db7217b91fd071e4250eb",
+  "generator_check_passed": true
+}
