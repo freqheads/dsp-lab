@@ -34,6 +34,7 @@ Output directories must be new.
 | [Image-frame reuse](image_frames.py) | `python examples/image_frames.py` | 64 exact synthetic RGBA frames represented by a base, one shared patch and 63 placements; no file I/O |
 | [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
 | [Explicit C++ callback cadence](cpp_callback_cadence.cpp) | [Build and contract](../docs/api/callback-cadence.md) | Three releases and separate operation timing; correctness example only |
+| [Actual thread observation](cpp_thread_observation.cpp) | [Build and contract](../docs/api/thread-observation.md) | Native main-thread TID/current-CPU validity and worker-only read-only scheduling JSON; no audio-host or performance claim |
 | [Optional Vital SIMD interpolation](cpp_vital_runtime.cpp) | [Explicit external-dependency build](../docs/VITAL_RUNTIME.md) | `0 3 0 -4`; optional GPL dependency remains outside the default runtime |
 
 The audio example needs the `analysis` extra; the image example needs `images`.

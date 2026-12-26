@@ -1,0 +1,9 @@
+[  0%] Building CXX object CMakeFiles/dsp-lab-thread-observation-test.dir/tests/cpp/runtime_thread_observation_test.cpp.o
+[100%] Linking CXX executable dsp-lab-thread-observation-test
+[100%] Built target dsp-lab-thread-observation-test
+[  0%] Building CXX object CMakeFiles/dsp-lab-runtime-profile-test.dir/tests/cpp/runtime_profile_test.cpp.o
+[100%] Linking CXX executable dsp-lab-runtime-profile-test
+[100%] Built target dsp-lab-runtime-profile-test
+[  0%] Building CXX object CMakeFiles/dsp-lab-thread-observation-example.dir/examples/cpp_thread_observation.cpp.o
+[100%] Linking CXX executable dsp-lab-thread-observation-example
+[100%] Built target dsp-lab-thread-observation-example

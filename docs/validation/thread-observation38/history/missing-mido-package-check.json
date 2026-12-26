@@ -1,0 +1,23 @@
+{
+  "schema": "dsp-lab-host38-package-check-v1",
+  "started_unix": 1798260511.540726,
+  "recipe_sha256": "2f5521b3c940583c20f3e18f4be55f3c96d48f0af1a20184c1bd00da45751623",
+  "steps": [
+    {
+      "name": "api-check",
+      "argv": [
+        "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+        "tools/build_api_docs.py",
+        "--output",
+        "docs",
+        "--check"
+      ],
+      "cwd": "/private/tmp/voxshift-host38/dsp-lab",
+      "started_unix": 1798260511.540852,
+      "returncode": 1,
+      "ended_unix": 1798260511.931678,
+      "log_sha256": "2e33cecfc1944ca86d2ffa9c2233c3b15c995eddd4f62f30a49eb26343abc642"
+    }
+  ],
+  "ended_unix": 1798260511.938986
+}

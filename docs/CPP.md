@@ -198,6 +198,8 @@ It uses the existing `DSPLab::analysis` include target independently of DSP.
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+The optional [actual-thread observation API](api/thread-observation.md) adds
+native TID/core validity and worker-only read-only Linux scheduling snapshots.
 
 ## Optional compact spline preparation
 

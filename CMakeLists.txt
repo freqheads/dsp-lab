@@ -85,6 +85,8 @@ if(DSP_LAB_BUILD_EXAMPLES)
   target_link_libraries(dsp-lab-runtime-performance-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-runtime-profile-example examples/cpp_runtime_profile.cpp)
   target_link_libraries(dsp-lab-runtime-profile-example PRIVATE DSPLab::runtime)
+  add_executable(dsp-lab-thread-observation-example examples/cpp_thread_observation.cpp)
+  target_link_libraries(dsp-lab-thread-observation-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-runtime-example examples/cpp_runtime.cpp)
   target_link_libraries(dsp-lab-runtime-example PRIVATE DSPLab::runtime)
   if(DSP_LAB_ENABLE_VITAL)
@@ -197,6 +199,11 @@ if(DSP_LAB_BUILD_TESTS)
   target_link_libraries(dsp-lab-runtime-profile-test PRIVATE DSPLab::runtime Threads::Threads)
   add_test(NAME dsp-lab-runtime-profile COMMAND "${CMAKE_COMMAND}"
     "-DPROFILE_BINARY=$<TARGET_FILE:dsp-lab-runtime-profile-test>"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_runtime_profile.cmake")
+  add_executable(dsp-lab-thread-observation-test tests/cpp/runtime_thread_observation_test.cpp)
+  target_link_libraries(dsp-lab-thread-observation-test PRIVATE DSPLab::runtime Threads::Threads)
+  add_test(NAME dsp-lab-thread-observation COMMAND "${CMAKE_COMMAND}"
+    "-DPROFILE_BINARY=$<TARGET_FILE:dsp-lab-thread-observation-test>"
     -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_runtime_profile.cmake")
   add_executable(dsp-lab-runtime-test tests/cpp/runtime_test.cpp)
   target_link_libraries(dsp-lab-runtime-test PRIVATE DSPLab::runtime)

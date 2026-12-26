@@ -1,0 +1,9 @@
+Test project /private/tmp/voxshift-host38/cmake-source
+    Start 17: dsp-lab-runtime-profile
+1/2 Test #17: dsp-lab-runtime-profile ..........   Passed    0.21 sec
+    Start 18: dsp-lab-thread-observation
+2/2 Test #18: dsp-lab-thread-observation .......   Passed    0.35 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.57 sec

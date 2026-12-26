@@ -47,6 +47,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Evaluate optional Faust/Signalsmith candidates | [Runnable external DSP studies and preservation gates](api/faust.md) |
 | Measure CPU work serially | `<dsp_lab/benchmark.hpp>` and `benchmark.paired_order`, `validate_sample`, `summarize_pairs`; [timing contract](api/benchmark.md) |
 | Pace explicit experiment callbacks | Optional `<dsp_lab/callback_cadence.hpp>`; [absolute releases, lateness and rebase](api/callback-cadence.md) |
+| Observe actual callback thread/core | Optional `<dsp_lab/runtime_thread_observation.hpp>`; [native validity and worker-only read-only scheduling lookup](api/thread-observation.md), composed with existing `profile::ThreadClock`/`Session` |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
 | Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |

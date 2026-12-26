@@ -1,0 +1,39 @@
+{
+  "schema": "dsp-lab-thread-observation-linux-cross-v1",
+  "argv": [
+    "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "-m",
+    "ziglang",
+    "c++",
+    "-target",
+    "aarch64-linux-gnu",
+    "-mcpu=cortex_a55",
+    "-std=c++17",
+    "-O2",
+    "-S",
+    "-I/private/tmp/voxshift-host38/dsp-lab/src/dsp_lab/include",
+    "/private/tmp/voxshift-host38/linux-api38.cpp",
+    "-o",
+    "/private/tmp/voxshift-host38/linux-api38.s"
+  ],
+  "environment": {
+    "ZIG_GLOBAL_CACHE_DIR": "/private/tmp/voxshift-host38/linux-cache/global",
+    "ZIG_LOCAL_CACHE_DIR": "/private/tmp/voxshift-host38/linux-cache/local"
+  },
+  "started_unix": 1798261543.0224378,
+  "execution_on_linux": false,
+  "device_execution": false,
+  "returncode": 0,
+  "ended_unix": 1798261544.116915,
+  "source_sha256": "8653e4e0da4c45720698c0c444412064f7e2d8ab8e74a9b1936f4c30af0a41c8",
+  "assembly_sha256": "8d42635db659f79124c0e611cf98e25299be3c5c679fcdd1ee52a457803ac698",
+  "observed_calls": {
+    "syscall": true,
+    "sched_getcpu": true,
+    "sched_getscheduler": true,
+    "sched_getparam": true,
+    "sched_getaffinity": true
+  },
+  "gettid_syscall_178": true,
+  "passed": true
+}

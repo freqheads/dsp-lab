@@ -130,6 +130,11 @@ boundaries, deliberately changing result timing. See the API's policy table.
 
 ## Optional bounded worker transport
 
+For opt-in actual callback TID/current-CPU observations, see the separate
+[thread-observation API](api/thread-observation.md). Scheduling/affinity lookup
+is worker-only and read-only; existing profiling owns clocks, queues and reports.
+Unavailable IDs remain explicit and no affinity or priority is changed.
+
 The [SPSC queue](api/spsc-queue.md) and
 [bounded polling worker](api/bounded-worker.md) are explicit includes, not
 automatic audio-thread or renderer changes. Fixed-capacity request/response
