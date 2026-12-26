@@ -1,0 +1,6 @@
+test_atomic_reports_leave_previous_value_on_invalid_json (test_shared_tools.SharedTools.test_atomic_reports_leave_previous_value_on_invalid_json) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

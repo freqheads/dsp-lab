@@ -89,3 +89,7 @@ independent 80-digit dense solve and SciPy's natural spline, exercise knot and
 C1/C2 endpoint/interior contracts, malformed inputs, overflow, detached ownership,
 reset and an allocation hook with a positive control. These mathematical and
 packaging checks do not qualify any particular sound or plugin.
+
+## Optional compact exact factors
+
+Use the [compact RNE factor contract](spline-compact.md) for the explicit immutable owner and optional preparation path. Ordinary preparation remains the default.

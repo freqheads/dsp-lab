@@ -9,19 +9,23 @@ def load_plugin(path, **kwargs):
     return load(str(path), **kwargs)
 
 
-def render_float32(command, source):
+def render_float32(command, source, *, timeout=None):
     """Run an external renderer using stereo interleaved little-endian float32 I/O.
 
     source is (frames, 2). command already contains the consumer-specific control
     arguments. Validate byte count and finite samples; do not normalize, align,
-    compensate latency, or mix stderr into the binary stdout stream.
+    compensate latency, or mix stderr into the binary stdout stream. timeout
+    is optional elapsed seconds, forwarded to subprocess.run; None preserves
+    the unbounded default. TimeoutExpired propagates after subprocess.run
+    kills/waits for its immediate child. The caller owns scratch-file cleanup,
+    descendant/process-group policy and any whole-study execution budget.
     """
     import numpy as np
     source = np.asarray(source)
     if source.ndim != 2 or source.shape[1] != 2 or not len(source) or not np.isfinite(source).all():
         raise ValueError('Expected nonempty finite stereo input')
     raw = subprocess.run([str(arg) for arg in command], input=source.astype('<f4').tobytes(),
-                         stdout=subprocess.PIPE, check=True).stdout
+                         stdout=subprocess.PIPE, check=True, timeout=timeout).stdout
     if len(raw) != source.size * 4:
         raise ValueError('Invalid candidate output length')
     audio = np.frombuffer(raw, dtype='<f4').reshape(source.shape)

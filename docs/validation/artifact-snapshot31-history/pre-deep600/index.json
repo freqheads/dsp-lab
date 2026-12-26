@@ -1,0 +1,124 @@
+{
+  "schema": "artifact-snapshot31-pre-deep600-history-v1",
+  "created_unix": 1798204087.9207182,
+  "status": "exact_old_recursive_helper_and_passed14_evidence_archived",
+  "files": {
+    "src/dsp_lab/provenance.py": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/src/dsp_lab/provenance.py",
+      "sha256": "80f0840a53e94cc7d54b639e343e41d26c3993556ec2f9d0f59e602e3d9cb68d",
+      "bytes": 9498
+    },
+    "tests/test_artifact_snapshot.py": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_artifact_snapshot.py",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/tests/test_artifact_snapshot.py",
+      "sha256": "4e6f912d428e2a0d24a5600cbab6c47ed5c666fc1edfdfe5c1eb26789429d643",
+      "bytes": 11197
+    },
+    "docs/API.md": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/API.md",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/API.md",
+      "sha256": "8351cf99584e43481082e4a99a968681f019f3f0b842ddf63331055c9042692b",
+      "bytes": 18822
+    },
+    "docs/reference.md": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/reference.md",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/reference.md",
+      "sha256": "59b2b892977fad758d724d3471359e29615baa8ad291b1337081cae1321f2d0e",
+      "bytes": 56360
+    },
+    "docs/api-index.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/api-index.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/api-index.json",
+      "sha256": "be21bc018e5550a30af4b96c2916742baac2270143257fa8ac24b7c6f4c2663c",
+      "bytes": 61061
+    },
+    "docs/validation/artifact-snapshot31-source.patch": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-source.patch",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-source.patch",
+      "sha256": "6b30901a32807fac8c2d576c36be096e8a7ed8336f2783c5bba12bab0c42b8b4",
+      "bytes": 26884
+    },
+    "docs/validation/artifact-snapshot31-source.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-source.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-source.json",
+      "sha256": "2ae4e291ab948a93681a35cd9a113c53905026a417ea88bf67523c3fb2fbabc6",
+      "bytes": 1017
+    },
+    "docs/validation/artifact-snapshot31-run-focused.py": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-run-focused.py",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-run-focused.py",
+      "sha256": "6ff319b1d14eb5359a0aba9e606874e33f3cd7bdd184b7ceb4f5f141b475f6a4",
+      "bytes": 2810
+    },
+    "docs/validation/shared31-bounded-checkpoint.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-bounded-checkpoint.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/shared31-bounded-checkpoint.json",
+      "sha256": "8e089c539129079267e6491db7c07fa0a82ac59f1083a508d2186ef7bdb6d41f",
+      "bytes": 6977
+    },
+    "docs/validation/artifact-snapshot31-tests-process.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-tests-process.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-tests-process.json",
+      "sha256": "373f884836e1e21efe9585f100d746d66f7c9f3e390784588f7cef8702269fb5",
+      "bytes": 1354
+    },
+    "docs/validation/artifact-snapshot31-tests.log": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-tests.log",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-tests.log",
+      "sha256": "7ffa55189019199f1d62aa8c83d3df91c9698f3dc7d02c10468ef119ef308ec1",
+      "bytes": 2633
+    },
+    "docs/validation/artifact-snapshot31-archive-process.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-archive-process.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-archive-process.json",
+      "sha256": "1426e1ef8beda15b3c94aec536d2de4e276f3e6f4b9440cb63767f1537597f36",
+      "bytes": 1338
+    },
+    "docs/validation/artifact-snapshot31-archive.log": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-archive.log",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-archive.log",
+      "sha256": "38f1f0b6d854bb44118934201904f704dbfa43fee91b19bbb0449d0a590ad62d",
+      "bytes": 1276
+    },
+    "docs/validation/artifact-snapshot31-atomic-process.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-atomic-process.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-atomic-process.json",
+      "sha256": "aca80236b1fb6cbc596a020e7d8c35a6e0d4a0b29a44781b255812387c91c094",
+      "bytes": 1411
+    },
+    "docs/validation/artifact-snapshot31-atomic.log": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-atomic.log",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-atomic.log",
+      "sha256": "951ed07b65d5df196edbf53f249284c80fc465a5e3c541b57adfa09d7cdb7d27",
+      "bytes": 250
+    },
+    "docs/validation/artifact-snapshot31-api-generate-process.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-generate-process.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-generate-process.json",
+      "sha256": "34c0f8dc08115a29943e1dda482948c45ca53fb6d5c75505d4cba459cdf7ad21",
+      "bytes": 1346
+    },
+    "docs/validation/artifact-snapshot31-api-generate.log": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-generate.log",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-generate.log",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    },
+    "docs/validation/artifact-snapshot31-api-check-process.json": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-check-process.json",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-check-process.json",
+      "sha256": "c489b37df4c81e70e02051180a0141e2b9d44c54b224029c03267abed15e4825",
+      "bytes": 1371
+    },
+    "docs/validation/artifact-snapshot31-api-check.log": {
+      "original_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-check.log",
+      "archive_path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-check.log",
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429",
+      "bytes": 29
+    }
+  },
+  "provenance": "Archived bytes preserve original absolute-path identities. Passed14/API receipts describe this old source; they do not pre-admit the proposed deep fix. No old receipt is rewritten.",
+  "deep_regression_executed_before_archive": false,
+  "CPP_cache_or_Neumaier_changed": false
+}

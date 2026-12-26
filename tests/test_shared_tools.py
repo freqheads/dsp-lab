@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,6 +13,7 @@ import numpy as np
 from scipy.io import wavfile
 
 from dsp_lab import audio, campaign, capture, hosts, pcm, provenance, waveform
+from dsp_lab.workspace import audio_workspace
 
 
 class SharedTools(unittest.TestCase):
@@ -74,6 +76,28 @@ class SharedTools(unittest.TestCase):
             with self.assertRaises(ValueError): hosts.render_float32(['renderer'], x)
         result = hosts.render_float32([sys.executable, '-c', 'import sys;sys.stdout.buffer.write(sys.stdin.buffer.read())'], x)
         np.testing.assert_array_equal(result, x)
+
+    def test_raw_transport_explicit_timeout_retains_complete_output(self):
+        x = np.zeros((16, 2), dtype=np.float32)
+        command = [sys.executable, '-B', '-c', 'import sys;sys.stdout.buffer.write(sys.stdin.buffer.read())']
+        np.testing.assert_array_equal(hosts.render_float32(command, x, timeout=2), x)
+
+    def test_raw_transport_timeout_propagates_child_reaped_and_workspace_closes(self):
+        x = np.zeros((16, 2), dtype=np.float32)
+        with audio_workspace() as scratch:
+            pid_path = scratch / 'child.pid'
+            command = [sys.executable, '-B', '-c',
+                       'import os,pathlib,sys,time;pathlib.Path(sys.argv[1]).write_text(str(os.getpid()));time.sleep(30)',
+                       str(pid_path)]
+            with self.assertRaises(subprocess.TimeoutExpired) as caught:
+                hosts.render_float32(command, x, timeout=2)
+            self.assertEqual(caught.exception.cmd, command)
+            self.assertEqual(caught.exception.timeout, 2)
+            self.assertTrue(pid_path.exists(), 'Child must start for the cleanup check')
+            if os.name == 'posix':
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(int(pid_path.read_text()), 0)
+        self.assertFalse(scratch.exists())
 
     def test_capture_records_controls_hashes_timing_and_refuses_overwrite(self):
         class Effect:

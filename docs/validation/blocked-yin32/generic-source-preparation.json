@@ -1,0 +1,115 @@
+{
+  "schema": "dsp-lab-blocked-yin33-generic-source-preparation-v1",
+  "workspace": "/private/tmp/dsp-lab-blocked-yin33-integration",
+  "status": "source-prepared; uncompiled and unexecuted",
+  "files": [
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/tests/cpp/runtime_blocked_yin_test.cpp",
+      "relative_path": "tests/cpp/runtime_blocked_yin_test.cpp",
+      "bytes": 30485,
+      "sha256": "295cf24053c5ac4499ccaa3ad4718ae1867355e60c18498c1d2a5ab97c7b87b8"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/tests/test_runtime_blocked_yin.py",
+      "relative_path": "tests/test_runtime_blocked_yin.py",
+      "bytes": 4067,
+      "sha256": "58d64f77ee70c192a4820ca7cdf64f94cff0090e9675225d414117d206b60ffe"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/examples/cpp_blocked_yin.cpp",
+      "relative_path": "examples/cpp_blocked_yin.cpp",
+      "bytes": 3043,
+      "sha256": "85a20d4a751644ee5f2ff4e1d05de2f4806640e33437cb1e512628122a8b4d00"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/CMakeLists.txt",
+      "relative_path": "CMakeLists.txt",
+      "bytes": 35106,
+      "sha256": "eebcb7d4f23cbd89fb175923121f9b8ceae098f9a1ac30b1ed85eb0e9ad7c2e3"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-integration/examples/CMakeLists.txt",
+      "relative_path": "examples/CMakeLists.txt",
+      "bytes": 2419,
+      "sha256": "5dc28b612defc7e31be22babb59ee485b85ec322c85982083366010cf545b159"
+    }
+  ],
+  "supplied_api": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-integration/src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp",
+    "sha256": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+    "modified_by_this_worker": false
+  },
+  "ownership": {
+    "worker": "generic C++ behavioral test, Python unittest wrapper, runnable generic example, focused CMake additions",
+    "parent": "header, docs/API guide, runtime documentation, versions, pins, environments, publication",
+    "other_worker": "full-consumer33 fixtures",
+    "cmake_note": "Appended focused blocked-YIN targets only; whole-file hashes may also include concurrent parent-owned edits."
+  },
+  "static_validation": {
+    "wrapper_ast_parse": "passed with standard-library ast.parse; wrapper not imported",
+    "read_only_cpp_review": "No further concrete syntax/API/contract blocker found after brace initialization and per-scope mask reset; not compiler evidence.",
+    "header_identity": "matches parent-supplied SHA-256"
+  },
+  "coverage_intent": [
+    "W=8/16/32 and normal W=256, all eight first-ready/current/query phases, repeated ring support",
+    "independent newest-W rounded-pair raw differences for complete lag curve, complete-prefix normalized curve and uncentered RMS",
+    "generic period8, seeded dyadic irregular data, zero, DC, quiet and transitions",
+    "cadence, held estimates, query nonmutation, first-ready and samples-seen clocks",
+    "invalid/overflow configuration transactions, setup allocation-failure transaction at each observed prepare allocation",
+    "reset, invalid/unsafe sample discard, inclusive energy bound, move ownership and self move",
+    "processing/reset zero observed C++ allocations and frees, with effective scalar and aligned positive controls",
+    "masked RNE; native AArch64 FZ0/FZ1 readback and caller environment restoration",
+    "compiler-default and contraction-off wrappers, plus independent generic example execution when authorized"
+  ],
+  "diagnostic_tolerances_declared_before_execution": {
+    "raw": "absolute 64*W*binary64_denorm_min plus relative 2e-10*abs(literal); literal zero additionally requires actual zero",
+    "normalized": "absolute 2e-9 plus relative 2e-10*abs(literal)",
+    "rms": "relative 2e-10*abs(literal), no unit floor",
+    "policy": "observed public-curve policy independently resolved; known period8 must actually voice",
+    "scope": "bounded diagnostic checks, not a universal error proof or ordinary-accumulator bit parity"
+  },
+  "no_execution_declaration": {
+    "recipe_or_package_imports": false,
+    "preprocessing": false,
+    "compilation": false,
+    "cmake_configuration": false,
+    "builds": false,
+    "tests": false,
+    "probes": false,
+    "audio": false,
+    "cpu_or_device_work": false,
+    "network": false,
+    "git": false,
+    "commits": false,
+    "version_edits": false,
+    "allowed_actions_used": [
+      "source inspection",
+      "focused source edits",
+      "standard-library AST parse",
+      "metadata SHA-256 hashing",
+      "source-preparation manifest write"
+    ]
+  },
+  "proposed_commands_for_parent_review_only": [
+    {
+      "cwd": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "command": "python -m unittest discover -s tests -p test_runtime_blocked_yin.py -v"
+    },
+    {
+      "cwd": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "command": "cmake -S . -B /private/tmp/dsp-lab-blocked-yin33-generic-build -DDSP_LAB_BUILD_TESTS=ON -DDSP_LAB_BUILD_EXAMPLES=ON"
+    },
+    {
+      "cwd": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "command": "cmake --build /private/tmp/dsp-lab-blocked-yin33-generic-build --target dsp-lab-blocked-yin-example dsp-lab-blocked-yin-default-test dsp-lab-blocked-yin-off-test"
+    },
+    {
+      "cwd": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "command": "ctest --test-dir /private/tmp/dsp-lab-blocked-yin33-generic-build -R '^dsp-lab-blocked-yin-(default|off)$' --output-on-failure"
+    },
+    {
+      "cwd": "/private/tmp/dsp-lab-blocked-yin33-integration",
+      "command": "/private/tmp/dsp-lab-blocked-yin33-generic-build/dsp-lab-blocked-yin-example"
+    }
+  ]
+}

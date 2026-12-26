@@ -1,0 +1,19 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "wheel-consumer-blocked-yin",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-blocked-yin"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-blocked-yin"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215689.428017,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215689.5981429,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-blocked-yin.log",
+    "sha256": "107c4921aefdbcb378bada8772eb6b039d9d62d3769560d386a65a4c7a2eb6aa"
+  }
+}

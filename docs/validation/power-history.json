@@ -1,0 +1,165 @@
+{
+  "worker": "058",
+  "completed": true,
+  "status": "shared_dev20_delivery_gates_pass_no_admission",
+  "finished_utc": "2026-12-24T18:47:21.823022+00:00",
+  "concrete_finding": "No runtime/package/test blocker found in frozen dev20. API index had stale dev19 metadata; one-line owned patch applied by root, final API drift and rebuilt distributions pass.",
+  "source_freeze": {
+    "initial": {
+      "path": "/private/tmp/voxshift-latency2/workers/058/source-freeze.json",
+      "sha256": "9b318f105901598a18bed80781b0bfc861be335d822a55721b6f3eb74e7ccaa7"
+    },
+    "final": {
+      "path": "/private/tmp/voxshift-latency2/workers/058/source-freeze002.json",
+      "sha256": "372968e0be42c55c79960dc2d071cfbe20717aafcac665ee832ff798e39ae8e5"
+    },
+    "git_head": "956fda7129c916853d7606051a53397241bf5097",
+    "files": 306,
+    "only_interfreeze_delta": "docs/api-index.json version19 to20; code/tests/headers unchanged",
+    "tracked_diff": {
+      "path": "/private/tmp/voxshift-latency2/workers/058/final-source-head.diff",
+      "sha256": "c8548cb83a5735fe3f507f6fe84d9c8eebd00e3c4f7778370cfd486c97fa7e36"
+    },
+    "guard": {
+      "maintained_matches_final_freeze": true,
+      "final_freeze_unchanged": true,
+      "files": 306,
+      "header_hashes": {
+        "runtime_cached_chebyshev_history.hpp": "0c0ca1ac5bd567492025d25486573c5c042acda7d44b47c61ce268fe0ce6e6f2",
+        "runtime_pitch_neumaier.hpp": "f011ce724ab83467b63759a6d5ec122a7c2ee2116b03942c6499eb82157c6959",
+        "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132",
+        "runtime_cached_power9_history.hpp": "c07af8b1825a5b5454d238683c92c0ab7466cacfc0daa171c332dade76b495b1",
+        "runtime_power9_fir.hpp": "5bb2398342f75bcb3f3b5342fd4419a97f933338ef7b8f77cf483aca4deb5bfd"
+      },
+      "final_binding_sha256": "372968e0be42c55c79960dc2d071cfbe20717aafcac665ee832ff798e39ae8e5"
+    }
+  },
+  "executed": {
+    "shared_suite": {
+      "tests": 206,
+      "passed": 203,
+      "skipped": 3,
+      "failures": 0,
+      "skip_reason": "Optional external Vital header was not supplied"
+    },
+    "api": {
+      "symbols": 84,
+      "check_pass": true,
+      "reference_md_exact_no_semantic_drift": true
+    },
+    "distribution": {
+      "version": "1.2.0.dev20",
+      "final_wheel": "/private/tmp/voxshift-latency2/workers/058/build002/dist/freqheads_dsp_lab-1.2.0.dev20-py3-none-any.whl",
+      "final_sdist": "/private/tmp/voxshift-latency2/workers/058/build002/dist/freqheads_dsp_lab-1.2.0.dev20.tar.gz",
+      "source_resources_matching_wheel_sdist_and_fresh_install": 49,
+      "fresh_wheel_install": "new owned venv, --no-deps --no-index, no PYTHONPATH override",
+      "new_API_docs_example_tests_sdist_hashes": true
+    },
+    "fresh_wheel_native": "power owner and complete fallback and example off/fast; prior negative-difference contracts off/fast and example through reused base gate",
+    "cmake": {
+      "tests_passed": 45,
+      "failed": 0,
+      "all_examples_built": true,
+      "new_power_example_executed": true,
+      "install_pass": true,
+      "all_header_hashes_match": 42
+    },
+    "docs": {
+      "local_links_checked": 86,
+      "no_broken_local_links": true
+    }
+  },
+  "receipts": [
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/suite001/result.json",
+      "sha256": "d28981ce5b037a6a3955db36f46a7bbc4e1e84f7c181a5866e0c6bc3edc269eb",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/api001/result.json",
+      "sha256": "88b5b2818e3801c81569d86904eddfe795fb4b24ad7c30f540f127fc553182f8",
+      "status": "failed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/api002/result.json",
+      "sha256": "aa55beb1eb938300a5d6e946c6625138379cd01273fb9bbf061f5f1185bbaa6b",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/build001/result.json",
+      "sha256": "131fb0ea75cc530038ad37fc4025d77575c472828bce62783a71ac078ceeb159",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/build002/result.json",
+      "sha256": "1f058feaa7ff70881bcba1ca030b9df57108140a261e653cf947a32e005f8f4b",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/wheel001/result.json",
+      "sha256": "80fbf21df135f7187175d5c8f9ea8ae61c505c1736b32634394ebd9739b9411e",
+      "status": "passed",
+      "commands": 9
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/cmake001/result.json",
+      "sha256": "65876fb0c470bcbbd00257d4f6184f428282c4b2f1511ebbc7b067eaf921b4ce",
+      "status": "passed",
+      "commands": 6
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/cmake-power9-supplement001/result.json",
+      "sha256": "ea246cb65f49c82b74cc5c95b6298be421e964bda17151cf7a1af4264e3b8926",
+      "status": "passed",
+      "commands": 1
+    },
+    {
+      "path": "/private/tmp/voxshift-latency2/workers/058/wheel-power9-supplement001/result.json",
+      "sha256": "c3012ec31e947040157f3a270d80c98d06fc5613cda6dce653e8508b7b1874e8",
+      "status": "passed",
+      "commands": 12
+    }
+  ],
+  "fix": {
+    "path": "/private/tmp/voxshift-latency2/workers/058/api-version.patch",
+    "sha256": "1f8ee35ca4d7325f28098d51268aefa3b2315ef44d8046f910c294606f213637",
+    "application_root": "/private/tmp/dsp-lab-latency-round2",
+    "applied_by": "root",
+    "scope": "generated metadata version only"
+  },
+  "retained_failure": "api001 expected --check failure on stale api-index version; build001 pre-fix archive retained and superseded by build002; no failed native/runtime gates",
+  "artifacts_manifest": {
+    "path": "/private/tmp/voxshift-latency2/workers/058/artifact-hashes.json",
+    "sha256": "abb521d672a65bdff0bbb5990a845e5f84740d9aeffef5526770dbc8b14450bf",
+    "count": 139
+  },
+  "actually_not_executed": [
+    "callback timing",
+    "VoxShift complete-consumer quality",
+    "device/hardware",
+    "network",
+    "private audio",
+    "maintained writes",
+    "Git mutations",
+    "install/restart/deployment/default changes"
+  ],
+  "validation_needed": [
+    "Root review/commit/publish shared source and immutable fresh Git pin integration",
+    "Source-bound complete VoxShift consumer quality and actual44.1kHz/128-frame whole callback deadline/headroom/tail gates",
+    "Independent transformed response/model-age and listening/physical delay qualification"
+  ],
+  "limitations": [
+    "macOS ARM64 native/package synthetic cohort only",
+    "Old and new default byte contracts are finite, not universal arithmetic/FENV proof",
+    "Three optional external Vital-header tests skipped",
+    "No whole-plugin quality, latency or CPU claim from shared tests"
+  ],
+  "all_worker_CPU_heavy_jobs_stopped": true,
+  "admission_change": false,
+  "default_change": false
+}

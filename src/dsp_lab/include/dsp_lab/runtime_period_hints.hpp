@@ -65,6 +65,18 @@ struct CrossingPeriodResult {
     std::array<CrossingPeriodCandidate, 8> candidates{};
 };
 
+// Caller-owned temporary verification storage. Capacity is in pair records.
+// The storage is exclusive, writable and nonoverlapping for the whole call.
+struct CrossingVerificationPair {
+    double newest;
+    double delayed;
+};
+
+struct CrossingVerificationScratch {
+    CrossingVerificationPair* pairs = nullptr;
+    std::size_t capacity = 0;
+};
+
 // Past-only evidence for repeated waveform crossings, not a fundamental detector.
 // Include this opt-in header explicitly. Configuration and storage are instance-owned.
 class CrossingPeriodHints {
@@ -107,6 +119,22 @@ public:
     }
 
     const CrossingPeriodResult& push(double sample) noexcept {
+        return pushImpl(sample, {});
+    }
+
+    // No storage is retained. Null or capacity < configured maxComparisonPairs
+    // uses the complete literal verifier, even if one candidate would fit.
+    const CrossingPeriodResult& pushWithVerificationScratch(
+        double sample, CrossingVerificationScratch scratch) noexcept {
+        return pushImpl(sample, scratch);
+    }
+
+    bool prepared() const noexcept { return prepared_; }
+    std::size_t historyCapacity() const noexcept { return ring_.size(); }
+    const CrossingPeriodResult& result() const noexcept { return result_; }
+
+private:
+    const CrossingPeriodResult& pushImpl(double sample, CrossingVerificationScratch scratch) noexcept {
         if (!prepared_) return result_;
         const double centered = sample - config_.center;
         if (!std::isfinite(sample) || !std::isfinite(centered) ||
@@ -141,7 +169,7 @@ public:
             pending_ = true;
         }
         if (armed_ && pending_ && value >= config_.hysteresis) {
-            if (pendingAge_ <= expirySamples_) acceptCrossing();
+            if (pendingAge_ <= expirySamples_) acceptCrossing(scratch);
             armed_ = pending_ = false;
         }
         previous_ = value;
@@ -149,11 +177,6 @@ public:
         return result_;
     }
 
-    bool prepared() const noexcept { return prepared_; }
-    std::size_t historyCapacity() const noexcept { return ring_.size(); }
-    const CrossingPeriodResult& result() const noexcept { return result_; }
-
-private:
     static void validate(const CrossingPeriodConfig& c) {
         const auto finite = [](double x) { return std::isfinite(x); };
         if (!finite(c.sampleRate) || c.sampleRate <= 0. || !finite(c.minHz) ||
@@ -182,7 +205,7 @@ private:
         result_.candidates = {};
     }
 
-    void acceptCrossing() noexcept {
+    void acceptCrossing(CrossingVerificationScratch scratch) noexcept {
         result_.updated = result_.crossingDetected = true;
         result_.crossingEndingSample = result_.samplesSeen - pendingAge_;
         result_.crossingFraction = pendingFraction_;
@@ -197,7 +220,7 @@ private:
                 intervalWrite_ = (intervalWrite_ + 1) % config_.intervalHistory;
                 intervalCount_ = std::min(intervalCount_ + 1, config_.intervalHistory);
                 result_.lastIntervalSamples = interval;
-                updateCandidates();
+                updateCandidates(scratch);
             }
         }
         previousFraction_ = pendingFraction_;
@@ -206,7 +229,7 @@ private:
         haveCrossing_ = true;
     }
 
-    void updateCandidates() noexcept {
+    void updateCandidates(CrossingVerificationScratch scratch) noexcept {
         double mean = 0.;
         for (std::size_t i = 0; i < intervalCount_; ++i) mean += intervals_[i] / intervalCount_;
         double spread = 0.;
@@ -231,7 +254,12 @@ private:
                 spread <= config_.relativeIntervalTolerance;
             candidate.crossingConfidence = std::min(1., static_cast<double>(intervalCount_) /
                 config_.requiredIntervals) * std::max(0., 1. - spread / config_.relativeIntervalTolerance);
-            if (config_.verifyWaveform) verify(candidate);
+            if (config_.verifyWaveform) {
+                if (scratch.pairs != nullptr && scratch.capacity >= config_.maxComparisonPairs)
+                    verifyCached(candidate, scratch);
+                else
+                    verify(candidate);
+            }
         }
     }
 
@@ -275,6 +303,57 @@ private:
         c.normalizedDifference = std::clamp(difference / energy, 0., 2.);
         c.waveformConfidence = std::max(0., 1. - c.normalizedDifference);
         c.waveformReady = true;
+    }
+
+    void verifyCached(CrossingPeriodCandidate& c, CrossingVerificationScratch scratch) const noexcept {
+#if defined(__GNUC__) && !defined(__clang__)
+        // GCC's cached evaluation has not met the exact literal contract.
+        // Use the established arithmetic without touching caller scratch.
+        (void) scratch;
+        verify(c);
+#else
+        const double desired = std::ceil(c.periodSamples * config_.comparisonPeriods);
+        const auto pairs = static_cast<std::size_t>(std::clamp(desired,
+            static_cast<double>(config_.minComparisonPairs), static_cast<double>(config_.maxComparisonPairs)));
+        const auto lag = static_cast<std::size_t>(std::floor(c.periodSamples));
+        const double fraction = c.periodSamples - lag;
+        c.requiredComparisonPairs = pairs;
+        c.requiredHistorySamples = pairs + lag + (fraction > 0. ? 1 : 0);
+        if (result_.samplesSeen < c.requiredHistorySamples) return;
+        c.comparedPairs = pairs;
+        double scale = 0.;
+        for (std::size_t j = 0; j < pairs; ++j) {
+            auto& pair = scratch.pairs[j];
+            pair.newest = atAge(j);
+            pair.delayed = delayed(j, lag, fraction);
+            scale = std::max(scale, std::max(std::fabs(pair.newest), std::fabs(pair.delayed)));
+        }
+        if (scale == 0.) return;
+        double mean = 0.;
+        for (std::size_t j = 0; j < pairs; ++j) {
+            auto& pair = scratch.pairs[j];
+            pair.newest = pair.newest / scale;
+            pair.delayed = pair.delayed / scale;
+            mean += (pair.newest + pair.delayed) / (2. * pairs);
+        }
+        double difference = 0., energy = 0.;
+#if defined(__clang__)
+        // Vectorizing this recurrence can split the product from its default
+        // contracted accumulation. Retain the original scalar reduction tree
+        // without changing the caller's contraction policy (including off).
+#pragma clang loop vectorize(disable) interleave(disable)
+#endif
+        for (std::size_t j = 0; j < pairs; ++j) {
+            const double a = scratch.pairs[j].newest - mean;
+            const double b = scratch.pairs[j].delayed - mean;
+            difference += (a - b) * (a - b);
+            energy += a * a + b * b;
+        }
+        if (energy <= 0. || !std::isfinite(energy) || !std::isfinite(difference)) return;
+        c.normalizedDifference = std::clamp(difference / energy, 0., 2.);
+        c.waveformConfidence = std::max(0., 1. - c.normalizedDifference);
+        c.waveformReady = true;
+#endif
     }
 
     CrossingPeriodConfig config_{};

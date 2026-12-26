@@ -1,0 +1,91 @@
+{
+  "schema": "dsp-lab-interleave30-backend5-existing-compatibility-v1",
+  "scope": "unchanged old-policy type/name/state traces and existing contracts; no CPU/timing admission",
+  "source_before": {
+    "/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_soa_twosum.py": "03b9c5bae64bfcba5d74a1152b65db24bd29f3d0f5b77ec81450af90a62fd200",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_startup.py": "1550bdfdb17123bc2f918af83674328fccb0626a05d40b4ea88105da1a05087a",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_pitch.py": "48e4bcbac3045834744f9d827f4e38cbb56d68b21d9a37699a4c0f4c3a3f929c"
+  },
+  "new_test_receipt": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/interleave30-backend5-tests-receipt.json",
+    "sha256": "57e7f0c4117f77834f309dc157289bcecf68e95f2afc85022f22bb5d6ea5bb93"
+  },
+  "python": {
+    "launch": "/private/tmp/voxshift-twosum29-published-env/bin/python",
+    "resolved": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5"
+  },
+  "environment": {
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "CXXFLAGS": "",
+    "PYTHONPATH": "/private/tmp/dsp-lab-lag-interleave30/src",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/private/tmp/voxshift-twosum29-published-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_neumaier_soa_twosum.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/dsp-lab-lag-interleave30",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_all_old_policy_complete_observations_default_off (test_runtime_neumaier_soa_twosum.SoATwoSumContracts.test_all_old_policy_complete_observations_default_off) ... ok\ntest_pending_frontiers_queries_lifecycle_and_allocations (test_runtime_neumaier_soa_twosum.SoATwoSumContracts.test_pending_frontiers_queries_lifecycle_and_allocations) ... ok\ntest_runnable_explicit_composition_example (test_runtime_neumaier_soa_twosum.SoATwoSumContracts.test_runnable_explicit_composition_example) ... ok\ntest_only_declared_additive_wiring_changes_original_header (test_runtime_neumaier_soa_twosum.SoATwoSumSource.test_only_declared_additive_wiring_changes_original_header) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 12.249s\n\nOK\n",
+      "elapsed_test_seconds": 12.320295957964845
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-twosum29-published-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_neumaier_startup.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/dsp-lab-lag-interleave30",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_current_header_default_explicit_eager_and_deferred_startup (test_runtime_neumaier_startup.NeumaierStartupContracts.test_current_header_default_explicit_eager_and_deferred_startup) ... ok\ntest_invalid_startup_policies_are_compile_errors (test_runtime_neumaier_startup.NeumaierStartupContracts.test_invalid_startup_policies_are_compile_errors) ... ok\ntest_runnable_example (test_runtime_neumaier_startup.NeumaierStartupContracts.test_runnable_example) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 6.739s\n\nOK\n",
+      "elapsed_test_seconds": 6.823947166965809
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-twosum29-published-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_runtime_pitch.py",
+        "-v"
+      ],
+      "cwd": "/private/tmp/dsp-lab-lag-interleave30",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_cadence_and_callback_partition_invariance (test_runtime_pitch.RollingPitchContracts.test_cadence_and_callback_partition_invariance) ... ok\ntest_configuration_and_unwritten_history (test_runtime_pitch.RollingPitchContracts.test_configuration_and_unwritten_history) ... ok\ntest_explicit_batch_difference_and_yin_oracle_after_wrap (test_runtime_pitch.RollingPitchContracts.test_explicit_batch_difference_and_yin_oracle_after_wrap) ... ok\ntest_long_cancellation_and_drift_witness (test_runtime_pitch.RollingPitchContracts.test_long_cancellation_and_drift_witness) ... ok\ntest_move_ownership_preserves_stream_and_leaves_source_safe (test_runtime_pitch.RollingPitchContracts.test_move_ownership_preserves_stream_and_leaves_source_safe) ... ok\ntest_prepared_processing_and_reset_do_not_allocate (test_runtime_pitch.RollingPitchContracts.test_prepared_processing_and_reset_do_not_allocate) ... ok\ntest_pure_harmonic_missing_fundamental_and_octave_change (test_runtime_pitch.RollingPitchContracts.test_pure_harmonic_missing_fundamental_and_octave_change) ... ok\ntest_reset_rate_change_and_nonfinite_policy (test_runtime_pitch.RollingPitchContracts.test_reset_rate_change_and_nonfinite_policy) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.718s\n\nOK\n",
+      "elapsed_test_seconds": 2.77268204203574
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "source_after": {
+    "/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_soa_twosum.py": "03b9c5bae64bfcba5d74a1152b65db24bd29f3d0f5b77ec81450af90a62fd200",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_startup.py": "1550bdfdb17123bc2f918af83674328fccb0626a05d40b4ea88105da1a05087a",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_pitch.py": "48e4bcbac3045834744f9d827f4e38cbb56d68b21d9a37699a4c0f4c3a3f929c"
+  },
+  "sources_preserved": true
+}

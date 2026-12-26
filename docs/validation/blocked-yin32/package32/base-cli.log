@@ -1,0 +1,20 @@
+usage: __main__.py [-h] [--version]
+                   {firmware,signal,compare,capture-effect,run,check-no-audio,cpp,inspect,browser-check} ...
+
+Shared plugin experiment and audio comparison tools
+
+positional arguments:
+  {firmware,signal,compare,capture-effect,run,check-no-audio,cpp,inspect,browser-check}
+    firmware            Read binary words, chunks or decoder listings
+    signal              Generate a parameterized stereo float32 WAV
+    compare             Compare WAVs without fitted gain or alignment
+    capture-effect      Render one float32 stereo probe through an effect
+    run                 Run a test in temporary audio storage
+    check-no-audio      Check the Git index for tracked audio
+    cpp                 Locate optional C++17 analysis headers and CMake files
+    inspect             Record symbols or disassembly from a local executable
+    browser-check       Check a plugin preview in isolated Chrome/Chromium
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

@@ -1,0 +1,74 @@
+{
+  "schema": "crossing-cache31-gcc-fallback-native-process-v1",
+  "stage": "cache",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-run.py",
+    "--cache-child"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-run.py",
+    "--cache-child"
+  ],
+  "returncode": 0,
+  "started_unix": 1798206979.1796632,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "environment": {
+    "PATH": "/private/tmp/dsp-lab-magnitude25-tools:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "CXXFLAGS": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": null
+  },
+  "compiler_wrapper": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+  },
+  "sources": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+      "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22"
+    },
+    "tests/cpp/runtime_period_hints_cache_test.cpp": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/cpp/runtime_period_hints_cache_test.cpp",
+      "sha256": "5d4a800a7126c840ef959d5d92ac6ac0f5c94bc5903a9cf0260ef4834e6f35b0"
+    },
+    "tests/test_runtime_period_hints_cache.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_runtime_period_hints_cache.py",
+      "sha256": "d09f165a6bc4d0db323a27f7247357a5a05387b9117887b8c2ef9312a6cd8f03"
+    },
+    "tests/cpp/runtime_period_hints_test.cpp": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/cpp/runtime_period_hints_test.cpp",
+      "sha256": "b445aae40f7f5d715e54548ec7f4c8b9d609cf7158c8f148f938a66f8dfd5dba"
+    },
+    "tests/test_runtime_period_hints.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_runtime_period_hints.py",
+      "sha256": "e7e67652df5ab42dd266ce35edb437d6e4668ec0f4f62fe32bd849b510daa9c6"
+    },
+    "docs/api/period-hints.md": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/api/period-hints.md",
+      "sha256": "89888c48dcb4fd3659eab11ee74d7377ce74b36149e945456be3fb385d2c9000"
+    },
+    "docs/validation/crossing-cache31-current30-native-capture.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-capture.py",
+      "sha256": "89190e8b453542e4feaf813bc52974598e8aa4ac9b7b093981c2b5849a68bb32"
+    },
+    "docs/validation/crossing-cache31-gcc-fallback-run.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-run.py",
+      "sha256": "c1ab7463fec91351c531ce2b70a0041501eb198d6a0d6b975e76ce38a524e4cf"
+    }
+  },
+  "scope": "Native Clang focused tests only; GCC fallback awaits remote GCC CI; no timing or consumer admission.",
+  "ended_unix": 1798206993.3439062,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cache.log",
+    "sha256": "5880b7a015d19abff344f2351a9bf2973b98f7e1f63a7e9818de6e9356a6d923"
+  },
+  "result": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cache.json",
+    "sha256": "151a188d65dafd5a73a0ef3ab50d6bea4519770b03cb757f135947c060ef17a6"
+  }
+}

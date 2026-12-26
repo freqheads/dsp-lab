@@ -15,6 +15,59 @@ namespace dsp_lab::runtime {
 enum class CachedChebyshevPrecision { doubleFma, float32Fma };
 enum class CachedChebyshevBackend { portableFma, neon };
 
+namespace detail {
+struct CachedPower9Access;
+// Explicit alternate evaluation only: the caller supplies the SAME cached
+// double-basis frame used by the ordinary Clenshaw reader. No history, fitting,
+// cadence or storage is introduced here. This changes rounding deliberately.
+// Actual cache callers have |x|<=1 and sum(abs(basis)) bounded by prepare().
+template<std::size_t Degree,std::size_t Channels,CachedChebyshevBackend Backend>
+bool tryPairedCachedChebyshevEvaluate(
+        const std::array<std::array<double,Channels>,Degree+1>& a,double x,
+        std::array<double,Channels>& output)noexcept{
+    static_assert(Degree>=1&&Degree<=16&&Channels>0);
+    if(!std::isfinite(x)||x < -1.||x > 1.)return false;
+    const double q=2.*x,r=std::fma(q,q,-1.);
+    std::array<double,Channels> next{},b1{},b2{};
+#if defined(__aarch64__)
+    if constexpr(Backend==CachedChebyshevBackend::neon&&Channels==2){
+        auto p1=vdupq_n_f64(0.),p2=p1;
+        std::size_t k=Degree;
+        for(;k>1;k-=2){
+            const auto ak=vld1q_f64(a[k].data());
+            const auto e=vfmaq_n_f64(vld1q_f64(a[k-1].data()),ak,q);
+            const auto upper=vsubq_f64(vfmaq_n_f64(ak,p1,q),p2);
+            const auto lower=vfmaq_n_f64(vfmaq_n_f64(e,p1,r),p2,-q);
+            p1=lower;p2=upper;
+        }
+        if(k==1){
+            const auto p=vsubq_f64(vfmaq_n_f64(vld1q_f64(a[1].data()),p1,q),p2);
+            p2=p1;p1=p;
+        }
+        vst1q_f64(next.data(),vsubq_f64(vfmaq_n_f64(vld1q_f64(a[0].data()),p1,x),p2));
+    }else
+#endif
+    {
+        std::size_t k=Degree;
+        for(;k>1;k-=2)for(std::size_t c=0;c<Channels;++c){
+            const double e=std::fma(q,a[k][c],a[k-1][c]);
+            const double upper=std::fma(q,b1[c],a[k][c])-b2[c];
+            const double lower=std::fma(-q,b2[c],std::fma(r,b1[c],e));
+            b1[c]=lower;b2[c]=upper;
+        }
+        if(k==1)for(std::size_t c=0;c<Channels;++c){
+            const double b=std::fma(q,b1[c],a[1][c])-b2[c];
+            b2[c]=b1[c];b1[c]=b;
+        }
+        for(std::size_t c=0;c<Channels;++c)
+            next[c]=std::fma(x,b1[c],a[0][c])-b2[c];
+    }
+    for(double value:next)if(!(value==0.||std::isnormal(value)))return false;
+    output=next;return true;
+}
+} // namespace detail
+
+
 // Setup-only projection of an EXISTING normalized linear-interpolated phase
 // bank. This fits kernel coefficients, never signal data or measured errors.
 // Coefficient ordering is c0 + sum(k=1..Degree) ck*T_k(2*fraction-1).
@@ -31,6 +84,10 @@ public:
     }
     template<std::size_t PreparedPhases>
     bool prepare(const FloatStoredSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
+        return prepareReference(reference);
+    }
+    template<std::size_t PreparedPhases>
+    bool prepare(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
         return prepareReference(reference);
     }
 private:
@@ -68,6 +125,12 @@ private:
         coefficients_=next;l1_=l1;ready_=true;return true;
     }
 public:
+    // Setup-only copy of an already prepared projected FIR plan.
+    // No projection, coefficient conversion or runtime arithmetic occurs.
+    bool prepare(const ChebyshevSincBasisPlan& source) noexcept {
+        if(!source.ready_)return false;
+        *this=source;return true;
+    }
     bool ready()const noexcept{return ready_;}
     double absoluteCoefficientSum()const noexcept{return l1_;}
     const Coefficients& coefficients()const noexcept{return coefficients_;}
@@ -78,7 +141,9 @@ public:
         }
         return std::fma(x,b1,coefficients_[tap][0])-b2;
     }
-private:Coefficients coefficients_{};double l1_=0.;bool ready_=false;
+private:
+    friend struct detail::CachedPower9Access;
+    Coefficients coefficients_{};double l1_=0.;bool ready_=false;
 };
 
 // Derived-data cache; CertifiedDelayHistory<float> remains the ONLY raw sample
@@ -195,30 +260,44 @@ public:
         if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis)for(auto& p:packedFloat)p=vdupq_n_f32(0.f);
 #endif
         const auto& coefficients=plan_.coefficients();
-        for(std::size_t tap=0;tap<Taps;++tap){
-            Values samples{};
+        // Each borrowed window contains exactly Taps samples in at most two
+        // reverse spans. Zip their common contiguous runs before the tap loop;
+        // retain ascending tap/channel order and every original FP operation.
+        // Borrows outlive all raw pointers and forbid history mutation here.
+        std::size_t tap=0;
+        while(tap<Taps){
+            std::size_t spanTaps=Taps-tap;
             for(std::size_t c=0;c<Channels;++c){
                 if(positions[c]==0){if(!windows[c].readNextSpan(spans[c]))return false;positions[c]=spans[c].size;}
-                const float sample=spans[c].data[--positions[c]];
-                if constexpr(Float32Basis)
-                    if(sample!=0.f&&std::abs(sample)<minimumFloatInputMagnitude)return false;
-                samples[c]=double(sample);
+                if(positions[c]<spanTaps)spanTaps=positions[c];
             }
-#if defined(__aarch64__)
-            if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis){
-                const std::array<float,4> values{float(samples[0]),float(samples[1]),float(samples[0]),float(samples[1])};
-                const auto pair=vld1q_f32(values.data());
-                for(std::size_t g=0;g<(Degree+2)/2;++g)
-                    packedFloat[g]=vfmaq_f32(packedFloat[g],pair,vld1q_f32(floatCoefficients_[tap][g].data()));
-            }else if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
-                const auto pair=vld1q_f64(samples.data());
-                for(std::size_t k=0;k<=Degree;++k)packed[k]=vfmaq_n_f64(packed[k],pair,coefficients[tap][k]);
-            }else
-#endif
-            for(std::size_t k=0;k<=Degree;++k)for(std::size_t c=0;c<Channels;++c){
-                if constexpr(Float32Basis)
-                    sums[k][c]=std::fma(floatCoefficients_[tap][k/2][(k%2)*2],float(samples[c]),sums[k][c]);
-                else sums[k][c]=std::fma(coefficients[tap][k],samples[c],sums[k][c]);
+            // A successful readNextSpan is nonempty. spanTaps is positive and
+            // no larger than Taps-tap, so stop cannot overflow or exceed Taps.
+            const std::size_t stop=tap+spanTaps;
+            for(;tap<stop;++tap){
+                Values samples{};
+                for(std::size_t c=0;c<Channels;++c){
+                    const float sample=spans[c].data[--positions[c]];
+                    if constexpr(Float32Basis)
+                        if(sample!=0.f&&std::abs(sample)<minimumFloatInputMagnitude)return false;
+                    samples[c]=double(sample);
+                }
+    #if defined(__aarch64__)
+                if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2 && Float32Basis){
+                    const std::array<float,4> values{float(samples[0]),float(samples[1]),float(samples[0]),float(samples[1])};
+                    const auto pair=vld1q_f32(values.data());
+                    for(std::size_t g=0;g<(Degree+2)/2;++g)
+                        packedFloat[g]=vfmaq_f32(packedFloat[g],pair,vld1q_f32(floatCoefficients_[tap][g].data()));
+                }else if constexpr(Backend==CachedChebyshevBackend::neon && Channels==2){
+                    const auto pair=vld1q_f64(samples.data());
+                    for(std::size_t k=0;k<=Degree;++k)packed[k]=vfmaq_n_f64(packed[k],pair,coefficients[tap][k]);
+                }else
+    #endif
+                for(std::size_t k=0;k<=Degree;++k)for(std::size_t c=0;c<Channels;++c){
+                    if constexpr(Float32Basis)
+                        sums[k][c]=std::fma(floatCoefficients_[tap][k/2][(k%2)*2],float(samples[c]),sums[k][c]);
+                    else sums[k][c]=std::fma(coefficients[tap][k],samples[c],sums[k][c]);
+                }
             }
         }
 #if defined(__aarch64__)
@@ -305,6 +384,7 @@ public:
         }
     private:
         friend class CachedChebyshevHistory;
+        friend struct detail::CachedPower9Access;
         ReadSession(const CachedChebyshevHistory* owner,const Histories& histories,SessionEpoch token)noexcept
             :owner_(owner),histories_(histories),token_(token){}
         const CachedChebyshevHistory* owner_=nullptr;
@@ -315,9 +395,54 @@ public:
         return ReadSession(this,histories,sessionEpoch_);
     }
     ReadSession beginReadSession(const Histories&)const &&=delete;
+    // Explicit double-basis alternate. This borrowed view retains the ordinary
+    // ReadSession token/owner checks; its results are TENTATIVE until validate().
+    // Destroying the cache or raw owners ends the lifetime. Serialized use only.
+    // Creating/copying a view neither owns samples nor changes cache state.
+    class PairedEvaluationView {
+    public:
+        PairedEvaluationView()=default;
+        explicit operator bool()const noexcept{return owner_&&bool(session_);}
+        bool validate()const noexcept{return owner_&&session_.validate();}
+        bool tryReadTentative(double age,Values& output)const noexcept{
+            if constexpr(Float32Basis)return false;
+            else{
+                // ReadSession's token check MUST precede live frame access.
+                // Raw-only writes, like the ordinary session, require the
+                // final validate() before any tentative output is published.
+                if(!owner_||!session_||!std::isfinite(age)||age<0.)return false;
+                const double base=std::floor(age);
+                if(base<double(leftSupport+1)||base>double(owner_->capacity_-2-rightSupport))return false;
+                const auto q=std::size_t(base)-leftSupport;
+                const auto index=owner_->next_>=q?owner_->next_-q:owner_->capacity_-(q-owner_->next_);
+                const auto& frame=owner_->frames_[index];if(!frame.valid)return false;
+                for(std::size_t c=0;c<Channels;++c)
+                    if(owner_->lastEpoch_[c]<q-1||frame.epoch[c]!=owner_->lastEpoch_[c]-(q-1))return false;
+                const double x=2.*(age-base)-1.;
+                return detail::tryPairedCachedChebyshevEvaluate<Degree,Channels,Backend>(frame.basis,x,output);
+            }
+        }
+    private:
+        friend class CachedChebyshevHistory;
+        PairedEvaluationView(const CachedChebyshevHistory* owner,const ReadSession& session)noexcept
+            :owner_(owner),session_(session){}
+        const CachedChebyshevHistory* owner_=nullptr;
+        ReadSession session_{};
+    };
+    PairedEvaluationView beginPairedEvaluationView(const Histories& histories)const & noexcept{
+        if constexpr(Float32Basis)return {};
+        else{
+            const auto session=beginReadSession(histories);
+            if(!session)return {};
+            return PairedEvaluationView(this,session);
+        }
+    }
+    PairedEvaluationView beginPairedEvaluationView(const Histories&)const &&=delete;
+
     std::size_t derivedBytes()const noexcept{return frames_.size()*sizeof(Frame);}
     const Plan& plan()const noexcept{return plan_;}
 private:
+    friend struct detail::CachedPower9Access;
     // Saturation disables only the optional session for this object's
     // remaining lifetime; no reset/prepare can revive an old token by wrapping.
     void invalidateReadSessions()noexcept{

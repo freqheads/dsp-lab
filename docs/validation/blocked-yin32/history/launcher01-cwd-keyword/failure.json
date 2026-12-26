@@ -1,0 +1,7 @@
+{
+  "status": "failed_before_test_or_compiler_launch",
+  "actual_outer_tool_exit": 1,
+  "exception": "TypeError: subprocess.run() got multiple values for keyword argument cwd",
+  "correction": "Use absolute unittest start directory; run_case owns its scratch cwd. Product and test sources unchanged.",
+  "compiler_or_tests_started": false
+}

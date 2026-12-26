@@ -1,0 +1,34 @@
+{
+  "schema": "crossing-cache31-current30-native-process-v1",
+  "stage": "cache",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-capture.py"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-capture.py"
+  ],
+  "returncode": 0,
+  "started_unix": 1798201300.918983,
+  "finalized_after_run_case_cleanup": true,
+  "CXX": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+  },
+  "CXXFLAGS": "",
+  "timed": false,
+  "source": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+    "sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145"
+  },
+  "ended_unix": 1798201310.834762,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-cache.log",
+    "sha256": "f812f7df8cb155dd76654ab90e5a67c2c65e865f863c7d157ae76f66f26929ac"
+  },
+  "result": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-cache.json",
+    "sha256": "a322f98bdc57eaaeea4dcd062e291be863f9eeeb8920a4ef674bb52f55068686"
+  }
+}

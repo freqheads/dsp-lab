@@ -98,6 +98,13 @@ prove sonic identity.
 
 ## Preserve experiment meaning
 
+For elapsed standalone callback experiments, use the optional
+[C++ callback cadence API](docs/api/callback-cadence.md) outside the measured
+operation. Record rounded tick periods separately from exact cost budgets,
+retain overdue releases, and explicitly rebase after planned no-callback gaps.
+Sample fast-forwarding is different from elapsed quiet/idle. This scheduler
+does not initialize audio hardware or control a running application.
+
 State the concrete objective before selecting metrics: functional correctness,
 reference fidelity, listening acceptance, UI behavior and hardware qualification
 are separate claims. Record reference version/format, physical controls/readback,
@@ -254,6 +261,13 @@ Preserve numerical call boundaries when extracting inlined DSP. A standalone
 kernel can match while the complete engine differs under another compiler;
 compare both levels with production flags. A fixed-size shared plan can retain
 the original combined algorithm boundary when smaller helper calls cannot.
+
+The optional [blocked rolling YIN API](docs/api/blocked-yin.md) is an intentional
+summation change, not an exact-preservation extraction. Keep its original
+window, query clocks and full consumer objective explicit; qualify raw output,
+quiet cancellation and pitch/voicing behavior before target timing. Grouped
+arithmetic adds no audio queue and does not shorten pitch acquisition. Never
+infer default or callback admission from a kernel or post-warmup pass.
 
 ## Evaluate generated and external DSP backends
 

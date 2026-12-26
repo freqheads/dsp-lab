@@ -1,0 +1,663 @@
+--- a/src/dsp_lab/provenance.py
++++ b/src/dsp_lab/provenance.py
+@@ -1,10 +1,12 @@
+ """Streaming hashes and atomically replaced JSON reports."""
+ from importlib import metadata
+ import hashlib
++import io
+ import json
+ import os
+ from pathlib import Path
+ import tempfile
++from types import MappingProxyType
+ from . import __version__
+ 
+ 
+@@ -15,6 +17,196 @@
+         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+             digest.update(chunk)
+     return digest.hexdigest()
++
++
++class ArtifactSnapshot:
++    """Reuse captured file identities and JSON within one explicit operation.
++
++    Create a new instance for every validation operation, close it before the
++    next child/process operation, and serialize its use. This is a read-only,
++    operation-local captured view, not an atomic filesystem snapshot or live
++    proof against concurrent writers. Qualified input files must stay quiescent
++    throughout the operation. There is no global, persistent or cross-instance
++    cache; directories and directory membership are not cached.
++
++    Paths resolve strictly. Each first collection really hashes file content;
++    binary content is streamed in 1 MiB chunks and is not retained. JSON-first
++    calls parse those same hashed bytes. Hash-first then JSON must reread and
++    rehash the file and match the prior digest/version before parsing. JSON
++    decoding matches Path.read_text()/json.loads, including default encoding,
++    universal newlines and errors. Returned identities and JSON are fresh
++    ordinary dict/list/scalar copies; internal parsed data is immutable.
++    Container conversion uses explicit stacks rather than Python calls per
++    nesting level; the JSON decoder retains its own ordinary nesting limits.
++
++    Descriptor/path identity and size/mtime/ctime checks reject normal mutation
++    or replacement during collection and on reuse; access time is excluded.
++    Metadata never substitutes for the first content hash. Missing/unreadable
++    files and malformed JSON retain their normal exceptions. An inconsistent
++    version raises ValueError. Any failed request poisons the instance without
++    retry; later requests raise RuntimeError. close() drops owned memory and
++    is idempotent; use after close also raises RuntimeError. No caller file,
++    clock, process or environment is changed. No optional dependency is used.
++    """
++    def __init__(self):
++        self._files = {}
++        self._aliases = {}
++        self._closed = False
++        self._failed = False
++
++    def __enter__(self):
++        self._active()
++        return self
++
++    def __exit__(self, kind, error, traceback):
++        self.close()
++        return False
++
++    def close(self):
++        """Discard all owned file/JSON records; existing caller copies survive."""
++        self._files.clear()
++        self._aliases.clear()
++        self._closed = True
++
++    def sha256(self, path):
++        """Return the operation's streamed SHA256 digest for a strict file path."""
++        _, entry = self._get(path, False)
++        return entry[1]
++
++    def identity(self, path):
++        """Return a fresh {'path': canonical absolute path, 'sha256': digest}."""
++        canonical, entry = self._get(path, False)
++        return {'path': str(canonical), 'sha256': entry[1]}
++
++    def read_json(self, path):
++        """Return fresh ordinary JSON data parsed from this operation's hashed bytes."""
++        _, entry = self._get(path, True)
++        try:
++            return self._thaw(entry[2])
++        except BaseException:
++            self._files.clear()
++            self._aliases.clear()
++            self._failed = True
++            raise
++
++    def _active(self):
++        if self._closed or self._failed:
++            raise RuntimeError('ArtifactSnapshot is closed or failed; create a new operation')
++
++    @staticmethod
++    def _version(status):
++        return (status.st_dev, status.st_ino, status.st_mode, status.st_size,
++                status.st_mtime_ns, status.st_ctime_ns)
++
++    @staticmethod
++    def _changed(path):
++        raise ValueError('Artifact changed during operation: ' + str(path))
++
++    def _path_current(self, requested, canonical, version):
++        if requested.resolve(strict=True) != canonical:
++            self._changed(requested)
++        if self._version(canonical.stat()) != version:
++            self._changed(requested)
++
++    def _reuse(self, requested, canonical, entry):
++        # Reopen to preserve genuine access checks; no cached bytes are reread.
++        with canonical.open('rb') as stream:
++            if self._version(os.fstat(stream.fileno())) != entry[0]:
++                self._changed(requested)
++        self._path_current(requested, canonical, entry[0])
++
++    def _collect(self, requested, canonical, entry, want_json):
++        digest = hashlib.sha256()
++        chunks = [] if want_json else None
++        with canonical.open('rb') as stream:
++            before = self._version(os.fstat(stream.fileno()))
++            if entry is not None and before != entry[0]:
++                self._changed(requested)
++            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
++                digest.update(chunk)
++                if chunks is not None:
++                    chunks.append(chunk)
++            if self._version(os.fstat(stream.fileno())) != before:
++                self._changed(requested)
++        self._path_current(requested, canonical, before)
++        value = digest.hexdigest()
++        if entry is not None and value != entry[1]:
++            self._changed(requested)
++        if not want_json:
++            return (before, value)
++        with io.TextIOWrapper(io.BytesIO(b''.join(chunks)), encoding=None, newline=None) as text:
++            parsed = json.loads(text.read())
++        frozen = self._freeze(parsed)
++        self._path_current(requested, canonical, before)
++        return (before, value, frozen)
++
++    def _get(self, path, want_json):
++        self._active()
++        try:
++            requested = Path(path).absolute()
++            canonical = requested.resolve(strict=True)
++            previous = self._aliases.get(requested)
++            if previous is not None and previous != canonical:
++                self._changed(requested)
++            entry = self._files.get(canonical)
++            if entry is None or (want_json and len(entry) == 2):
++                entry = self._collect(requested, canonical, entry, want_json)
++                self._files[canonical] = entry
++            else:
++                self._reuse(requested, canonical, entry)
++            self._aliases[requested] = canonical
++            return canonical, entry
++        except BaseException:
++            self._files.clear()
++            self._aliases.clear()
++            self._failed = True
++            raise
++
++    @classmethod
++    def _freeze(cls, value):
++        containers = (dict, list)
++        if not isinstance(value, containers):
++            return value
++        completed = {}
++        pending = [(value, False)]
++        while pending:
++            node, expanded = pending.pop()
++            if not expanded:
++                pending.append((node, True))
++                children = node.values() if isinstance(node, dict) else node
++                pending.extend((item, False) for item in children if isinstance(item, containers))
++            elif isinstance(node, dict):
++                completed[id(node)] = MappingProxyType({
++                    key: completed[id(item)] if isinstance(item, containers) else item
++                    for key, item in node.items()})
++            else:
++                completed[id(node)] = tuple(
++                    completed[id(item)] if isinstance(item, containers) else item for item in node)
++        return completed[id(value)]
++
++    @classmethod
++    def _thaw(cls, value):
++        if not isinstance(value, (MappingProxyType, tuple)):
++            return value
++        result = {} if isinstance(value, MappingProxyType) else []
++        pending = [(value, result)]
++        while pending:
++            node, target = pending.pop()
++            items = node.items() if isinstance(node, MappingProxyType) else enumerate(node)
++            for key, item in items:
++                if isinstance(item, MappingProxyType):
++                    copied = {}
++                    pending.append((item, copied))
++                elif isinstance(item, tuple):
++                    copied = []
++                    pending.append((item, copied))
++                else:
++                    copied = item
++                if isinstance(target, dict):
++                    target[key] = copied
++                else:
++                    target.append(copied)
++        return result
+ 
+ 
+ def bundle_hashes(path):
+--- /dev/null
++++ b/tests/test_artifact_snapshot.py
+@@ -0,0 +1,297 @@
++"""Operation-local file/JSON capture; tiny offline fixtures, no DSP or timing."""
++from contextlib import contextmanager
++import hashlib
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from dsp_lab import provenance
++from dsp_lab.provenance import ArtifactSnapshot
++
++
++class ArtifactSnapshotTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix='artifact snapshot ')
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name).resolve()
++        self.path = self.root / 'record.json'
++        self.payload = b'{\r\n"flag":true,"number":1,"items":[{"x":2},null]\r\n}'
++        self.path.write_bytes(self.payload)
++
++    @contextmanager
++    def reads(self, action=None, error=None):
++        original = Path.open
++        chunks = []
++        acted = False
++
++        class Reader:
++            def __init__(inner, stream):
++                inner.stream = stream
++            def __enter__(inner):
++                inner.stream.__enter__()
++                return inner
++            def __exit__(inner, *args):
++                return inner.stream.__exit__(*args)
++            def fileno(inner):
++                return inner.stream.fileno()
++            def read(inner, size=-1):
++                nonlocal acted
++                if error is not None:
++                    raise error
++                data = inner.stream.read(size)
++                if data:
++                    chunks.append((size, len(data)))
++                    if action is not None and not acted:
++                        acted = True
++                        action()
++                return data
++
++        def opened(path, *args, **kwargs):
++            stream = original(path, *args, **kwargs)
++            mode = args[0] if args else kwargs.get('mode', 'r')
++            return Reader(stream) if path == self.path and mode == 'rb' else stream
++
++        with patch.object(Path, 'open', opened):
++            yield chunks
++
++    def test_json_first_reuses_hashed_bytes_across_duplicate_and_symlink_paths(self):
++        link = self.root / 'alias.json'
++        try:
++            link.symlink_to(self.path)
++        except OSError as error:
++            self.skipTest(str(error))
++        expected = json.loads(self.path.read_text())
++        with self.reads() as reads, ArtifactSnapshot() as snapshot:
++            self.assertEqual(snapshot.read_json(self.path), expected)
++            self.assertEqual(snapshot.identity(link), {
++                'path': str(self.path), 'sha256': hashlib.sha256(self.payload).hexdigest()})
++            self.assertEqual(snapshot.read_json(link), expected)
++            self.assertEqual(snapshot.sha256(self.path), hashlib.sha256(self.payload).hexdigest())
++        self.assertEqual(sum(count for _, count in reads), len(self.payload))
++
++    def test_hash_first_json_reopens_and_rehashes_without_silent_refresh(self):
++        with self.reads() as reads, ArtifactSnapshot() as snapshot:
++            digest = snapshot.sha256(self.path)
++            self.assertEqual(snapshot.read_json(self.path), json.loads(self.payload))
++            self.assertEqual(snapshot.identity(self.path)['sha256'], digest)
++        self.assertEqual(sum(count for _, count in reads), 2 * len(self.payload))
++
++    def test_hash_first_json_detects_different_bytes_even_with_identical_metadata(self):
++        status = self.path.stat()
++        with ArtifactSnapshot() as snapshot:
++            snapshot.sha256(self.path)
++            self.path.write_bytes(self.payload.replace(b'"x":2', b'"x":3'))
++            with patch.object(Path, 'stat', return_value=status), patch.object(provenance.os, 'fstat', return_value=status):
++                with self.assertRaisesRegex(ValueError, 'Artifact changed'):
++                    snapshot.read_json(self.path)
++            with self.assertRaises(RuntimeError):
++                snapshot.identity(self.path)
++
++    def test_each_fresh_scope_hashes_same_size_edits_with_restored_mtime(self):
++        status = self.path.stat()
++        with ArtifactSnapshot() as first:
++            old = first.sha256(self.path)
++        self.path.write_bytes(self.payload.replace(b'"x":2', b'"x":3'))
++        os.utime(self.path, ns=(status.st_atime_ns, status.st_mtime_ns))
++        with ArtifactSnapshot() as second:
++            self.assertNotEqual(second.sha256(self.path), old)
++            self.assertEqual(second.read_json(self.path)['items'][0]['x'], 3)
++
++    def test_normal_mutation_while_collecting_is_rejected(self):
++        with self.reads(action=lambda: self.path.write_bytes(self.payload + b' ')), ArtifactSnapshot() as snapshot:
++            with self.assertRaisesRegex(ValueError, 'Artifact changed'):
++                snapshot.sha256(self.path)
++            with self.assertRaises(RuntimeError):
++                snapshot.sha256(self.path)
++
++    def test_replacement_while_collecting_is_rejected(self):
++        replacement = self.root / 'replacement.json'
++        replacement.write_bytes(self.payload)
++        with self.reads(action=lambda: os.replace(replacement, self.path)), ArtifactSnapshot() as snapshot:
++            with self.assertRaisesRegex(ValueError, 'Artifact changed'):
++                snapshot.read_json(self.path)
++
++    def test_replacement_during_json_parsing_is_rejected_before_publication(self):
++        replacement = self.root / 'replacement.json'
++        replacement.write_bytes(self.payload)
++        original = json.loads
++
++        def parsed_then_replaced(text):
++            result = original(text)
++            os.replace(replacement, self.path)
++            return result
++
++        with patch.object(provenance.json, 'loads', parsed_then_replaced), ArtifactSnapshot() as snapshot:
++            with self.assertRaisesRegex(ValueError, 'Artifact changed'):
++                snapshot.read_json(self.path)
++
++    def test_symlink_retarget_within_one_operation_is_rejected(self):
++        link = self.root / 'alias.json'
++        other = self.root / 'other.json'
++        other.write_bytes(self.payload)
++        try:
++            link.symlink_to(self.path)
++        except OSError as error:
++            self.skipTest(str(error))
++        with ArtifactSnapshot() as snapshot:
++            snapshot.identity(link)
++            link.unlink()
++            link.symlink_to(other)
++            with self.assertRaisesRegex(ValueError, 'Artifact changed'):
++                snapshot.read_json(link)
++
++    def test_nested_json_and_identity_copies_cannot_change_cached_data(self):
++        with ArtifactSnapshot() as snapshot:
++            data = snapshot.read_json(self.path)
++            identity = snapshot.identity(self.path)
++            data['items'][0]['x'] = 99
++            data['items'].append(False)
++            identity['path'] = 'changed'
++            identity['sha256'] = 'changed'
++            fresh = snapshot.read_json(self.path)
++            self.assertEqual(fresh, json.loads(self.payload))
++            self.assertIs(type(fresh), dict)
++            self.assertIs(type(fresh['items']), list)
++            self.assertIs(type(fresh['flag']), bool)
++            self.assertIs(type(fresh['number']), int)
++            self.assertEqual(list(fresh), ['flag', 'number', 'items'])
++            self.assertEqual(snapshot.identity(self.path)['path'], str(self.path))
++
++    def test_missing_file_and_read_failure_preserve_first_exception_then_poison(self):
++        with ArtifactSnapshot() as snapshot:
++            with self.assertRaises(FileNotFoundError):
++                snapshot.identity(self.root / 'missing')
++            with self.assertRaises(RuntimeError):
++                snapshot.identity(self.path)
++        failure = OSError('injected read failure')
++        with self.reads(error=failure), ArtifactSnapshot() as snapshot:
++            with self.assertRaises(OSError) as found:
++                snapshot.sha256(self.path)
++            self.assertIs(found.exception, failure)
++            with self.assertRaises(RuntimeError):
++                snapshot.sha256(self.path)
++
++    def test_text_encoding_newlines_and_BOM_errors_match_existing_json_loads(self):
++        for payload in (b'{"broken":', b'\xef\xbb\xbf{}', b'\xff'):
++            with self.subTest(payload=payload):
++                self.path.write_bytes(payload)
++                try:
++                    json.loads(self.path.read_text())
++                except (UnicodeError, ValueError) as error:
++                    expected = type(error)
++                else:
++                    self.fail('Expected malformed input control')
++                with ArtifactSnapshot() as snapshot:
++                    with self.assertRaises(expected):
++                        snapshot.read_json(self.path)
++                    with self.assertRaises(RuntimeError):
++                        snapshot.sha256(self.path)
++
++    def test_close_and_context_exception_drop_scope_without_mutating_caller_copy(self):
++        snapshot = ArtifactSnapshot()
++        with snapshot:
++            data = snapshot.read_json(self.path)
++        snapshot.close()
++        self.assertEqual(data, json.loads(self.payload))
++        with self.assertRaises(RuntimeError):
++            snapshot.read_json(self.path)
++        with self.assertRaises(RuntimeError):
++            with snapshot:
++                pass
++        other = ArtifactSnapshot()
++        with self.assertRaisesRegex(LookupError, 'caller failure'):
++            with other:
++                other.identity(self.path)
++                raise LookupError('caller failure')
++        with self.assertRaises(RuntimeError):
++            other.identity(self.path)
++
++    def test_sibling_empty_containers_do_not_alias_in_returned_JSON(self):
++        self.path.write_text('[[],[],{},{}]')
++        with ArtifactSnapshot() as snapshot:
++            copied = snapshot.read_json(self.path)
++            self.assertIsNot(copied[0], copied[1])
++            self.assertIsNot(copied[2], copied[3])
++            copied[0].append(1)
++            copied[2]['changed'] = True
++            self.assertEqual(copied[1], [])
++            self.assertEqual(copied[3], {})
++            self.assertEqual(snapshot.read_json(self.path), [[], [], {}, {}])
++
++    def test_binary_hash_uses_bounded_reads_without_whole_file_helpers(self):
++        self.path.write_bytes(b'x' * (3 * 1024 * 1024 + 17))
++        expected = provenance.sha256(self.path)
++        with self.reads() as reads, patch.object(Path, 'read_bytes', side_effect=AssertionError('whole file read')), ArtifactSnapshot() as snapshot:
++            digest = snapshot.sha256(self.path)
++            self.assertEqual(digest, expected)
++            self.assertEqual(snapshot.identity(self.path)['sha256'], digest)
++        self.assertEqual(sum(count for _, count in reads), 3 * 1024 * 1024 + 17)
++        self.assertTrue(all(size == 1024 * 1024 for size, _ in reads))
++
++    def test_base_package_import_without_optional_dependencies(self):
++        source = '''import sys
++sys.path.insert(0, sys.argv[1])
++class NoOptional:
++    def find_spec(self, fullname, path=None, target=None):
++        if fullname.split('.')[0] in ('numpy','scipy','PIL','mido','pedalboard'):
++            raise AssertionError('Optional import attempted: ' + fullname)
++sys.meta_path.insert(0, NoOptional())
++from dsp_lab.provenance import ArtifactSnapshot, sha256, bundle_hashes, toolchain, write_json
++with ArtifactSnapshot():
++    pass
++print('offline base import passed')
++'''
++        package_parent = str(Path(provenance.__file__).resolve().parent.parent)
++        result = subprocess.run([sys.executable, '-I', '-S', '-c', source, package_parent],
++                                capture_output=True, text=True, timeout=30)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(result.stdout.strip(), 'offline base import passed')
++
++
++class DeepArtifactSnapshot(unittest.TestCase):
++    depth = 600
++
++    def verify_leaf(self, value, kind):
++        for _ in range(self.depth):
++            self.assertIs(type(value), list if kind == 'list' else dict)
++            self.assertEqual(len(value), 1)
++            value = value[0] if kind == 'list' else value['k']
++        self.assertIs(type(value), dict)
++        self.assertEqual(list(value), ['leaf'])
++        leaf = value['leaf']
++        self.assertIs(type(leaf), list)
++        self.assertEqual(len(leaf), 2)
++        self.assertIs(leaf[0], True)
++        self.assertIs(type(leaf[1]), int)
++        return leaf
++
++    def exercise(self, kind):
++        opening, closing = ('[', ']') if kind == 'list' else ('{"k":', '}')
++        payload = opening * self.depth + '{"leaf":[true,1]}' + closing * self.depth
++        decoded = json.loads(payload)
++        self.assertEqual(self.verify_leaf(decoded, kind)[1], 1)
++        with tempfile.TemporaryDirectory(prefix='deep artifact JSON ') as directory:
++            path = Path(directory) / 'record.json'
++            path.write_text(payload)
++            with ArtifactSnapshot() as artifacts:
++                copied = artifacts.read_json(path)
++                leaf = self.verify_leaf(copied, kind)
++                self.assertEqual(leaf[1], 1)
++                leaf[1] = 9
++                fresh = artifacts.read_json(path)
++                self.assertEqual(self.verify_leaf(fresh, kind)[1], 1)
++
++    def test_valid_six_hundred_level_list(self):
++        self.exercise('list')
++
++    def test_valid_six_hundred_level_dict(self):
++        self.exercise('dict')
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -174,6 +174,36 @@
+ in an experiment environment, and record exact native/reference binaries and
+ inputs alongside sample rate, block size, reset and latency policy.
+ 
++`ArtifactSnapshot` reuses captured file digests and parsed JSON within one
++explicit validation operation. Create a fresh instance for every child boundary
++and close it before executing that child:
++
++```python
++from dsp_lab.provenance import ArtifactSnapshot
++
++with ArtifactSnapshot() as artifacts:
++    manifest = artifacts.read_json('/absolute/final-manifest.json')
++    identity = artifacts.identity('/absolute/final-manifest.json')
++    binary_digest = artifacts.sha256('/absolute/plugin.so')
++    # Keep every existing source, policy, process-exit and cleanup check here.
++# The next operation creates a new ArtifactSnapshot and reads real content again.
++```
++
++JSON-first hashes and parses the same collected bytes once. Hash-first keeps
++only a streaming digest; a later JSON request rereads and rehashes those bytes,
++then requires the same digest and file version before parsing. Returned values
++are fresh ordinary dict/list/scalar copies, safe to pass to `write_json`.
++Missing/unreadable files and JSON errors propagate; inconsistent versions fail
++without silently refreshing. Any collection/parse failure poisons that scope.
++Close clears its owned records. No global or cross-child cache is introduced.
++
++This is an operation-local captured view of quiescent files. It does not supply
++an atomic filesystem/tree snapshot or prove live contents under arbitrary
++concurrent mutation. Strict paths and descriptor/path version checks reject
++normal replacement/mutation; metadata never replaces initial content hashing.
++Binary bytes are not retained; JSON needs memory for its bytes and parsed tree.
++The helper changes no files, DSP, acceptance gates or timing measurements.
++
+ ## Firmware, chips and C++
+ 
+ The firmware API uses explicit storage formats and architecture descriptors;
+--- a/docs/reference.md
++++ b/docs/reference.md
+@@ -523,6 +523,72 @@
+ parsed reports; no averaging or timing/overhead correction is applied.
+ Caller owns the ZIP and chooses where a resulting report is written.
+ 
++## dsp_lab.provenance.ArtifactSnapshot
++
++```python
++dsp_lab.provenance.ArtifactSnapshot()
++```
++
++Reuse captured file identities and JSON within one explicit operation.
++
++Create a new instance for every validation operation, close it before the
++next child/process operation, and serialize its use. This is a read-only,
++operation-local captured view, not an atomic filesystem snapshot or live
++proof against concurrent writers. Qualified input files must stay quiescent
++throughout the operation. There is no global, persistent or cross-instance
++cache; directories and directory membership are not cached.
++
++Paths resolve strictly. Each first collection really hashes file content;
++binary content is streamed in 1 MiB chunks and is not retained. JSON-first
++calls parse those same hashed bytes. Hash-first then JSON must reread and
++rehash the file and match the prior digest/version before parsing. JSON
++decoding matches Path.read_text()/json.loads, including default encoding,
++universal newlines and errors. Returned identities and JSON are fresh
++ordinary dict/list/scalar copies; internal parsed data is immutable.
++Container conversion uses explicit stacks rather than Python calls per
++nesting level; the JSON decoder retains its own ordinary nesting limits.
++
++Descriptor/path identity and size/mtime/ctime checks reject normal mutation
++or replacement during collection and on reuse; access time is excluded.
++Metadata never substitutes for the first content hash. Missing/unreadable
++files and malformed JSON retain their normal exceptions. An inconsistent
++version raises ValueError. Any failed request poisons the instance without
++retry; later requests raise RuntimeError. close() drops owned memory and
++is idempotent; use after close also raises RuntimeError. No caller file,
++clock, process or environment is changed. No optional dependency is used.
++
++### dsp_lab.provenance.ArtifactSnapshot.close
++
++```python
++close(self)
++```
++
++Discard all owned file/JSON records; existing caller copies survive.
++
++### dsp_lab.provenance.ArtifactSnapshot.identity
++
++```python
++identity(self, path)
++```
++
++Return a fresh {'path': canonical absolute path, 'sha256': digest}.
++
++### dsp_lab.provenance.ArtifactSnapshot.read_json
++
++```python
++read_json(self, path)
++```
++
++Return fresh ordinary JSON data parsed from this operation's hashed bytes.
++
++### dsp_lab.provenance.ArtifactSnapshot.sha256
++
++```python
++sha256(self, path)
++```
++
++Return the operation's streamed SHA256 digest for a strict file path.
++
+ ## dsp_lab.provenance.bundle_hashes
+ 
+ ```python
+--- a/docs/api-index.json
++++ b/docs/api-index.json
+@@ -212,6 +212,34 @@
+       "kind": "function",
+       "signature": "(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)",
+       "doc": "Read selected schema-1 runtime-profile reports without extracting files.\n\n``prefix`` is an explicit relative POSIX directory in the caller's export.\nOnly its direct ``*.json`` members are read. Paths, symlinks, duplicate names,\nduplicate JSON keys, nonfinite numbers and invalid report envelopes fail.\nBounds are positive integers; compressed streams are read with a byte cap.\nEmpty selections fail. Returns source/member SHA-256 hashes and unmodified\nparsed reports; no averaging or timing/overhead correction is applied.\nCaller owns the ZIP and chooses where a resulting report is written."
++    },
++    {
++      "name": "dsp_lab.provenance.ArtifactSnapshot",
++      "kind": "class",
++      "signature": "()",
++      "doc": "Reuse captured file identities and JSON within one explicit operation.\n\nCreate a new instance for every validation operation, close it before the\nnext child/process operation, and serialize its use. This is a read-only,\noperation-local captured view, not an atomic filesystem snapshot or live\nproof against concurrent writers. Qualified input files must stay quiescent\nthroughout the operation. There is no global, persistent or cross-instance\ncache; directories and directory membership are not cached.\n\nPaths resolve strictly. Each first collection really hashes file content;\nbinary content is streamed in 1 MiB chunks and is not retained. JSON-first\ncalls parse those same hashed bytes. Hash-first then JSON must reread and\nrehash the file and match the prior digest/version before parsing. JSON\ndecoding matches Path.read_text()/json.loads, including default encoding,\nuniversal newlines and errors. Returned identities and JSON are fresh\nordinary dict/list/scalar copies; internal parsed data is immutable.\nContainer conversion uses explicit stacks rather than Python calls per\nnesting level; the JSON decoder retains its own ordinary nesting limits.\n\nDescriptor/path identity and size/mtime/ctime checks reject normal mutation\nor replacement during collection and on reuse; access time is excluded.\nMetadata never substitutes for the first content hash. Missing/unreadable\nfiles and malformed JSON retain their normal exceptions. An inconsistent\nversion raises ValueError. Any failed request poisons the instance without\nretry; later requests raise RuntimeError. close() drops owned memory and\nis idempotent; use after close also raises RuntimeError. No caller file,\nclock, process or environment is changed. No optional dependency is used.",
++      "methods": [
++        {
++          "name": "close",
++          "signature": "(self)",
++          "doc": "Discard all owned file/JSON records; existing caller copies survive."
++        },
++        {
++          "name": "identity",
++          "signature": "(self, path)",
++          "doc": "Return a fresh {'path': canonical absolute path, 'sha256': digest}."
++        },
++        {
++          "name": "read_json",
++          "signature": "(self, path)",
++          "doc": "Return fresh ordinary JSON data parsed from this operation's hashed bytes."
++        },
++        {
++          "name": "sha256",
++          "signature": "(self, path)",
++          "doc": "Return the operation's streamed SHA256 digest for a strict file path."
++        }
++      ]
+     },
+     {
+       "name": "dsp_lab.provenance.bundle_hashes",

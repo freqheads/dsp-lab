@@ -1,0 +1,38 @@
+{
+  "schema": "crossing-cache31-gcc-fallback-cleanup-v1",
+  "verified_cache_workspace_checks": [
+    {
+      "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm/plugin-audio-test-06x2o0fh",
+      "exists_after_run": false,
+      "outer_run_case_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm",
+      "outer_exists_after_run": false
+    },
+    {
+      "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm/plugin-audio-test-35huldpx",
+      "exists_after_run": false,
+      "outer_run_case_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm",
+      "outer_exists_after_run": false
+    },
+    {
+      "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm/plugin-audio-test-_msifk6v",
+      "exists_after_run": false,
+      "outer_run_case_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm",
+      "outer_exists_after_run": false
+    },
+    {
+      "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm/plugin-audio-test-tq9r37_w",
+      "exists_after_run": false,
+      "outer_run_case_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm",
+      "outer_exists_after_run": false
+    },
+    {
+      "path": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm/plugin-audio-test-ybllb0tp",
+      "exists_after_run": false,
+      "outer_run_case_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-pxsllnsm",
+      "outer_exists_after_run": false
+    }
+  ],
+  "period_cleanup_evidence": "Original eight-test module tearDownClass TemporaryDirectory cleanup completed; outer DSP Lab run_case returned after audio_workspace cleanup. Its private workspace path is not exposed in its return value.",
+  "retained": "Only maintained source changes, focused recipe, small reports/logs and original failed CI job evidence; no generated binaries retained.",
+  "leftovers": []
+}

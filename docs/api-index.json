@@ -1,6 +1,6 @@
 {
   "package": "freqheads-dsp-lab",
-  "version": "1.2.0.dev17",
+  "version": "1.2.0.dev36",
   "symbols": [
     {
       "name": "dsp_lab.signals.generate",
@@ -168,8 +168,8 @@
     {
       "name": "dsp_lab.hosts.render_float32",
       "kind": "function",
-      "signature": "(command, source)",
-      "doc": "Run an external renderer using stereo interleaved little-endian float32 I/O.\n\nsource is (frames, 2). command already contains the consumer-specific control\narguments. Validate byte count and finite samples; do not normalize, align,\ncompensate latency, or mix stderr into the binary stdout stream."
+      "signature": "(command, source, *, timeout=None)",
+      "doc": "Run an external renderer using stereo interleaved little-endian float32 I/O.\n\nsource is (frames, 2). command already contains the consumer-specific control\narguments. Validate byte count and finite samples; do not normalize, align,\ncompensate latency, or mix stderr into the binary stdout stream. timeout\nis optional elapsed seconds, forwarded to subprocess.run; None preserves\nthe unbounded default. TimeoutExpired propagates after subprocess.run\nkills/waits for its immediate child. The caller owns scratch-file cleanup,\ndescendant/process-group policy and any whole-study execution budget."
     },
     {
       "name": "dsp_lab.capture.capture_effect",
@@ -212,6 +212,34 @@
       "kind": "function",
       "signature": "(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)",
       "doc": "Read selected schema-1 runtime-profile reports without extracting files.\n\n``prefix`` is an explicit relative POSIX directory in the caller's export.\nOnly its direct ``*.json`` members are read. Paths, symlinks, duplicate names,\nduplicate JSON keys, nonfinite numbers and invalid report envelopes fail.\nBounds are positive integers; compressed streams are read with a byte cap.\nEmpty selections fail. Returns source/member SHA-256 hashes and unmodified\nparsed reports; no averaging or timing/overhead correction is applied.\nCaller owns the ZIP and chooses where a resulting report is written."
+    },
+    {
+      "name": "dsp_lab.provenance.ArtifactSnapshot",
+      "kind": "class",
+      "signature": "()",
+      "doc": "Reuse captured file identities and JSON within one explicit operation.\n\nCreate a new instance for every validation operation, close it before the\nnext child/process operation, and serialize its use. This is a read-only,\noperation-local captured view, not an atomic filesystem snapshot or live\nproof against concurrent writers. Qualified input files must stay quiescent\nthroughout the operation. There is no global, persistent or cross-instance\ncache; directories and directory membership are not cached.\n\nPaths resolve strictly. Each first collection really hashes file content;\nbinary content is streamed in 1 MiB chunks and is not retained. JSON-first\ncalls parse those same hashed bytes. Hash-first then JSON must reread and\nrehash the file and match the prior digest/version before parsing. JSON\ndecoding matches Path.read_text()/json.loads, including default encoding,\nuniversal newlines and errors. Returned identities and JSON are fresh\nordinary dict/list/scalar copies; internal parsed data is immutable.\nContainer conversion uses explicit stacks rather than Python calls per\nnesting level; the JSON decoder retains its own ordinary nesting limits.\n\nDescriptor/path identity and size/mtime/ctime checks reject normal mutation\nor replacement during collection and on reuse; access time is excluded.\nMetadata never substitutes for the first content hash. Missing/unreadable\nfiles and malformed JSON retain their normal exceptions. An inconsistent\nversion raises ValueError. Any failed request poisons the instance without\nretry; later requests raise RuntimeError. close() drops owned memory and\nis idempotent; use after close also raises RuntimeError. No caller file,\nclock, process or environment is changed. No optional dependency is used.",
+      "methods": [
+        {
+          "name": "close",
+          "signature": "(self)",
+          "doc": "Discard all owned file/JSON records; existing caller copies survive."
+        },
+        {
+          "name": "identity",
+          "signature": "(self, path)",
+          "doc": "Return a fresh {'path': canonical absolute path, 'sha256': digest}."
+        },
+        {
+          "name": "read_json",
+          "signature": "(self, path)",
+          "doc": "Return fresh ordinary JSON data parsed from this operation's hashed bytes."
+        },
+        {
+          "name": "sha256",
+          "signature": "(self, path)",
+          "doc": "Return the operation's streamed SHA256 digest for a strict file path."
+        }
+      ]
     },
     {
       "name": "dsp_lab.provenance.bundle_hashes",
@@ -373,10 +401,22 @@
       "doc": "Validate an explicit external Vital pin and return compiler argv tokens.\n\n``framework_dir`` contains upstream ``poly_values.h``. The installed source\nlock fixes its origin/revision and SHA256; missing or different bytes raise\nValueError before compilation. No file is downloaded, copied or modified.\nThe returned opt-in, exact-header and system-include tokens are passed as a\nlist to a compiler; use shlex.join only when a shell recipe is unavoidable.\nThey add the optional GPL-3.0-or-later dependency to the consuming binary;\nsee docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This\nsetup-only check neither selects a processing stage nor alters FP flags."
     },
     {
+      "name": "dsp_lab.cmsis.compile_f32",
+      "kind": "function",
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f32 FIR kernels; see compile_fir for build policies."
+    },
+    {
       "name": "dsp_lab.cmsis.compile_f64",
       "kind": "function",
-      "signature": "(source, output, *, compiler=('cc',), flags=('-O2', '-ffp-contract=off', '-fno-fast-math'), neon=False, loop_unroll=True, expected_revision=None, timeout=120)",
-      "doc": "Compile four owned external C sources into a NEW local output directory.\n\nsource is an explicit CMSIS-DSP checkout. No source is fetched or changed.\nexpected_revision optionally requires its exact Git HEAD; selected source,\nheaders and licence hashes are always retained. compiler/flags are argv\nsequences, never shell text. HOST-style __GNUC_PYTHON__ removes a CMSIS\nCore dependency. neon is explicit (never inferred from the build machine).\nC/C++ callers must use the returned defines/includes consistently. This\nfunction neither links nor executes code and does not select CPU targets.\nFailures retain build.json and diagnostics and raise CalledProcessError."
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f64 FIR kernels; see compile_fir for build policies."
+    },
+    {
+      "name": "dsp_lab.cmsis.compile_fir",
+      "kind": "function",
+      "signature": "(source, output, *, sample_type='f64', **kwargs)",
+      "doc": "Compile explicit pinned sources, never fetch or modify them.\n\nsample_type is f32 or f64. compiler and flags are argv sequences; neon and\nloop_unroll are explicit booleans. expected_revision verifies Git HEAD.\nThe returned defines/includes must also be used by the C++ consumer.\nOutput must be fresh. Diagnostics/source/object hashes remain in build.json\non success or failure; caller owns eventual artifact cleanup."
     },
     {
       "name": "dsp_lab.firmware.words.WordFormat",

@@ -1,0 +1,29 @@
+{
+  "schema": "shared31-hygiene01-process-v1",
+  "stage": "patch2-check",
+  "argv": [
+    "git",
+    "-C",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g3dqpx8w/source",
+    "apply",
+    "--check",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-deep01-source.patch"
+  ],
+  "actual_completed_process_args": [
+    "git",
+    "-C",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g3dqpx8w/source",
+    "apply",
+    "--check",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-deep01-source.patch"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205800.75306,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205800.7751858,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch2-check.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

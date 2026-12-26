@@ -1,0 +1,27 @@
+{
+  "schema": "shared31-hygiene01-process-v1",
+  "stage": "patch1-apply",
+  "argv": [
+    "git",
+    "-C",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g3dqpx8w/source",
+    "apply",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-port.patch"
+  ],
+  "actual_completed_process_args": [
+    "git",
+    "-C",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g3dqpx8w/source",
+    "apply",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-port.patch"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205800.7242749,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205800.748082,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch1-apply.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "crossing-cache31-current30-a55-tooling-failure-v1",
+  "tool": "exec_command",
+  "chunk_id": "8ba1ac",
+  "actual_exit_code": 1,
+  "wall_time_seconds": 14.352962208,
+  "records": {
+    "crossing-cache31-current30-a55.py": {
+      "source": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-a55.py",
+      "archive": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-a55-failures/attempt1.py",
+      "sha256": "225726b0cfc1a40e214ac7e9fdf3035513dfd7c6124e8217633d65c96742f2b5"
+    },
+    "crossing-cache31-current30-a55.json": {
+      "source": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-a55.json",
+      "archive": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-a55-failures/attempt1.json",
+      "sha256": "5c35d9f1e1065b750b15354afc8e537da115d113045eb1cae7f348db87fd0d23"
+    }
+  },
+  "fact": "Production contract compiled exit0 and ELF64 AArch64 check passed. Assembly command returned0 but did not create requested .s output; collector failed the required file existence check. No ARM binary ran.",
+  "all_owned_workspaces_removed": true,
+  "planned_setup_revision": "Use preexisting inspection-only -S form without dependency-output options for assembly. Retain contract MD header binding. Reuse the already successful production contract compile record; resume remaining assembly/off matrix without rerunning that passed compile."
+}

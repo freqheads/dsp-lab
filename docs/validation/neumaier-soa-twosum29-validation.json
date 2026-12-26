@@ -1,0 +1,217 @@
+{
+  "schema": "dsp-lab-neumaier-soa-twosum29-host-validation-v1",
+  "status": "passed-declared-Apple-arm64-host-and-package-scopes",
+  "created_utc": "2026-12-25T06:57:09Z",
+  "version": "1.2.0.dev29",
+  "source": {
+    "checkout": "/private/tmp/dsp-lab-rolling-twosum29",
+    "tested_snapshot": "/private/tmp/dsp-lab-twosum29-validation/source",
+    "package_source_manifest": "/private/tmp/dsp-lab-twosum29-validation/records/source-final-manifest.json",
+    "package_source_manifest_sha256": "271daa6a9531e6bc7a00f14b4066b71cce2714418c88f6b1640b86bcdd33db81",
+    "runtime_header": "src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+    "runtime_header_sha256": "2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8",
+    "original_header_sha256": "f2bed3c34ced811598ab2f2dbda5890ab4b165415280c75ff3a42838efb3fdd5",
+    "source_projection_to_original": "pass, exact original header after reversing only declared additive wiring",
+    "unchanged_original_headers": 58,
+    "original_and_candidate_header_count": 59,
+    "runtime_source_fix_required": false,
+    "receipt_boundary": "Artifacts were built before this evidence-only receipt and its guide link were appended. Runtime/package source bytes are bound by the external manifest and header hashes."
+  },
+  "environment": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "compiler": "Apple clang 21.0.0 (clang-2100.3.34.2), arm64-apple-darwin25.6.0",
+    "compiler_wrapper": "/private/tmp/dsp-lab-twosum29-validation/c++",
+    "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "compiler_lookup": "Both CXX and PATH c++ select the same coherent SDK wrapper.",
+    "python_contract_flags": [
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic"
+    ],
+    "cmake_contract_flags": [
+      "-O3",
+      "-DNDEBUG",
+      "-std=gnu++17",
+      "-O2",
+      "-fno-fast-math"
+    ],
+    "recipes": [
+      "compiler-default",
+      "-ffp-contract=off"
+    ],
+    "fp_scope": "RNE, masked traps, native ARM FZ0/FZ1; caller environment restoration checked.",
+    "existing_local_contraction_controls": "Unchanged from original header.",
+    "historical_environments": "Read-only filtered dependency reuse; separate new candidate/build/install roots, no upgrades.",
+    "environment_log": "environment.log"
+  },
+  "results": {
+    "affected_unittest": {
+      "new_policy": 4,
+      "existing_policies_negative_transaction_oracle": 5,
+      "existing_startup": 3,
+      "total": 12
+    },
+    "full_unittest": {
+      "total": 233,
+      "skipped": 3,
+      "failures": 0,
+      "errors": 0,
+      "skip_scope": "Three optional external pinned Vital-header checks; dependency not supplied."
+    },
+    "cmake": {
+      "configure_build_install": "pass",
+      "ctest_total": 65,
+      "ctest_failed": 0,
+      "installed_headers_exact": 59
+    },
+    "native_examples": {
+      "source": 29,
+      "pure_CMake_install": 16,
+      "wheel_install": 16,
+      "sdist_install": 16,
+      "total_passed": 77
+    },
+    "generated_api": {
+      "symbols": 86,
+      "check": "pass"
+    },
+    "fresh_artifacts": {
+      "wheel": "pass",
+      "sdist": "pass",
+      "headers_exact_per_install": 59,
+      "package_files_exact_per_install": 105,
+      "new_policy_methods_per_install": 4,
+      "startup_methods_per_install": 3,
+      "Python_workflow_examples_per_install": 3,
+      "extracted_sdist_frozen_source_identity": "pass; root MANIFEST JSON fixture fix retained",
+      "sdist_source_directories_exact": {
+        "src/dsp_lab": 105,
+        "tests": 123,
+        "examples": 50,
+        "docs": 80
+      },
+      "wheel_module": "/private/tmp/dsp-lab-twosum29-validation/wheel-env/lib/python3.13/site-packages/dsp_lab/__init__.py",
+      "sdist_module": "/private/tmp/dsp-lab-twosum29-validation/sdist-env/lib/python3.13/site-packages/dsp_lab/__init__.py"
+    },
+    "new_policy_native": [
+      {
+        "target": "dsp-lab-neumaier-soa-twosum-default",
+        "result": {
+          "checks": 2913979,
+          "failures": 0,
+          "queries": 254880,
+          "scopes": 2,
+          "requested": 4,
+          "compiled": 2,
+          "storage": 1,
+          "candidate_bytes": 328,
+          "candidate_alignment": 8,
+          "old_soa_bytes": 328,
+          "old_soa_alignment": 8,
+          "processing_allocations": 0,
+          "processing_frees": 0
+        }
+      },
+      {
+        "target": "dsp-lab-neumaier-soa-twosum-off",
+        "result": {
+          "checks": 2913979,
+          "failures": 0,
+          "queries": 254880,
+          "scopes": 2,
+          "requested": 4,
+          "compiled": 2,
+          "storage": 1,
+          "candidate_bytes": 328,
+          "candidate_alignment": 8,
+          "old_soa_bytes": 328,
+          "old_soa_alignment": 8,
+          "processing_allocations": 0,
+          "processing_frees": 0
+        }
+      }
+    ]
+  },
+  "actual_target_layout": {
+    "target": "AppleClang21 arm64 macOS",
+    "candidate_sizeof": 328,
+    "ordinary_SoA_sizeof": 328,
+    "candidate_alignof": 8,
+    "ordinary_SoA_alignof": 8,
+    "composition": "separate/deferred8/startup8",
+    "requested_backend": 4,
+    "compiled_arithmetic_backend": 2,
+    "other_targets": "Not executed by this receipt; obtain actual size/alignment and backend receipts there."
+  },
+  "old_specialization_preservation": {
+    "specializations": 10,
+    "method": "Shared compare_programs compares complete observation bytes without fitting.",
+    "bytes_per_recipe": 2769536,
+    "default_equal": true,
+    "off_equal": true,
+    "default_output_sha256": "7f351d6fd05d464c8c64c70b83118a7a3d9496aeeed69c1ba74580652cda9396",
+    "off_output_sha256": "7f351d6fd05d464c8c64c70b83118a7a3d9496aeeed69c1ba74580652cda9396",
+    "fault_control_first_differing_byte": 0,
+    "observations": "Public flags/clocks/results, current and normalized queries, quiet tail, moves/reset, type names and actual sizeof/alignof under native FZ scopes.",
+    "report": "/private/tmp/dsp-lab-twosum29-validation/records/old-policy-preservation.json",
+    "retention": "Complete bytes were directly compared; helper retains stream/binary hashes and argv, then removes its temporary binaries/streams."
+  },
+  "strict_scopes": [
+    "Every pending length 0..7 before any query/materialization, const-query owner transaction, selected-policy materialized query equality",
+    "Materialized high/low/count versus eager selected policy, small windows/startup add-removal frontiers, ring seams and odd lag tails",
+    "Quiet/subnormal/cancellation, nonfinite/reset/failed-prepare/move, original first-ready/publication clocks",
+    "Processing allocation/free hooks with positive control; no arithmetic thresholds relaxed"
+  ],
+  "retained_failure": {
+    "log": "api-check-initial.log",
+    "cause": "Generated API index retained dev27 after root package metadata bump.",
+    "repair": "Official generator changed only docs/api-index.json version27 to29; reference.md byte-identical; final --check passes.",
+    "record": "/private/tmp/dsp-lab-twosum29-validation/records/api-version-repair.json"
+  },
+  "artifacts": {
+    "wheel": {
+      "path": "/private/tmp/dsp-lab-twosum29-validation/dist/freqheads_dsp_lab-1.2.0.dev29-py3-none-any.whl",
+      "sha256": "3a71a0a6eb6a1a33206391cdef955d37bfe5290713882bc56f3577e8a260d235",
+      "bytes": 224698
+    },
+    "sdist": {
+      "path": "/private/tmp/dsp-lab-twosum29-validation/dist/freqheads_dsp_lab-1.2.0.dev29.tar.gz",
+      "sha256": "8b8bb4b8bed89f0125ac1a7fe5fff85f980aa4837b9168e7c4469993e1ed1edb",
+      "bytes": 694373
+    }
+  },
+  "evidence": {
+    "root": "/private/tmp/dsp-lab-twosum29-validation",
+    "commands": "/private/tmp/dsp-lab-twosum29-validation/records",
+    "log_index": "/private/tmp/dsp-lab-twosum29-validation/records/log-index.json",
+    "log_index_sha256": "f84bd9aede439a233b7489134ccc1c9063fecf50b5571334d5f069c2cd849d19",
+    "native_metrics": "/private/tmp/dsp-lab-twosum29-validation/records/new-policy-metrics.json",
+    "header_binding": "/private/tmp/dsp-lab-twosum29-validation/records/header-binding.json",
+    "key_logs": [
+      "affected-soa-twosum.log",
+      "affected-existing-policies.log",
+      "affected-existing-startup.log",
+      "full-unittest.log",
+      "cmake-ctest.log",
+      "old-policy-provenance.log",
+      "api-check-final.log",
+      "wheel-closure.log",
+      "sdist-closure.log"
+    ]
+  },
+  "references": [
+    "https://doi.org/10.1002/zamm.19740540106",
+    "https://doi.org/10.1137/030601818"
+  ],
+  "limits": [
+    "Host/component/package preservation evidence only; no complete-consumer sound, quiet-band, CPU/deadline, device, listening or reduced-delay admission.",
+    "Scalar seams/current const-query replay/energy remain Neumaier; these exact finite cohorts do not prove arbitrary rounding, trapping, FZ or inputs.",
+    "The failed finite/bank28 helpers are removed from this candidate through root-owned normal revert; historical28 evidence remains retained. The staged GCC diagnostic proposal was not executed.",
+    "No validation-source change to any runtime/header algorithm, production FP policy, consumer source/pin, device, Git or publication. Immutable-pin installation and consumer/target gates remain root-owned."
+  ]
+}

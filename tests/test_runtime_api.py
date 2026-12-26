@@ -23,6 +23,17 @@ class RuntimeAPI(unittest.TestCase):
             result=subprocess.run([str(binary)],check=True,capture_output=True,text=True)
             self.assertIn('runtime contracts passed',result.stdout)
 
+    def test_coordinate_policy_view_public_compile_contract(self):
+        source = Path(__file__).parent / 'cpp/runtime_coordinate_view_api_test.cpp'
+        with tempfile.TemporaryDirectory(prefix='coordinate view API ') as folder:
+            compiled = subprocess.run([
+                os.environ.get('CXX', 'c++'), '-std=c++17',
+                '-Wall', '-Wextra', '-Werror', '-pedantic',
+                *shlex.split(os.environ.get('CXXFLAGS', '')), *include_flags(),
+                '-c', str(source), '-o', str(Path(folder) / 'contract.o')
+            ], capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+
     def test_comparison_detects_change_and_preserves_sources(self):
         with tempfile.TemporaryDirectory(prefix='cpp probes with spaces ') as d:
             root=Path(d);a=root/'before';b=root/'after';a.mkdir();b.mkdir()

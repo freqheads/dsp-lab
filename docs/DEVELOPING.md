@@ -120,6 +120,15 @@ Release versions also occur in the root CMake project and packaged
 
 ## Shared audio runtime ownership
 
+For the separate experimental blocked accumulator, run
+`python -m unittest discover -s tests -p test_runtime_blocked_yin.py -v`.
+The [blocked YIN contract](api/blocked-yin.md) deliberately permits different
+summation from existing trackers. Keep those existing APIs unchanged; require
+independent newest-window, phase, lifecycle, allocation and FP checks for the
+new class, followed by the complete consumer's declared signal and callback
+gates. Its CMake tests are `dsp-lab-blocked-yin-default` and
+`dsp-lab-blocked-yin-off`; `dsp-lab-blocked-yin-example` is a runnable example.
+
 Prefer reusable runtime blocks with explicit parameters/policies before adding
 plugin-local algorithms. Generic kernels belong in the C++ runtime; plugin
 sound design, coefficient design, topology, mappings and acceptance stay local.
@@ -129,6 +138,17 @@ byte parity for declared behavior-preserving extraction probes, plus affected
 plugin wrapper checks. Document contracts and run the native tests, full Python
 suite, CMake install and installed-wheel consumer checks. The tests use original
 procedural signals; native/device and listening claims need separate evidence.
+
+For the additive experimental FFT-YIN family, run
+`python -m unittest discover -s tests -p test_runtime_fft_yin.py -v`.
+Keep ordinary rolling headers/methods untouched. The native checks cover raw
+independent windows, generic resolver/finite ordinary dyadic traces, explicit
+multi-rate setup, uncentered RMS on computed unavailable/held queries, guards,
+budget and query chronology under default/off contraction and native ARM FZ.
+Clang/GCC local contraction policy is part of the experimental API; a broad
+ordinary-wrapper extraction/default-preservation claim requires separate frozen
+complete traces. Retain rejected curves/work counts and wrong/skipped evidence
+controls. Do not infer consumer quality or CPU admission from these contracts.
 
 Optional CMSIS FIR changes also require `tests/cpp/fir_test.cpp` compiled with
 `DSP_LAB_TEST_CMSIS`, the external pinned CMSIS headers and all four f64 FIR C
@@ -145,6 +165,17 @@ Preserve old reader method bodies/default entry points and run complete consumer
 comparisons under production arithmetic flags when extending this family:
 adding a new inline context can change generated arithmetic despite identical
 expressions. No kernel measurement transfers to a whole-plugin CPU claim.
+
+For cache push traversal, also run
+`python -m unittest discover -s tests -p test_runtime_cached_push_spans.py -v`.
+Its frozen dev25 header is hash-bound and used only in reference include
+precedence. Preserve it unchanged. The fixture emits every scalar status,
+value-bit pattern and exception mask; `compare_programs` compares the complete
+stream under each recipe separately. An injected observation-bit change must
+be detected. Four rounding modes and native AArch64 FZ scopes run with masked
+traps and restored caller environment; compiler support and complete-consumer
+checks remain separate. Respect `CXX`/`CXXFLAGS` and use one coherent SDK header
+tree on macOS. Do not infer timing gains from this preservation test.
 
 
 ### Qualifying optional paired real transforms
@@ -169,3 +200,45 @@ disables certification while data stays usable. Test resets, partial writers,
 stale tokens, quiet/zero stereo and raw output transactions. Do not infer FP
 status equivalence under `-frounding-math` from the production Clang O2 recipe;
 the non-power-of-two threshold-conversion exception scope needs qualification.
+
+### Qualifying compact spline factors
+
+Run `python -m unittest discover -s tests -p test_runtime_spline_compact.py -v` for independent Fraction rounding, frozen-default compatibility, invalidation/lifetime/allocation and runnable-example checks. Require the ordinary method bodies and layout to remain unchanged. Factor setup and optional preparation need not preserve FP flags/trap timing; retain this explicit contract and qualify complete consumers before any performance or admission claim.
+
+Run `python -m unittest discover -s tests -p test_runtime_bounded_exp.py -v` for native transactional/domain/rounding checks, the runnable fallback example and independent Decimal200/240 sampled error/monotonic checks. Preserve the frozen kernel and input domain; failed gates require retaining the failure, not changing thresholds. These shared tests do not qualify the actual SDK FZ1 complete consumer or CPU deadlines.
+
+Run `python -m unittest discover -s tests -p test_runtime_bounded_hypot.py -v`
+for exact dyadic squared-midpoint RNE oracle checks, domain/fallback/allocation
+contracts, default/off contraction, native ARM FZ0/FZ1 restoration, unsafe-build
+rejection and the runnable example. CTest adds `dsp-lab-bounded-hypot-default`
+and `dsp-lab-bounded-hypot-off`. Keep the fixed domain and error proof explicit;
+consumer significance/quiet-band gates are separate and must not be relaxed.
+Assembly instruction presence does not establish callback performance.
+
+Run `python -m unittest discover -s tests -p test_runtime_neumaier_soa_twosum.py -v`
+for the appended separate-storage TwoSum composition. Preserve original enum
+IDs, three-argument arity, old header projection, old-policy complete traces
+and ordinary scalar/query/energy bodies. Keep exact pending0..7, startup
+frontiers, odd tails/ring seams, current-query versus selected flush, quiet/FZ,
+default/off contraction, lifecycle and allocation failures. Do not redefine a
+current query or force a flush to hide an arithmetic mismatch. Confirm actual
+target size/alignment against ordinary SoA and backend/storage/schedule receipts
+before complete-consumer quality and callback qualification. Method citations
+are maintained in [the policy guide](api/neumaier-policies.md#method-references).
+
+For optional four-lag replay ordering, run
+`python -m unittest discover -s tests -p test_runtime_neumaier_interleave.py -v`.
+Keep the default serial-pair bodies and exact published29 source projection,
+per-lag chronology, pending/frontier/wrap fallbacks and caller FP contract.
+Qualify actual ARM spills/code growth, all pending lengths, quiet/cancellation,
+state/query/ownership/lifecycle and complete consumers before timing. The
+[replay guide](api/neumaier-interleave.md) documents the default-off API and its
+separate kernel/consumer/performance evidence boundaries.
+
+Run `python -m unittest discover -s tests -p test_runtime_period_hints_cache.py -v`
+for optional crossing verification scratch. The reverse projection must retain
+the complete v29 source hash, and default/cached/null/short/alternating paths
+must match its compiled complete state, all candidate bits and FP boundaries.
+Preserve integer-lag reads, failed prepare rollback, pair caps and no processing
+allocation. Keep cache values local to one verification; a kernel gate does not
+establish complete-consumer quality, physical delay or callback throughput.

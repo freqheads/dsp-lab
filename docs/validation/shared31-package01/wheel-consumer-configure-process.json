@@ -1,0 +1,39 @@
+{
+  "schema": "shared31-package01-process-v1",
+  "stage": "wheel-consumer-configure",
+  "argv": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "-S",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/examples",
+    "-B",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-consumer",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "-DCMAKE_CXX_FLAGS=-O2",
+    "-DCMAKE_BUILD_TYPE=",
+    "-DDSPLab_DIR=/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/lib/python3.13/site-packages/dsp_lab/cmake"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "-S",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/examples",
+    "-B",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-consumer",
+    "-G",
+    "Unix Makefiles",
+    "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "-DCMAKE_CXX_FLAGS=-O2",
+    "-DCMAKE_BUILD_TYPE=",
+    "-DDSPLab_DIR=/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/lib/python3.13/site-packages/dsp_lab/cmake"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205770.642695,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205771.402377,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-package01/wheel-consumer-configure.log",
+    "sha256": "d3ef6b6ffae688708941b31e9a77ddb4663b26f0ae0d60064c9e7c49cd74379b"
+  }
+}

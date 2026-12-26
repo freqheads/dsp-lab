@@ -4,6 +4,13 @@
 any consumer until that consumer adds explicit scopes. These clocks may enter
 the OS and are **not hard real-time production primitives**. Use test builds.
 
+The separate optional [thread-observation API](api/thread-observation.md)
+captures actual native callback TID/current CPU with explicit validity, plus
+worker-only read-only Linux scheduling/affinity lookup for that observed TID.
+It reuses these clocks and sessions; it adds no queue, reports or scheduler
+changes. An observed standalone thread is not evidence about the installed
+host's audio callback.
+
 ## Ownership and lifetime
 
 `dsp_lab::profile::Session<Contexts, Settings, Capacity=1024, Clock=ThreadClock>`
@@ -63,6 +70,28 @@ counters and deltas. Last settings are not an exact automation trace. Reporting
 cost is added after the current report and appears later; the final self-report
 tail is excluded. Process snapshots also exclude the current report writer.
 No file-size/latency/CPU guarantee substitutes for target-device measurement.
+
+For bounded worker-owned diagnostic metadata, `sessionIdentifier()` returns a
+const reference to the configured session ID (empty before configuration), and
+`reportErrorCount()` returns the current worker-owned error count.
+`writeSidecarJson(const std::string& text) noexcept` atomically overwrites **one**
+fixed `<session-id>-metadata.jsonl` file through the existing report writer.
+There is no caller filename, path or suffix and no new file rotation. Its limit
+`maximumSidecarBytes` is 1 MiB including the newline the writer appends.
+Empty/oversized input, a call before configuration, allocation or file failures
+return false and increment the existing report-error count. A failed write
+does not turn an unavailable observation into valid data. These operations are
+serialized-worker-only and may allocate or enter the filesystem; never call
+them from audio scopes.
+
+The caller supplies one already serialized **finite JSON object without a
+terminating newline**. The writer enforces the nonempty byte bound and adds
+the newline; it does not parse or validate JSON. Compose metadata using the
+existing serializers, including the optional thread-observation helpers, and
+bind it to the session/build. Ordinary reports, clocks, queue behavior and
+arithmetic are unchanged. The `.jsonl` extension deliberately keeps the
+existing direct `*.json` profile reader compatible; collect and validate this
+single metadata object separately instead of relabeling it as a timing row.
 
 ```cpp
 #include <dsp_lab/runtime_profile.hpp>

@@ -1,0 +1,72 @@
+{
+  "schema": "dsp-lab-interleave30-failed-api-source-patch-v1",
+  "created_unix": 1798193243.339842,
+  "base_commit": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+  "patch_sha256": "740a04a0442c44bdb908fda83ab6c3ef552eaaa17cfefe6f67b5849c21a508e8",
+  "reason": "Fourth template argument changed old RTTI names; revision rejected. Preserve unique source as reproducible patch, not a vendored historical header.",
+  "files": [
+    {
+      "relative": "src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+      "base_sha256": "2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8",
+      "failed_sha256": "4d28d295e7d863f357267086aadc3146956bb488998cc62b516dfaed9a74bebf",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    },
+    {
+      "relative": "tests/test_runtime_neumaier_interleave.py",
+      "base_sha256": null,
+      "failed_sha256": "cda62973304c0ea2a950e327b6d5d0d2b5477e4f1ec2f1d6216df064c9207dee",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    },
+    {
+      "relative": "tests/cpp/runtime_neumaier_interleave_test.cpp",
+      "base_sha256": null,
+      "failed_sha256": "180af7dcfc042e01ee1ad2816f218fb785fcffe1f71bdfca68b9dfc620509736",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    },
+    {
+      "relative": "tests/test_runtime_neumaier_soa_twosum.py",
+      "base_sha256": "32a4f6ad02d4cb5ea66f44095aeea032c2f59cfacb5ab27df57c5880012e8735",
+      "failed_sha256": "017c1dcb83b2fe233643e5752eda70da4182c62c768d525bbe2e2c059fd14eb3",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    },
+    {
+      "relative": "examples/cpp_neumaier_interleave.cpp",
+      "base_sha256": null,
+      "failed_sha256": "817e6d4a3d24e76e90d8d840e8544e36876cce4904e25a66bc599cca599de0e0",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    },
+    {
+      "relative": "tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+      "base_sha256": null,
+      "failed_sha256": "237432b39eefe2480c8a27cc5c13359b1cdec9d9d58e28c23bfea7fc310bfd8e",
+      "retained_as": "source.patch reconstruction; full copy removed after exact verification"
+    }
+  ],
+  "reconstruction": {
+    "argv": [
+      "/usr/bin/patch",
+      "-p1",
+      "-F0",
+      "--batch",
+      "-i",
+      "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/source.patch"
+    ],
+    "returncode": 0,
+    "stdout": "patching file 'src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp'\npatching file 'tests/test_runtime_neumaier_interleave.py'\npatching file 'tests/cpp/runtime_neumaier_interleave_test.cpp'\npatching file 'tests/test_runtime_neumaier_soa_twosum.py'\npatching file 'examples/cpp_neumaier_interleave.cpp'\npatching file 'tests/cpp/runtime_neumaier_interleave_assembly.cpp'\n",
+    "stderr": "",
+    "all_six_source_hashes_exact": true,
+    "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rwk1nnj8",
+    "cleanup": "audio_workspace",
+    "scratch_removed": true
+  },
+  "full_source_copies_removed": true,
+  "initial_unused_helper_compile_failure_source": {
+    "apply_after": "source.patch",
+    "patch": "initial-compile-control.patch",
+    "patch_sha256": "50b04bd3ab35943f59a0f4528b9c891cffdf404c45f76b84e0e202369537b1a9",
+    "before_sha256": "180af7dcfc042e01ee1ad2816f218fb785fcffe1f71bdfca68b9dfc620509736",
+    "after_sha256": "a0bbc5cf0178998a790344b330cbe10c5808a650791f87bb7f49e16d0635e1f7",
+    "matches_original_failed_receipt": true,
+    "reason": "Original test fixture left an existing static helper unused under -Werror; no DSP execution occurred. Passing fixture added this explicit policy assertion."
+  }
+}

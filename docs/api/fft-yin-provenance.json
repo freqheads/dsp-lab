@@ -1,0 +1,39 @@
+{
+  "schema": "dsp-lab-experimental-fft-yin-provenance-v1",
+  "origin_shared_commit": "6dc91ba3e5f86f51a395425db09dfcb7249752be",
+  "ordinary_source_origins": {
+    "runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed",
+    "runtime_pitch_neumaier.hpp": "f2bed3c34ced811598ab2f2dbda5890ab4b165415280c75ff3a42838efb3fdd5"
+  },
+  "source_origin_detail": "Private scalar Neumaier add/value, generic estimate normalization/first-threshold/interpolation, and per-push uncentered energy expressions; added as separate experimental declarations without redirecting ordinary methods.",
+  "prototype_checkpoints": {
+    "raw_curve_header": "f14b60a960f5db763278b3ad7e82dc393576ef40382b844e4cabbf55132b5bfd",
+    "resolver_header": "8b32cae82e163213ece8a2eadbd55085cdcedf1855640f505c63a11ed83ded15",
+    "tracker_header": "ce143ff56a02d764acea6b0f934a379239301f1b8bce7283fd18297ebd7f5a81",
+    "sum_header": "6518183ecf1bd6e1558ce25e2e262c81e439c03f8cd605e748dcf3411ce03210"
+  },
+  "intentional_changes": [
+    "Public experimental names/headers/default generic accumulator.",
+    "Local Clang/GCC contraction-off compensation/resolution/rolling-energy context; FFT remains caller context.",
+    "Transactional generic geometry/base-policy helper, multi-rate capacity checks and options receipt.",
+    "Valid uncentered rolling RMS retained independently of unavailable/held/voicing state."
+  ],
+  "maintained_sources": {
+    "src/dsp_lab/include/dsp_lab/runtime_compensated_sum.hpp": "a11c28f30304c12392530abac118ca6be2038f2af4442c9a74b44daf1d6fb336",
+    "src/dsp_lab/include/dsp_lab/runtime_fft_yin_curve.hpp": "a4dd576abb3e0f05aa8259a51853652b939ec38e855a87d649b533a2661a0b45",
+    "src/dsp_lab/include/dsp_lab/runtime_yin_curve_resolver.hpp": "47eb5af983473fd77fab08eab5f19918da9e789677a5ef0edc34e99a0389e24f",
+    "src/dsp_lab/include/dsp_lab/runtime_fft_yin.hpp": "d68268b820b204ea0bb7190a4fdc9fdb86f9b867af3e3340de225a8bf0ec999d",
+    "tests/cpp/runtime_fft_yin_curve_test.cpp": "b4b01ee3c8c1372825b75b9b9939914470956a4cafba3122846974739630a5ae",
+    "tests/cpp/runtime_fft_yin_test.cpp": "dccac10f3d9fdd5823a9b8080f1225eeaa22cfade61d81ca90906fb938afcf97",
+    "tests/cpp/runtime_fft_yin_reference.hpp": "83a76811bf85953bcf9b34fbc6169fa6ffc9d12c619a58ff9980ec468e4d4249",
+    "tests/test_runtime_fft_yin.py": "6ae269c45ee2b5a433669df4b82a879c2085b4b1ba680864621b4e42eab3e3d5",
+    "examples/cpp_fft_yin.cpp": "ab965083039561631f9c53989cd85fb13dea1f2569b84d01a52e7511b7c714d9"
+  },
+  "local_affected_validation": {
+    "command": "CXX=<coherent active-SDK wrapper> PYTHONPATH=src python -m unittest discover -s tests -p test_runtime_fft_yin.py -v",
+    "result": "3 methods pass; compiler-default/off raw and tracker native ARM64 RNE/FZ0/FZ1; example; unsafe-build rejection",
+    "compiler_diagnostics": "none",
+    "scratch": "Temporary compiler directories removed",
+    "limits": "Full suite/CMake/package/consumer and GCC execution are separate root checks; no ordinary-default extraction or CPU claim."
+  }
+}

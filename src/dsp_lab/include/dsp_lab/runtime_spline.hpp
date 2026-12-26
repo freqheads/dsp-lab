@@ -3,10 +3,90 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cfenv>
+#include <cstring>
+#include <limits>
 #include <cstddef>
 #include <type_traits>
 
 namespace dsp_lab::runtime {
+
+// Optional immutable caller-owned Thomas factors. Prepare outside processing.
+// PrefixCapacity bounds SETUP storage/search, not supported knot count. Setup
+// succeeds only after the complete native-Float recurrence is bitwise stationary.
+// Then every later index reuses the identical factor, with no approximate cutoff.
+// Caller promises FE_TONEAREST throughout use, native Float precision and matching
+// compiler/contraction/denormal policy. ready() checks setup, not current state.
+// Setup may raise FE_INEXACT; optional preparation omits factor divisions and
+// need not reproduce their flags or trap timing. Use ordinary prepare() when
+// those side effects are part of the contract. No hot fenv queries or allocation.
+template<std::size_t Capacity, typename Float> class UniformNaturalCubicSpline;
+
+template<std::size_t PrefixCapacity = 16, typename Float = double>
+class UniformNaturalCubicSplineCompactRneFactors {
+    static_assert(PrefixCapacity >= 2, "Need room to verify stationary factors");
+    static_assert(std::numeric_limits<Float>::is_iec559 &&
+                  std::numeric_limits<Float>::radix == 2 &&
+                  (std::numeric_limits<Float>::digits == 24 ||
+                   std::numeric_limits<Float>::digits == 53),
+                  "Compact RNE factors require IEEE binary32 or binary64");
+  public:
+    struct RoundToNearestLifetime {};
+    explicit UniformNaturalCubicSplineCompactRneFactors(RoundToNearestLifetime) noexcept
+        : data_(makeData()) {}
+    bool ready() const noexcept { return data_.ready; }
+    std::size_t tailIndex() const noexcept { return data_.tailIndex; }
+    static constexpr std::size_t prefixCapacity() noexcept { return PrefixCapacity; }
+    // Factor indices start at one. Any positive index is covered when ready.
+    // Failed reads preserve all three output arguments.
+    bool factor(std::size_t index, Float& denominator, Float& sixOverDenominator,
+                Float& reciprocal) const noexcept {
+        if (!ready() || index == 0) return false;
+        const auto& f = at(index);
+        denominator = f.denominator; sixOverDenominator = f.sixOverDenominator;
+        reciprocal = f.reciprocal;
+        return true;
+    }
+  private:
+    template<std::size_t, typename> friend class UniformNaturalCubicSpline;
+    struct Factor { Float denominator = 0, sixOverDenominator = 0, reciprocal = 0; };
+    struct Data {
+        std::array<Factor, PrefixCapacity> prefix{};
+        std::size_t tailIndex = 0;
+        bool ready = false;
+    };
+    static bool sameBits(Float a, Float b) noexcept {
+        return std::memcmp(&a, &b, sizeof(Float)) == 0;
+    }
+    static bool sameBits(const Factor& a, const Factor& b) noexcept {
+        return sameBits(a.denominator, b.denominator) &&
+               sameBits(a.sixOverDenominator, b.sixOverDenominator) &&
+               sameBits(a.reciprocal, b.reciprocal);
+    }
+    static Data makeData() noexcept {
+        Data data;
+        if (std::fegetround() != FE_TONEAREST) return data;
+        Float previousReciprocal = Float(0);
+        for (std::size_t i = 1; i <= PrefixCapacity; ++i) {
+            auto& f = data.prefix[i - 1];
+            f.denominator = Float(4) - previousReciprocal;
+            f.sixOverDenominator = Float(6) / f.denominator;
+            f.reciprocal = Float(1) / f.denominator;
+            if (i > 1 && sameBits(f.reciprocal, previousReciprocal) &&
+                sameBits(f, data.prefix[i - 2])) {
+                data.tailIndex = i - 1;
+                data.ready = true;
+                return data;
+            }
+            previousReciprocal = f.reciprocal;
+        }
+        return data;
+    }
+    const Factor& at(std::size_t index) const noexcept {
+        return data_.prefix[std::min(index, data_.tailIndex) - 1];
+    }
+    const Data data_;
+};
 
 // Uniform-grid natural cubic interpolation with bounded, instance-owned
 // storage. Coordinates are origin+i*spacing; value/coordinate units belong to
@@ -64,6 +144,57 @@ class UniformNaturalCubicSpline {
                                second_[i - 1] / denominator;
             if (!std::isfinite(next)) return false;
             reciprocal_[i] = Float(1) / denominator;
+            second_[i] = next;
+        }
+        for (std::size_t i = count - 2; i > 0; --i) {
+            second_[i] -= reciprocal_[i] * second_[i + 1];
+            if (!std::isfinite(second_[i])) return false;
+        }
+        count_ = count; origin_ = origin; spacing_ = spacing; endpoint_ = endpoint;
+        return true;
+    }
+
+
+    // Opt-in compact exact index factors; the ordinary API/storage is unchanged.
+    // No owner pointer survives preparation. The owner must have reached its
+    // verified stationary tail; too-small PrefixCapacity returns not-ready.
+    // Caller provides the RNE-lifetime/precision/compiler policy promised by it.
+    // Literal value-dependent division and value arithmetic remain unchanged.
+    template<std::size_t PrefixCapacity>
+    bool prepareWithCompactRneFactors(
+            const UniformNaturalCubicSplineCompactRneFactors<PrefixCapacity, Float>& factors,
+            const Float* values, std::size_t count,
+            Float origin = Float(0), Float spacing = Float(1)) noexcept {
+        reset();
+        if (!factors.ready() ||
+            !values || count < 2 || count > Capacity || !std::isfinite(origin) ||
+            !std::isfinite(spacing) || !(spacing > Float(0))) return false;
+        const Float span = Float(count - 1) * spacing;
+        const Float endpoint = origin + span;
+        if (!std::isfinite(span) || !std::isfinite(endpoint) || !(endpoint > origin))
+            return false;
+        Float previousCoordinate = origin;
+        for (std::size_t i = 0; i < count; ++i) {
+            if (!std::isfinite(values[i])) return false;
+            if (i) {
+                const Float coordinate = origin + Float(i) * spacing;
+                if (!std::isfinite(coordinate) || !(coordinate > previousCoordinate))
+                    return false;
+                previousCoordinate = coordinate;
+            }
+            values_[i] = values[i];
+        }
+        second_[0] = second_[count - 1] = Float(0);
+        reciprocal_[0] = Float(0);
+        for (std::size_t i = 1; i + 1 < count; ++i) {
+            const auto& factor = factors.at(i);
+            const Float denominator = factor.denominator;
+            const Float delta = (values_[i + 1] - values_[i]) -
+                                (values_[i] - values_[i - 1]);
+            const Float next = factor.sixOverDenominator * delta -
+                               second_[i - 1] / denominator;
+            if (!std::isfinite(next)) return false;
+            reciprocal_[i] = factor.reciprocal;
             second_[i] = next;
         }
         for (std::size_t i = count - 2; i > 0; --i) {

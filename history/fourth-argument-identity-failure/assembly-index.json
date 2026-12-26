@@ -1,0 +1,35 @@
+{
+  "scope": "Exact original fourth-argument revision compile-only evidence before arity-preserving backend5 revision; no timing",
+  "files": [
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+      "sha256": "237432b39eefe2480c8a27cc5c13359b1cdec9d9d58e28c23bfea7fc310bfd8e"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-assembly.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-assembly.json",
+      "sha256": "729f42f587066b55f7ec5acf0afff109ee18bb101047f55be038ec524482fda6"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-default.s",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-default.s",
+      "sha256": "1a945abd7ac2f31bfcd8220a7b0e3b6139b2f55b4c122f7e62731195626916d7"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-a55-assembly.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-a55-assembly.json",
+      "sha256": "ac06409c319e6ea7f7508c6402529a8ca639a42bb6c0a94a3ac234ab821d4886"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-a55.s",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-a55.s",
+      "sha256": "dc8d702a1d014e7559cefbe383e60745ce9c8c07bc5ba9303fe2afcb96a4748e"
+    },
+    {
+      "original": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-a55-cache-option-failure.json",
+      "retained": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-a55-cache-option-failure.json",
+      "sha256": "e039a0f4d5f98b0bd2335c61420540939cfee62d409fb3905cb0aad3e31066a2"
+    }
+  ]
+}
