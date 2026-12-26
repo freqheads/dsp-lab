@@ -1,0 +1,39 @@
+{
+  "schema": "dsp-lab36-historical-source-patch-retention-v1",
+  "snapshots": [
+    {
+      "label": "zero-only",
+      "base_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+      "base_file": "src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp",
+      "base_sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+      "historical_origin": "/private/tmp/voxshift-budget36/zero-only/runtime_blocked_yin.hpp",
+      "historical_sha256": "584fd2c4b5fdbbd774de9a31748a172377766412565a7e5a0baa021f1c4c2ec9",
+      "patch": "zero-only.diff",
+      "patch_sha256": "98c8276eef16488cb3d4efc36a48fdd58e1b3a34ebdaa005e35f25e86806d23e",
+      "exact_patch_roundtrip_pass": true
+    },
+    {
+      "label": "fixed-grid-header",
+      "base_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+      "base_file": "src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp",
+      "base_sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+      "historical_origin": "/private/tmp/voxshift-budget36/fixed-grid-snapshot/runtime_blocked_yin.hpp",
+      "historical_sha256": "f15408c69432b6643e8ce7c58ec4637e6f13956920ed28aef26880348dc03662",
+      "patch": "fixed-grid-header.diff",
+      "patch_sha256": "3e89596907fc11fdae838b811a061878885b393f7bf8fc0afab1eec2ef28a2f3",
+      "exact_patch_roundtrip_pass": true
+    },
+    {
+      "label": "fixed-grid-test",
+      "base_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+      "base_file": "tests/cpp/runtime_blocked_yin_test.cpp",
+      "base_sha256": "de3f64a06f13b843a5cb77e248f262b886c3080090ca18ef34456d31e591ba6f",
+      "historical_origin": "/private/tmp/voxshift-budget36/fixed-grid-snapshot/runtime_blocked_yin_test.cpp",
+      "historical_sha256": "612715bfa6f1fbd7585e7c6a223db36928a9096e5a50d85355bf7fe78094d61f",
+      "patch": "fixed-grid-test.diff",
+      "patch_sha256": "cfc0f75edca2e2b71d04744c7f69a221daf62aca138edf6142ea120dbc3107e3",
+      "exact_patch_roundtrip_pass": true
+    }
+  ],
+  "scope": "Historical intermediate source, not a new runtime variant or measurement. Reconstruct against explicit current body; original results keep their own scope."
+}

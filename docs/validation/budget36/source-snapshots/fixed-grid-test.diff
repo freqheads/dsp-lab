@@ -1,0 +1,27 @@
+--- a/runtime_blocked_yin_test.cpp
++++ b/runtime_blocked_yin_test.cpp
+@@ -218,24 +218,6 @@
+         tracker.reset();check(tracker.estimateGrid()==Grid::nextBlockBoundary&&!tracker.ready(),"reset retains explicit grid only");
+         Tracker moved=std::move(tracker);check(moved.estimateGrid()==Grid::nextBlockBoundary&&!tracker.prepared(),"move retains grid ownership");
+     }
+-    for(std::size_t last=8;last<=15;++last)for(std::size_t cadence:{std::size_t(1),std::size_t(5),std::size_t(8),std::size_t(29),std::size_t(32)}) {
+-        auto c=configuration(32,last,cadence);Tracker tracker;
+-        tracker.prepareWithEstimateGrid(c,Grid::nominalCadenceAtBlockBoundary);
+-        const auto required=tracker.requiredHistorySamples();
+-        std::vector<double> history;history.reserve(384);std::uint64_t held=0;
+-        for(std::size_t n=1;n<=384;++n) {
+-            const double value=n<160?periodic(n-1):0.;history.push_back(value);
+-            Result result;{MemoryScope scope(Phase::processing);result=tracker.push(value);}
+-            const auto request=n>=required?required+(n-required)/cadence*cadence:0;
+-            const bool due=n%8==0&&request&&request>=n-7;
+-            check(result.updated==due,"nominal requests rounded independently to next block");
+-            if(due)held=n;
+-            check(result.estimateSample==held,"coalesced actual publication timestamp");
+-            if(!due)continue;
+-            const auto literal=independent_fixture::directWindow(history,32,last+1,true);long double sum=0;
+-            for(std::size_t lag=1;lag<=last+1;++lag){sum+=literal[lag];near(tracker.normalizedDifferenceAtLag(lag),sum>0?literal[lag]*lag/sum:1.L,2.e-9L,2.e-10L,largestNormalizedError,"nominal-grid independent normalized window");}
+-        }
+-    }
+ }
+ 
+ void oracleCase(const Config& c,const char* name,unsigned pattern,bool requirePeriod) {
