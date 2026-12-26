@@ -86,11 +86,12 @@ void testAllocationObserver() {
 // Generous watchdogs keep a broken concurrency contract from hanging the suite.
 // These waits and their limits are not transport timing/latency measurements.
 template <typename Predicate>
-void await(Predicate predicate, const char* message) {
+void await(Predicate predicate, const char* message,
+           std::chrono::milliseconds pollDelay = 1ms) {
     const auto limit = std::chrono::steady_clock::now() + 5s;
     while (!predicate()) {
         require(std::chrono::steady_clock::now() < limit, message);
-        std::this_thread::sleep_for(1ms);
+        std::this_thread::sleep_for(pollDelay);
     }
 }
 
@@ -131,18 +132,22 @@ void testOrderedData() {
     // Keep at most output capacity outstanding so this test exercises FIFO
     // wraparound without intentionally triggering response dropping.
     await([&] {
-        if (nextSubmit != total && nextSubmit - nextReceive < 8) {
-            const auto request = requestFor(nextSubmit);
-            if (worker.trySubmit(request) == Worker::SubmitResult::accepted) ++nextSubmit;
-        }
-        Response response;
-        if (worker.tryReceive(response) == Worker::ReceiveResult::received) {
-            require(response.sequence == nextReceive, "responses preserve request order");
-            require(response.checksum == checksum(requestFor(nextReceive)), "complete payload crosses both queues");
-            ++nextReceive;
+        // Amortize polling sleeps over bounded queue work instead of pacing
+        // every individual payload by the scheduler's sleep granularity.
+        for (unsigned step = 0; step < 8 && nextReceive != total; ++step) {
+            if (nextSubmit != total && nextSubmit - nextReceive < 8) {
+                const auto request = requestFor(nextSubmit);
+                if (worker.trySubmit(request) == Worker::SubmitResult::accepted) ++nextSubmit;
+            }
+            Response response;
+            if (worker.tryReceive(response) == Worker::ReceiveResult::received) {
+                require(response.sequence == nextReceive, "responses preserve request order");
+                require(response.checksum == checksum(requestFor(nextReceive)), "complete payload crosses both queues");
+                ++nextReceive;
+            }
         }
         return nextReceive == total;
-    }, "ordered transfer watchdog");
+    }, "ordered transfer watchdog", 3ms); // Deliberately exercise coalesced polling.
     worker.stop();
     const auto stats = worker.statistics();
     require(stats.submitted == total && stats.received == total && stats.processed == total,
