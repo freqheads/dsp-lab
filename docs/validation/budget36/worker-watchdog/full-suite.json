@@ -1,0 +1,47 @@
+{
+  "schema": "dsp-lab-worker-watchdog-full-suite-v1",
+  "status": "passed_full_shared_suite_test_only_fix",
+  "checkpoint": {
+    "path": "/private/tmp/voxshift-budget36/worker-watchdog36/checkpoint.json",
+    "sha256": "0e69ea50900fd262c07ecd62d8facd26f0aed3043ca5a2201fc705b8ffe4f5d4"
+  },
+  "fixed_test": {
+    "path": "/private/tmp/voxshift-budget36/dsp-lab/tests/cpp/rt_bounded_worker_test.cpp",
+    "sha256": "9b18aedc88ff914d6ebd36bee7c95fb6979aa21d443200fdbbd0da6fcedae81e"
+  },
+  "requested_argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/voxshift-budget36/dsp-lab/tests",
+    "-v"
+  ],
+  "environment": {
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "CXXFLAGS": "",
+    "PYTHONPATH": "/private/tmp/voxshift-budget36/dsp-lab/src",
+    "PATH": "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin:/private/tmp/dsp-lab-magnitude25-tools:/private/tmp/dsp-lab-blocked-yin33-env/bin:/opt/homebrew/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS:/opt/homebrew/bin/gh"
+  },
+  "scope": "One authorized complete shared suite after test-only pacing fix; no runtime code changes, plugin/device work or CPU measurement.",
+  "actual_completed_argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/voxshift-budget36/dsp-lab/tests",
+    "-v"
+  ],
+  "returncode": 0,
+  "log": {
+    "path": "/private/tmp/voxshift-budget36/worker-watchdog36/full-suite.log",
+    "sha256": "766d96b3839f26d612444e7cbf8d051ed199ec95d1b4f0ff1c29e47ff844e3c7"
+  },
+  "stdout_tail": "\u2714 RPC IDs match out-of-order responses (22.816833ms)\n\u2714 Protocol errors, command deadlines and disconnects reject pending calls (11.964042ms)\n\u2714 False checks fail and preserve their names (0.183541ms)\n\u2714 Page evaluation propagates browser exceptions (0.08425ms)\n\u2714 A failed drag still releases the pointer (0.123542ms)\n\u2714 Screenshot traversal and remote DevTools endpoints are rejected (0.119458ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 113.944458\n",
+  "stderr_tail": "tracts) ... ok\ntest_documented_example (test_runtime_resampling.ResamplingRuntime.test_documented_example) ... ok\ntest_bounds_copy_failure_invalidation_continuity_and_no_allocation (test_runtime_spline.UniformSplineContracts.test_bounds_copy_failure_invalidation_continuity_and_no_allocation) ... ok\ntest_documented_example (test_runtime_spline.UniformSplineContracts.test_documented_example) ... ok\ntest_independent_80digit_dense_oracle (test_runtime_spline.UniformSplineContracts.test_independent_80digit_dense_oracle) ... ok\ntest_matches_scipy_natural_boundary (test_runtime_spline.UniformSplineContracts.test_matches_scipy_natural_boundary) ... ok\ntest_coefficients_lifecycle_default_compatibility_and_example (test_runtime_spline_compact.CompactRneSplineNative.test_coefficients_lifecycle_default_compatibility_and_example) ... ok\ntest_fraction_oracle_for_committed_factors_and_stationary_tail (test_runtime_spline_compact.IndependentCompactRneFactors.test_fraction_oracle_for_committed_factors_and_stationary_tail) ... ok\ntest_ordinary_method_bodies_and_layout_members_remain_literal (test_runtime_spline_compact.IndependentCompactRneFactors.test_ordinary_method_bodies_and_layout_members_remain_literal) ... ok\ntest_host_wrappers_become_json_safe_types_and_coupled_controls_are_checked (test_shared_tools.PhysicalControlReadback.test_host_wrappers_become_json_safe_types_and_coupled_controls_are_checked) ... ok\ntest_atomic_reports_leave_previous_value_on_invalid_json (test_shared_tools.SharedTools.test_atomic_reports_leave_previous_value_on_invalid_json) ... ok\ntest_capture_records_controls_hashes_timing_and_refuses_overwrite (test_shared_tools.SharedTools.test_capture_records_controls_hashes_timing_and_refuses_overwrite) ... ok\ntest_documented_cli_identity_comparison (test_shared_tools.SharedTools.test_documented_cli_identity_comparison) ... ok\ntest_float_input_policy_and_pcm24_roundtrip (test_shared_tools.SharedTools.test_float_input_policy_and_pcm24_roundtrip) ... ok\ntest_invalid_waveform_inputs_fail_instead_of_nan_report (test_shared_tools.SharedTools.test_invalid_waveform_inputs_fail_instead_of_nan_report) ... ok\ntest_parallel_case_bound_and_errors (test_shared_tools.SharedTools.test_parallel_case_bound_and_errors) ... ok\ntest_raw_transport_explicit_timeout_retains_complete_output (test_shared_tools.SharedTools.test_raw_transport_explicit_timeout_retains_complete_output) ... ok\ntest_raw_transport_rejects_truncation_and_nonfinite_output (test_shared_tools.SharedTools.test_raw_transport_rejects_truncation_and_nonfinite_output) ... ok\ntest_raw_transport_timeout_propagates_child_reaped_and_workspace_closes (test_shared_tools.SharedTools.test_raw_transport_timeout_propagates_child_reaped_and_workspace_closes) ... ok\ntest_documented_example_coordinates (test_ui_plotter.UIPlotterGeometry.test_documented_example_coordinates) ... ok\ntest_geometry_bounds_directions_invalid_inputs_and_no_allocations (test_ui_plotter.UIPlotterGeometry.test_geometry_bounds_directions_invalid_inputs_and_no_allocations) ... ok\ntest_documented_example (test_ui_scalar_widgets.UIScalarWidgets.test_documented_example) ... ok\ntest_pixel_rounding_bounds_degenerate_inputs_and_no_allocation (test_ui_scalar_widgets.UIScalarWidgets.test_pixel_rounding_bounds_degenerate_inputs_and_no_allocation) ... ok\ntest_documented_power_example (test_ui_spectrum.UISpectrumNeighbors.test_documented_power_example) ... ok\ntest_spatial_kernels_boundaries_validation_aliasing_and_allocations (test_ui_spectrum.UISpectrumNeighbors.test_spatial_kernels_boundaries_validation_aliasing_and_allocations) ... ok\ntest_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'\ntest_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok\ntest_default_header_does_not_require_or_enable_vital (test_vital_api.VitalRuntime.test_default_header_does_not_require_or_enable_vital) ... ok\ntest_direct_optional_header_requires_explicit_opt_in (test_vital_api.VitalRuntime.test_direct_optional_header_requires_explicit_opt_in) ... ok\ntest_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'\ntest_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'\ntest_python_setup_rejects_missing_or_unqualified_header (test_vital_api.VitalRuntime.test_python_setup_rejects_missing_or_unqualified_header) ... ok\ntest_identity_gain_polarity_delay (test_waveform.ComparisonTests.test_identity_gain_polarity_delay) ... ok\ntest_pcm_decoding (test_waveform.ComparisonTests.test_pcm_decoding) ... ok\ntest_silence_and_invalid_overlap (test_waveform.ComparisonTests.test_silence_and_invalid_overlap) ... ok\ntest_truncated_pcm_rejected (test_waveform.ComparisonTests.test_truncated_pcm_rejected) ... ok\ntest_command_placeholder_points_to_owned_workspace (test_workspace.TemporaryAudioTests.test_command_placeholder_points_to_owned_workspace) ... ok\ntest_each_case_is_removed_before_the_next_and_reports_survive (test_workspace.TemporaryAudioTests.test_each_case_is_removed_before_the_next_and_reports_survive) ... ok\ntest_failed_case_cleans_partial_audio_and_keeps_unowned_files (test_workspace.TemporaryAudioTests.test_failed_case_cleans_partial_audio_and_keeps_unowned_files) ... ok\ntest_git_guard_detects_extension_and_renamed_waveform (test_workspace.TemporaryAudioTests.test_git_guard_detects_extension_and_renamed_waveform) ... ok\ntest_terminated_suite_cleans_audio_from_interrupted_case (test_workspace.TemporaryAudioTests.test_terminated_suite_cleans_audio_from_interrupted_case) ... ok\n\n----------------------------------------------------------------------\nRan 270 tests in 278.650s\n\nOK (skipped=3)\n",
+  "fixed_source_and_runtime_headers_unchanged": true
+}

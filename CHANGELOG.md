@@ -1,5 +1,16 @@
 # Changes
 
+## 1.2.0.dev36
+
+- Avoid blocked-YIN lag work only after proving the complete physical history
+  contains exact zeros; retain ordinary sample/readiness/estimate clocks.
+- Add explicit fixed-rounded-interval and nominal-request estimate grids for
+  blocked YIN. These optional modes change publication timing and require
+  separate complete-consumer sound and response qualification.
+- Reuse the maintained fixed-capacity SPSC queue and add optional bounded
+  worker transport with callback-side one-attempt copies, explicit quiescent
+  lifecycle, observable drops/errors and consumer-owned FP/epoch/age policies.
+
 ## 1.2.0.dev30
 
 - Add optional `neon4SoATwoSumInterleaved4` rolling-pitch backend 5. It interleaves

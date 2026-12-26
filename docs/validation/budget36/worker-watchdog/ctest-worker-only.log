@@ -1,0 +1,25 @@
+UpdateCTestConfiguration  from :/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-4wz81b57/cmake/DartConfiguration.tcl
+Test project /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-4wz81b57/cmake
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 38
+    Start 38: dsp-lab-bounded-worker
+
+38: Test command: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-4wz81b57/cmake/dsp-lab-bounded-worker-test
+38: Working Directory: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-4wz81b57/cmake
+38: Test timeout computed to be: 10000000
+38: bounded worker contracts passed; callback allocations/deletions 0/0
+1/1 Test #38: dsp-lab-bounded-worker ...........   Passed    1.44 sec
+
+The following tests passed:
+	dsp-lab-bounded-worker
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.45 sec
+
+STDERR:

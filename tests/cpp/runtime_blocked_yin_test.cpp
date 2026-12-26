@@ -182,6 +182,62 @@ Result resolveObservedCurve(const Config& c,const std::vector<double>& curve,dou
     return expected;
 }
 
+void alignedGridCases() {
+    using Grid=rt::experimental::BlockedYinEstimateGrid;
+    for(std::size_t last=8;last<=15;++last)for(std::size_t cadence:{std::size_t(1),std::size_t(5),std::size_t(8),std::size_t(29),std::size_t(32)}) {
+        auto c=configuration(32,last,cadence); Tracker tracker;
+        tracker.prepareWithEstimateGrid(c,Grid::nextBlockBoundary);
+        check(tracker.estimateGrid()==Grid::nextBlockBoundary,"explicit aligned grid selected");
+        const auto required=tracker.requiredHistorySamples();
+        const auto first=((required+7)/8)*8,step=((cadence+7)/8)*8;
+        std::vector<double> history; history.reserve(384);
+        activeCase="explicit-aligned-grid";activeWindow=32;
+        std::uint64_t lastEstimate=0;
+        for(std::size_t n=1;n<=384;++n) {
+            activeSample=n;
+            const double value=n<112||n>=288?periodic(n-1):(n<192?0.:periodic(n-1)*0x1p-36);
+            history.push_back(value);Result r;
+            {MemoryScope scope(Phase::processing);r=tracker.push(value);}
+            const bool updated=n>=first&&(n-first)%step==0;
+            check(r.ready==(n>=required)&&r.updated==updated&&r.samplesSeen==n,"aligned first readiness and rounded cadence");
+            if(updated)lastEstimate=n;
+            check(r.estimateSample==lastEstimate,"aligned timestamp is actual input sample, never relabeled");
+            if(!updated)continue;
+            check(tracker.blockPhase()==0,"aligned estimates avoid partial-block reconstruction");
+            const auto literal=independent_fixture::directWindow(history,c.windowSamples,last+1,true);
+            long double total=0;
+            for(std::size_t lag=1;lag<=last+1;++lag) {
+                activeLag=lag;total+=literal[lag];
+                near(tracker.differenceAtLag(lag),literal[lag],64.L*c.windowSamples*std::numeric_limits<double>::denorm_min(),2.e-10L,largestRawError,"aligned raw independent window");
+                near(tracker.normalizedDifferenceAtLag(lag),total>0?literal[lag]*lag/total:1.L,2.e-9L,2.e-10L,largestNormalizedError,"aligned normalized independent window");
+            }
+        }
+        const auto before=tracker.result();bool rejected=false;
+        try {tracker.prepareWithEstimateGrid(c,static_cast<Grid>(99));}catch(const std::invalid_argument&){rejected=true;}
+        check(rejected&&sameResult(before,tracker.result())&&tracker.estimateGrid()==Grid::nextBlockBoundary,"invalid grid preserves prepared owner");
+        tracker.reset();check(tracker.estimateGrid()==Grid::nextBlockBoundary&&!tracker.ready(),"reset retains explicit grid only");
+        Tracker moved=std::move(tracker);check(moved.estimateGrid()==Grid::nextBlockBoundary&&!tracker.prepared(),"move retains grid ownership");
+    }
+    for(std::size_t last=8;last<=15;++last)for(std::size_t cadence:{std::size_t(1),std::size_t(5),std::size_t(8),std::size_t(29),std::size_t(32)}) {
+        auto c=configuration(32,last,cadence);Tracker tracker;
+        tracker.prepareWithEstimateGrid(c,Grid::nominalCadenceAtBlockBoundary);
+        const auto required=tracker.requiredHistorySamples();
+        std::vector<double> history;history.reserve(384);std::uint64_t held=0;
+        for(std::size_t n=1;n<=384;++n) {
+            const double value=n<160?periodic(n-1):0.;history.push_back(value);
+            Result result;{MemoryScope scope(Phase::processing);result=tracker.push(value);}
+            const auto request=n>=required?required+(n-required)/cadence*cadence:0;
+            const bool due=n%8==0&&request&&request>=n-7;
+            check(result.updated==due,"nominal requests rounded independently to next block");
+            if(due)held=n;
+            check(result.estimateSample==held,"coalesced actual publication timestamp");
+            if(!due)continue;
+            const auto literal=independent_fixture::directWindow(history,32,last+1,true);long double sum=0;
+            for(std::size_t lag=1;lag<=last+1;++lag){sum+=literal[lag];near(tracker.normalizedDifferenceAtLag(lag),sum>0?literal[lag]*lag/sum:1.L,2.e-9L,2.e-10L,largestNormalizedError,"nominal-grid independent normalized window");}
+        }
+    }
+}
+
 void oracleCase(const Config& c,const char* name,unsigned pattern,bool requirePeriod) {
     activeCase=name; activeWindow=c.windowSamples; activeSample=activeLag=0; ++oracleCases;
     Tracker tracker; tracker.prepare(c);
@@ -441,6 +497,7 @@ int main(){
             oracleCase(normal,"normal-window-wrap",5,false);
             configurationTransactions();resetInputQueriesAndMoves();allocationTransactions();processingAllocationControls();
             check(firstReadyPhases==255&&currentPhases==255&&estimatePhases==255,"all8 first-ready/current/query phases exercised");
+            alignedGridCases();
             environment.preserved();
         }
         check(std::fegetround()==originalRound&&std::fetestexcept(FE_ALL_EXCEPT)==originalStatus,"restore original standard FP environment");

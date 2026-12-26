@@ -1,0 +1,54 @@
+test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) ... 
+  test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) (contraction='compiler-default') ... FAIL
+  test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) (contraction='off') ... FAIL
+test_complete_example (__main__.BlockedYinContracts.test_complete_example) ... FAIL
+
+======================================================================
+FAIL: test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) (contraction='compiler-default')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-budget36/dsp-lab/tests/test_runtime_blocked_yin.py", line 36, in test_blocked_window_phase_lifecycle_and_fp_scopes
+    self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : In file included from /private/tmp/voxshift-budget36/dsp-lab/tests/cpp/runtime_blocked_yin_test.cpp:3:
+In file included from /private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp:4:
+/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp:3:10: fatal error: 'algorithm' file not found
+    3 | #include <algorithm>
+      |          ^~~~~~~~~~~
+1 error generated.
+
+
+======================================================================
+FAIL: test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) (contraction='off')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-budget36/dsp-lab/tests/test_runtime_blocked_yin.py", line 36, in test_blocked_window_phase_lifecycle_and_fp_scopes
+    self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : In file included from /private/tmp/voxshift-budget36/dsp-lab/tests/cpp/runtime_blocked_yin_test.cpp:3:
+In file included from /private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp:4:
+/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp:3:10: fatal error: 'algorithm' file not found
+    3 | #include <algorithm>
+      |          ^~~~~~~~~~~
+1 error generated.
+
+
+======================================================================
+FAIL: test_complete_example (__main__.BlockedYinContracts.test_complete_example)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-budget36/dsp-lab/tests/test_runtime_blocked_yin.py", line 59, in test_complete_example
+    self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : In file included from /private/tmp/voxshift-budget36/dsp-lab/examples/cpp_blocked_yin.cpp:2:
+In file included from /private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp:4:
+/private/tmp/voxshift-budget36/dsp-lab/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp:3:10: fatal error: 'algorithm' file not found
+    3 | #include <algorithm>
+      |          ^~~~~~~~~~~
+1 error generated.
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.285s
+
+FAILED (failures=3)

@@ -1,0 +1,75 @@
+--- a/runtime_blocked_yin.hpp
++++ b/runtime_blocked_yin.hpp
+@@ -1,4 +1,4 @@
+-// Optional experimental backend; complete-consumer qualification is separate.
++// SOURCE-ONLY EXPERIMENT: not compiled or numerically qualified.
+ // SPDX-License-Identifier: MIT
+ #pragma once
+ #include <dsp_lab/runtime_pitch.hpp>
+@@ -18,9 +18,7 @@
+ 
+ // The aligned policy deliberately changes estimate publication clocks, not
+ // history or the newest-W-pair statistic. It adds no audio-output queue.
+-enum class BlockedYinEstimateGrid {
+-    sampleCadence, nextBlockBoundary, nominalCadenceAtBlockBoundary
+-};
++enum class BlockedYinEstimateGrid { sampleCadence, nextBlockBoundary };
+ 
+ // Same newest-W-pair statistic and clocks, deliberately different summation.
+ // No old RollingYinBackend encoding, exact-arithmetic or SIMD trait is reused.
+@@ -70,8 +68,7 @@
+             !(config.threshold > 0. && config.threshold < 1.) ||
+             !std::isfinite(config.silenceRms) || config.silenceRms < 0. || !config.estimateCadence ||
+             (grid != BlockedYinEstimateGrid::sampleCadence &&
+-             grid != BlockedYinEstimateGrid::nextBlockBoundary &&
+-             grid != BlockedYinEstimateGrid::nominalCadenceAtBlockBoundary))
++             grid != BlockedYinEstimateGrid::nextBlockBoundary))
+             throw std::invalid_argument("BlockedRollingYin8 requires finite YIN config and W divisible by8");
+         const long double first = std::ceil(static_cast<long double>(config.sampleRate) / config.maxHz);
+         const long double last = std::floor(static_cast<long double>(config.sampleRate) / config.minHz);
+@@ -101,7 +98,6 @@
+         std::fill(normalized_.begin(), normalized_.end(), nan());
+         result_ = {}; energy_ = {}; nonzeroEnergy_ = 0;
+         write_ = count_ = phase_ = sinceEstimate_ = nonzeroHistory_ = 0;
+-        estimateDue_ = false;
+     }
+     RollingYinResult push(double sample) noexcept {
+         result_.updated = false;
+@@ -140,20 +136,11 @@
+             if (result_.ready && (!wasReady || ++sinceEstimate_ >= config_.estimateCadence)) {
+                 sinceEstimate_ = 0; estimate();
+             }
+-        } else if (grid_ == BlockedYinEstimateGrid::nextBlockBoundary && result_.ready) {
++        } else if (result_.ready) {
+             // Saturation preserves the due request even at SIZE_MAX cadence.
+             if (sinceEstimate_ < config_.estimateCadence) ++sinceEstimate_;
+             if (!phase_ && (!result_.estimateSample || sinceEstimate_ >= config_.estimateCadence)) {
+                 sinceEstimate_ = 0; estimate();
+-            }
+-        } else if (grid_ == BlockedYinEstimateGrid::nominalCadenceAtBlockBoundary && result_.ready) {
+-            if (!wasReady || ++sinceEstimate_ >= config_.estimateCadence) {
+-                sinceEstimate_ = 0;
+-                estimateDue_ = true;
+-            }
+-            if (!phase_ && estimateDue_) {
+-                estimateDue_ = false;
+-                estimate();
+             }
+         }
+         return result_;
+@@ -329,7 +316,6 @@
+         swap(write_, other.write_); swap(count_, other.count_); swap(phase_, other.phase_);
+         swap(sinceEstimate_, other.sinceEstimate_); swap(nonzeroEnergy_, other.nonzeroEnergy_);
+         swap(nonzeroHistory_, other.nonzeroHistory_);
+-        swap(estimateDue_, other.estimateDue_);
+         swap(maximumInput_, other.maximumInput_); swap(prepared_, other.prepared_);
+     }
+     RollingYinConfig config_{}; BlockedYinEstimateGrid grid_ = BlockedYinEstimateGrid::sampleCadence;
+@@ -338,6 +324,6 @@
+     std::vector<std::uint64_t> nonzeroBlocks_;
+     std::size_t first_ = 0, last_ = 0, required_ = 0, write_ = 0, count_ = 0, phase_ = 0;
+     std::size_t sinceEstimate_ = 0, nonzeroEnergy_ = 0, nonzeroHistory_ = 0;
+-    double maximumInput_ = 0.; bool prepared_ = false, estimateDue_ = false;
++    double maximumInput_ = 0.; bool prepared_ = false;
+ };
+ } // namespace dsp_lab::runtime::experimental

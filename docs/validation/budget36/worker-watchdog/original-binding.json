@@ -1,0 +1,9 @@
+{
+  "schema": "dsp-lab-worker-watchdog-original-v1",
+  "source": "/private/tmp/voxshift-budget36/dsp-lab/tests/cpp/rt_bounded_worker_test.cpp",
+  "sha256": "ac2c390e4859a94f0e22395b358f5fa88b7e3e214412b2b9d60033e967328c6f",
+  "read_only_audit": "Output-drop hypothesis not supported for same-thread producer/consumer with at-most8 outstanding. A response consume is sequenced before a subsequent request release; worker acquires the request before reserving output. The test instead progresses at most one payload per await invocation and sleeps after each false predicate.",
+  "logical_control": "Original2048 transfers need at least2047 sleeps; 3ms deliberate poll requires at least6.141seconds, exceeding unchanged5second watchdog. This proves the artificial pacing defect without attributing sole hosted-CI cause.",
+  "actual_CI_counters": "Not available from original watchdog abort; root retains original CI log.",
+  "code_scope": "Only tests/cpp/rt_bounded_worker_test.cpp authorized. Runtime headers/contract/thresholds/2048 payload count unchanged."
+}

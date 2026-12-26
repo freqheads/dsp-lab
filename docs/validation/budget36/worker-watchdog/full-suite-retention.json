@@ -1,0 +1,32 @@
+{
+  "schema": "dsp-lab-budget36-full-suite-closeout-retention-v1",
+  "copies": [
+    {
+      "original": "/private/tmp/voxshift-budget36/worker-watchdog36/full-suite.json",
+      "sha256": "b2299f568b6eb9dec344ee7eafdab779c2d14bb5a484a2eebdf66ffd9a2be639",
+      "retained": "/private/tmp/voxshift-budget36/dsp-lab/docs/validation/budget36/worker-watchdog/full-suite.json",
+      "bytes": 9316
+    },
+    {
+      "original": "/private/tmp/voxshift-budget36/worker-watchdog36/full-suite.log",
+      "sha256": "766d96b3839f26d612444e7cbf8d051ed199ec95d1b4f0ff1c29e47ff844e3c7",
+      "retained": "/private/tmp/voxshift-budget36/dsp-lab/docs/validation/budget36/worker-watchdog/full-suite.log",
+      "bytes": 40706
+    },
+    {
+      "original": "/private/tmp/voxshift-budget36/worker-watchdog36/full-suite.json",
+      "sha256": "b2299f568b6eb9dec344ee7eafdab779c2d14bb5a484a2eebdf66ffd9a2be639",
+      "retained": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/budget36/shared/worker-watchdog-full-suite.json",
+      "bytes": 9316
+    },
+    {
+      "original": "/private/tmp/voxshift-budget36/worker-watchdog36/full-suite.log",
+      "sha256": "766d96b3839f26d612444e7cbf8d051ed199ec95d1b4f0ff1c29e47ff844e3c7",
+      "retained": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/budget36/shared/worker-watchdog-full-suite.log",
+      "bytes": 40706
+    }
+  ],
+  "diagnosis_sha256": "f330796654f37b8169d07ccef520b8e63404d7615de7ab6bf6cd99f42cff4b62",
+  "workspace_removed": true,
+  "no_test_or_measurement_execution": true
+}

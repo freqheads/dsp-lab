@@ -1,0 +1,7 @@
+test_blocked_window_phase_lifecycle_and_fp_scopes (__main__.BlockedYinContracts.test_blocked_window_phase_lifecycle_and_fp_scopes) ... ok
+test_complete_example (__main__.BlockedYinContracts.test_complete_example) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.189s
+
+OK

@@ -121,7 +121,24 @@ The separate experimental
 [`BlockedRollingYin8` API](api/blocked-yin.md) groups positive eight-sample
 difference sums while keeping current-window queries and estimate clocks.
 It deliberately changes accumulation and adds no audio queue. It is not an
-exact replacement or an accepted whole-consumer CPU optimization.
+exact replacement or an accepted whole-consumer CPU optimization. An exact-zero
+complete-history guard avoids redundant lag work without skipping sample,
+history, readiness or estimate clocks. An energy-window-only silence test does
+not qualify. `prepare` retains the original estimate schedule; explicit
+`prepareWithEstimateGrid` policies may instead publish at eight-sample
+boundaries, deliberately changing result timing. See the API's policy table.
+
+## Optional bounded worker transport
+
+The [SPSC queue](api/spsc-queue.md) and
+[bounded polling worker](api/bounded-worker.md) are explicit includes, not
+automatic audio-thread or renderer changes. Fixed-capacity request/response
+copies do not wait, allocate, lock, retry or wake a thread from the callback.
+Construction, start, stop, join, discard and destruction require both callback
+actors quiescent. The callable is worker-owned and configures its own FP policy.
+Full queues, output drops, errors and empty observations remain visible.
+Consumers own epochs, result age, fallback, source timing and audio latency;
+short callback copies alone do not establish complete-DSP deadline admission.
 
 ## Crossing period evidence (opt-in)
 
