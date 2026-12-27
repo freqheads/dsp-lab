@@ -1,6 +1,6 @@
 # Optional heap-staged setup: prospective review
 
-Status: focused shared checks completed; see [RESULTS.md](RESULTS.md). No whole
+Status: shared/package checks completed; see [RESULTS.md](RESULTS.md). No whole
 SDK worker rerun, device or performance execution. Base
 `a78841f89c93baeea496ae19b5ce8a5354c995ee`, isolated branch
 `codex/voxshift-worker41-setup-stack`.
