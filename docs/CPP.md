@@ -30,6 +30,11 @@ For the explicitly enabled, compiled AArch64 block-kernel target, see
 [CMSIS-DSP backends](CMSIS_DSP.md). The ordinary analysis/runtime targets remain
 portable and header-only.
 
+For optional GNU Linux ARM64 render-thread affinity, see the
+[dedicated CPU placement contract](RUNTIME_DSP.md#dedicated-cpu-placement-for-render-workers).
+The header provides native-thread affinity snapshots, CPU topology discovery
+and scoped placement outside audio callbacks.
+
 ## Use headers from a Python installation
 
 ```sh

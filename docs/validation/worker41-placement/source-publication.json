@@ -1,0 +1,12 @@
+{
+  "schema": "dsp-lab-worker41-published-source-verification-v1",
+  "provider": "GitHub CLI gh api --hostname github.com",
+  "repository": "freqheads/dsp-lab",
+  "commit": "d3e846f065775c83675aef5d7430f9ff16f81b85",
+  "commit_url": "https://github.com/freqheads/dsp-lab/commit/d3e846f065775c83675aef5d7430f9ff16f81b85",
+  "header_blob_sha": "60671f672ae0284eb3629109d855ccb3e1885497",
+  "header_size": 9727,
+  "local_header_blob_sha": "60671f672ae0284eb3629109d855ccb3e1885497",
+  "license": "MIT",
+  "no_proprietary_source": true
+}

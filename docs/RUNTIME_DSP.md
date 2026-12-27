@@ -596,6 +596,65 @@ storage only after the current lease releases; the consumer owns object
 allocation, mutable-data synchronization and audio shutdown. Read the complete
 [API, ownership, reclamation and runnable example](RT_RESOURCE.md) before use.
 
+## Dedicated CPU placement for render workers
+
+`<dsp_lab/runtime_thread_placement.hpp>` provides setup-time placement on GNU
+Linux ARM64. The caller supplies the worker count, owns its render threads,
+and decides when to use general scheduling. Affinity limits where these
+workers can run. Other processes and plugin instances can still use those
+CPUs.
+
+| Operation | Contract |
+| --- | --- |
+| `ThreadCpuMask captureThreadCpuMask() noexcept` | Snapshot the caller's effective affinity. The GNU Linux ARM64 overload accepts the `pthread_t` of a known-live worker. Read errors produce an empty mask. |
+| `mask.intersected(other)`, `mask.count()`, `mask.contains(cpu)` | Intersect eligible logical CPUs, count them or test membership without system calls. |
+| `discoverDedicatedCpus<MaxWorkers>(requested, mask) noexcept` | Read topology for eligible logical CPUs from sysfs. The overload without a mask captures the caller's affinity. Discovery leaves all thread masks intact. |
+| `plan.count()`, `plan.cpu(index)` | The plan contains exactly `requested` distinct CPUs, or is empty. An out-of-range lookup returns `-1`. |
+| `ScopedThreadCpuAffinity::pin(cpu) noexcept` | Pin the caller to an eligible logical CPU. The GNU Linux ARM64 overload `pin(cpu, thread)` can pin a known-live worker. Success requires a singleton effective mask on readback. |
+| `ScopedThreadCpuAffinity::restore() noexcept` | Restore the captured mask and verify readback. A false result indicates incomplete restoration, for example after a cpuset change. Destruction attempts restoration when a lease still owns a pin. Portable fallback has no mask to restore. |
+
+The topology reader prefers the highest scheduler-capacity group available in
+the supplied mask. Where capacity does not distinguish CPUs, a known common
+MIDR model is sufficient. Cortex-A76 is preferred over Cortex-A55 on mixed
+systems with that known pair. An A55-only mask can select A55 CPUs. Ambiguous
+topologies, an insufficient preferred group, invalid requests and other
+platforms produce an empty plan. Logical CPU IDs follow the kernel's current
+enumeration and are limited to `CPU_SETSIZE` in the GNU affinity ABI.
+
+For multiple workers, capture their original masks and intersect them before
+choosing a plan. Keep one lease per assigned worker while placement is active.
+The lease records that worker's original mask before its first pin and allows
+reassignment within that mask. A lease has a single owner and follows one
+target until restored. Coordinate calls so each target remains live through
+capture, assignment, and restoration, with no competing affinity changes.
+If an assignment fails, explicitly restore every lease used in that attempt
+before using the general scheduler and handle a reported restoration failure.
+
+Discovery can allocate via stdio and block while reading sysfs. Capture, pin
+and restore use affinity system calls and do no sysfs reads. Run all these
+operations outside audio callbacks, with work quiescent during placement
+changes. On unsupported platforms pin returns false and discovery is empty.
+The API leaves priorities and system CPU policy intact. Use the usual
+platform thread linker flags, for example `-pthread` with GCC or Clang.
+
+```cpp
+#include <dsp_lab/runtime_thread_placement.hpp>
+#include <thread>
+
+int main() {
+    bool restored = true;
+    std::thread worker([&] {
+        const auto plan = dsp_lab::rt::discoverDedicatedCpus<1>(1);
+        dsp_lab::rt::ScopedThreadCpuAffinity lease;
+        const bool pinned = plan.count() == 1 && lease.pin(plan.cpu(0));
+        // Run the worker loop here, whether it is pinned or unpinned.
+        if (pinned) restored = lease.restore();
+    });
+    worker.join();
+    return restored ? 0 : 1;
+}
+```
+
 ## Build and regression helpers (Python)
 
 `dsp_lab.cpp.get_include()` and `cmake_dir()` locate installed resources;
