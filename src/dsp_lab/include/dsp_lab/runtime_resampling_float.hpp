@@ -12,6 +12,8 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <memory>
+#include <new>
 #include <type_traits>
 #if defined(__aarch64__)
 #include <arm_neon.h>
@@ -108,11 +110,22 @@ public:
     static constexpr std::size_t leftSupport = Legacy::leftSupport;
     static constexpr std::size_t rightSupport = Legacy::rightSupport;
 
-    // Transactional; allocations, if any, remain legacy preparation semantics.
+    // Setup only. Temporary banks use nothrow heap staging, including the
+    // nested legacy preparation; any failure preserves the complete reader.
     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept {
-        Legacy next;
+        if (!std::isfinite(cutoff) || !(cutoff > 0. && cutoff <= 1.) ||
+            (interpolation != SincPhaseInterpolation::nearest &&
+             interpolation != SincPhaseInterpolation::linear)) return false;
+        struct PreparationStage {
+            Legacy next;
+            decltype(coefficients_) narrowed;
+        };
+        std::unique_ptr<PreparationStage> staged{
+            new (std::nothrow) PreparationStage{} };
+        if (!staged) return false;
+        auto& next = staged->next;
         if (!next.prepare(cutoff, interpolation)) return false;
-        decltype(coefficients_) narrowed{};
+        auto& narrowed = staged->narrowed;
         bool eligible = true;
         for (std::size_t i=0; i<narrowed.size(); ++i) {
             // Select exact nested rows after the original full-bank double design

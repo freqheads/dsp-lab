@@ -1078,13 +1078,19 @@ Cutoff is a finite fraction of Nyquist in (0,1]; interpolation is `nearest` or
 `linear`. The original complete fallback bank is designed and normalized in
 double, then exact nested rows are selected and narrowed once to the float
 bank. The smaller grid is never directly redesigned. Invalid preparation returns
-false without changing the old reader. Success may retain a valid double bank
+false without changing the old reader. Invalid cutoff/interpolation is rejected
+before allocation. Valid setup uses two temporary nothrow heap allocations: an
+outer stage containing the fallback reader and narrowed bank, plus the nested
+strict reader's design bank. Failure of either allocation returns false without
+changing any previous bank/flag. Both temporaries are released before return.
+Success may retain a valid double bank
 with an ineligible float path. A reduced grid uses the float path only for
 linear interpolation; nearest selects the full original fallback bank.
 
 The object owns inline coefficient banks and flags, not audio. Preparation and
-large temporaries/copies/moves belong outside processing and require the host's
-setup stack budget. Ordinary memberwise copies/moves copy complete banks and
+large copies/moves belong outside processing. The preparation scratch is on
+the heap; copying/moving a large owner can still require the caller's own
+storage/stack budget. Ordinary memberwise copies/moves copy complete banks and
 flags without allocation but cost O(bank size). No persistent borrow, shared
 pointer, read cache, lazy initialization, runtime backend field or output queue
 is stored. There is no reset method: prepare outside processing. Reads perform

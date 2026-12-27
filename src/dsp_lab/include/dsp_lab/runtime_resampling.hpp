@@ -5,6 +5,8 @@
 #include <cmath>
 #include <cstddef>
 #include <limits>
+#include <memory>
+#include <new>
 #include <type_traits>
 
 namespace dsp_lab::runtime {
@@ -32,12 +34,16 @@ class WindowedSincReader {
     static constexpr std::size_t leftSupport = Taps / 2 - 1;
     static constexpr std::size_t rightSupport = Taps / 2;
 
-    // Setup only; failure leaves the previous bank/configuration unchanged.
+    // Setup only. One nothrow temporary-bank allocation; allocation or design
+    // failure leaves the previous bank/configuration unchanged.
     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept {
         if (!std::isfinite(cutoff) || !(cutoff > 0. && cutoff <= 1.) ||
             (interpolation != SincPhaseInterpolation::nearest &&
              interpolation != SincPhaseInterpolation::linear)) return false;
-        decltype(coefficients_) next{};
+        std::unique_ptr<decltype(coefficients_)> staged{
+            new (std::nothrow) decltype(coefficients_){} };
+        if (!staged) return false;
+        auto& next = *staged;
         for (std::size_t phase = 0; phase <= Phases; ++phase) {
             const double fraction = static_cast<double>(phase) / static_cast<double>(Phases);
             double sum = 0.;
