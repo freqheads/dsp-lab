@@ -33,7 +33,8 @@ portable and header-only.
 For optional GNU Linux ARM64 render-thread affinity, see the
 [dedicated CPU placement contract](RUNTIME_DSP.md#dedicated-cpu-placement-for-render-workers).
 The header provides native-thread affinity snapshots, CPU topology discovery
-and scoped placement outside audio callbacks.
+and scoped singleton or complete-pool placement outside audio callbacks. See
+the [pool and restoration API](api/thread-placement.md) before enabling it.
 
 ## Use headers from a Python installation
 

@@ -95,6 +95,18 @@ DedicatedCpuPlan<MaxWorkers> selectCpus(const CpuInfo* cpus, std::size_t count,
     return {selected, selectedCount};
 }
 
+// Reuse the same topology policy for the complete preferred group. Selection
+// is setup-only and bounded; topology values are read once by the caller.
+template<std::size_t MaxCpus>
+DedicatedCpuPlan<MaxCpus> selectPerformancePool(const CpuInfo* cpus, std::size_t count) noexcept {
+    if (!cpus || count > MaxCpus) return {};
+    for (std::size_t requested = count; requested != 0; --requested) {
+        const auto selected = selectCpus<MaxCpus>(cpus, count, requested);
+        if (selected.count()) return selected;
+    }
+    return {};
+}
+
 #if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
 inline unsigned long long readSysfsCpuValue(int cpu, const char* field, bool hex = false) noexcept {
     char path[112];
@@ -145,6 +157,8 @@ private:
 #if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
     cpu_set_t mask_{};
     friend ThreadCpuMask captureThreadCpuMask(pthread_t thread) noexcept;
+    friend ThreadCpuMask discoverPerformanceCpuPool(const ThreadCpuMask& allowed) noexcept;
+    friend class ScopedThreadCpuAffinity;
 #endif
 };
 
@@ -166,6 +180,24 @@ inline ThreadCpuMask captureThreadCpuMask() noexcept {
 #endif
 }
 
+#if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
+namespace thread_placement_detail {
+inline std::size_t readEligibleCpus(const ThreadCpuMask& allowed,
+                                  std::array<CpuInfo, CPU_SETSIZE>& eligible) noexcept {
+    std::size_t count = 0;
+    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
+        if (!allowed.contains(cpu)) continue;
+        const auto capacity = readSysfsCpuValue(cpu, "cpu_capacity");
+        const auto midr = readSysfsCpuValue(cpu, "regs/identification/midr_el1", true);
+        const auto boundedCapacity = capacity <= std::numeric_limits<unsigned>::max() ?
+            static_cast<unsigned>(capacity) : 0u;
+        eligible[count++] = {cpu, boundedCapacity, midrModel(midr)};
+    }
+    return count;
+}
+} // namespace thread_placement_detail
+#endif
+
 // Setup only. Observes CPU topology directly without changing any CPU mask.
 template<std::size_t MaxWorkers>
 DedicatedCpuPlan<MaxWorkers> discoverDedicatedCpus(std::size_t requested,
@@ -174,15 +206,7 @@ DedicatedCpuPlan<MaxWorkers> discoverDedicatedCpus(std::size_t requested,
     if (!requested || requested > MaxWorkers || allowed.count() < requested) return {};
 
     std::array<thread_placement_detail::CpuInfo, CPU_SETSIZE> eligible;
-    std::size_t count = 0;
-    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
-        if (!allowed.contains(cpu)) continue;
-        const auto capacity = thread_placement_detail::readSysfsCpuValue(cpu, "cpu_capacity");
-        const auto midr = thread_placement_detail::readSysfsCpuValue(cpu, "regs/identification/midr_el1", true);
-        const auto boundedCapacity = capacity <= std::numeric_limits<unsigned>::max() ?
-            static_cast<unsigned>(capacity) : 0u;
-        eligible[count++] = {cpu, boundedCapacity, thread_placement_detail::midrModel(midr)};
-    }
+    const auto count = thread_placement_detail::readEligibleCpus(allowed, eligible);
     return thread_placement_detail::selectCpus<MaxWorkers>(eligible.data(), count, requested);
 #else
     (void)requested;
@@ -194,6 +218,26 @@ DedicatedCpuPlan<MaxWorkers> discoverDedicatedCpus(std::size_t requested,
 template<std::size_t MaxWorkers>
 DedicatedCpuPlan<MaxWorkers> discoverDedicatedCpus(std::size_t requested) noexcept {
     return discoverDedicatedCpus<MaxWorkers>(requested, captureThreadCpuMask());
+}
+
+// Setup only. Return the entire unambiguous preferred group, allowing the OS
+// to balance workers within it. This does not reserve or isolate those CPUs.
+inline ThreadCpuMask discoverPerformanceCpuPool(const ThreadCpuMask& allowed) noexcept {
+#if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
+    std::array<thread_placement_detail::CpuInfo, CPU_SETSIZE> eligible;
+    const auto count = thread_placement_detail::readEligibleCpus(allowed, eligible);
+    const auto selected = thread_placement_detail::selectPerformancePool<CPU_SETSIZE>(eligible.data(), count);
+    ThreadCpuMask pool;
+    for (std::size_t i = 0; i < selected.count(); ++i) CPU_SET(selected.cpu(i), &pool.mask_);
+    return pool;
+#else
+    (void)allowed;
+    return {};
+#endif
+}
+
+inline ThreadCpuMask discoverPerformanceCpuPool() noexcept {
+    return discoverPerformanceCpuPool(captureThreadCpuMask());
 }
 
 // A setup-time lease for one live thread. Give the lease single-owner access
@@ -215,6 +259,15 @@ public:
 #endif
     }
 
+    bool restrictTo(const ThreadCpuMask& pool) noexcept {
+#if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
+        return restrictTo(pool, ::pthread_self());
+#else
+        (void)pool;
+        return false;
+#endif
+    }
+
 #if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
     bool pin(int cpu, pthread_t thread) noexcept {
         if (cpu < 0 || cpu >= CPU_SETSIZE || (changed_ && !::pthread_equal(thread_, thread)))
@@ -226,12 +279,20 @@ public:
         cpu_set_t selected;
         CPU_ZERO(&selected);
         CPU_SET(cpu, &selected);
-        if (::pthread_setaffinity_np(thread, sizeof(selected), &selected) != 0) return false;
-        thread_ = thread;
-        changed_ = true;
-        if (matches(selected)) return true;
-        restore();
-        return false;
+        return apply(selected, thread);
+    }
+
+    // Intersect the supplied pool with the target's original mask, never
+    // expanding beyond that inherited eligibility. Apply only while work is
+    // quiescent and the target remains live; a lease follows one target.
+    bool restrictTo(const ThreadCpuMask& pool, pthread_t thread) noexcept {
+        if (!pool.count() || (changed_ && !::pthread_equal(thread_, thread))) return false;
+        if (!changed_ && ::pthread_getaffinity_np(thread, sizeof(inherited_), &inherited_) != 0)
+            return false;
+        cpu_set_t selected;
+        CPU_AND(&selected, &pool.mask_, &inherited_);
+        if (!CPU_COUNT(&selected)) return false;
+        return apply(selected, thread);
     }
 #endif
 
@@ -250,6 +311,15 @@ public:
 
 private:
 #if defined(__linux__) && defined(__aarch64__) && defined(_GNU_SOURCE)
+    bool apply(const cpu_set_t& selected, pthread_t thread) noexcept {
+        if (::pthread_setaffinity_np(thread, sizeof(selected), &selected) != 0) return false;
+        thread_ = thread;
+        changed_ = true;
+        if (matches(selected)) return true;
+        restore();
+        return false;
+    }
+
     bool matches(const cpu_set_t& expected) const noexcept {
         cpu_set_t result;
         CPU_ZERO(&result);

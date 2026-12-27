@@ -609,8 +609,10 @@ CPUs.
 | `ThreadCpuMask captureThreadCpuMask() noexcept` | Snapshot the caller's effective affinity. The GNU Linux ARM64 overload accepts the `pthread_t` of a known-live worker. Read errors produce an empty mask. |
 | `mask.intersected(other)`, `mask.count()`, `mask.contains(cpu)` | Intersect eligible logical CPUs, count them or test membership without system calls. |
 | `discoverDedicatedCpus<MaxWorkers>(requested, mask) noexcept` | Read topology for eligible logical CPUs from sysfs. The overload without a mask captures the caller's affinity. Discovery leaves all thread masks intact. |
+| `ThreadCpuMask discoverPerformanceCpuPool(mask) noexcept` | Return the complete unambiguous preferred group inside the supplied mask, or an empty mask. The overload without a mask captures the caller's eligibility. The OS can schedule workers across the group. |
 | `plan.count()`, `plan.cpu(index)` | The plan contains exactly `requested` distinct CPUs, or is empty. An out-of-range lookup returns `-1`. |
 | `ScopedThreadCpuAffinity::pin(cpu) noexcept` | Pin the caller to an eligible logical CPU. The GNU Linux ARM64 overload `pin(cpu, thread)` can pin a known-live worker. Success requires a singleton effective mask on readback. |
+| `ScopedThreadCpuAffinity::restrictTo(pool) noexcept` | Apply the intersection of a pool and the target's original mask, with exact effective-mask readback. The GNU Linux ARM64 overload `restrictTo(pool, thread)` targets a known-live worker. Empty/disjoint pools fail without broadening eligibility. |
 | `ScopedThreadCpuAffinity::restore() noexcept` | Restore the captured mask and verify readback. A false result indicates incomplete restoration, for example after a cpuset change. Destruction attempts restoration when a lease still owns a pin. Portable fallback has no mask to restore. |
 
 The topology reader prefers the highest scheduler-capacity group available in
@@ -620,6 +622,14 @@ systems with that known pair. An A55-only mask can select A55 CPUs. Ambiguous
 topologies, an insufficient preferred group, invalid requests and other
 platforms produce an empty plan. Logical CPU IDs follow the kernel's current
 enumeration and are limited to `CPU_SETSIZE` in the GNU affinity ABI.
+These topology guarantees apply to discovery results. A manually constructed
+`DedicatedCpuPlan` does not validate supplied CPU IDs or uniqueness.
+
+Repeated one-CPU discovery requests can select the same first logical CPU in
+every instance. Complete pool discovery instead retains every eligible CPU in
+the preferred group. Multiple instances may share that pool and let the kernel
+balance their workers; the API reserves no CPU and supplies no cross-instance
+load or throughput guarantee. See the [pool and lifetime contract](api/thread-placement.md).
 
 For multiple workers, capture their original masks and intersect them before
 choosing a plan. Keep one lease per assigned worker while placement is active.
@@ -629,11 +639,17 @@ target until restored. Coordinate calls so each target remains live through
 capture, assignment, and restoration, with no competing affinity changes.
 If an assignment fails, explicitly restore every lease used in that attempt
 before using the general scheduler and handle a reported restoration failure.
+`restrictTo` may narrow a supplied pool to the target's inherited eligibility;
+it cannot expand it. Reassignment between a pool and a singleton uses that same
+initial eligibility. Destruction is a best-effort restoration attempt, so an
+accepted restoration requires an explicit successful `restore()` while the
+target is still live.
 
 Discovery can allocate via stdio and block while reading sysfs. Capture, pin
 and restore use affinity system calls and do no sysfs reads. Run all these
 operations outside audio callbacks, with work quiescent during placement
-changes. On unsupported platforms pin returns false and discovery is empty.
+changes. On unsupported platforms pin and pool restriction return false and
+discovery is empty.
 The API leaves priorities and system CPU policy intact. Use the usual
 platform thread linker flags, for example `-pthread` with GCC or Clang.
 

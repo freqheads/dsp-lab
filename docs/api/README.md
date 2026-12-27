@@ -1,5 +1,8 @@
 # API reference
 
+- [Worker CPU placement](thread-placement.md): optional singleton or complete
+  performance-pool affinity with inherited eligibility and explicit restoration.
+
 - [Prepared fractional readers](resampling.md): one owned Lanczos phase bank
   for checked past-history and cyclic-table interpolation.
 - [Causal LPC source/filter](lpc.md): bounded native sample/basis analysis, inverse filtering,
