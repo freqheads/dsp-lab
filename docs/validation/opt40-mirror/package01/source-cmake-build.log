@@ -1,0 +1,9 @@
+Building CXX object CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o
+Linking CXX executable dsp-lab-paired-real-fft-off-test
+Built target dsp-lab-paired-real-fft-off-test
+[  0%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o
+[100%] Linking CXX executable dsp-lab-paired-real-fft-fast-test
+[100%] Built target dsp-lab-paired-real-fft-fast-test
+[  0%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o
+[100%] Linking CXX executable dsp-lab-paired-real-fft-example
+[100%] Built target dsp-lab-paired-real-fft-example

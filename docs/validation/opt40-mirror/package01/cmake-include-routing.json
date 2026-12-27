@@ -1,0 +1,64 @@
+{
+  "wheel": {
+    "selected_include": "/private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/include",
+    "all_shared_dependencies_confined_to_selected_tree": true,
+    "compiled_translation_units": 3,
+    "dependencies": [
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel/CMakeFiles/pair-example.dir/example.cpp.o.d",
+        "depfile_sha256": "ac0a5751185d3d7c4b8fa7d84b39ce2fc518babbbd5666bfd775d9ebd7934279",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      },
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel/CMakeFiles/pair-fast.dir/contract.cpp.o.d",
+        "depfile_sha256": "9da1e87120a4e5cee299b0d67c48b44f0691b289f2a8e6d4beab35b78436f940",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      },
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel/CMakeFiles/pair-off.dir/contract.cpp.o.d",
+        "depfile_sha256": "c80846a761bfb015a5eb96c5f6601d3e7fc177622cf524bd6e2757228c5eccba",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      }
+    ]
+  },
+  "source": {
+    "selected_include": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include",
+    "all_shared_dependencies_confined_to_selected_tree": true,
+    "compiled_translation_units": 3,
+    "dependencies": [
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-source/CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o.d",
+        "depfile_sha256": "eaee085fcfe7be423bd8b92c48fd0a21cfb61bacce7beb9be88016d945e217dd",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      },
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-source/CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o.d",
+        "depfile_sha256": "563092df3d23b6e2deaade43212c3203290f2ada9a3bf6c8512d889ea110c401",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      },
+      {
+        "depfile": "/private/tmp/voxshift-opt40-shared-checks/cmake-source/CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o.d",
+        "depfile_sha256": "87bc981e76273ca02f187f2ee08c4ee8ecb271ac5a8f65edc31e936751a4c63a",
+        "headers": {
+          "dsp_lab/runtime_paired_real_fft.hpp": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+          "dsp_lab/runtime_prepared_fft.hpp": "4d4972cd5ce374cc274ab95bc16696d8dd2246394240dbd05d44f9b8c0d64d42"
+        }
+      }
+    ]
+  }
+}

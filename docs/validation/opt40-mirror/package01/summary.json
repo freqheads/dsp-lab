@@ -1,0 +1,49 @@
+{
+  "schema": "dsp-lab-opt40-shared-qualification-summary-v1",
+  "status": "shared_suite_api_packages_and_affected_cmake_passed",
+  "header_sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+  "header_unchanged": true,
+  "unittest": {
+    "tests": 272,
+    "skipped": 3,
+    "failures": 0,
+    "skip_scope": "Optional external pinned Vital header not supplied"
+  },
+  "api_public_symbols": 87,
+  "wheel_sdist_all64_headers_exact": true,
+  "wheel_only_import_from_owned_target": {
+    "module": "/private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/__init__.py",
+    "include": "/private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/include",
+    "cmake": "/private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/cmake"
+  },
+  "source_override_declaration": {
+    "python": "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "module": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/__init__.py",
+    "include": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include",
+    "distribution_metadata": {
+      "package": "freqheads-dsp-lab",
+      "version": "1.2.0.dev36",
+      "source_commit": "8a2b8359943843c3a99485769f4d340724faedc1"
+    },
+    "dependency_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0",
+      "mido": "1.3.3",
+      "build": "1.6.1",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0"
+    }
+  },
+  "wheel_cmake_tests_passed": 3,
+  "source_cmake_tests_passed": 2,
+  "source_example_passed": true,
+  "source_install_header_exact": true,
+  "cmake_actual_header_routing_verified": true,
+  "development_source_not_fresh_git_install": true,
+  "published_candidate_install_claim": false,
+  "cpu_timing_claim": false,
+  "arm_runtime_claim": false,
+  "device_action": false,
+  "all14_commands_exit0": true
+}

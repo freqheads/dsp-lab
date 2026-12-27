@@ -1,0 +1,51 @@
+{
+  "schema": "dsp-lab-opt40-shared-cleanup-v1",
+  "evidence_verified_before_removal": true,
+  "removed": [
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/dist",
+      "bytes": 1544871,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/tmp",
+      "bytes": 1354,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/wheel-site",
+      "bytes": 731412,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/wheel-consumer",
+      "bytes": 6883,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel",
+      "bytes": 728175,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/cmake-source",
+      "bytes": 2308228,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-shared-checks/cmake-install",
+      "bytes": 503875,
+      "removed_verified": true
+    },
+    {
+      "path": "/private/tmp/voxshift-opt40-mirror/src/freqheads_dsp_lab.egg-info",
+      "bytes": 35408,
+      "removed_verified": true
+    }
+  ],
+  "removed_bytes": 5860206,
+  "all_removals_verified": true,
+  "source_git_worktree_and_dependency_interpreters_preserved": true,
+  "frozen_header_unchanged": true,
+  "heavy_jobs_active_or_pending": false
+}

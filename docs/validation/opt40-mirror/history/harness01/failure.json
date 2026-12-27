@@ -1,0 +1,5 @@
+{
+  "cause": "Authored harness overwrote refL/refR with scaled-inverse scratch before the original forward reference comparison. Baseline failed first, before candidate ran.",
+  "correction": "Use separate static scaledL/scaledR arrays; preserve original comparisons and tolerances.",
+  "partial_transcript_sha256": "4729f146cdc193457c338636ef153c3a1329ab199447f35b9c7849d124309352"
+}

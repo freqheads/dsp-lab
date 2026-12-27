@@ -1388,6 +1388,16 @@ output is modified. Workspace content after failure is unspecified. Invalid
 plan preparation retains its existing contract; resetting the plan makes
 calls fail until a successful preparation.
 
+After that size check, every visited bin `k` is in `[0,n)`, so its conjugate
+mirror `(n-k)&(n-1)` is exactly `(n-k)%n`, including bin zero. The mask changes
+only unsigned index arithmetic. It leaves the reconstructed-bin expressions,
+input scaling, FFT boundary, validation order, zero-channel behavior and
+transactional publication unchanged. The optimization introduces no new
+floating-point operation or numeric policy. The
+[mirror-index study](validation/opt40-mirror/README.md) records same-platform
+kernel preservation and target code generation; complete-consumer numerical
+and performance qualification remain separate gates.
+
 `ratio` is an explicit finite bound at least one on the larger/smaller maximum
 component magnitude, with an exact-zero exception. The forward uses each
 channel's maximum absolute real sample; the inverse uses its maximum absolute
