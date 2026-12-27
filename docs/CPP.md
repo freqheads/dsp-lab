@@ -39,6 +39,11 @@ specifies all supported rate/frame bounds and failure behavior; the
 [standalone example](../examples/README.md#checked-integer-rate-frame-mapping-c17)
 requires no Python at runtime.
 
+For optional GNU Linux ARM64 render-thread affinity, see the
+[dedicated CPU placement contract](RUNTIME_DSP.md#dedicated-cpu-placement-for-render-workers).
+The header provides native-thread affinity snapshots, CPU topology discovery
+and scoped placement outside audio callbacks.
+
 ## Use headers from a Python installation
 
 ```sh
