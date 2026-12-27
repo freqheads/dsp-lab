@@ -1,0 +1,29 @@
+{
+  "current_pinned_env_preserved": {
+    "path": "/private/tmp/voxshift-host38/git-consumer-env",
+    "missing_optional_check_dependencies": [
+      "build",
+      "setuptools",
+      "wheel",
+      "Pillow",
+      "mido"
+    ],
+    "no_install_or_upgrade": true
+  },
+  "offline_cache_query": {
+    "argv": [
+      "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+      "-m",
+      "pip",
+      "cache",
+      "list",
+      "--format=abspath"
+    ],
+    "returncode": 1,
+    "output": "WARNING: The directory '/Users/cnolet/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\nERROR: pip cache commands can not function since cache is disabled.\n"
+  },
+  "approved_resolution": "Use the existing complete dependency interpreter read-only, explicit PYTHONPATH isolated development source; no historical environment modified.",
+  "candidate_module_source": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/__init__.py",
+  "metadata_source_commit_is_not_candidate": "8a2b8359943843c3a99485769f4d340724faedc1",
+  "all_actual_qualification_commands_returncode": 0
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "dsp-lab-opt40-mirror-source-relocation-v1",
+  "base_commit": "3ef60db5648d3bdf6fcd728e77b0e7751f8469e3",
+  "copied_without_modification": [
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/exact_kernel.cpp",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/exact_kernel.cpp",
+      "relative_path": "exact_kernel.cpp",
+      "bytes": 6292,
+      "sha256": "db1b2e8909139bde1f75c89694e41d1ce5a9c62f75f99eb567ca1bb2e490e9f4",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/run_kernel.py",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/run_kernel.py",
+      "relative_path": "run_kernel.py",
+      "bytes": 1707,
+      "sha256": "2daf0fba84c67fd103aacf33e28617e4a95d5d98f11903ff317ea6b7012dc125",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/run_codegen.py",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/run_codegen.py",
+      "relative_path": "run_codegen.py",
+      "bytes": 1024,
+      "sha256": "abe422863195a328be4a043883d28f7813ff8127e592a0c5cd9b11407f076282",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/kernel-results.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/kernel-results.json",
+      "relative_path": "kernel-results.json",
+      "bytes": 4477,
+      "sha256": "67a1e6941e2e59ed4f6e36aaab709b40738506b736c4b73eebe9bc36fae5c6ec",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/existing-focused-suite.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/existing-focused-suite.json",
+      "relative_path": "existing-focused-suite.json",
+      "bytes": 685,
+      "sha256": "50449698a6e80f1d4b421a3d07243b48525f00a4a5dbdd0a00d09fed4ed099b6",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/provenance.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/provenance.json",
+      "relative_path": "provenance.json",
+      "bytes": 2050,
+      "sha256": "5923e3b8cc041767299981b1ea5165aecbff2063028bdb1669d23bc32e6816ab",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/change.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/change.json",
+      "relative_path": "change.json",
+      "bytes": 405,
+      "sha256": "104ca02ff425e31fdb93cf98ba3aae043cd1ad50b15b159e6e84f02f3c0d887a",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/mirror-index.patch",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/mirror-index.patch",
+      "relative_path": "mirror-index.patch",
+      "bytes": 1646,
+      "sha256": "a3b6c2985832c197fba0715cc4293cf4a12ed25bf1d2aee1349eec3d8f90794b",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/baseline-production-paired-functions.s",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/baseline-production-paired-functions.s",
+      "relative_path": "baseline-production-paired-functions.s",
+      "bytes": 207436,
+      "sha256": "78da154daf08e4ad52d3bd297af34581de88ac67bcf19adefccefd8e5db74290",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/candidate-production-paired-functions.s",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/candidate-production-paired-functions.s",
+      "relative_path": "candidate-production-paired-functions.s",
+      "bytes": 206669,
+      "sha256": "ec58e8ee9f2dd10674c241abc7c3ef1d91228d0a64090ed4a378bb086c87a19b",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/baseline-production-opcodes.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/baseline-production-opcodes.json",
+      "relative_path": "baseline-production-opcodes.json",
+      "bytes": 810,
+      "sha256": "d8b23296e3baeb5a52b799c728599fae560d14b096adc6aa1d34c270059fd9ff",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/candidate-production-opcodes.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/candidate-production-opcodes.json",
+      "relative_path": "candidate-production-opcodes.json",
+      "bytes": 784,
+      "sha256": "d54570a7b3765162913e8727c0c005978c9fa4da86860fbf92f0a6bf9252fb32",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/baseline-production-udiv.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/baseline-production-udiv.json",
+      "relative_path": "baseline-production-udiv.json",
+      "bytes": 11273,
+      "sha256": "faea9b3ca7aa24caa6ac596b06839bc74c0bcec98d7789626a8070aff40f0547",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/candidate-production-udiv.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/candidate-production-udiv.json",
+      "relative_path": "candidate-production-udiv.json",
+      "bytes": 5976,
+      "sha256": "0ed71c0160dba1c930e7cce61b63c5b39bdd1cb974ec0cfbd2bb88fab7158edf",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/history/harness01/exact_kernel.cpp",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/history/harness01/exact_kernel.cpp",
+      "relative_path": "history/harness01/exact_kernel.cpp",
+      "bytes": 6242,
+      "sha256": "e5b623ec2176c216d0cf8c9b5445039bcd7396c1d47620d9a1150c34e6a2839c",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/history/harness01/kernel-results.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/history/harness01/kernel-results.json",
+      "relative_path": "history/harness01/kernel-results.json",
+      "bytes": 940,
+      "sha256": "6cc0f9dd40de920649090457786dfa3f236d4385be45c55a1d546ec654fc7e6f",
+      "byte_exact_verified": true
+    },
+    {
+      "original_path": "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/evidence/blocked-pitch/opt40/mirror01/history/harness01/failure.json",
+      "retained_path": "/private/tmp/voxshift-opt40-mirror/docs/validation/opt40-mirror/history/harness01/failure.json",
+      "relative_path": "history/harness01/failure.json",
+      "bytes": 385,
+      "sha256": "fae680e6078b0bef7074571cf7bbb20050a0bca3298a583d898cfda44b5648bf",
+      "byte_exact_verified": true
+    }
+  ]
+}

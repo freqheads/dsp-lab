@@ -1,0 +1,180 @@
+{
+  "counts": {
+    "_ZN3vox14RealtimeEngine12captureCycleEdd": 1,
+    "_ZN7dsp_lab7runtime19CrossingPeriodHints14acceptCrossingENS0_27CrossingVerificationScratchE": 1,
+    "_ZNK7dsp_lab7runtime9Radix2FFTILi2048EdE3runERNSt3__15arrayINS3_7complexIdEELm2048EEEb": 1,
+    "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7forwardERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmd": 4,
+    "_ZNK7dsp_lab7runtime17PreparedRadix2FFTILm8192EdE9runPrefixEPNSt3__17complexIdEEmmb": 1,
+    "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7inverseERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmdd": 1,
+    "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE22readPeriodicWithPolicyILNS0_18SincMixedPrecisionE0ELNS0_16SincMixedBackendE1EEEbPKfmdRd": 1,
+    "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE12readPeriodicEPKfmdRd": 1
+  },
+  "udiv": [
+    {
+      "line": 98359,
+      "function": "_ZN3vox14RealtimeEngine12captureCycleEdd",
+      "location": ".loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+      "instruction": "udiv\tx8, x9, x8",
+      "context": [
+        "\t//DEBUG_VALUE: half <- $x22",
+        "\t//DEBUG_VALUE: i <- 0",
+        "\t.loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+        "\tudiv\tx8, x9, x8",
+        ".Ltmp10590:",
+        "\t//DEBUG_VALUE: stride <- undef",
+        "\t.loc\t50 65 13 is_stmt 1              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:65:13"
+      ]
+    },
+    {
+      "line": 102428,
+      "function": "_ZN7dsp_lab7runtime19CrossingPeriodHints14acceptCrossingENS0_27CrossingVerificationScratchE",
+      "location": ".loc\t14 220 55                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:220:55",
+      "instruction": "udiv\tx11, x10, x9",
+      "context": [
+        ".Ltmp11065:",
+        "\t//DEBUG_VALUE: operator[]:this <- undef",
+        "\t.loc\t14 220 55                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:220:55",
+        "\tudiv\tx11, x10, x9",
+        "\t.loc\t14 221 58                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:221:58",
+        "\tadd\tx13, x12, #1",
+        "\t.loc\t14 221 34 is_stmt 0             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:221:34"
+      ]
+    },
+    {
+      "line": 119234,
+      "function": "_ZNK7dsp_lab7runtime9Radix2FFTILi2048EdE3runERNSt3__15arrayINS3_7complexIdEELm2048EEEb",
+      "location": ".loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+      "instruction": "udiv\tx8, x9, x8",
+      "context": [
+        "\tlsl\tx26, x23, #4",
+        ".Ltmp13162:",
+        "\t.loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+        "\tudiv\tx8, x9, x8",
+        ".Ltmp13163:",
+        "\t//DEBUG_VALUE: stride <- undef",
+        "\t//DEBUG_VALUE: i <- 0"
+      ]
+    },
+    {
+      "line": 128608,
+      "function": "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7forwardERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmd",
+      "location": ".loc\t123 119 46 is_stmt 1            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:46",
+      "instruction": "udiv\tx10, x9, x20",
+      "context": [
+        "\t//DEBUG_VALUE: leftBin:a <- [DW_OP_LLVM_fragment 0 64] undef",
+        "\t//DEBUG_VALUE: leftBin:a <- [DW_OP_LLVM_fragment 64 64] undef",
+        "\t.loc\t123 119 46 is_stmt 1            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:46",
+        "\tudiv\tx10, x9, x20",
+        "\t.loc\t123 119 22 is_stmt 0            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:22",
+        "\tldr\tq6, [x8]",
+        "\t.loc\t123 119 46                      // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:46"
+      ]
+    },
+    {
+      "line": 128688,
+      "function": "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7forwardERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmd",
+      "location": ".loc\t123 125 44                      // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:125:44",
+      "instruction": "udiv\tx10, x9, x20",
+      "context": [
+        "\t//DEBUG_VALUE: forward:maximumMagnitudeRatio <- $d8",
+        "\t//DEBUG_VALUE: forward:n <- [DW_OP_plus_uconst 112] [$sp+0]",
+        "\t.loc\t123 125 44                      // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:125:44",
+        "\tudiv\tx10, x9, x20",
+        ".Ltmp14203:",
+        "\t.loc\t51 603 16                       // /private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/lib/libcxx/include/complex:603:16",
+        "\tldr\tq6, [x8]"
+      ]
+    },
+    {
+      "line": 129020,
+      "function": "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7forwardERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmd",
+      "location": ".loc\t123 119 46 is_stmt 1            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:46",
+      "instruction": "udiv\tx10, x9, x20",
+      "context": [
+        "\t//DEBUG_VALUE: leftBin:a <- [DW_OP_LLVM_fragment 0 64] undef",
+        "\t//DEBUG_VALUE: leftBin:a <- [DW_OP_LLVM_fragment 64 64] undef",
+        "\t.loc\t123 119 46 is_stmt 1            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:46",
+        "\tudiv\tx10, x9, x20",
+        "\t.loc\t123 119 22 is_stmt 0            // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:119:22",
+        "\tldr\tq4, [x8]",
+        ".Ltmp14232:"
+      ]
+    },
+    {
+      "line": 129095,
+      "function": "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7forwardERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmd",
+      "location": ".loc\t123 125 44                      // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:125:44",
+      "instruction": "udiv\tx10, x9, x20",
+      "context": [
+        "\t//DEBUG_VALUE: forward:maximumMagnitudeRatio <- $d8",
+        "\t//DEBUG_VALUE: forward:n <- [DW_OP_plus_uconst 112] [$sp+0]",
+        "\t.loc\t123 125 44                      // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:125:44",
+        "\tudiv\tx10, x9, x20",
+        ".Ltmp14240:",
+        "\t.loc\t51 603 16                       // /private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/lib/libcxx/include/complex:603:16",
+        "\tldr\tq3, [x8]"
+      ]
+    },
+    {
+      "line": 130419,
+      "function": "_ZNK7dsp_lab7runtime17PreparedRadix2FFTILm8192EdE9runPrefixEPNSt3__17complexIdEEmmb",
+      "location": ".loc\t52 78 58 is_stmt 0              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp:78:58",
+      "instruction": "udiv\tx29, x8, x9",
+      "context": [
+        "\tmov\tx19, xzr",
+        "\tmov\tx10, xzr",
+        "\t.loc\t52 78 58 is_stmt 0              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp:78:58",
+        "\tudiv\tx29, x8, x9",
+        ".Ltmp14365:",
+        "\t//DEBUG_VALUE: offset <- 0",
+        "\t//DEBUG_VALUE: stride <- $fp"
+      ]
+    },
+    {
+      "line": 142087,
+      "function": "_ZN7dsp_lab7runtime13PairedRealFFTILm8192EdE7inverseERKNS0_17PreparedRadix2FFTILm8192EdEEPKNSt3__17complexIdEESB_mPS9_SC_SC_mmdd",
+      "location": ".loc\t123 71 45 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:71:45",
+      "instruction": "udiv\tx12, x11, x22",
+      "context": [
+        "\t//DEBUG_VALUE: inverse:inputScale <- [DW_OP_plus_uconst 16] [$sp+0]",
+        "\t//DEBUG_VALUE: inverse:n <- [DW_OP_plus_uconst 128] [$sp+0]",
+        "\t.loc\t123 71 45 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:71:45",
+        "\tudiv\tx12, x11, x22",
+        "\tmov\tw0, wzr",
+        "\tmsub\tx12, x12, x22, x11",
+        "\t.loc\t123 71 35 is_stmt 0             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp:71:35"
+      ]
+    },
+    {
+      "line": 145785,
+      "function": "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE22readPeriodicWithPolicyILNS0_18SincMixedPrecisionE0ELNS0_16SincMixedBackendE1EEEbPKfmdRd",
+      "location": ".loc\t19 576 62 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:576:62",
+      "instruction": "udiv\tx10, x9, x2",
+      "context": [
+        "\t.loc\t19 0 12 is_stmt 0               // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:0:12",
+        "\tmov\tw9, #31                         // =0x1f",
+        "\t.loc\t19 576 62 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:576:62",
+        "\tudiv\tx10, x9, x2",
+        "\t.loc\t19 572 12                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:572:12",
+        "\tfadd\td1, d1, d2",
+        ".Ltmp16026:"
+      ]
+    },
+    {
+      "line": 146575,
+      "function": "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE12readPeriodicEPKfmdRd",
+      "location": ".loc\t19 518 62                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:518:62",
+      "instruction": "udiv\tx11, x10, x2",
+      "context": [
+        "\tmovi\td1, #0000000000000000",
+        ".Ltmp16120:",
+        "\t.loc\t19 518 62                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:518:62",
+        "\tudiv\tx11, x10, x2",
+        ".Ltmp16121:",
+        "\t.loc\t19 521 9 is_stmt 1              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:521:9",
+        "\tadd\tx8, x8, x9, lsl #9"
+      ]
+    }
+  ],
+  "assembly_decoder": "latin-1 preserves bytes; Zig emits non-UTF8 DWARF strings in default assembly output"
+}
