@@ -1,0 +1,9 @@
+Test project /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/build
+    Start 1: contract
+1/2 Test #1: contract .........................   Passed    0.31 sec
+    Start 2: example
+2/2 Test #2: example ..........................   Passed    0.15 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.48 sec

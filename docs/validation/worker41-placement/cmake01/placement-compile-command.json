@@ -1,0 +1,8 @@
+[
+  {
+    "directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-uk9xjnna/build",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -I/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/include -std=gnu++17 -o CMakeFiles/dsp-lab-runtime-thread-placement-test.dir/tests/cpp/runtime_thread_placement_test.cpp.o -c /private/tmp/voxshift-worker41-dsp-lab/tests/cpp/runtime_thread_placement_test.cpp",
+    "file": "/private/tmp/voxshift-worker41-dsp-lab/tests/cpp/runtime_thread_placement_test.cpp",
+    "output": "CMakeFiles/dsp-lab-runtime-thread-placement-test.dir/tests/cpp/runtime_thread_placement_test.cpp.o"
+  }
+]

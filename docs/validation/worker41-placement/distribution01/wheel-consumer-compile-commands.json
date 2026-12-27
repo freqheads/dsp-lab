@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/build",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -isystem /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/site/dsp_lab/include -std=gnu++17 -o CMakeFiles/contract.dir/contract.cpp.o -c /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/consumer/contract.cpp",
+    "file": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/consumer/contract.cpp",
+    "output": "CMakeFiles/contract.dir/contract.cpp.o"
+  },
+  {
+    "directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/build",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -isystem /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/site/dsp_lab/include -std=gnu++17 -o CMakeFiles/example.dir/example.cpp.o -c /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/consumer/example.cpp",
+    "file": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-esiz0a40/consumer/example.cpp",
+    "output": "CMakeFiles/example.dir/example.cpp.o"
+  }
+]
