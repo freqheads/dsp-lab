@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted",
+    "test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error",
+    "test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected"
+  ],
+  "started_unix": 1798261497.240374,
+  "environment": {
+    "PATH": "/private/tmp/voxshift-host38/git-consumer-env/bin:/private/tmp/dsp-lab-magnitude25-tools:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS",
+    "CMAKE": "/private/tmp/voxshift-host38/git-consumer-env/bin/cmake",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "PYTHONPATH": "/private/tmp/voxshift-host38/dsp-lab/src:/private/tmp/voxshift-host38/dsp-lab/tests",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "scope": "three previously CMake-unavailable functional tests only",
+  "returncode": 0,
+  "ended_unix": 1798261500.459958,
+  "log_sha256": "e4e9f2c8003c87e4cc1644868f2893755371c2b5c21d90473eb1c10c3423dd76"
+}

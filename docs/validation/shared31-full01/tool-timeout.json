@@ -1,0 +1,11 @@
+{
+  "schema": "shared31-full01-tool-timeout-observation-v1",
+  "tool_exit_code": 124,
+  "tool_timeout_ms": 1000,
+  "child_exit_code": null,
+  "status": "incomplete_not_a_test_result",
+  "process_audit": "no matching full-suite/driver child found",
+  "source_or_test_failure_claimed": false,
+  "scratch_cleanup": "not finalized by run_case; candidate scratch audit pending",
+  "timestamp_unix": 1798204553.2249641
+}

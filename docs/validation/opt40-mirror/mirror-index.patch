@@ -1,0 +1,31 @@
+diff --git a/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp b/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp
+index b1c4900..62e434e 100644
+--- a/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp
+@@ -68,8 +68,8 @@ template<std::size_t Capacity, class T=double> struct PairedRealFFT {
+             (T(16)*T(n)*std::max(T(1),inputScale));
+         for(std::size_t i=0;i<n;++i){
+             if(!finiteBounded(left[i],bound)||!finiteBounded(right[i],bound)||
+-               left[i]!=std::conj(left[(n-i)%n])||
+-               right[i]!=std::conj(right[(n-i)%n]))return false;
++               left[i]!=std::conj(left[(n-i)&(n-1)])||
++               right[i]!=std::conj(right[(n-i)&(n-1)]))return false;
+             lmax=std::max(lmax,std::max(std::abs(left[i].real()),std::abs(left[i].imag())));
+             rmax=std::max(rmax,std::max(std::abs(right[i].real()),std::abs(right[i].imag())));
+         }
+@@ -116,13 +116,13 @@ private:
+     static Complex leftBin(const Complex* z,std::size_t n,std::size_t k,
+                            bool lzero,bool) noexcept {
+         if(lzero)return {};
+-        const auto a=z[k],b=std::conj(z[(n-k)%n]);
++        const auto a=z[k],b=std::conj(z[(n-k)&(n-1)]);
+         return (a+b)*T(.5);
+     }
+     static Complex rightBin(const Complex* z,std::size_t n,std::size_t k,
+                             bool,bool rzero) noexcept {
+         if(rzero)return {};
+-        const auto a=z[k]-std::conj(z[(n-k)%n]);
++        const auto a=z[k]-std::conj(z[(n-k)&(n-1)]);
+         return {a.imag()*T(.5),-a.real()*T(.5)};
+     }
+ };

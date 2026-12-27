@@ -1,0 +1,21 @@
+{
+  "schema": "shared31-cmake01-process-v1",
+  "stage": "version",
+  "argv": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "--version"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "--version"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205682.976532,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205683.004203,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-cmake01/version.log",
+    "sha256": "0e1252fcb133da83852d9a963c3867fab16060b7320c8e88d75107423eab1b82"
+  }
+}

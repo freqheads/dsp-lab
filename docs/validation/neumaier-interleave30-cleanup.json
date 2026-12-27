@@ -1,0 +1,39 @@
+{
+  "schema": "dsp-lab-interleave30-owned-generated-cleanup-v1",
+  "created_unix": 1798193243.342669,
+  "active_header_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "removed": [
+    {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-default.s",
+      "sha256": "1a945abd7ac2f31bfcd8220a7b0e3b6139b2f55b4c122f7e62731195626916d7",
+      "bytes": 97861,
+      "reason": "generated raw assembly removed after retained source/command/hash/instruction/stack-access evidence"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-a55.s",
+      "sha256": "dc8d702a1d014e7559cefbe383e60745ce9c8c07bc5ba9303fe2afcb96a4748e",
+      "bytes": 2874709,
+      "reason": "generated raw assembly removed after retained source/command/hash/instruction/stack-access evidence"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-default.s",
+      "sha256": "1a945abd7ac2f31bfcd8220a7b0e3b6139b2f55b4c122f7e62731195626916d7",
+      "bytes": 97861,
+      "reason": "generated raw assembly removed after retained source/command/hash/instruction/stack-access evidence"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/neumaier-interleave30-a55.s",
+      "sha256": "dc8d702a1d014e7559cefbe383e60745ce9c8c07bc5ba9303fe2afcb96a4748e",
+      "bytes": 2874709,
+      "reason": "generated raw assembly removed after retained source/command/hash/instruction/stack-access evidence"
+    }
+  ],
+  "retained_scalar_assembly": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-assembly-backend5.json",
+    "sha256": "9cb4187ddfc630ed448e1be0a5e0cab3eca001d6bc2e76af6472d81a5ec4b733"
+  },
+  "failed_source_patch": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/history/fourth-argument-identity-failure/source.patch",
+    "sha256": "740a04a0442c44bdb908fda83ab6c3ef552eaaa17cfefe6f67b5849c21a508e8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "failed-exact-native-default",
+  "header_sha256": "15523512b01b9b1d99b728560671f33db9eafdfb97b8398197fc8394b8942a15",
+  "patch": {
+    "path": "docs/validation/crossing-cache31-rejected-v1.patch",
+    "sha256": "53b69dd5d41b9229a5db1206cd24f40c3fb1782e94fc82dac73946bed79d46bb"
+  },
+  "reference_commit": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+  "receipt": "crossing-cache31-contract-default-attempt2.json",
+  "diagnostic": "chronology sample117 cached candidate0 normalizedDifference old0x3eb766a710f5df91 cached0x3eb766a710f5df92",
+  "threshold": "exact unchanged"
+}

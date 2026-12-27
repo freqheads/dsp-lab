@@ -1,0 +1,7 @@
+{
+  "source_commit": "b4796fbdd031515a6bb59392d12bafedd94d8603",
+  "source_path": "src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp",
+  "sha256": "0c0ca1ac5bd567492025d25486573c5c042acda7d44b47c61ce268fe0ce6e6f2",
+  "license": "MIT (SPDX notice retained)",
+  "scope": "Frozen original push traversal. Reference binaries use this include overlay plus the current common dependency headers; no namespace rewrite."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/build",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++ -D_GNU_SOURCE=1 -isystem /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/site/dsp_lab/include -std=gnu++17 -O2 -fno-fast-math -o CMakeFiles/example.dir/example.cpp.o -c /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/consumer/example.cpp",
+    "file": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/consumer/example.cpp",
+    "output": "CMakeFiles/example.dir/example.cpp.o"
+  },
+  {
+    "directory": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/build",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++ -D_GNU_SOURCE=1 -isystem /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/site/dsp_lab/include -std=gnu++17 -O2 -fno-fast-math -o CMakeFiles/contract.dir/contract.cpp.o -c /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/consumer/contract.cpp",
+    "file": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-qd1f2a4m/consumer/contract.cpp",
+    "output": "CMakeFiles/contract.dir/contract.cpp.o"
+  }
+]

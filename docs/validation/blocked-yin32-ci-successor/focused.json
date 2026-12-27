@@ -1,0 +1,32 @@
+{
+  "schema": "dsp-lab-blocked32-gcc-fixture-local-followup-v1",
+  "argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tests",
+    "-p",
+    "test_runtime_blocked_yin.py",
+    "-v"
+  ],
+  "actual_args": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tests",
+    "-p",
+    "test_runtime_blocked_yin.py",
+    "-v"
+  ],
+  "actual_exit": 0,
+  "shared_workspace_closed": true,
+  "test_source_sha256": "07a067894abf49af050a31e584f7945a243be7a8b8a102406977d073e4844da4",
+  "header_sha256": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+  "scope": "Affected native default/off contracts and example after fixture-only brace correction. GCC qualification remains CI pending."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "wheel-consumer-interleave",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-neumaier-interleave"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer/cpp-neumaier-interleave"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215688.783665,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215689.111777,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-interleave.log",
+    "sha256": "6772719e569b7814485806c3c14da8388486738da572cffb318f9733ae7411c6"
+  }
+}

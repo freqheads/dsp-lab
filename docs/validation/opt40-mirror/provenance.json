@@ -1,0 +1,55 @@
+{
+  "zig_binary": {
+    "path": "/private/tmp/voxshift-interleave30-published-env/lib/python3.13/site-packages/ziglang/zig",
+    "bytes": 175681552,
+    "sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb"
+  },
+  "native_compiler_wrapper": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "bytes": 139,
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88"
+  },
+  "native_compiler": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "bytes": 124676976,
+    "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+  },
+  "sdk_framework": {
+    "path": "/private/tmp/voxshift-latency2/root/sdk-build014/freeze/sdk/framework/mpc_plugin.h",
+    "bytes": 56565,
+    "sha256": "5d23a58bcb2b3b0641747835a7081c7891f8d159b07e78cd6db259fc074933fe"
+  },
+  "original_shared_test": {
+    "path": "/private/tmp/voxshift-opt40-mirror/tests/cpp/runtime_paired_real_fft_test.cpp",
+    "bytes": 5463,
+    "sha256": "16b0d0848e22579fc513fac70a4024008277716e64fbf4870ca8f2d4aee35deb"
+  },
+  "candidate_header": {
+    "path": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp",
+    "bytes": 6536,
+    "sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7"
+  },
+  "exact_kernel_driver": {
+    "path": "/private/tmp/voxshift-opt40-render/mirror40-01/exact_kernel.cpp",
+    "bytes": 6292,
+    "sha256": "db1b2e8909139bde1f75c89694e41d1ce5a9c62f75f99eb567ca1bb2e490e9f4"
+  },
+  "native_compiler_version": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "--version"
+    ],
+    "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "stderr": ""
+  },
+  "zig_version": {
+    "argv": [
+      "/private/tmp/voxshift-interleave30-published-env/bin/python",
+      "-m",
+      "ziglang",
+      "version"
+    ],
+    "stdout": "0.13.0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "crossing-cache31-local-case-v1",
+  "expected": "inactive candidate7 normalizedDifference bit fault must fail",
+  "timed": false,
+  "header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+  "probe_sha256": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+  "result": {
+    "argv": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-isystem",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+      "-I/private/tmp/dsp-lab-crossing-cache31/src/dsp_lab/include",
+      "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd/v29.hpp\"",
+      "-DDSP_LAB_TEST_CORRUPT_CROSSING_TRACE=1",
+      "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_test.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd/crossing-cache-contract"
+    ],
+    "binary_sha256": "c1f23d36f1a825b023c4849d2d63b8afa6475bfcbcb4dcebb928589cc30ab590",
+    "build_diagnostics": "",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "FAIL case=chronology sample=17 role=cached candidate=7 field=normalizedDifference expected=0x7ff8000000000000 actual=0x7ff8000000000001\n",
+    "scratch_removed_on_return": true
+  },
+  "control_passed": true
+}

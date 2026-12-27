@@ -85,6 +85,8 @@ class Session {
     static_assert(Capacity>1&&(Capacity&(Capacity-1))==0&&Capacity<(1ull<<31));
     static_assert(std::atomic<std::uint32_t>::is_always_lock_free);
 public:
+    // Worker-only diagnostic sidecar size, INCLUDING its terminating newline.
+    static constexpr std::size_t maximumSidecarBytes=1024*1024;
     using Values=std::array<double,Settings>;
     struct Config {
         std::filesystem::path directory;
@@ -246,6 +248,25 @@ public:
         add(Role::profilerService,config.serviceContext,between(begin,Clock::now()),0,0,Values{});
     }
     void finish() noexcept {service(true);}
+    // Serialized worker only. Empty before configure; reference lives with the
+    // Session. Neither these queries nor sidecar writing belong on audio.
+    const std::string& sessionIdentifier() const noexcept {return sessionId;}
+    std::uint64_t reportErrorCount() const noexcept {return reportErrors;}
+    // One fixed per-session sidecar is overwritten atomically on the worker.
+    // Caller supplies ONE finite serialized JSON object without a terminating
+    // newline. This writer does not parse/validate JSON; it enforces only the
+    // nonempty byte bound and adds '\n'. *.jsonl leaves existing *.json report
+    // readers unchanged. Failure (including before configure) returns false
+    // and increments the existing report-error count; no clock/queue is added.
+    bool writeSidecarJson(const std::string& text) noexcept {
+        if(!configured||text.empty()||text.size()>=maximumSidecarBytes){++reportErrors;return false;}
+        try {
+            std::filesystem::create_directories(config.directory);
+            auto body=text;body.push_back('\n');
+            atomicWrite(config.directory/(sessionId+"-metadata.jsonl"),body);
+            return true;
+        }catch(...){++reportErrors;return false;}
+    }
     const Statistics& stats(Role role,unsigned context) const noexcept {return cumulative[unsigned(role)][context];}
     std::uint32_t droppedRecords() const noexcept {return dropped.load(std::memory_order_relaxed);}
     std::uint32_t invalidRecords() const noexcept {return invalid.load(std::memory_order_relaxed);}

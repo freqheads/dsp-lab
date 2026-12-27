@@ -1,0 +1,34 @@
+{
+  "schema": "voxshift36-shared-validation-summary-v1",
+  "commit": "7c0f17a3e4654168d47b8e6eefb9916699415b96",
+  "version": "1.2.0.dev36",
+  "full_suite": {
+    "command": "CXX=/private/tmp/dsp-lab-magnitude25-tools/c++ PYTHONPATH=/private/tmp/voxshift-budget36/dsp-lab/src /private/tmp/dsp-lab-blocked-yin33-env/bin/python -B -m unittest discover -s tests -v",
+    "returncode": 0,
+    "tests": 270,
+    "skipped": 4,
+    "log_sha256": "f5abcdc75227b9337f5714ceb6f7030a2d7e5582f34747b5bcd1dc338b80f7ed",
+    "skips": "Node missing from restricted PATH plus three optional external Vital-resource cases"
+  },
+  "browser_followup": {
+    "returncode": 0,
+    "tests": 7,
+    "skipped": 0,
+    "node": "/opt/homebrew/bin/node",
+    "log_sha256": "9b2a8ecf1cc28e5ea92fff4b97394dc857b46f2a5e3cac76a6c17d9decd2e848"
+  },
+  "preserved_setup_failure": {
+    "log": "full-suite36.log",
+    "sha256": "5a2002f8b1c6c4e09af281d9c386e58cc6e27f1cfce030d4195ff04c644d85b6",
+    "reason": "Initial environment lacked Pillow and mido; source not changed to avoid failures."
+  },
+  "package_cmake": {
+    "path": "/private/tmp/voxshift-budget36/package-check36/receipt.json",
+    "sha256": "202b79982dff506a96e6bf4a7e6807f7147f68878ac4da643c8658745b1673c8"
+  },
+  "fresh_git_install": {
+    "path": "/private/tmp/voxshift-budget36/published-install-verification36.json",
+    "sha256": "d2cb39af268ad6350cc83f6dcd8d0d860c296d6baffdf27cce80a45a4f009d0d"
+  },
+  "scope": "Shared source/package/contracts only; no complete plugin deadline, sound, worker coverage or hardware claim."
+}

@@ -6,6 +6,11 @@ plugin's compiler flags, DSP arithmetic, callback scheduling or latency.
 Reusable measurement/statistics live here; workloads, fixtures, reset rules,
 hardware transport and acceptance thresholds belong to the consumer.
 
+For an explicitly paced experiment, use the separate optional
+[callback cadence API](callback-cadence.md). Its wait precedes measurement;
+absolute release timestamps/lateness and an explicit rebase describe elapsed
+scheduling. Ordinary batch timing remains unpaced and unchanged.
+
 ## Native raw batches
 
 ```cpp

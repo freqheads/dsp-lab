@@ -9,9 +9,15 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
 - [Prepared fractional readers](cpp_resampling.cpp): synthetic periodic
   multisine interpolation and checked DC history reads;
   [API and build](../docs/api/resampling.md).
+- [Optional degree-nine power-basis cache](cpp_cached_power9_history.cpp):
+  Horner/Estrin setup, private session staging and whole-batch original fallback;
+  [API and standalone build](../docs/api/cached-power9.md).
 - [Causal LPC source/filter](cpp_lpc.cpp): native order-bounded model analysis,
   supplied all-pass lag bases, and matching inverse/synthesis reconstruction;
   [API and build](../docs/api/lpc.md).
+- [Optional NEON rolling-pitch policies](cpp_neumaier_policies.cpp): separate
+  interleaved/eager TwoSum and separate-storage/deferred8 Neumaier examples;
+  [policy/FP contract and standalone build](../docs/api/neumaier-policies.md).
 - [Optional Burg LPC analysis](cpp_burg_lpc.cpp): chronological sample fitting
   with caller-owned fixed scratch and explicit reflection clipping;
   [API and build](../docs/api/burg-lpc.md).
@@ -27,6 +33,8 @@ Output directories must be new.
 | [Custom chip backend](custom_chip.py) | `python examples/custom_chip.py` | Four 16-bit words decoded into three instructions at addresses 0x100, 0x102, 0x106 |
 | [Image-frame reuse](image_frames.py) | `python examples/image_frames.py` | 64 exact synthetic RGBA frames represented by a base, one shared patch and 63 placements; no file I/O |
 | [C++ word reader](cpp_words.cpp) | See below | Signed value -524288 from a synthetic 20-bit payload |
+| [Explicit C++ callback cadence](cpp_callback_cadence.cpp) | [Build and contract](../docs/api/callback-cadence.md) | Three releases and separate operation timing; correctness example only |
+| [Actual thread observation](cpp_thread_observation.cpp) | [Build and contract](../docs/api/thread-observation.md) | Native main-thread TID/current-CPU validity and worker-only read-only scheduling JSON; no audio-host or performance claim |
 | [Optional Vital SIMD interpolation](cpp_vital_runtime.cpp) | [Explicit external-dependency build](../docs/VITAL_RUNTIME.md) | `0 3 0 -4`; optional GPL dependency remains outside the default runtime |
 
 The audio example needs the `analysis` extra; the image example needs `images`.
@@ -129,3 +137,7 @@ The [Faust and Signalsmith study guide](../docs/api/faust.md) provides dependenc
 pins, build/measure commands, arithmetic/reset contracts and retained raw
 results. These examples reuse the public benchmark/provenance APIs and require
 explicit external source trees. They do not enable production backends.
+
+- [Compact exact RNE spline factors](cpp_spline_compact.cpp): explicit setup owner, ordinary-value/derivative checks and [FP lifetime/exception contract](../docs/api/spline-compact.md).
+
+- [Optional bounded exponential](cpp_bounded_exp.cpp): an explicit normal-input attempt with original libm fallback and [FP/domain limits](../docs/api/bounded-exp.md).

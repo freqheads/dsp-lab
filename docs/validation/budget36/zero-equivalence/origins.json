@@ -1,0 +1,253 @@
+{
+  "schema": "dsp-lab-budget36-zero-equivalence-retention-v1",
+  "scope": "Generic shared-block historical validation only; no plugin, sound, speed, hardware-deadline or optional-cadence equality claim. No generic header copied into VoxShift.",
+  "historical_scope": {
+    "candidate_body_sha256": "9dd6876857ad8b33fe9b471f43ba38837d40486a778da6fff22c62618c1a9700",
+    "published7c_header_comment_sha256": "93d49aaf828814023476cae04ea6b5a4b13135bfaa856d3fbd25f1f9ba912645",
+    "body_origin": "Root-retained historical pre-publication body9dd; first-line qualification comment changed for publication. Optional nominal-cadence policy was added later; historical records do not qualify that optional policy.",
+    "initial_probe_scope_failure": "Initial v1 reports zero numerical failures but its phase parameter did not shift all quiet/onset boundaries. Investigator008 records this coverage defect; source and raw result remain separate from corrected v2.",
+    "failed_setup": "blocked-zero-focused36.log retains missing-standard-include failures; corrected SDK-wrapper focused result remains separate. full-suite36.log retains initial missing optional Python dependencies; full-suite36-complete-env.log and shared-validation36.json retain later environment-corrected result.",
+    "historical_compile_argv_available": false,
+    "historical_binary_header_binding_independently_proven": false
+  },
+  "files": [
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36-initial.cpp",
+        "sha256": "707fc4d5b8e528f864dc459b27ac0cccdd9e76e9cb5944f8f0f25da44cd7e191",
+        "bytes": 3015
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36-initial.cpp",
+        "sha256": "707fc4d5b8e528f864dc459b27ac0cccdd9e76e9cb5944f8f0f25da44cd7e191",
+        "bytes": 3015
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36.cpp",
+        "sha256": "fc322fdfb13d7fa302b64ca7714509dfe0ae1ef3c534fda31af1212dd3a98e92",
+        "bytes": 3590
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36.cpp",
+        "sha256": "fc322fdfb13d7fa302b64ca7714509dfe0ae1ef3c534fda31af1212dd3a98e92",
+        "bytes": 3590
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36.json",
+        "sha256": "294f88ec1707e1213fef7f7242948881416f42b24ebf0ae96fee300644a93819",
+        "bytes": 83
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36.json",
+        "sha256": "294f88ec1707e1213fef7f7242948881416f42b24ebf0ae96fee300644a93819",
+        "bytes": 83
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36-v2.json",
+        "sha256": "517c485fcf4c01a5db0a16bfcd5be1461e3e4d7bcdff8fc19bacaf9fffe87ec8",
+        "bytes": 182
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36-v2.json",
+        "sha256": "517c485fcf4c01a5db0a16bfcd5be1461e3e4d7bcdff8fc19bacaf9fffe87ec8",
+        "bytes": 182
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36-v2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36-v2.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36-grid-default.json",
+        "sha256": "517c485fcf4c01a5db0a16bfcd5be1461e3e4d7bcdff8fc19bacaf9fffe87ec8",
+        "bytes": 182
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36-grid-default.json",
+        "sha256": "517c485fcf4c01a5db0a16bfcd5be1461e3e4d7bcdff8fc19bacaf9fffe87ec8",
+        "bytes": 182
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/zero-equivalence36-grid-default.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "retained": {
+        "relative_path": "historical/zero-equivalence36-grid-default.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/blocked-zero-focused36.log",
+        "sha256": "c4146f25b0f21154bb7183d09e9eee4cddaa20b0fbc59c16ef72a4bb2dfff718",
+        "bytes": 3796
+      },
+      "retained": {
+        "relative_path": "historical/blocked-zero-focused36.log",
+        "sha256": "c4146f25b0f21154bb7183d09e9eee4cddaa20b0fbc59c16ef72a4bb2dfff718",
+        "bytes": 3796
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/blocked-zero-focused36-sdk.log",
+        "sha256": "b4e129c02c8962db6e1e88e39fb9df5ccc6176e7c7589f9fedac0cb00535cfad",
+        "bytes": 318
+      },
+      "retained": {
+        "relative_path": "historical/blocked-zero-focused36-sdk.log",
+        "sha256": "b4e129c02c8962db6e1e88e39fb9df5ccc6176e7c7589f9fedac0cb00535cfad",
+        "bytes": 318
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/blocked-grid-focused36.log",
+        "sha256": "4a80cc4d3ae759d6e251ba55843641b31c9b016ea4b00c32e64b8cef2c75c12e",
+        "bytes": 318
+      },
+      "retained": {
+        "relative_path": "historical/blocked-grid-focused36.log",
+        "sha256": "4a80cc4d3ae759d6e251ba55843641b31c9b016ea4b00c32e64b8cef2c75c12e",
+        "bytes": 318
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/blocked-grid-nominal-focused36.log",
+        "sha256": "306568efc40b4122108895969dc651c2d27ef7eb4f4610379436dc14902acd81",
+        "bytes": 318
+      },
+      "retained": {
+        "relative_path": "historical/blocked-grid-nominal-focused36.log",
+        "sha256": "306568efc40b4122108895969dc651c2d27ef7eb4f4610379436dc14902acd81",
+        "bytes": 318
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/full-suite36.log",
+        "sha256": "5a2002f8b1c6c4e09af281d9c386e58cc6e27f1cfce030d4195ff04c644d85b6",
+        "bytes": 41706
+      },
+      "retained": {
+        "relative_path": "historical/full-suite36.log",
+        "sha256": "5a2002f8b1c6c4e09af281d9c386e58cc6e27f1cfce030d4195ff04c644d85b6",
+        "bytes": 41706
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/full-suite36-complete-env.log",
+        "sha256": "f5abcdc75227b9337f5714ceb6f7030a2d7e5582f34747b5bcd1dc338b80f7ed",
+        "bytes": 40202
+      },
+      "retained": {
+        "relative_path": "historical/full-suite36-complete-env.log",
+        "sha256": "f5abcdc75227b9337f5714ceb6f7030a2d7e5582f34747b5bcd1dc338b80f7ed",
+        "bytes": 40202
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/shared-validation36.json",
+        "sha256": "68c9ff0f5fd04065df7c0b7fe7d9f8940b9945a1ec943912d6b7d990235489ca",
+        "bytes": 1566
+      },
+      "retained": {
+        "relative_path": "historical/shared-validation36.json",
+        "sha256": "68c9ff0f5fd04065df7c0b7fe7d9f8940b9945a1ec943912d6b7d990235489ca",
+        "bytes": 1566
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/published-install-verification36.json",
+        "sha256": "d2cb39af268ad6350cc83f6dcd8d0d860c296d6baffdf27cce80a45a4f009d0d",
+        "bytes": 7167
+      },
+      "retained": {
+        "relative_path": "historical/published-install-verification36.json",
+        "sha256": "d2cb39af268ad6350cc83f6dcd8d0d860c296d6baffdf27cce80a45a4f009d0d",
+        "bytes": 7167
+      }
+    },
+    {
+      "origin": {
+        "path": "/private/tmp/voxshift-budget36/investigators/008.md",
+        "sha256": "33d95072140d41aec3044406c3c3bdcad3832a64efbf6c27501a944a6e69f61b",
+        "bytes": 2074
+      },
+      "retained": {
+        "relative_path": "historical/investigator008-initial-phase-coverage.md",
+        "sha256": "33d95072140d41aec3044406c3c3bdcad3832a64efbf6c27501a944a6e69f61b",
+        "bytes": 2074
+      }
+    }
+  ],
+  "portable_source": {
+    "path": "/private/tmp/voxshift-budget36/dsp-lab/docs/validation/budget36/zero-equivalence/zero-equivalence36-portable.cpp",
+    "sha256": "67955336933410b616125fc4ef4ca302a95be50da5b732bf23357b7ce893c996",
+    "bytes": 3648
+  },
+  "portable_change": "Only replace absolute old-environment include with required explicitly supplied frozen-header include macro; all numeric inputs/comparison/phase/FZ logic unchanged.",
+  "original_final_source": {
+    "path": "/private/tmp/voxshift-budget36/zero-equivalence36.cpp",
+    "sha256": "fc322fdfb13d7fa302b64ca7714509dfe0ae1ef3c534fda31af1212dd3a98e92",
+    "bytes": 3590
+  },
+  "original_preexisting_binary_identities": [
+    {
+      "path": "/private/tmp/voxshift-budget36/zero-equivalence36",
+      "sha256": "f1a0099664ce3cce12ba64f62ba91ced7e72a1d26bc0d4cd8b4d4bfbbef4597d",
+      "bytes": 37776
+    },
+    {
+      "path": "/private/tmp/voxshift-budget36/zero-equivalence36-v2",
+      "sha256": "174732797d527161ce18674ef8983b1cf17d034f2a88b7f56658bfd356b35595",
+      "bytes": 54504
+    },
+    {
+      "path": "/private/tmp/voxshift-budget36/zero-equivalence36-grid-default",
+      "sha256": "b0d54c65db75dac8aa06b2bdf4430d588db750721b1937671a796fde0441a3ab",
+      "bytes": 54656
+    }
+  ],
+  "existing_CXX_wrapper": {
+    "path": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88",
+    "bytes": 139
+  },
+  "cleanup_policy": "New probe binaries/depfile/compiler caches live in DSP Lab audio_workspace and are removed after fresh correctness run; historical original raw records/binaries are not deleted by this retention task."
+}

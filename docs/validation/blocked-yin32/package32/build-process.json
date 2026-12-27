@@ -1,0 +1,31 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "build",
+  "argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-m",
+    "build",
+    "--no-isolation",
+    "--outdir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/dist",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/source"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-m",
+    "build",
+    "--no-isolation",
+    "--outdir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/dist",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/source"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215675.282485,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215679.6729689,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/build.log",
+    "sha256": "2473f7db3e80abe2fb2a1013dc6b548b1295c08b9d78e0f55f2263e43665e52e"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "source_sha256": "50ed764e56b7d3252f6d0b01fc984d42d81bec91d088ed5cf22ee5336c951c8e",
+  "scope": "allocation/lifecycle and setup-only stack; no SDK, worker or performance",
+  "build": {
+    "argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-fno-fast-math",
+      "-pthread",
+      "-D_GNU_SOURCE=1",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fstack-usage",
+      "-I/private/tmp/voxshift-worker41-setup-stack/src/dsp_lab/include",
+      "/private/tmp/voxshift-worker41-setup-stack/tests/cpp/runtime_heap_staged_setup_contract_test.cpp",
+      "-o",
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-lkew2qco/setup-contract"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "binary_sha256": "d89ae9604ff05ae29a7930084271781e483c6dcb16d0aa1da4444d2376fb5d9f",
+  "stack_usage": {
+    "setup-contract.su": "tests/cpp/runtime_heap_staged_setup_contract_test.cpp:153:_Znwm\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:20:_ZN12_GLOBAL__N_18allocateEmb\t48\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:154:_Znam\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:155:_ZnwmRKSt9nothrow_t\t48\tstatic\n/private/tmp/voxshift-worker41-setup-stack/tests/cpp/runtime_heap_staged_setup_contract_test.cpp:__clang_call_terminate\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:156:_ZnamRKSt9nothrow_t\t48\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:157:_ZdlPv\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:158:_ZdaPv\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:159:_ZdlPvm\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:160:_ZdaPvm\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:161:_ZdlPvRKSt9nothrow_t\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:162:_ZdaPvRKSt9nothrow_t\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:163:main\t5408\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:118:_ZN12_GLOBAL__N_110smallSetupEPv\t128\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:257:_ZNSt3__110unique_ptrIN12_GLOBAL__N_110SmallStateENS_14default_deleteIS2_EEED1B9nqe220106Ev\t48\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:257:_ZNSt3__110unique_ptrIN7dsp_lab7runtime22CachedChebyshevHistoryILm9ELNS2_24CachedChebyshevPrecisionE0ELNS2_22CachedChebyshevBackendE1ELm2ELm64ELm1024ELm1024EyyEENS_14default_deleteIS6_EEED1B9nqe220106Ev\t32\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_certified_history.hpp:89:_ZN7dsp_lab7runtime21CertifiedDelayHistoryIfyE7prepareEmf\t112\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp:256:_ZN7dsp_lab7runtime22CachedChebyshevHistoryILm9ELNS0_24CachedChebyshevPrecisionE0ELNS0_22CachedChebyshevBackendE1ELm2ELm64ELm1024ELm1024EyyE17prepareHeapStagedINS0_21FloatStoredSincReaderIdLm64ELm1024ELm256EEEEEbRKNSt3__15arrayIPKNS0_21CertifiedDelayHistoryIfyEELm2EEEfRKT_\t5216\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp:128:_ZN7dsp_lab7runtime19CachedPower9HistoryILNS0_22CachedPower9EvaluationE1ELNS0_22CachedChebyshevBackendE1ELm64ELm1024ELm1024EyyE17prepareHeapStagedINS0_21FloatStoredSincReaderIdLm64ELm1024ELm256EEEEEbRKNSt3__15arrayIPKNS0_21CertifiedDelayHistoryIfyEELm2EEEfRKT_\t20656\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stdexcept:242:_ZNSt3__120__throw_length_errorB9nqe220106EPKc\t32\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stdexcept:155:_ZNSt12length_errorC1B9nqe220106EPKc\t16\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:1059:_ZNSt3__16vectorIfNS_9allocatorIfEEE6assignEmRKf\t48\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:792:_ZNSt3__16vectorIfNS_9allocatorIfEEE20__throw_length_errorB9nqe220106Ev\t16\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_resampling.hpp:48:_ZN7dsp_lab7runtime18WindowedSincReaderIdLm64ELm1024EE17prepareHeapStagedEdNS0_22SincPhaseInterpolationE\t192\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:123:_ZN7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE17prepareHeapStagedEdNS0_22SincPhaseInterpolationE\t80\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp:122:_ZN7dsp_lab7runtime22ChebyshevSincBasisPlanILm9ELm64ELm1024ELm1024EE11prepareBankERKNSt3__15arrayIdLm65600EEE\t5392\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp:228:_ZN7dsp_lab7runtime22CachedChebyshevHistoryILm9ELNS0_24CachedChebyshevPrecisionE0ELNS0_22CachedChebyshevBackendE1ELm2ELm64ELm1024ELm1024EyyE7prepareINS0_22ChebyshevSincBasisPlanILm9ELm64ELm1024ELm1024EEEEEbRKNSt3__15arrayIPKNS0_21CertifiedDelayHistoryIfyEELm2EEEfRKT_\t96\tstatic\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/vector.h:792:_ZNSt3__16vectorIN7dsp_lab7runtime22CachedChebyshevHistoryILm9ELNS2_24CachedChebyshevPrecisionE0ELNS2_22CachedChebyshevBackendE1ELm2ELm64ELm1024ELm1024EyyE5FrameENS_9allocatorIS7_EEE20__throw_length_errorB9nqe220106Ev\t16\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp:56:_ZN7dsp_lab7runtime6detail17PreparedPower9FirILm64EE7prepareERKNSt3__15arrayINS5_IdLm10EEELm64EEE\t5344\tstatic\nsrc/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:1115:_ZN7dsp_lab7runtime28PreparedFloatDeltaSincReaderIdLm64ELm1024ELm256EE13prepareDeltasEv\t32\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:_ZN12_GLOBAL__N_18allocateEmb.cold.1\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:_ZN12_GLOBAL__N_18allocateEmb.cold.2\t16\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.1\t32\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.2\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.3\t64\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.4\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.5\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:main.cold.6\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:OUTLINED_FUNCTION_0\t0\tstatic\ntests/cpp/runtime_heap_staged_setup_contract_test.cpp:0:OUTLINED_FUNCTION_1\t0\tstatic\n"
+  },
+  "runs": [
+    {
+      "arguments": [],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "reader_bytes=590608 prepared=0 fail_at=1 attempts=0 live=0\nreader_bytes=590608 prepared=1 fail_at=1 attempts=0 live=0\nFAIL plan staging failure false and freed\n"
+    }
+  ],
+  "status": "failed",
+  "error": "CalledProcessError(2, ['/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-lkew2qco/setup-contract'], '', 'reader_bytes=590608 prepared=0 fail_at=1 attempts=0 live=0\\nreader_bytes=590608 prepared=1 fail_at=1 attempts=0 live=0\\nFAIL plan staging failure false and freed\\n')",
+  "failed_argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-lkew2qco/setup-contract"
+  ],
+  "returncode": 2,
+  "stdout": "''",
+  "stderr": "'reader_bytes=590608 prepared=0 fail_at=1 attempts=0 live=0\\nreader_bytes=590608 prepared=1 fail_at=1 attempts=0 live=0\\nFAIL plan staging failure false and freed\\n'"
+}

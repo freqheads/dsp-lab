@@ -1,0 +1,495 @@
+{
+  "schema": "dsp-lab-interleave30-cmake-qualification-v1",
+  "status": "passed",
+  "started_unix": 1798193016.20134,
+  "version": "1.2.0.dev30",
+  "header_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "compiler_environment": {
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "PATH": "/private/tmp/dsp-lab-magnitude25-tools:/private/tmp/fatstack-memory-tools-venv/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS"
+  },
+  "tools": {
+    "/private/tmp/fatstack-memory-tools-venv/bin/cmake": {
+      "sha256": "e478c9dc67debcd36649fdb2ffabaed59e834e381e0d4d054131c4f872ef8148",
+      "version": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+    },
+    "/private/tmp/fatstack-memory-tools-venv/bin/ctest": {
+      "sha256": "0cceaa44881e40a7b55b1807b74948a78161c6b0e65dfb380d75e91dd67403c6",
+      "version": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/cmake",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30",
+        "-B",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build",
+        "-DDSP_LAB_BUILD_TESTS=ON",
+        "-DDSP_LAB_BUILD_EXAMPLES=ON",
+        "-DDSP_LAB_BUILD_CMSIS_NEON=OFF",
+        "-DDSP_LAB_BUILD_DSP56300_DRIVER=OFF",
+        "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-DCMAKE_CXX_FLAGS=-O2 -fno-fast-math",
+        "-DCMAKE_BUILD_TYPE=",
+        "-DCMAKE_INSTALL_PREFIX=/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed"
+      ],
+      "returncode": 0,
+      "stdout": "-- The CXX compiler identification is AppleClang 21.0.0.21000334\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /private/tmp/dsp-lab-magnitude25-tools/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- Configuring done (1.3s)\n-- Generating done (0.4s)\n-- Build files have been written to: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/cmake",
+        "--build",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build",
+        "--parallel",
+        "2"
+      ],
+      "returncode": 0,
+      "stdout": "[  0%] Building CXX object CMakeFiles/dsp-lab-resampling-example.dir/examples/cpp_resampling.cpp.o\n[  0%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-example.dir/examples/cpp_prepared_fft.cpp.o\n[  1%] Linking CXX executable dsp-lab-resampling-example\n[  2%] Linking CXX executable dsp-lab-prepared-fft-example\n[  2%] Built target dsp-lab-resampling-example\n[  2%] Built target dsp-lab-prepared-fft-example\n[  3%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-example.dir/examples/cpp_neumaier_policies.cpp.o\n[  4%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-example.dir/examples/cpp_neumaier_startup.cpp.o\n[  4%] Linking CXX executable dsp-lab-neumaier-startup-example\n[  4%] Linking CXX executable dsp-lab-neumaier-policies-example\n[  4%] Built target dsp-lab-neumaier-policies-example\n[  4%] Built target dsp-lab-neumaier-startup-example\n[  5%] Building CXX object CMakeFiles/dsp-lab-neumaier-interleave-example.dir/examples/cpp_neumaier_interleave.cpp.o\n[  6%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-example.dir/examples/cpp_neumaier_soa_twosum.cpp.o\n[  6%] Linking CXX executable dsp-lab-neumaier-soa-twosum-example\n[  6%] Linking CXX executable dsp-lab-neumaier-interleave-example\n[  6%] Built target dsp-lab-neumaier-soa-twosum-example\n[  6%] Built target dsp-lab-neumaier-interleave-example\n[  6%] Building CXX object CMakeFiles/dsp-lab-lpc-example.dir/examples/cpp_lpc.cpp.o\n[  6%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-example.dir/examples/cpp_burg_lpc.cpp.o\n[  7%] Linking CXX executable dsp-lab-burg-lpc-example\n[  8%] Linking CXX executable dsp-lab-lpc-example\n[  8%] Built target dsp-lab-burg-lpc-example\n[  8%] Built target dsp-lab-lpc-example\n[  8%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-example.dir/examples/cpp_lpc_conditioning.cpp.o\n[  9%] Building CXX object CMakeFiles/dsp-lab-spline-example.dir/examples/cpp_spline.cpp.o\n[ 10%] Linking CXX executable dsp-lab-lpc-conditioning-example\n[ 10%] Linking CXX executable dsp-lab-spline-example\n[ 10%] Built target dsp-lab-lpc-conditioning-example\n[ 10%] Built target dsp-lab-spline-example\n[ 10%] Building CXX object CMakeFiles/dsp-lab-runtime-performance-example.dir/examples/cpp_runtime_performance.cpp.o\n[ 11%] Building CXX object CMakeFiles/dsp-lab-words-example.dir/examples/cpp_words.cpp.o\n[ 12%] Linking CXX executable dsp-lab-runtime-performance-example\n[ 12%] Built target dsp-lab-runtime-performance-example\n[ 13%] Linking CXX executable dsp-lab-words-example\n[ 13%] Building CXX object CMakeFiles/dsp-lab-runtime-profile-example.dir/examples/cpp_runtime_profile.cpp.o\n[ 13%] Built target dsp-lab-words-example\n[ 13%] Building CXX object CMakeFiles/dsp-lab-runtime-example.dir/examples/cpp_runtime.cpp.o\n[ 14%] Linking CXX executable dsp-lab-runtime-example\n[ 15%] Linking CXX executable dsp-lab-runtime-profile-example\n[ 15%] Built target dsp-lab-runtime-example\n[ 15%] Built target dsp-lab-runtime-profile-example\n[ 15%] Building CXX object CMakeFiles/dsp-lab-runtime-blocks-example.dir/examples/cpp_runtime_blocks.cpp.o\n[ 16%] Building CXX object CMakeFiles/dsp-lab-ui-plotter-example.dir/examples/cpp_ui_plotter.cpp.o\n[ 16%] Linking CXX executable dsp-lab-ui-plotter-example\n[ 16%] Built target dsp-lab-ui-plotter-example\n[ 17%] Building CXX object CMakeFiles/dsp-lab-ui-spectrum-example.dir/examples/cpp_ui_spectrum.cpp.o\n[ 18%] Linking CXX executable dsp-lab-runtime-blocks-example\n[ 18%] Built target dsp-lab-runtime-blocks-example\n[ 19%] Building CXX object CMakeFiles/dsp-lab-ui-scalar-widgets-example.dir/examples/cpp_ui_scalar_widgets.cpp.o\n[ 19%] Linking CXX executable dsp-lab-ui-spectrum-example\n[ 19%] Built target dsp-lab-ui-spectrum-example\n[ 19%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-off-test.dir/tests/cpp/runtime_prepared_fft_test.cpp.o\n[ 19%] Linking CXX executable dsp-lab-ui-scalar-widgets-example\n[ 19%] Built target dsp-lab-ui-scalar-widgets-example\n[ 19%] Building CXX object CMakeFiles/dsp-lab-prepared-fft-fast-test.dir/tests/cpp/runtime_prepared_fft_test.cpp.o\n[ 20%] Linking CXX executable dsp-lab-prepared-fft-off-test\n[ 20%] Built target dsp-lab-prepared-fft-off-test\n[ 21%] Linking CXX executable dsp-lab-prepared-fft-fast-test\n[ 22%] Building CXX object CMakeFiles/dsp-lab-coordinate-view-api-test.dir/tests/cpp/runtime_coordinate_view_api_test.cpp.o\n[ 22%] Built target dsp-lab-prepared-fft-fast-test\n[ 23%] Building CXX object CMakeFiles/dsp-lab-runtime-resampling-test.dir/tests/cpp/runtime_resampling_test.cpp.o\n[ 23%] Linking CXX executable dsp-lab-coordinate-view-api-test\n[ 23%] Built target dsp-lab-coordinate-view-api-test\n[ 23%] Building CXX object CMakeFiles/dsp-lab-runtime-period-hints-test.dir/tests/cpp/runtime_period_hints_test.cpp.o\n[ 23%] Linking CXX executable dsp-lab-runtime-resampling-test\n[ 23%] Built target dsp-lab-runtime-resampling-test\n[ 23%] Building CXX object CMakeFiles/dsp-lab-runtime-lpc-test.dir/tests/cpp/runtime_lpc_test.cpp.o\n[ 24%] Linking CXX executable dsp-lab-runtime-period-hints-test\n[ 24%] Built target dsp-lab-runtime-period-hints-test\n[ 24%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-off-test.dir/tests/cpp/runtime_burg_lpc_test.cpp.o\n[ 25%] Linking CXX executable dsp-lab-runtime-lpc-test\n[ 25%] Built target dsp-lab-runtime-lpc-test\n[ 25%] Building CXX object CMakeFiles/dsp-lab-burg-lpc-fast-test.dir/tests/cpp/runtime_burg_lpc_test.cpp.o\n[ 26%] Linking CXX executable dsp-lab-burg-lpc-off-test\n[ 26%] Built target dsp-lab-burg-lpc-off-test\n[ 26%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-off-test.dir/tests/cpp/runtime_lpc_conditioning_test.cpp.o\n[ 27%] Linking CXX executable dsp-lab-burg-lpc-fast-test\n[ 27%] Built target dsp-lab-burg-lpc-fast-test\n[ 27%] Building CXX object CMakeFiles/dsp-lab-lpc-conditioning-fast-test.dir/tests/cpp/runtime_lpc_conditioning_test.cpp.o\n[ 28%] Linking CXX executable dsp-lab-lpc-conditioning-off-test\n[ 28%] Built target dsp-lab-lpc-conditioning-off-test\n[ 29%] Building CXX object CMakeFiles/dsp-lab-spline-off-test.dir/tests/cpp/runtime_spline_test.cpp.o\n[ 30%] Linking CXX executable dsp-lab-lpc-conditioning-fast-test\n[ 30%] Linking CXX executable dsp-lab-spline-off-test\n[ 30%] Built target dsp-lab-lpc-conditioning-fast-test\n[ 30%] Built target dsp-lab-spline-off-test\n[ 31%] Building CXX object CMakeFiles/dsp-lab-spline-fast-test.dir/tests/cpp/runtime_spline_test.cpp.o\n[ 32%] Building CXX object CMakeFiles/dsp-lab-delayed-last-vector-test.dir/tests/cpp/runtime_delayed_last_test.cpp.o\n[ 33%] Linking CXX executable dsp-lab-delayed-last-vector-test\n[ 33%] Linking CXX executable dsp-lab-spline-fast-test\n[ 33%] Built target dsp-lab-delayed-last-vector-test\n[ 33%] Built target dsp-lab-spline-fast-test\n[ 34%] Building CXX object CMakeFiles/dsp-lab-delayed-last-scalar-test.dir/tests/cpp/runtime_delayed_last_test.cpp.o\n[ 35%] Building CXX object CMakeFiles/dsp-lab-cpu-policies-vector-test.dir/tests/cpp/runtime_cpu_policies_test.cpp.o\n[ 35%] Linking CXX executable dsp-lab-cpu-policies-vector-test\n[ 35%] Linking CXX executable dsp-lab-delayed-last-scalar-test\n[ 35%] Built target dsp-lab-cpu-policies-vector-test\n[ 35%] Built target dsp-lab-delayed-last-scalar-test\n[ 36%] Building CXX object CMakeFiles/dsp-lab-runtime-profile-test.dir/tests/cpp/runtime_profile_test.cpp.o\n[ 37%] Building CXX object CMakeFiles/dsp-lab-cpu-policies-scalar-test.dir/tests/cpp/runtime_cpu_policies_test.cpp.o\n[ 37%] Linking CXX executable dsp-lab-cpu-policies-scalar-test\n[ 37%] Built target dsp-lab-cpu-policies-scalar-test\n[ 38%] Building CXX object CMakeFiles/dsp-lab-runtime-test.dir/tests/cpp/runtime_test.cpp.o\n[ 38%] Linking CXX executable dsp-lab-runtime-profile-test\n[ 38%] Built target dsp-lab-runtime-profile-test\n[ 38%] Building CXX object CMakeFiles/dsp-lab-fir-test.dir/tests/cpp/fir_test.cpp.o\n[ 38%] Linking CXX executable dsp-lab-runtime-test\n[ 38%] Built target dsp-lab-runtime-test\n[ 38%] Building CXX object CMakeFiles/dsp-lab-runtime-pitch-test.dir/tests/cpp/runtime_pitch_test.cpp.o\n[ 39%] Linking CXX executable dsp-lab-fir-test\n[ 39%] Built target dsp-lab-fir-test\n[ 39%] Building CXX object CMakeFiles/dsp-lab-runtime-pitch-contract-fast-test.dir/tests/cpp/runtime_pitch_test.cpp.o\n[ 40%] Linking CXX executable dsp-lab-runtime-pitch-test\n[ 40%] Built target dsp-lab-runtime-pitch-test\n[ 41%] Building CXX object CMakeFiles/dsp-lab-negative-difference-off-test.dir/tests/cpp/runtime_neumaier_negative_repair_test.cpp.o\n[ 42%] Linking CXX executable dsp-lab-runtime-pitch-contract-fast-test\n[ 42%] Built target dsp-lab-runtime-pitch-contract-fast-test\n[ 42%] Building CXX object CMakeFiles/dsp-lab-negative-difference-fast-test.dir/tests/cpp/runtime_neumaier_negative_repair_test.cpp.o\n[ 42%] Linking CXX executable dsp-lab-negative-difference-off-test\n[ 42%] Built target dsp-lab-negative-difference-off-test\n[ 43%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-off-test.dir/tests/cpp/runtime_neumaier_policies_test.cpp.o\n[ 44%] Linking CXX executable dsp-lab-negative-difference-fast-test\n[ 44%] Built target dsp-lab-negative-difference-fast-test\n[ 45%] Building CXX object CMakeFiles/dsp-lab-neumaier-policies-fast-test.dir/tests/cpp/runtime_neumaier_policies_test.cpp.o\n[ 45%] Linking CXX executable dsp-lab-neumaier-policies-off-test\n[ 45%] Built target dsp-lab-neumaier-policies-off-test\n[ 46%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-default-test.dir/tests/cpp/runtime_neumaier_soa_twosum_test.cpp.o\n[ 46%] Linking CXX executable dsp-lab-neumaier-policies-fast-test\n[ 46%] Built target dsp-lab-neumaier-policies-fast-test\n[ 47%] Building CXX object CMakeFiles/dsp-lab-neumaier-soa-twosum-off-test.dir/tests/cpp/runtime_neumaier_soa_twosum_test.cpp.o\n[ 47%] Linking CXX executable dsp-lab-neumaier-soa-twosum-default-test\n[ 47%] Built target dsp-lab-neumaier-soa-twosum-default-test\n[ 48%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-off-test.dir/tests/cpp/runtime_neumaier_startup_test.cpp.o\n[ 48%] Linking CXX executable dsp-lab-neumaier-soa-twosum-off-test\n[ 48%] Built target dsp-lab-neumaier-soa-twosum-off-test\n[ 49%] Building CXX object CMakeFiles/dsp-lab-neumaier-startup-fast-test.dir/tests/cpp/runtime_neumaier_startup_test.cpp.o\n[ 49%] Linking CXX executable dsp-lab-neumaier-startup-off-test\n[ 49%] Built target dsp-lab-neumaier-startup-off-test\n[ 49%] Building CXX object CMakeFiles/dsp-lab-negative-difference-example.dir/examples/cpp_negative_difference_repair.cpp.o\n[ 49%] Linking CXX executable dsp-lab-neumaier-startup-fast-test\n[ 49%] Built target dsp-lab-neumaier-startup-fast-test\n[ 50%] Building CXX object CMakeFiles/dsp-lab-ui-plotter-test.dir/tests/cpp/ui_plotter_test.cpp.o\n[ 51%] Linking CXX executable dsp-lab-negative-difference-example\n[ 51%] Linking CXX executable dsp-lab-ui-plotter-test\n[ 51%] Built target dsp-lab-negative-difference-example\n[ 51%] Built target dsp-lab-ui-plotter-test\n[ 52%] Building CXX object CMakeFiles/dsp-lab-ui-spectrum-test.dir/tests/cpp/ui_spectrum_test.cpp.o\n[ 53%] Building CXX object CMakeFiles/dsp-lab-ui-scalar-widgets-test.dir/tests/cpp/ui_scalar_widgets_test.cpp.o\n[ 53%] Linking CXX executable dsp-lab-ui-scalar-widgets-test\n[ 53%] Linking CXX executable dsp-lab-ui-spectrum-test\n[ 53%] Built target dsp-lab-ui-scalar-widgets-test\n[ 53%] Built target dsp-lab-ui-spectrum-test\n[ 53%] Building CXX object CMakeFiles/dsp-lab-runtime-pair-vector-test.dir/tests/cpp/runtime_pair_test.cpp.o\n[ 53%] Building CXX object CMakeFiles/dsp-lab-runtime-pair-scalar-test.dir/tests/cpp/runtime_pair_test.cpp.o\n[ 54%] Linking CXX executable dsp-lab-runtime-pair-vector-test\n[ 55%] Linking CXX executable dsp-lab-runtime-pair-scalar-test\n[ 55%] Built target dsp-lab-runtime-pair-vector-test\n[ 55%] Built target dsp-lab-runtime-pair-scalar-test\n[ 55%] Building CXX object CMakeFiles/dsp-lab-rt-resource-test.dir/tests/cpp/rt_resource_test.cpp.o\n[ 55%] Building CXX object CMakeFiles/dsp-lab-runtime-blocks-test.dir/tests/cpp/runtime_blocks_test.cpp.o\n[ 56%] Linking CXX executable dsp-lab-runtime-blocks-test\n[ 56%] Built target dsp-lab-runtime-blocks-test\n[ 57%] Linking CXX executable dsp-lab-rt-resource-test\n[ 58%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o\n[ 58%] Built target dsp-lab-rt-resource-test\n[ 59%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o\n[ 59%] Linking CXX executable dsp-lab-paired-real-fft-example\n[ 59%] Built target dsp-lab-paired-real-fft-example\n[ 60%] Building CXX object CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o\n[ 61%] Linking CXX executable dsp-lab-paired-real-fft-off-test\n[ 61%] Built target dsp-lab-paired-real-fft-off-test\n[ 62%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-example.dir/examples/cpp_cached_read_session.cpp.o\n[ 62%] Linking CXX executable dsp-lab-paired-real-fft-fast-test\n[ 62%] Built target dsp-lab-paired-real-fft-fast-test\n[ 63%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-example.dir/examples/cpp_paired_cache_view.cpp.o\n[ 63%] Linking CXX executable dsp-lab-cached-read-session-example\n[ 63%] Built target dsp-lab-cached-read-session-example\n[ 64%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-off-test.dir/tests/cpp/runtime_paired_cache_view_test.cpp.o\n[ 64%] Linking CXX executable dsp-lab-paired-cache-view-example\n[ 64%] Built target dsp-lab-paired-cache-view-example\n[ 65%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-off-test.dir/tests/cpp/runtime_cached_read_session_test.cpp.o\n[ 65%] Linking CXX executable dsp-lab-paired-cache-view-off-test\n[ 65%] Built target dsp-lab-paired-cache-view-off-test\n[ 66%] Building CXX object CMakeFiles/dsp-lab-paired-cache-view-fast-test.dir/tests/cpp/runtime_paired_cache_view_test.cpp.o\n[ 66%] Linking CXX executable dsp-lab-cached-read-session-off-test\n[ 66%] Built target dsp-lab-cached-read-session-off-test\n[ 66%] Linking CXX executable dsp-lab-paired-cache-view-fast-test\n[ 67%] Building CXX object CMakeFiles/dsp-lab-cached-read-session-fast-test.dir/tests/cpp/runtime_cached_read_session_test.cpp.o\n[ 67%] Built target dsp-lab-paired-cache-view-fast-test\n[ 67%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-example.dir/examples/cpp_binary_scale_product.cpp.o\n[ 68%] Linking CXX executable dsp-lab-binary-scale-product-example\n[ 68%] Built target dsp-lab-binary-scale-product-example\n[ 68%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-off-test.dir/tests/cpp/runtime_binary_scale_product_test.cpp.o\n[ 69%] Linking CXX executable dsp-lab-binary-scale-product-off-test\n[ 69%] Built target dsp-lab-binary-scale-product-off-test\n[ 69%] Building CXX object CMakeFiles/dsp-lab-binary-scale-product-fast-test.dir/tests/cpp/runtime_binary_scale_product_test.cpp.o\n[ 69%] Linking CXX executable dsp-lab-cached-read-session-fast-test\n[ 69%] Built target dsp-lab-cached-read-session-fast-test\n[ 70%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-example.dir/examples/cpp_certified_periodic.cpp.o\n[ 71%] Linking CXX executable dsp-lab-binary-scale-product-fast-test\n[ 71%] Built target dsp-lab-binary-scale-product-fast-test\n[ 72%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-off-test.dir/tests/cpp/runtime_certified_periodic_test.cpp.o\n[ 72%] Linking CXX executable dsp-lab-certified-periodic-example\n[ 72%] Built target dsp-lab-certified-periodic-example\n[ 73%] Building CXX object CMakeFiles/dsp-lab-certified-periodic-fast-test.dir/tests/cpp/runtime_certified_periodic_test.cpp.o\n[ 73%] Linking CXX executable dsp-lab-certified-periodic-off-test\n[ 73%] Built target dsp-lab-certified-periodic-off-test\n[ 73%] Building CXX object CMakeFiles/dsp-lab-cached-power9-example.dir/examples/cpp_cached_power9_history.cpp.o\n[ 73%] Linking CXX executable dsp-lab-certified-periodic-fast-test\n[ 73%] Built target dsp-lab-certified-periodic-fast-test\n[ 73%] Building CXX object CMakeFiles/dsp-lab-cached-power9-off-test.dir/tests/cpp/runtime_cached_power9_test.cpp.o\n[ 74%] Linking CXX executable dsp-lab-cached-power9-example\n[ 74%] Built target dsp-lab-cached-power9-example\n[ 74%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fallback-off-test.dir/tests/cpp/runtime_cached_power9_fallback_test.cpp.o\n[ 75%] Linking CXX executable dsp-lab-cached-power9-fallback-off-test\n[ 75%] Built target dsp-lab-cached-power9-fallback-off-test\n[ 75%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fast-test.dir/tests/cpp/runtime_cached_power9_test.cpp.o\n[ 76%] Linking CXX executable dsp-lab-cached-power9-off-test\n[ 76%] Built target dsp-lab-cached-power9-off-test\n[ 76%] Building CXX object CMakeFiles/dsp-lab-cached-power9-fallback-fast-test.dir/tests/cpp/runtime_cached_power9_fallback_test.cpp.o\n[ 77%] Linking CXX executable dsp-lab-cached-power9-fallback-fast-test\n[ 77%] Built target dsp-lab-cached-power9-fallback-fast-test\n[ 78%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-default-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 79%] Linking CXX executable dsp-lab-cached-power9-fast-test\n[ 79%] Built target dsp-lab-cached-power9-fast-test\n[ 80%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-default-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 80%] Linking CXX executable dsp-lab-cached-push-spans-default-reference\n[ 80%] Built target dsp-lab-cached-push-spans-default-reference\n[ 81%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-off-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 81%] Linking CXX executable dsp-lab-cached-push-spans-default-candidate\n[ 81%] Built target dsp-lab-cached-push-spans-default-candidate\n[ 82%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-off-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 82%] Linking CXX executable dsp-lab-cached-push-spans-off-reference\n[ 82%] Built target dsp-lab-cached-push-spans-off-reference\n[ 83%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-rounding-aware-reference.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 83%] Linking CXX executable dsp-lab-cached-push-spans-off-candidate\n[ 83%] Built target dsp-lab-cached-push-spans-off-candidate\n[ 84%] Building CXX object CMakeFiles/dsp-lab-cached-push-spans-rounding-aware-candidate.dir/tests/cpp/runtime_cached_push_spans_test.cpp.o\n[ 84%] Linking CXX executable dsp-lab-cached-push-spans-rounding-aware-reference\n[ 84%] Built target dsp-lab-cached-push-spans-rounding-aware-reference\n[ 85%] Building CXX object CMakeFiles/dsp-lab-spline-compact-example.dir/examples/cpp_spline_compact.cpp.o\n[ 85%] Linking CXX executable dsp-lab-cached-push-spans-rounding-aware-candidate\n[ 85%] Built target dsp-lab-cached-push-spans-rounding-aware-candidate\n[ 86%] Building CXX object CMakeFiles/dsp-lab-spline-compact-off-test.dir/tests/cpp/runtime_spline_compact_test.cpp.o\n[ 86%] Linking CXX executable dsp-lab-spline-compact-example\n[ 86%] Built target dsp-lab-spline-compact-example\n[ 87%] Building CXX object CMakeFiles/dsp-lab-spline-compact-fast-test.dir/tests/cpp/runtime_spline_compact_test.cpp.o\n[ 87%] Linking CXX executable dsp-lab-spline-compact-off-test\n[ 87%] Built target dsp-lab-spline-compact-off-test\n[ 87%] Building CXX object CMakeFiles/dsp-lab-bounded-exp-example.dir/examples/cpp_bounded_exp.cpp.o\n[ 88%] Linking CXX executable dsp-lab-bounded-exp-example\n[ 88%] Linking CXX executable dsp-lab-spline-compact-fast-test\n[ 88%] Built target dsp-lab-bounded-exp-example\n[ 88%] Built target dsp-lab-spline-compact-fast-test\n[ 88%] Building CXX object CMakeFiles/dsp-lab-bounded-exp-test.dir/tests/cpp/runtime_bounded_exp_test.cpp.o\n[ 88%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-example.dir/examples/cpp_exact_unary_cache.cpp.o\n[ 89%] Linking CXX executable dsp-lab-exact-unary-cache-example\n[ 90%] Linking CXX executable dsp-lab-bounded-exp-test\n[ 90%] Built target dsp-lab-exact-unary-cache-example\n[ 90%] Built target dsp-lab-bounded-exp-test\n[ 90%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-off-test.dir/tests/cpp/runtime_exact_unary_cache_test.cpp.o\n[ 90%] Building CXX object CMakeFiles/dsp-lab-exact-unary-cache-fast-test.dir/tests/cpp/runtime_exact_unary_cache_test.cpp.o\n[ 91%] Linking CXX executable dsp-lab-exact-unary-cache-fast-test\n[ 92%] Linking CXX executable dsp-lab-exact-unary-cache-off-test\n[ 92%] Built target dsp-lab-exact-unary-cache-fast-test\n[ 92%] Built target dsp-lab-exact-unary-cache-off-test\n[ 92%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-default-test.dir/tests/cpp/runtime_bounded_hypot_test.cpp.o\n[ 92%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-example.dir/examples/cpp_bounded_hypot.cpp.o\n[ 93%] Linking CXX executable dsp-lab-bounded-hypot-example\n[ 94%] Linking CXX executable dsp-lab-bounded-hypot-default-test\n[ 94%] Built target dsp-lab-bounded-hypot-example\n[ 94%] Building CXX object CMakeFiles/dsp-lab-bounded-hypot-off-test.dir/tests/cpp/runtime_bounded_hypot_test.cpp.o\n[ 94%] Built target dsp-lab-bounded-hypot-default-test\n[ 94%] Building CXX object CMakeFiles/dsp-lab-fft-yin-example.dir/examples/cpp_fft_yin.cpp.o\n[ 95%] Linking CXX executable dsp-lab-bounded-hypot-off-test\n[ 96%] Linking CXX executable dsp-lab-fft-yin-example\n[ 96%] Built target dsp-lab-bounded-hypot-off-test\n[ 96%] Built target dsp-lab-fft-yin-example\n[ 96%] Building CXX object CMakeFiles/dsp-lab-fft-yin-curve-default-test.dir/tests/cpp/runtime_fft_yin_curve_test.cpp.o\n[ 96%] Building CXX object CMakeFiles/dsp-lab-fft-yin-tracker-default-test.dir/tests/cpp/runtime_fft_yin_test.cpp.o\n[ 97%] Linking CXX executable dsp-lab-fft-yin-curve-default-test\n[ 97%] Built target dsp-lab-fft-yin-curve-default-test\n[ 97%] Building CXX object CMakeFiles/dsp-lab-fft-yin-curve-off-test.dir/tests/cpp/runtime_fft_yin_curve_test.cpp.o\n[ 98%] Linking CXX executable dsp-lab-fft-yin-tracker-default-test\n[ 98%] Built target dsp-lab-fft-yin-tracker-default-test\n[ 98%] Building CXX object CMakeFiles/dsp-lab-fft-yin-tracker-off-test.dir/tests/cpp/runtime_fft_yin_test.cpp.o\n[ 99%] Linking CXX executable dsp-lab-fft-yin-curve-off-test\n[ 99%] Built target dsp-lab-fft-yin-curve-off-test\n[100%] Linking CXX executable dsp-lab-fft-yin-tracker-off-test\n[100%] Built target dsp-lab-fft-yin-tracker-off-test\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/ctest",
+        "--test-dir",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build",
+        "--output-on-failure",
+        "--parallel",
+        "1",
+        "--output-junit",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/ctest.xml"
+      ],
+      "returncode": 0,
+      "stdout": "Test project /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build\n      Start  1: dsp-lab-prepared-fft-off\n 1/65 Test  #1: dsp-lab-prepared-fft-off ...................   Passed    0.28 sec\n      Start  2: dsp-lab-prepared-fft-fast\n 2/65 Test  #2: dsp-lab-prepared-fft-fast ..................   Passed    0.18 sec\n      Start  3: dsp-lab-coordinate-view-api\n 3/65 Test  #3: dsp-lab-coordinate-view-api ................   Passed    0.21 sec\n      Start  4: dsp-lab-runtime-resampling\n 4/65 Test  #4: dsp-lab-runtime-resampling .................   Passed    0.19 sec\n      Start  5: dsp-lab-runtime-period-hints\n 5/65 Test  #5: dsp-lab-runtime-period-hints ...............   Passed    0.21 sec\n      Start  6: dsp-lab-runtime-lpc\n 6/65 Test  #6: dsp-lab-runtime-lpc ........................   Passed    0.19 sec\n      Start  7: dsp-lab-burg-lpc-off\n 7/65 Test  #7: dsp-lab-burg-lpc-off .......................   Passed    0.17 sec\n      Start  8: dsp-lab-burg-lpc-fast\n 8/65 Test  #8: dsp-lab-burg-lpc-fast ......................   Passed    0.16 sec\n      Start  9: dsp-lab-lpc-conditioning-off\n 9/65 Test  #9: dsp-lab-lpc-conditioning-off ...............   Passed    0.15 sec\n      Start 10: dsp-lab-lpc-conditioning-fast\n10/65 Test #10: dsp-lab-lpc-conditioning-fast ..............   Passed    0.15 sec\n      Start 11: dsp-lab-spline-off\n11/65 Test #11: dsp-lab-spline-off .........................   Passed    0.19 sec\n      Start 12: dsp-lab-spline-fast\n12/65 Test #12: dsp-lab-spline-fast ........................   Passed    0.16 sec\n      Start 13: dsp-lab-delayed-last-vector\n13/65 Test #13: dsp-lab-delayed-last-vector ................   Passed    0.15 sec\n      Start 14: dsp-lab-delayed-last-scalar\n14/65 Test #14: dsp-lab-delayed-last-scalar ................   Passed    0.15 sec\n      Start 15: dsp-lab-cpu-policies-vector\n15/65 Test #15: dsp-lab-cpu-policies-vector ................   Passed    0.15 sec\n      Start 16: dsp-lab-cpu-policies-scalar\n16/65 Test #16: dsp-lab-cpu-policies-scalar ................   Passed    0.16 sec\n      Start 17: dsp-lab-runtime-profile\n17/65 Test #17: dsp-lab-runtime-profile ....................   Passed    0.24 sec\n      Start 18: dsp-lab-runtime\n18/65 Test #18: dsp-lab-runtime ............................   Passed    0.16 sec\n      Start 19: dsp-lab-fir\n19/65 Test #19: dsp-lab-fir ................................   Passed    0.15 sec\n      Start 20: dsp-lab-runtime-pitch\n20/65 Test #20: dsp-lab-runtime-pitch ......................   Passed    0.61 sec\n      Start 21: dsp-lab-runtime-pitch-contract-fast\n21/65 Test #21: dsp-lab-runtime-pitch-contract-fast ........   Passed    0.67 sec\n      Start 22: dsp-lab-negative-difference-off\n22/65 Test #22: dsp-lab-negative-difference-off ............   Passed    0.20 sec\n      Start 23: dsp-lab-negative-difference-fast\n23/65 Test #23: dsp-lab-negative-difference-fast ...........   Passed    0.15 sec\n      Start 24: dsp-lab-neumaier-policies-off\n24/65 Test #24: dsp-lab-neumaier-policies-off ..............   Passed    0.15 sec\n      Start 25: dsp-lab-neumaier-policies-fast\n25/65 Test #25: dsp-lab-neumaier-policies-fast .............   Passed    0.16 sec\n      Start 26: dsp-lab-neumaier-soa-twosum-default\n26/65 Test #26: dsp-lab-neumaier-soa-twosum-default ........   Passed    0.19 sec\n      Start 27: dsp-lab-neumaier-soa-twosum-off\n27/65 Test #27: dsp-lab-neumaier-soa-twosum-off ............   Passed    0.20 sec\n      Start 28: dsp-lab-neumaier-startup-off\n28/65 Test #28: dsp-lab-neumaier-startup-off ...............   Passed    0.89 sec\n      Start 29: dsp-lab-neumaier-startup-fast\n29/65 Test #29: dsp-lab-neumaier-startup-fast ..............   Passed    0.90 sec\n      Start 30: dsp-lab-negative-difference-example\n30/65 Test #30: dsp-lab-negative-difference-example ........   Passed    0.22 sec\n      Start 31: dsp-lab-ui-plotter\n31/65 Test #31: dsp-lab-ui-plotter .........................   Passed    0.16 sec\n      Start 32: dsp-lab-ui-spectrum\n32/65 Test #32: dsp-lab-ui-spectrum ........................   Passed    0.16 sec\n      Start 33: dsp-lab-ui-scalar-widgets\n33/65 Test #33: dsp-lab-ui-scalar-widgets ..................   Passed    0.16 sec\n      Start 34: dsp-lab-runtime-pair-vector\n34/65 Test #34: dsp-lab-runtime-pair-vector ................   Passed    0.17 sec\n      Start 35: dsp-lab-runtime-pair-scalar\n35/65 Test #35: dsp-lab-runtime-pair-scalar ................   Passed    0.15 sec\n      Start 36: dsp-lab-rt-resource\n36/65 Test #36: dsp-lab-rt-resource ........................   Passed    0.29 sec\n      Start 37: dsp-lab-runtime-blocks\n37/65 Test #37: dsp-lab-runtime-blocks .....................   Passed    0.16 sec\n      Start 38: dsp-lab-paired-real-fft-off\n38/65 Test #38: dsp-lab-paired-real-fft-off ................   Passed    0.18 sec\n      Start 39: dsp-lab-paired-real-fft-fast\n39/65 Test #39: dsp-lab-paired-real-fft-fast ...............   Passed    0.18 sec\n      Start 40: dsp-lab-paired-cache-view-off\n40/65 Test #40: dsp-lab-paired-cache-view-off ..............   Passed    0.19 sec\n      Start 41: dsp-lab-cached-read-session-off\n41/65 Test #41: dsp-lab-cached-read-session-off ............   Passed    0.19 sec\n      Start 42: dsp-lab-paired-cache-view-fast\n42/65 Test #42: dsp-lab-paired-cache-view-fast .............   Passed    0.19 sec\n      Start 43: dsp-lab-cached-read-session-fast\n43/65 Test #43: dsp-lab-cached-read-session-fast ...........   Passed    0.17 sec\n      Start 44: dsp-lab-binary-scale-product-off\n44/65 Test #44: dsp-lab-binary-scale-product-off ...........   Passed    0.26 sec\n      Start 45: dsp-lab-binary-scale-product-fast\n45/65 Test #45: dsp-lab-binary-scale-product-fast ..........   Passed    0.28 sec\n      Start 46: dsp-lab-certified-periodic-off\n46/65 Test #46: dsp-lab-certified-periodic-off .............   Passed    0.22 sec\n      Start 47: dsp-lab-certified-periodic-fast\n47/65 Test #47: dsp-lab-certified-periodic-fast ............   Passed    0.21 sec\n      Start 48: dsp-lab-cached-power9-off\n48/65 Test #48: dsp-lab-cached-power9-off ..................   Passed    0.19 sec\n      Start 49: dsp-lab-cached-power9-fallback-off\n49/65 Test #49: dsp-lab-cached-power9-fallback-off .........   Passed    0.15 sec\n      Start 50: dsp-lab-cached-power9-fast\n50/65 Test #50: dsp-lab-cached-power9-fast .................   Passed    0.20 sec\n      Start 51: dsp-lab-cached-power9-fallback-fast\n51/65 Test #51: dsp-lab-cached-power9-fallback-fast ........   Passed    0.17 sec\n      Start 52: dsp-lab-cached-push-spans-default\n52/65 Test #52: dsp-lab-cached-push-spans-default ..........   Passed    0.54 sec\n      Start 53: dsp-lab-cached-push-spans-off\n53/65 Test #53: dsp-lab-cached-push-spans-off ..............   Passed    0.42 sec\n      Start 54: dsp-lab-cached-push-spans-rounding-aware\n54/65 Test #54: dsp-lab-cached-push-spans-rounding-aware ...   Passed    0.41 sec\n      Start 55: dsp-lab-spline-compact-off\n55/65 Test #55: dsp-lab-spline-compact-off .................   Passed    0.33 sec\n      Start 56: dsp-lab-spline-compact-fast\n56/65 Test #56: dsp-lab-spline-compact-fast ................   Passed    0.38 sec\n      Start 57: dsp-lab-bounded-exp\n57/65 Test #57: dsp-lab-bounded-exp ........................   Passed    0.21 sec\n      Start 58: dsp-lab-exact-unary-cache-off\n58/65 Test #58: dsp-lab-exact-unary-cache-off ..............   Passed    0.16 sec\n      Start 59: dsp-lab-exact-unary-cache-fast\n59/65 Test #59: dsp-lab-exact-unary-cache-fast .............   Passed    0.16 sec\n      Start 60: dsp-lab-bounded-hypot-default\n60/65 Test #60: dsp-lab-bounded-hypot-default ..............   Passed    0.17 sec\n      Start 61: dsp-lab-bounded-hypot-off\n61/65 Test #61: dsp-lab-bounded-hypot-off ..................   Passed    0.16 sec\n      Start 62: dsp-lab-fft-yin-curve-default\n62/65 Test #62: dsp-lab-fft-yin-curve-default ..............   Passed    0.17 sec\n      Start 63: dsp-lab-fft-yin-tracker-default\n63/65 Test #63: dsp-lab-fft-yin-tracker-default ............   Passed    0.17 sec\n      Start 64: dsp-lab-fft-yin-curve-off\n64/65 Test #64: dsp-lab-fft-yin-curve-off ..................   Passed    0.17 sec\n      Start 65: dsp-lab-fft-yin-tracker-off\n65/65 Test #65: dsp-lab-fft-yin-tracker-off ................   Passed    0.16 sec\n\n100% tests passed out of 65\n\nTotal Test time (real) =  16.21 sec\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/cmake",
+        "--install",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/build"
+      ],
+      "returncode": 0,
+      "stdout": "-- Install configuration: \"\"\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_profile.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_certified_history.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_limiter.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_burg_lpc.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_cmsis_fir_f32.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_bounded_exp.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fft.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_smoothing.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_pitch_neumaier.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_cmsis_fir.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_hermite_tanh_block.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_resampling.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_period_hints.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_lti_variation_guard.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/ui_spectrum.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_power9_fir.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_lpc.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/ui_plotter.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_delay.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_resampling_coordinates.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fused_tdf2.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_cached_power9_history.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_binary_scale_product.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_compensated_sum.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_tanh_reduced.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_lived_unsafe_extrema.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_float_quantize.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_resampling_float.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_certified_periodic.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fft_yin.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_bounded_hypot.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_cached_chebyshev_history.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_pair.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_vital.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_dynamics.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/rt_resource.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/words.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fft_yin_curve.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_prepared_fft.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/benchmark.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_yin_curve_resolver.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_filters.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_tiny_state.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_monotonic_window.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_softclip_block.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fir_f32.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_reflected_mapped.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/ui_scalar_widgets.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_fir.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_idle.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_blocks.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_pitch.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_spline.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_lpc_conditioning.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_paired_real_fft.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_exact_unary_cache.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_tanh_lut.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/include/dsp_lab/runtime_planar_output_view.hpp\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab/DSPLabTargets.cmake\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab/DSPLabConfig.cmake\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab/DSPLabConfigVersion.cmake\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab/DSPLabVital.cmake\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab/vital-source-lock.json\n-- Installing: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/share/licenses/DSPLab/LICENSE\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/cmake",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30/examples",
+        "-B",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/consumer",
+        "-DDSPLab_DIR=/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/installed/lib/cmake/DSPLab",
+        "-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF",
+        "-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF",
+        "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-DCMAKE_CXX_FLAGS=-O2 -fno-fast-math"
+      ],
+      "returncode": 0,
+      "stdout": "-- The CXX compiler identification is AppleClang 21.0.0.21000334\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /private/tmp/dsp-lab-magnitude25-tools/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (0.7s)\n-- Generating done (0.1s)\n-- Build files have been written to: /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/consumer\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/fatstack-memory-tools-venv/bin/cmake",
+        "--build",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/consumer",
+        "--target",
+        "cpp-neumaier-interleave",
+        "--parallel",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "[ 50%] Building CXX object CMakeFiles/cpp-neumaier-interleave.dir/cpp_neumaier_interleave.cpp.o\n[100%] Linking CXX executable cpp-neumaier-interleave\n[100%] Built target cpp-neumaier-interleave\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2/consumer/cpp-neumaier-interleave"
+      ],
+      "returncode": 0,
+      "stdout": "{\"requested_replay\":1,\"compiled_replay\":1,\"first_ready\":1383,\"required_history\":1383,\"maximum_pending\":7}\n",
+      "stderr": "",
+      "binary_sha256_before_cleanup": "36d0358b5c7c2980c6bcc0c660d2b4ab4de1a1911383558a30c6c9c70403d011"
+    },
+    {
+      "argv": [
+        "/private/tmp/voxshift-twosum29-published-env/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_cmsis_pin",
+        "test_vital_api"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... ok\ntest_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... ok\ntest_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'\ntest_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok\ntest_default_header_does_not_require_or_enable_vital (test_vital_api.VitalRuntime.test_default_header_does_not_require_or_enable_vital) ... ok\ntest_direct_optional_header_requires_explicit_opt_in (test_vital_api.VitalRuntime.test_direct_optional_header_requires_explicit_opt_in) ... ok\ntest_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'\ntest_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'\ntest_python_setup_rejects_missing_or_unqualified_header (test_vital_api.VitalRuntime.test_python_setup_rejects_missing_or_unqualified_header) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.551s\n\nOK (skipped=3)\n"
+    }
+  ],
+  "device_execution": false,
+  "timing_admission": false,
+  "network": false,
+  "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-50o3l8o2",
+  "ctest": {
+    "tests": {
+      "name": "(empty)",
+      "tests": "65",
+      "failures": "0",
+      "disabled": "0",
+      "skipped": "0",
+      "hostname": "",
+      "time": "16",
+      "timestamp": "2026-12-25T05:04:21"
+    },
+    "cases": [
+      {
+        "name": "dsp-lab-prepared-fft-off",
+        "status": "passed",
+        "time": "0.284954"
+      },
+      {
+        "name": "dsp-lab-prepared-fft-fast",
+        "status": "passed",
+        "time": "0.183498"
+      },
+      {
+        "name": "dsp-lab-coordinate-view-api",
+        "status": "passed",
+        "time": "0.205229"
+      },
+      {
+        "name": "dsp-lab-runtime-resampling",
+        "status": "passed",
+        "time": "0.191583"
+      },
+      {
+        "name": "dsp-lab-runtime-period-hints",
+        "status": "passed",
+        "time": "0.210407"
+      },
+      {
+        "name": "dsp-lab-runtime-lpc",
+        "status": "passed",
+        "time": "0.185518"
+      },
+      {
+        "name": "dsp-lab-burg-lpc-off",
+        "status": "passed",
+        "time": "0.170983"
+      },
+      {
+        "name": "dsp-lab-burg-lpc-fast",
+        "status": "passed",
+        "time": "0.157904"
+      },
+      {
+        "name": "dsp-lab-lpc-conditioning-off",
+        "status": "passed",
+        "time": "0.153408"
+      },
+      {
+        "name": "dsp-lab-lpc-conditioning-fast",
+        "status": "passed",
+        "time": "0.149226"
+      },
+      {
+        "name": "dsp-lab-spline-off",
+        "status": "passed",
+        "time": "0.188024"
+      },
+      {
+        "name": "dsp-lab-spline-fast",
+        "status": "passed",
+        "time": "0.157112"
+      },
+      {
+        "name": "dsp-lab-delayed-last-vector",
+        "status": "passed",
+        "time": "0.152624"
+      },
+      {
+        "name": "dsp-lab-delayed-last-scalar",
+        "status": "passed",
+        "time": "0.150445"
+      },
+      {
+        "name": "dsp-lab-cpu-policies-vector",
+        "status": "passed",
+        "time": "0.152023"
+      },
+      {
+        "name": "dsp-lab-cpu-policies-scalar",
+        "status": "passed",
+        "time": "0.155493"
+      },
+      {
+        "name": "dsp-lab-runtime-profile",
+        "status": "passed",
+        "time": "0.23704"
+      },
+      {
+        "name": "dsp-lab-runtime",
+        "status": "passed",
+        "time": "0.157657"
+      },
+      {
+        "name": "dsp-lab-fir",
+        "status": "passed",
+        "time": "0.148065"
+      },
+      {
+        "name": "dsp-lab-runtime-pitch",
+        "status": "passed",
+        "time": "0.61203"
+      },
+      {
+        "name": "dsp-lab-runtime-pitch-contract-fast",
+        "status": "passed",
+        "time": "0.671996"
+      },
+      {
+        "name": "dsp-lab-negative-difference-off",
+        "status": "passed",
+        "time": "0.201091"
+      },
+      {
+        "name": "dsp-lab-negative-difference-fast",
+        "status": "passed",
+        "time": "0.152116"
+      },
+      {
+        "name": "dsp-lab-neumaier-policies-off",
+        "status": "passed",
+        "time": "0.151814"
+      },
+      {
+        "name": "dsp-lab-neumaier-policies-fast",
+        "status": "passed",
+        "time": "0.156019"
+      },
+      {
+        "name": "dsp-lab-neumaier-soa-twosum-default",
+        "status": "passed",
+        "time": "0.185051"
+      },
+      {
+        "name": "dsp-lab-neumaier-soa-twosum-off",
+        "status": "passed",
+        "time": "0.196492"
+      },
+      {
+        "name": "dsp-lab-neumaier-startup-off",
+        "status": "passed",
+        "time": "0.887393"
+      },
+      {
+        "name": "dsp-lab-neumaier-startup-fast",
+        "status": "passed",
+        "time": "0.901462"
+      },
+      {
+        "name": "dsp-lab-negative-difference-example",
+        "status": "passed",
+        "time": "0.220923"
+      },
+      {
+        "name": "dsp-lab-ui-plotter",
+        "status": "passed",
+        "time": "0.164133"
+      },
+      {
+        "name": "dsp-lab-ui-spectrum",
+        "status": "passed",
+        "time": "0.157985"
+      },
+      {
+        "name": "dsp-lab-ui-scalar-widgets",
+        "status": "passed",
+        "time": "0.159226"
+      },
+      {
+        "name": "dsp-lab-runtime-pair-vector",
+        "status": "passed",
+        "time": "0.167294"
+      },
+      {
+        "name": "dsp-lab-runtime-pair-scalar",
+        "status": "passed",
+        "time": "0.149847"
+      },
+      {
+        "name": "dsp-lab-rt-resource",
+        "status": "passed",
+        "time": "0.289745"
+      },
+      {
+        "name": "dsp-lab-runtime-blocks",
+        "status": "passed",
+        "time": "0.156229"
+      },
+      {
+        "name": "dsp-lab-paired-real-fft-off",
+        "status": "passed",
+        "time": "0.182926"
+      },
+      {
+        "name": "dsp-lab-paired-real-fft-fast",
+        "status": "passed",
+        "time": "0.184488"
+      },
+      {
+        "name": "dsp-lab-paired-cache-view-off",
+        "status": "passed",
+        "time": "0.192732"
+      },
+      {
+        "name": "dsp-lab-cached-read-session-off",
+        "status": "passed",
+        "time": "0.190971"
+      },
+      {
+        "name": "dsp-lab-paired-cache-view-fast",
+        "status": "passed",
+        "time": "0.190255"
+      },
+      {
+        "name": "dsp-lab-cached-read-session-fast",
+        "status": "passed",
+        "time": "0.173377"
+      },
+      {
+        "name": "dsp-lab-binary-scale-product-off",
+        "status": "passed",
+        "time": "0.255236"
+      },
+      {
+        "name": "dsp-lab-binary-scale-product-fast",
+        "status": "passed",
+        "time": "0.27901"
+      },
+      {
+        "name": "dsp-lab-certified-periodic-off",
+        "status": "passed",
+        "time": "0.219481"
+      },
+      {
+        "name": "dsp-lab-certified-periodic-fast",
+        "status": "passed",
+        "time": "0.20589"
+      },
+      {
+        "name": "dsp-lab-cached-power9-off",
+        "status": "passed",
+        "time": "0.190042"
+      },
+      {
+        "name": "dsp-lab-cached-power9-fallback-off",
+        "status": "passed",
+        "time": "0.153298"
+      },
+      {
+        "name": "dsp-lab-cached-power9-fast",
+        "status": "passed",
+        "time": "0.198896"
+      },
+      {
+        "name": "dsp-lab-cached-power9-fallback-fast",
+        "status": "passed",
+        "time": "0.167623"
+      },
+      {
+        "name": "dsp-lab-cached-push-spans-default",
+        "status": "passed",
+        "time": "0.544575"
+      },
+      {
+        "name": "dsp-lab-cached-push-spans-off",
+        "status": "passed",
+        "time": "0.416939"
+      },
+      {
+        "name": "dsp-lab-cached-push-spans-rounding-aware",
+        "status": "passed",
+        "time": "0.406782"
+      },
+      {
+        "name": "dsp-lab-spline-compact-off",
+        "status": "passed",
+        "time": "0.331771"
+      },
+      {
+        "name": "dsp-lab-spline-compact-fast",
+        "status": "passed",
+        "time": "0.380839"
+      },
+      {
+        "name": "dsp-lab-bounded-exp",
+        "status": "passed",
+        "time": "0.207429"
+      },
+      {
+        "name": "dsp-lab-exact-unary-cache-off",
+        "status": "passed",
+        "time": "0.156119"
+      },
+      {
+        "name": "dsp-lab-exact-unary-cache-fast",
+        "status": "passed",
+        "time": "0.15732"
+      },
+      {
+        "name": "dsp-lab-bounded-hypot-default",
+        "status": "passed",
+        "time": "0.166019"
+      },
+      {
+        "name": "dsp-lab-bounded-hypot-off",
+        "status": "passed",
+        "time": "0.163127"
+      },
+      {
+        "name": "dsp-lab-fft-yin-curve-default",
+        "status": "passed",
+        "time": "0.171313"
+      },
+      {
+        "name": "dsp-lab-fft-yin-tracker-default",
+        "status": "passed",
+        "time": "0.173642"
+      },
+      {
+        "name": "dsp-lab-fft-yin-curve-off",
+        "status": "passed",
+        "time": "0.172717"
+      },
+      {
+        "name": "dsp-lab-fft-yin-tracker-off",
+        "status": "passed",
+        "time": "0.163394"
+      }
+    ]
+  },
+  "installed_header_count": 59,
+  "installed_example_traits": {
+    "requested_replay": 1,
+    "compiled_replay": 1,
+    "first_ready": 1383,
+    "required_history": 1383,
+    "maximum_pending": 7
+  },
+  "installed_package_config_sha256": "a2ff9bc8d7db0226beaf1651da33858f985df4e82a910d97e4b005d20f80fb37",
+  "additional_python_checks": {
+    "modules": [
+      "test_cmsis_pin",
+      "test_vital_api"
+    ],
+    "stderr": "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... ok\ntest_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... ok\ntest_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'\ntest_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok\ntest_default_header_does_not_require_or_enable_vital (test_vital_api.VitalRuntime.test_default_header_does_not_require_or_enable_vital) ... ok\ntest_direct_optional_header_requires_explicit_opt_in (test_vital_api.VitalRuntime.test_direct_optional_header_requires_explicit_opt_in) ... ok\ntest_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'\ntest_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'\ntest_python_setup_rejects_missing_or_unqualified_header (test_vital_api.VitalRuntime.test_python_setup_rejects_missing_or_unqualified_header) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.551s\n\nOK (skipped=3)\n",
+    "optional_external_vital_unavailable": true
+  },
+  "scratch_removed": true,
+  "ended_unix": 1798193082.486946
+}

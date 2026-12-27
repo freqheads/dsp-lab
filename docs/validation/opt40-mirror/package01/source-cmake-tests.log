@@ -1,0 +1,9 @@
+Test project /private/tmp/voxshift-opt40-shared-checks/cmake-source
+    Start 41: dsp-lab-paired-real-fft-off
+1/2 Test #41: dsp-lab-paired-real-fft-off ......   Passed    0.35 sec
+    Start 42: dsp-lab-paired-real-fft-fast
+2/2 Test #42: dsp-lab-paired-real-fft-fast .....   Passed    0.38 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.79 sec

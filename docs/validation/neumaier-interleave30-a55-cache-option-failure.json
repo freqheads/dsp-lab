@@ -1,0 +1,37 @@
+{
+  "schema": "dsp-lab-interleave30-a55-assembly-v1",
+  "created_unix": 1798191362.7233741,
+  "device_execution": false,
+  "timing": false,
+  "source_sha256": "237432b39eefe2480c8a27cc5c13359b1cdec9d9d58e28c23bfea7fc310bfd8e",
+  "header_sha256": "4d28d295e7d863f357267086aadc3146956bb488998cc62b516dfaed9a74bebf",
+  "compiler": {
+    "path": "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig",
+    "sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb"
+  },
+  "argv": [
+    "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig",
+    "c++",
+    "-target",
+    "aarch64-linux-gnu",
+    "-mcpu=cortex_a55",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=fast",
+    "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+    "-S",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+    "-o",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-06iwcc0j/interleave-a55.s",
+    "--cache-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-06iwcc0j/local-cache",
+    "--global-cache-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-06iwcc0j/global-cache"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "error: Unknown Clang option: '--cache-dir'\n",
+  "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-06iwcc0j",
+  "scratch_cleanup": "audio_workspace finally"
+}

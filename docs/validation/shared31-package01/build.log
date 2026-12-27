@@ -1,0 +1,886 @@
+* Getting build dependencies for sdist...
+running egg_info
+creating src/freqheads_dsp_lab.egg-info
+writing src/freqheads_dsp_lab.egg-info/PKG-INFO
+writing dependency_links to src/freqheads_dsp_lab.egg-info/dependency_links.txt
+writing entry points to src/freqheads_dsp_lab.egg-info/entry_points.txt
+writing requirements to src/freqheads_dsp_lab.egg-info/requires.txt
+writing top-level names to src/freqheads_dsp_lab.egg-info/top_level.txt
+writing manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+reading manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+* Building sdist...
+running sdist
+running egg_info
+writing src/freqheads_dsp_lab.egg-info/PKG-INFO
+writing dependency_links to src/freqheads_dsp_lab.egg-info/dependency_links.txt
+writing entry points to src/freqheads_dsp_lab.egg-info/entry_points.txt
+writing requirements to src/freqheads_dsp_lab.egg-info/requires.txt
+writing top-level names to src/freqheads_dsp_lab.egg-info/top_level.txt
+reading manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+running check
+creating freqheads_dsp_lab-1.2.0.dev31
+creating freqheads_dsp_lab-1.2.0.dev31/cmake
+creating freqheads_dsp_lab-1.2.0.dev31/docs
+creating freqheads_dsp_lab-1.2.0.dev31/docs/api
+creating freqheads_dsp_lab-1.2.0.dev31/docs/performance
+creating freqheads_dsp_lab-1.2.0.dev31/docs/schemas
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-current30-a55-failures
+creating freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+creating freqheads_dsp_lab-1.2.0.dev31/examples
+creating freqheads_dsp_lab-1.2.0.dev31/examples/faust
+creating freqheads_dsp_lab-1.2.0.dev31/examples/signalsmith
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/browser_runtime
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/cmake
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+creating freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/native
+creating freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+creating freqheads_dsp_lab-1.2.0.dev31/tests
+creating freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+creating freqheads_dsp_lab-1.2.0.dev31/tests/cpp/frozen_dev25
+creating freqheads_dsp_lab-1.2.0.dev31/tests/cpp/frozen_dev25/dsp_lab
+creating freqheads_dsp_lab-1.2.0.dev31/tests/fixtures
+creating freqheads_dsp_lab-1.2.0.dev31/tools
+copying files to freqheads_dsp_lab-1.2.0.dev31...
+copying CHANGELOG.md -> freqheads_dsp_lab-1.2.0.dev31
+copying CMakeLists.txt -> freqheads_dsp_lab-1.2.0.dev31
+copying LICENSE -> freqheads_dsp_lab-1.2.0.dev31
+copying MANIFEST.in -> freqheads_dsp_lab-1.2.0.dev31
+copying README.md -> freqheads_dsp_lab-1.2.0.dev31
+copying SKILL.md -> freqheads_dsp_lab-1.2.0.dev31
+copying pyproject.toml -> freqheads_dsp_lab-1.2.0.dev31
+copying cmake/CMSISDSPPin.cmake -> freqheads_dsp_lab-1.2.0.dev31/cmake
+copying cmake/DSPLabConfig.cmake.in -> freqheads_dsp_lab-1.2.0.dev31/cmake
+copying docs/ADAPTIVE_RUNTIME.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/API.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/BROWSER_CHECKS.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/BUILD_INSTALL.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/CALLBACK_BLOCK_FILTERS.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/CMSIS_DSP.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/COMPARISON_OBJECTIVES.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/CPP.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/DEVELOPING.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/FIRMWARE.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/LISTENING.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/MIGRATION.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/PLUGINS.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/RT_RESOURCE.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/RUNTIME_DSP.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/RUNTIME_PERFORMANCE.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/RUNTIME_PROFILE.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/UI_PLOTTER.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/UI_SCALAR_WIDGETS.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/UI_SPECTRUM.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/USAGE.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/VITAL_RUNTIME.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/api-index.json -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/reference.md -> freqheads_dsp_lab-1.2.0.dev31/docs
+copying docs/api/README.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/archive.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/benchmark.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/bounded-exp.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/bounded-hypot.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/browser.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/burg-lpc.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/cached-power9.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/cmsis_fir.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/exact-unary-cache.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/faust.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/fft-yin-provenance.json -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/fft-yin-validation.json -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/fft-yin.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/harmonics.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/images.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/lpc-conditioning.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/lpc.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/neumaier-interleave.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/neumaier-policies.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/neumaier-startup.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/period-hints.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/pitch.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/prepared-fft.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/quality.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/resampling.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/rolling-pitch.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/spline-compact.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/api/spline.md -> freqheads_dsp_lab-1.2.0.dev31/docs/api
+copying docs/performance/faust-2.95.5-arm64.json -> freqheads_dsp_lab-1.2.0.dev31/docs/performance
+copying docs/performance/signalsmith-arm64.json -> freqheads_dsp_lab-1.2.0.dev31/docs/performance
+copying docs/schemas/disassembler-request.schema.json -> freqheads_dsp_lab-1.2.0.dev31/docs/schemas
+copying docs/schemas/disassembler-response.schema.json -> freqheads_dsp_lab-1.2.0.dev31/docs/schemas
+copying docs/validation/1.1.0.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/adaptive-runtime.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-api-check-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-api-generate-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-archive-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-atomic-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep-review.md -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-api-check-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-api-generate-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-archive-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-atomic-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-source.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep01-tests-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-deep600-original-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-source.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-tests-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/bounded-exp-normal-fz-proof.md -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/burg-lpc.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/ci-allocation-hooks.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/ci-prepared-fft-witness.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/cmsis-neon.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/cpu20-integration.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-a55-cleanup.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-a55.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-environment.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-native-cache-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-native-cache.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-native-period-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/crossing-cache31-current30-source.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/delay-wrap-optimization.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/history-tracker-integration.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/initial-migration.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/lpc-conditioning.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-a55-assembly.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-a55-cache-option-failure.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-assembly-backend5.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-assembly.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-cleanup.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-cmake.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-compatibility-backend5.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-compatibility.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-distribution.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-full-python-bound.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-full-python-failure-analysis.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-full-python.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-interleave30-validation.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-policies.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-soa-twosum-source.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/neumaier-soa-twosum29-validation.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/paired-cache-view.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/period-hints.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/power-history.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/prepared-cache-owner.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/prepared-fft.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/rejected-prepared-fft28.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/rolling-numeric-helpers.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/rolling-pitch.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/runtime-profile.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/shared31-bounded-checkpoint.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/spline.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/index.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/API.md -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/api-index.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/reference.md -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-check-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-api-generate-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-archive-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-atomic-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-source.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/artifact-snapshot31-tests-process.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation/shared31-bounded-checkpoint.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/artifact-snapshot31-history/pre-deep600/docs/validation
+copying docs/validation/crossing-cache31-current30-a55-failures/attempt1.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-current30-a55-failures
+copying docs/validation/crossing-cache31-current30-a55-failures/index.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-current30-a55-failures
+copying docs/validation/crossing-cache31-v29/crossing-cache31-cleanup.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt1.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt2.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-contract-default-attempt3.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-contract-off.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-existing-default.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-existing-off.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-final-assembly.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-final-unittest.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-initial-compiler-failure.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-injected-bit-control.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-notes.md -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1-diagnostic.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1-native-assembly.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-rejected-v1.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying docs/validation/crossing-cache31-v29/crossing-cache31-summary.json -> freqheads_dsp_lab-1.2.0.dev31/docs/validation/crossing-cache31-v29
+copying examples/CMakeLists.txt -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/README.md -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/audio_workflow.py -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_benchmark.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_binary_scale_product.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_bounded_exp.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_bounded_hypot.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_burg_lpc.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_cached_chebyshev_history.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_cached_power9_history.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_cached_read_session.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_certified_periodic.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_compensated_float_runtime.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_crossing_verification_scratch.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_exact_unary_cache.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_fft_yin.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_lpc.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_lpc_conditioning.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_negative_difference_repair.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_neumaier_interleave.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_neumaier_policies.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_neumaier_soa_twosum.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_neumaier_startup.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_paired_cache_view.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_paired_real_fft.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_prepared_fft.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_prepared_float_deltas.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_resampling.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_runtime.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_runtime_blocks.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_runtime_blocks_benchmark.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_runtime_performance.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_runtime_profile.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_spline.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_spline_compact.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_ui_plotter.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_ui_scalar_widgets.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_ui_spectrum.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_vital_runtime.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/cpp_words.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/custom_chip.py -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/firmware_workflow.py -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/image_frames.py -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/runtime_lti_variation_guard.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/runtime_planned_history.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples
+copying examples/faust/biquad.dsp -> freqheads_dsp_lab-1.2.0.dev31/examples/faust
+copying examples/faust/envelope.dsp -> freqheads_dsp_lab-1.2.0.dev31/examples/faust
+copying examples/faust/probe.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples/faust
+copying examples/faust/smoothing.dsp -> freqheads_dsp_lab-1.2.0.dev31/examples/faust
+copying examples/faust/study.py -> freqheads_dsp_lab-1.2.0.dev31/examples/faust
+copying examples/signalsmith/probe.cpp -> freqheads_dsp_lab-1.2.0.dev31/examples/signalsmith
+copying examples/signalsmith/study.py -> freqheads_dsp_lab-1.2.0.dev31/examples/signalsmith
+copying src/dsp_lab/__init__.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/__main__.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/archive.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/audio.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/benchmark.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/browser.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/campaign.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/capture.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/cli.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/cmsis.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/cpp.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/hosts.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/hygiene.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/images.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/inspection.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/listening.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/messages.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/metrics.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/midi.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/pcm.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/pitch.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/profiling.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/provenance.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/quality.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/sdk_audio.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/signals.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/waveform.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/workspace.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab
+copying src/dsp_lab/browser_runtime/client.mjs -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/browser_runtime
+copying src/dsp_lab/browser_runtime/run.mjs -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/browser_runtime
+copying src/dsp_lab/cmake/DSPLabConfig.cmake -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/cmake
+copying src/dsp_lab/cmake/DSPLabConfigVersion.cmake -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/cmake
+copying src/dsp_lab/cmake/DSPLabVital.cmake -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/cmake
+copying src/dsp_lab/cmake/vital-source-lock.json -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/cmake
+copying src/dsp_lab/firmware/__init__.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/cli.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/containers.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/memory.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/traces.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/words.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware
+copying src/dsp_lab/firmware/backends/__init__.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/base.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/command.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/dsp56300.py -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/dsp56300_driver.cpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/firmware/backends
+copying src/dsp_lab/include/dsp_lab/benchmark.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/rt_resource.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_binary_scale_product.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_blocks.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_certified_history.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cmsis_fir_f32.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_compensated_sum.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_delay.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_dynamics.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft_yin.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft_yin_curve.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_filters.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fir.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fir_f32.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_float_quantize.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_hermite_tanh_block.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_idle.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_limiter.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lived_unsafe_extrema.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lpc.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lti_variation_guard.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_monotonic_window.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pair.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pitch.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_planar_output_view.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_profile.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_smoothing.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_softclip_block.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_spline.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tanh_lut.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tanh_reduced.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tiny_state.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_vital.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_yin_curve_resolver.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_plotter.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_spectrum.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/words.hpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/include/dsp_lab
+copying src/dsp_lab/native/cmsis_blocks.cpp -> freqheads_dsp_lab-1.2.0.dev31/src/dsp_lab/native
+copying src/freqheads_dsp_lab.egg-info/PKG-INFO -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying src/freqheads_dsp_lab.egg-info/SOURCES.txt -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying src/freqheads_dsp_lab.egg-info/dependency_links.txt -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying src/freqheads_dsp_lab.egg-info/entry_points.txt -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying src/freqheads_dsp_lab.egg-info/requires.txt -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying src/freqheads_dsp_lab.egg-info/top_level.txt -> freqheads_dsp_lab-1.2.0.dev31/src/freqheads_dsp_lab.egg-info
+copying tests/run_runtime_profile.cmake -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_adaptive_runtime.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_archive.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_artifact_snapshot.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_benchmark.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_browser.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_browser_client.mjs -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_cmsis.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_cmsis_pin.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_cpp_api.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_cpp_benchmark.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_examples.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_fir_runtime.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_firmware.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_harmonic_components.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_harmonic_trajectory.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_images.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_listening.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_pitch.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_primitives.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_profiling.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_quality.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_rt_resource.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_api.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_binary_scale_product.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_blocks.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_bounded_exp.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_bounded_hypot.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_burg_lpc.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_cached_history.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_cached_power9.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_cached_push_spans.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_cached_read_session.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_certified_periodic.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_cpu_policies.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_exact_unary_cache.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_fft.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_fft_yin.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_lpc.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_lpc_conditioning.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_neumaier_interleave.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_neumaier_soa_twosum.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_neumaier_startup.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_optional_precision.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_pair.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_paired_real_fft.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_period_hints.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_period_hints_cache.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_pitch.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_prepared_fft.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_profile.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_resampling.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_spline.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_runtime_spline_compact.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_shared_tools.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_ui_plotter.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_ui_scalar_widgets.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_ui_spectrum.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_vital_api.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_waveform.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/test_workspace.py -> freqheads_dsp_lab-1.2.0.dev31/tests
+copying tests/cpp/allocation_test_attributes.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/benchmark_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/compare_cached_push_spans.cmake -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/fir_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/rt_resource_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_binary_scale_product_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_blocks_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_bounded_exp_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_bounded_hypot_assembly.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_bounded_hypot_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_burg_lpc_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_chebyshev_contracts.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_chebyshev_double_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_chebyshev_float_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_power9_default_records.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_power9_fallback_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_power9_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_push_spans_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cached_read_session_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_certified_float_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_certified_history_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_certified_periodic_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_coordinate_view_api_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_cpu_policies_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_delayed_last_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_exact_unary_cache_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_fft_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_fft_yin_curve_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_fft_yin_reference.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_fft_yin_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_float_lifetime_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_float_phase_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_float_storage_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_lpc_conditioning_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_lpc_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_contracts.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_interleave_assembly.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_interleave_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_negative_repair_access.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_negative_repair_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_old_policies_trace.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_policies_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_soa_twosum_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_startup_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_neumaier_transaction_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_pair_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_paired_cache_view_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_paired_real_fft_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_period_hints_cache_assembly.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_period_hints_cache_diagnostic.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_period_hints_cache_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_period_hints_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_pitch_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_prepared_fft_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_prepared_float_delta_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_profile_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_resampling_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_sinc_coordinate_view_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_spline_compact_expected.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_spline_compact_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_spline_dev21.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_spline_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/runtime_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/ui_plotter_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/ui_scalar_widgets_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/ui_spectrum_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/vital_runtime_test.cpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp
+copying tests/cpp/frozen_dev25/source.json -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp/frozen_dev25
+copying tests/cpp/frozen_dev25/dsp_lab/runtime_cached_chebyshev_history.hpp -> freqheads_dsp_lab-1.2.0.dev31/tests/cpp/frozen_dev25/dsp_lab
+copying tests/fixtures/browser-preview.html -> freqheads_dsp_lab-1.2.0.dev31/tests/fixtures
+copying tools/build_api_docs.py -> freqheads_dsp_lab-1.2.0.dev31/tools
+Writing freqheads_dsp_lab-1.2.0.dev31/setup.cfg
+Creating tar archive
+removing 'freqheads_dsp_lab-1.2.0.dev31' (and everything under it)
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+running egg_info
+writing src/freqheads_dsp_lab.egg-info/PKG-INFO
+writing dependency_links to src/freqheads_dsp_lab.egg-info/dependency_links.txt
+writing entry points to src/freqheads_dsp_lab.egg-info/entry_points.txt
+writing requirements to src/freqheads_dsp_lab.egg-info/requires.txt
+writing top-level names to src/freqheads_dsp_lab.egg-info/top_level.txt
+reading manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/dsp_lab
+copying src/dsp_lab/waveform.py -> build/lib/dsp_lab
+copying src/dsp_lab/metrics.py -> build/lib/dsp_lab
+copying src/dsp_lab/signals.py -> build/lib/dsp_lab
+copying src/dsp_lab/benchmark.py -> build/lib/dsp_lab
+copying src/dsp_lab/pcm.py -> build/lib/dsp_lab
+copying src/dsp_lab/midi.py -> build/lib/dsp_lab
+copying src/dsp_lab/cmsis.py -> build/lib/dsp_lab
+copying src/dsp_lab/__init__.py -> build/lib/dsp_lab
+copying src/dsp_lab/hosts.py -> build/lib/dsp_lab
+copying src/dsp_lab/listening.py -> build/lib/dsp_lab
+copying src/dsp_lab/cpp.py -> build/lib/dsp_lab
+copying src/dsp_lab/inspection.py -> build/lib/dsp_lab
+copying src/dsp_lab/browser.py -> build/lib/dsp_lab
+copying src/dsp_lab/campaign.py -> build/lib/dsp_lab
+copying src/dsp_lab/capture.py -> build/lib/dsp_lab
+copying src/dsp_lab/cli.py -> build/lib/dsp_lab
+copying src/dsp_lab/hygiene.py -> build/lib/dsp_lab
+copying src/dsp_lab/images.py -> build/lib/dsp_lab
+copying src/dsp_lab/messages.py -> build/lib/dsp_lab
+copying src/dsp_lab/archive.py -> build/lib/dsp_lab
+copying src/dsp_lab/audio.py -> build/lib/dsp_lab
+copying src/dsp_lab/pitch.py -> build/lib/dsp_lab
+copying src/dsp_lab/provenance.py -> build/lib/dsp_lab
+copying src/dsp_lab/workspace.py -> build/lib/dsp_lab
+copying src/dsp_lab/quality.py -> build/lib/dsp_lab
+copying src/dsp_lab/__main__.py -> build/lib/dsp_lab
+copying src/dsp_lab/profiling.py -> build/lib/dsp_lab
+copying src/dsp_lab/sdk_audio.py -> build/lib/dsp_lab
+creating build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/memory.py -> build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/containers.py -> build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/__init__.py -> build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/cli.py -> build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/words.py -> build/lib/dsp_lab/firmware
+copying src/dsp_lab/firmware/traces.py -> build/lib/dsp_lab/firmware
+creating build/lib/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/command.py -> build/lib/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/__init__.py -> build/lib/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/dsp56300.py -> build/lib/dsp_lab/firmware/backends
+copying src/dsp_lab/firmware/backends/base.py -> build/lib/dsp_lab/firmware/backends
+running egg_info
+writing src/freqheads_dsp_lab.egg-info/PKG-INFO
+writing dependency_links to src/freqheads_dsp_lab.egg-info/dependency_links.txt
+writing entry points to src/freqheads_dsp_lab.egg-info/entry_points.txt
+writing requirements to src/freqheads_dsp_lab.egg-info/requires.txt
+writing top-level names to src/freqheads_dsp_lab.egg-info/top_level.txt
+reading manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'src/freqheads_dsp_lab.egg-info/SOURCES.txt'
+creating build/lib/dsp_lab/browser_runtime
+copying src/dsp_lab/browser_runtime/run.mjs -> build/lib/dsp_lab/browser_runtime
+copying src/dsp_lab/browser_runtime/client.mjs -> build/lib/dsp_lab/browser_runtime
+creating build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_profile.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_certified_history.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_limiter.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cmsis_fir_f32.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_smoothing.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_hermite_tanh_block.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lti_variation_guard.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_spectrum.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lpc.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_plotter.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_delay.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_binary_scale_product.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_compensated_sum.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tanh_reduced.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lived_unsafe_extrema.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_float_quantize.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft_yin.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pair.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_vital.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_dynamics.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/rt_resource.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/words.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fft_yin_curve.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/benchmark.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_yin_curve_resolver.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_filters.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tiny_state.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_monotonic_window.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_softclip_block.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fir_f32.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_fir.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_idle.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_blocks.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_pitch.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_spline.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_tanh_lut.hpp -> build/lib/dsp_lab/include/dsp_lab
+copying src/dsp_lab/include/dsp_lab/runtime_planar_output_view.hpp -> build/lib/dsp_lab/include/dsp_lab
+creating build/lib/dsp_lab/cmake
+copying src/dsp_lab/cmake/DSPLabConfig.cmake -> build/lib/dsp_lab/cmake
+copying src/dsp_lab/cmake/DSPLabVital.cmake -> build/lib/dsp_lab/cmake
+copying src/dsp_lab/cmake/DSPLabConfigVersion.cmake -> build/lib/dsp_lab/cmake
+copying src/dsp_lab/cmake/vital-source-lock.json -> build/lib/dsp_lab/cmake
+copying src/dsp_lab/firmware/backends/dsp56300_driver.cpp -> build/lib/dsp_lab/firmware/backends
+creating build/lib/dsp_lab/native
+copying src/dsp_lab/native/cmsis_blocks.cpp -> build/lib/dsp_lab/native
+warning: build_py: byte-compiling is disabled, skipping.
+
+installing to build/bdist.macosx-15.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-15.0-arm64/wheel
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab
+copying build/lib/dsp_lab/waveform.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/metrics.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/signals.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/firmware
+copying build/lib/dsp_lab/firmware/memory.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+copying build/lib/dsp_lab/firmware/containers.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/backends/command.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/backends/__init__.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/backends/dsp56300.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/backends/dsp56300_driver.cpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/backends/base.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware/backends
+copying build/lib/dsp_lab/firmware/__init__.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+copying build/lib/dsp_lab/firmware/cli.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+copying build/lib/dsp_lab/firmware/words.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+copying build/lib/dsp_lab/firmware/traces.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/firmware
+copying build/lib/dsp_lab/benchmark.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/native
+copying build/lib/dsp_lab/native/cmsis_blocks.cpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/native
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/cmake
+copying build/lib/dsp_lab/cmake/DSPLabConfig.cmake -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/cmake
+copying build/lib/dsp_lab/cmake/vital-source-lock.json -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/cmake
+copying build/lib/dsp_lab/cmake/DSPLabVital.cmake -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/cmake
+copying build/lib/dsp_lab/cmake/DSPLabConfigVersion.cmake -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/cmake
+copying build/lib/dsp_lab/pcm.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/browser_runtime
+copying build/lib/dsp_lab/browser_runtime/run.mjs -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/browser_runtime
+copying build/lib/dsp_lab/browser_runtime/client.mjs -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/browser_runtime
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/include
+creating build/bdist.macosx-15.0-arm64/wheel/dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_profile.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_certified_history.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_limiter.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_cmsis_fir_f32.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fft.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_smoothing.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_hermite_tanh_block.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_resampling.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_period_hints.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_lti_variation_guard.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/ui_spectrum.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_power9_fir.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_lpc.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/ui_plotter.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_delay.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_binary_scale_product.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_compensated_sum.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_tanh_reduced.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_lived_unsafe_extrema.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_float_quantize.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fft_yin.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_pair.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_vital.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_dynamics.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/rt_resource.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/words.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fft_yin_curve.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/benchmark.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_yin_curve_resolver.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_filters.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_tiny_state.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_monotonic_window.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_softclip_block.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fir_f32.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_fir.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_idle.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_blocks.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_pitch.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_spline.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_tanh_lut.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/include/dsp_lab/runtime_planar_output_view.hpp -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab/include/dsp_lab
+copying build/lib/dsp_lab/midi.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/cmsis.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/__init__.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/hosts.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/listening.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/cpp.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/inspection.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/browser.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/campaign.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/capture.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/cli.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/hygiene.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/images.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/messages.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/archive.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/audio.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/pitch.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/provenance.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/workspace.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/quality.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/__main__.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/profiling.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+copying build/lib/dsp_lab/sdk_audio.py -> build/bdist.macosx-15.0-arm64/wheel/./dsp_lab
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+Copying src/freqheads_dsp_lab.egg-info to build/bdist.macosx-15.0-arm64/wheel/./freqheads_dsp_lab-1.2.0.dev31-py3.13.egg-info
+running install_scripts
+creating build/bdist.macosx-15.0-arm64/wheel/freqheads_dsp_lab-1.2.0.dev31.dist-info/WHEEL
+creating '/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist/.tmp-8f7u0hnv/freqheads_dsp_lab-1.2.0.dev31-py3-none-any.whl' and adding 'build/bdist.macosx-15.0-arm64/wheel' to it
+adding 'dsp_lab/__init__.py'
+adding 'dsp_lab/__main__.py'
+adding 'dsp_lab/archive.py'
+adding 'dsp_lab/audio.py'
+adding 'dsp_lab/benchmark.py'
+adding 'dsp_lab/browser.py'
+adding 'dsp_lab/campaign.py'
+adding 'dsp_lab/capture.py'
+adding 'dsp_lab/cli.py'
+adding 'dsp_lab/cmsis.py'
+adding 'dsp_lab/cpp.py'
+adding 'dsp_lab/hosts.py'
+adding 'dsp_lab/hygiene.py'
+adding 'dsp_lab/images.py'
+adding 'dsp_lab/inspection.py'
+adding 'dsp_lab/listening.py'
+adding 'dsp_lab/messages.py'
+adding 'dsp_lab/metrics.py'
+adding 'dsp_lab/midi.py'
+adding 'dsp_lab/pcm.py'
+adding 'dsp_lab/pitch.py'
+adding 'dsp_lab/profiling.py'
+adding 'dsp_lab/provenance.py'
+adding 'dsp_lab/quality.py'
+adding 'dsp_lab/sdk_audio.py'
+adding 'dsp_lab/signals.py'
+adding 'dsp_lab/waveform.py'
+adding 'dsp_lab/workspace.py'
+adding 'dsp_lab/browser_runtime/client.mjs'
+adding 'dsp_lab/browser_runtime/run.mjs'
+adding 'dsp_lab/cmake/DSPLabConfig.cmake'
+adding 'dsp_lab/cmake/DSPLabConfigVersion.cmake'
+adding 'dsp_lab/cmake/DSPLabVital.cmake'
+adding 'dsp_lab/cmake/vital-source-lock.json'
+adding 'dsp_lab/firmware/__init__.py'
+adding 'dsp_lab/firmware/cli.py'
+adding 'dsp_lab/firmware/containers.py'
+adding 'dsp_lab/firmware/memory.py'
+adding 'dsp_lab/firmware/traces.py'
+adding 'dsp_lab/firmware/words.py'
+adding 'dsp_lab/firmware/backends/__init__.py'
+adding 'dsp_lab/firmware/backends/base.py'
+adding 'dsp_lab/firmware/backends/command.py'
+adding 'dsp_lab/firmware/backends/dsp56300.py'
+adding 'dsp_lab/firmware/backends/dsp56300_driver.cpp'
+adding 'dsp_lab/include/dsp_lab/benchmark.hpp'
+adding 'dsp_lab/include/dsp_lab/rt_resource.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_binary_scale_product.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_blocks.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_bounded_exp.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_bounded_hypot.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_burg_lpc.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_certified_history.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_certified_periodic.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_cmsis_fir.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_cmsis_fir_f32.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_compensated_sum.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_delay.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_dynamics.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_exact_unary_cache.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fft.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fft_yin.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fft_yin_curve.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_filters.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fir.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fir_f32.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_float_quantize.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_fused_tdf2.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_hermite_tanh_block.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_idle.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_limiter.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_lived_unsafe_extrema.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_lpc.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_lpc_conditioning.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_lti_variation_guard.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_monotonic_window.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_pair.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_period_hints.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_pitch.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_planar_output_view.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_power9_fir.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_profile.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_reflected_mapped.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_resampling.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_resampling_coordinates.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_resampling_float.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_smoothing.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_softclip_block.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_spline.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_tanh_lut.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_tanh_reduced.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_tiny_state.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_vital.hpp'
+adding 'dsp_lab/include/dsp_lab/runtime_yin_curve_resolver.hpp'
+adding 'dsp_lab/include/dsp_lab/ui_plotter.hpp'
+adding 'dsp_lab/include/dsp_lab/ui_scalar_widgets.hpp'
+adding 'dsp_lab/include/dsp_lab/ui_spectrum.hpp'
+adding 'dsp_lab/include/dsp_lab/words.hpp'
+adding 'dsp_lab/native/cmsis_blocks.cpp'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/licenses/LICENSE'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/METADATA'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/WHEEL'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/entry_points.txt'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/top_level.txt'
+adding 'freqheads_dsp_lab-1.2.0.dev31.dist-info/RECORD'
+removing build/bdist.macosx-15.0-arm64/wheel
+Successfully built freqheads_dsp_lab-1.2.0.dev31.tar.gz and freqheads_dsp_lab-1.2.0.dev31-py3-none-any.whl

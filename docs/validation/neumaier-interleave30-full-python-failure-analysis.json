@@ -1,0 +1,31 @@
+{
+  "schema": "dsp-lab-interleave30-full-python-failure-analysis-v1",
+  "created_unix": 1798192498.717928,
+  "failed_run": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/docs/validation/neumaier-interleave30-full-python.json",
+    "sha256": "ca05e9cc5cd63479045ae170e8d898b9745b0c1bc89257a0b506634bffce7599"
+  },
+  "header_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "test_count": 237,
+  "failures": 3,
+  "errors": 5,
+  "skips": 6,
+  "findings": [
+    {
+      "kind": "compiler-launch-environment",
+      "affected": "test_fir_runtime; test_cpp_benchmark; test_runtime_api",
+      "reason": "Six compile paths select bare c++ and do not use CXX; inherited PATH selected the unwrapped macOS compiler, with missing standard C++ headers. Next run must explicitly prepend the unchanged coherent SDK wrapper directory, retaining actual launch/PATH identities.",
+      "bare_cxx_observed_after_run": "/usr/bin/c++"
+    },
+    {
+      "kind": "closed-enum-negative-control",
+      "affected": "tests/cpp/runtime_neumaier_policies_test.cpp",
+      "reason": "Backend ordinal5 is newly valid. Preserve rejection of unknown values by moving the negative sentinel5 to6; no diagnostic, quality, error or arithmetic threshold changed.",
+      "original_base": "a565afbbbfeeaeebe193451c12f1a19dc6deb69a",
+      "original_sha256": "7f248fccfd0be876b93652d2e2fb38d7c8155726d4418012b64b4de314b2e4b2",
+      "revised_sha256": "ddd5e5deb5ec59cd223dd9841415e2142d801838db35d3d4fd296b028e9154a0"
+    }
+  ],
+  "quiet_window": "All compile/test/build phases held pending root END; only source/receipt work after full run completed",
+  "rerun_status": "not-started"
+}

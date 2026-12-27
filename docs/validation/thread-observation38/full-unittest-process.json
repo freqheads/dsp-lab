@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/private/tmp/voxshift-interleave30-published-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "started_unix": 1798260778.029598,
+  "environment": {
+    "PYTHONPATH": "src",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "PATH": "/private/tmp/dsp-lab-magnitude25-tools:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS"
+  },
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "mido": "1.3.3",
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "pedalboard": "0.9.26"
+  },
+  "scope": "fullsharedfunctionaltests,notCPUbenchmark; existinginterpreterread-only",
+  "returncode": 0,
+  "ended_unix": 1798261025.683009,
+  "log_sha256": "7a4411eccf5eab332af47090315d51473937d06c5118ad054f6f93843831df57"
+}

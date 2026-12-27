@@ -1,0 +1,1231 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -67,6 +67,8 @@
+   target_link_libraries(dsp-lab-neumaier-soa-twosum-example PRIVATE DSPLab::runtime)
+   add_executable(dsp-lab-neumaier-interleave-example examples/cpp_neumaier_interleave.cpp)
+   target_link_libraries(dsp-lab-neumaier-interleave-example PRIVATE DSPLab::runtime)
++  add_executable(dsp-lab-crossing-verification-scratch-example examples/cpp_crossing_verification_scratch.cpp)
++  target_link_libraries(dsp-lab-crossing-verification-scratch-example PRIVATE DSPLab::runtime)
+   add_executable(dsp-lab-lpc-example examples/cpp_lpc.cpp)
+   target_link_libraries(dsp-lab-lpc-example PRIVATE DSPLab::runtime)
+   add_executable(dsp-lab-burg-lpc-example examples/cpp_burg_lpc.cpp)
+--- a/docs/CPP.md
++++ b/docs/CPP.md
+@@ -8,6 +8,9 @@
+ For bounded, past-only crossing and waveform-repeat evidence, include the
+ opt-in [period-hints API](api/period-hints.md). It reports period support and
+ ambiguity without selecting a fundamental, shaping input or producing audio.
++Its optional `pushWithVerificationScratch` entry point borrows setup-owned pair
++storage per call; ordinary pushes and null/short-storage fallbacks retain the
++literal verifier. See the guide for capacity, ownership and numerical limits.
+ 
+ For an optional order-24 Burg predictor fit using caller-owned fixed scratch,
+ include the [Burg LPC API](api/burg-lpc.md). It returns the existing `LpcModel`
+--- a/docs/DEVELOPING.md
++++ b/docs/DEVELOPING.md
+@@ -225,3 +225,11 @@
+ state/query/ownership/lifecycle and complete consumers before timing. The
+ [replay guide](api/neumaier-interleave.md) documents the default-off API and its
+ separate kernel/consumer/performance evidence boundaries.
++
++Run `python -m unittest discover -s tests -p test_runtime_period_hints_cache.py -v`
++for optional crossing verification scratch. The reverse projection must retain
++the complete v29 source hash, and default/cached/null/short/alternating paths
++must match its compiled complete state, all candidate bits and FP boundaries.
++Preserve integer-lag reads, failed prepare rollback, pair caps and no processing
++allocation. Keep cache values local to one verification; a kernel gate does not
++establish complete-consumer quality, physical delay or callback throughput.
+--- a/docs/RUNTIME_DSP.md
++++ b/docs/RUNTIME_DSP.md
+@@ -127,6 +127,13 @@
+ history/readiness, confidence definitions, reset, bounds and allocation. It
+ adds no input shaping, audio output or audio buffering. Rolling YIN and all
+ existing runtime APIs retain their previous behavior.
++
++`pushWithVerificationScratch` optionally borrows caller-owned pair records for
++one call. It reuses raw and normalized values within each verification, retains
++no pointer or cross-call cache, and takes the full literal path on null or short
++storage. Ordinary `push(double)`, configuration and class storage stay unchanged.
++The API guide specifies setup/lifetime and strict arithmetic limits; kernel
++preservation does not establish consumer quality or callback cost.
+ 
+ ## Causal LPC source/filter primitives
+ 
+--- a/docs/api-index.json
++++ b/docs/api-index.json
+@@ -1,6 +1,6 @@
+ {
+   "package": "freqheads-dsp-lab",
+-  "version": "1.2.0.dev30",
++  "version": "1.2.0.dev31",
+   "symbols": [
+     {
+       "name": "dsp_lab.signals.generate",
+--- a/docs/api/period-hints.md
++++ b/docs/api/period-hints.md
+@@ -86,6 +86,69 @@
+ 1763 waveform samples at 48 kHz. `historyCapacity()` returns the actual waveform
+ ring length; it is zero when unprepared or verification is disabled.
+ 
++## Optional caller-owned verification scratch
++
++The distinct opt-in entry point reuses intermediate values within each waveform
++verification; ordinary `push(double)` remains the default. It adds no class
++storage, configuration, input/history delay or persistent cache:
++
++```cpp
++struct CrossingVerificationPair { double newest; double delayed; };
++struct CrossingVerificationScratch {
++    CrossingVerificationPair* pairs = nullptr;
++    std::size_t capacity = 0; // Pair records, not doubles or bytes.
++};
++const CrossingPeriodResult& pushWithVerificationScratch(
++    double sample, CrossingVerificationScratch scratch) noexcept;
++```
++
++Allocate at least `config.maxComparisonPairs` writable pair records during setup
++and pass the view on each call that should use it. A null pointer or a capacity
++below that configured maximum selects the complete literal verifier for the
++whole call, even when an individual candidate would fit. Support is never
++shortened. Alternating ordinary, cached and fallback calls is permitted. A
++disabled verifier or an unprepared helper does not access scratch.
++
++```cpp
++std::vector<dsp_lab::runtime::CrossingVerificationPair> pairs(config.maxComparisonPairs);
++hints.prepare(config);
++const dsp_lab::runtime::CrossingVerificationScratch scratch{pairs.data(), pairs.size()};
++hints.pushWithVerificationScratch(.1, scratch);
++```
++
++The [complete runnable example](../../examples/cpp_crossing_verification_scratch.cpp)
++uses 44.1 kHz and performs no processing allocation. The caller must keep the
++storage aligned, live, writable, exclusive and nonoverlapping with the helper,
++its history and its result for the whole call. An advertised capacity must be
++real. The helper retains no pointer, so reprepare/reset requires no scratch
++clearing; every used pair is written before reading. Scratch contents after any
++call are unspecified and must not be interpreted as history or evidence. Sharing
++one view concurrently is invalid even across otherwise independent helpers.
++`historyCapacity()` continues to report only the waveform ring. Pair payload is
++two doubles per configured maximum: 16 KiB at the default 1024, up to 64 KiB at
++4096 on a binary64 target. Allocation failures belong to caller setup and do not
++change the helper's transactional `prepare` contract.
++
++For each candidate, the scale pass stores raw newest/interpolated pairs. The
++mean pass stores their normalized values; the final pass uses the completed
++common mean. The interpolation expression, integer-lag extra-read guard,
++ascending reduction order, normalizing divisions, differences, energies and
++readiness/early returns retain their original order. No values survive across
++candidates or pushes. No reciprocal approximation, vector reduction, FP control
++change, clock, reset work or automatic enablement is introduced.
++
++The cached final reduction uses a Clang-local vectorization/interleaving hint
++to retain the scalar recurrence's contraction tree. The caller's production
++contraction setting, including `off`, remains in force; no explicit FMA is
++substituted. Other compilers require their own exact qualification.
++
++Materializing doubles changes compiler context and reduces repeated arithmetic.
++Same-platform exact contract tests do not imply cross-compiler equality,
++identical FP trap/event sequences, consumer sound preservation or throughput.
++Preserve the consumer's contraction/denormal settings and qualify its complete
++algorithm before promotion. No timing or callback deadline is established by
++this API.
++
+ ## Fractional crossings and evidence updates
+ 
+ `push(double)` accepts each chronological sample and returns a const reference
+@@ -198,6 +261,16 @@
+ No commercial input, vocal recording, plugin rendering, listening or target-device
+ qualification is used in these contracts.
+ 
++The optional scratch gate runs with
++`python -m unittest discover -s tests -p test_runtime_period_hints_cache.py -v`.
++It reconstructs and hashes the unchanged v29 header, then compares default,
++cached, null, short and alternating calls against that compiled reference.
++Checks include all eight candidate slots and raw double bits, complete private
++state, FP boundaries, FZ0/FZ1 on native ARM, pair caps, integer/fractional reads,
++allocation/failure controls and the runnable example. An injected inactive-slot
++bit fault must fail. These are kernel preservation checks, with no timing or
++complete-consumer admission.
++
+ Return to [runtime APIs](../RUNTIME_DSP.md).
+ 
+ The [validation record](../validation/period-hints.json) retains source hashes,
+--- a/examples/CMakeLists.txt
++++ b/examples/CMakeLists.txt
+@@ -11,6 +11,8 @@
+ target_link_libraries(cpp-neumaier-soa-twosum PRIVATE DSPLab::runtime)
+ add_executable(cpp-neumaier-interleave cpp_neumaier_interleave.cpp)
+ target_link_libraries(cpp-neumaier-interleave PRIVATE DSPLab::runtime)
++add_executable(cpp-crossing-verification-scratch cpp_crossing_verification_scratch.cpp)
++target_link_libraries(cpp-crossing-verification-scratch PRIVATE DSPLab::runtime)
+ add_executable(cpp-burg-lpc cpp_burg_lpc.cpp)
+ target_link_libraries(cpp-burg-lpc PRIVATE DSPLab::runtime)
+ add_executable(cpp-lpc-conditioning cpp_lpc_conditioning.cpp)
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "freqheads-dsp-lab"
+-version = "1.2.0.dev30"
++version = "1.2.0.dev31"
+ description = "Shared audio experiment, capture, analysis and plugin host tooling"
+ readme = "README.md"
+ requires-python = ">=3.9"
+--- a/src/dsp_lab/__init__.py
++++ b/src/dsp_lab/__init__.py
+@@ -1,2 +1,2 @@
+ """Shared FreqHeads experiment tools; optional backends import lazily."""
+-__version__ = "1.2.0.dev30"
++__version__ = "1.2.0.dev31"
+--- a/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp
+@@ -63,6 +63,18 @@
+     std::size_t intervalCount = 0;
+     std::size_t candidateCount = 0;
+     std::array<CrossingPeriodCandidate, 8> candidates{};
++};
++
++// Caller-owned temporary verification storage. Capacity is in pair records.
++// The storage is exclusive, writable and nonoverlapping for the whole call.
++struct CrossingVerificationPair {
++    double newest;
++    double delayed;
++};
++
++struct CrossingVerificationScratch {
++    CrossingVerificationPair* pairs = nullptr;
++    std::size_t capacity = 0;
+ };
+ 
+ // Past-only evidence for repeated waveform crossings, not a fundamental detector.
+@@ -107,6 +119,22 @@
+     }
+ 
+     const CrossingPeriodResult& push(double sample) noexcept {
++        return pushImpl(sample, {});
++    }
++
++    // No storage is retained. Null or capacity < configured maxComparisonPairs
++    // uses the complete literal verifier, even if one candidate would fit.
++    const CrossingPeriodResult& pushWithVerificationScratch(
++        double sample, CrossingVerificationScratch scratch) noexcept {
++        return pushImpl(sample, scratch);
++    }
++
++    bool prepared() const noexcept { return prepared_; }
++    std::size_t historyCapacity() const noexcept { return ring_.size(); }
++    const CrossingPeriodResult& result() const noexcept { return result_; }
++
++private:
++    const CrossingPeriodResult& pushImpl(double sample, CrossingVerificationScratch scratch) noexcept {
+         if (!prepared_) return result_;
+         const double centered = sample - config_.center;
+         if (!std::isfinite(sample) || !std::isfinite(centered) ||
+@@ -141,7 +169,7 @@
+             pending_ = true;
+         }
+         if (armed_ && pending_ && value >= config_.hysteresis) {
+-            if (pendingAge_ <= expirySamples_) acceptCrossing();
++            if (pendingAge_ <= expirySamples_) acceptCrossing(scratch);
+             armed_ = pending_ = false;
+         }
+         previous_ = value;
+@@ -149,11 +177,6 @@
+         return result_;
+     }
+ 
+-    bool prepared() const noexcept { return prepared_; }
+-    std::size_t historyCapacity() const noexcept { return ring_.size(); }
+-    const CrossingPeriodResult& result() const noexcept { return result_; }
+-
+-private:
+     static void validate(const CrossingPeriodConfig& c) {
+         const auto finite = [](double x) { return std::isfinite(x); };
+         if (!finite(c.sampleRate) || c.sampleRate <= 0. || !finite(c.minHz) ||
+@@ -182,7 +205,7 @@
+         result_.candidates = {};
+     }
+ 
+-    void acceptCrossing() noexcept {
++    void acceptCrossing(CrossingVerificationScratch scratch) noexcept {
+         result_.updated = result_.crossingDetected = true;
+         result_.crossingEndingSample = result_.samplesSeen - pendingAge_;
+         result_.crossingFraction = pendingFraction_;
+@@ -197,7 +220,7 @@
+                 intervalWrite_ = (intervalWrite_ + 1) % config_.intervalHistory;
+                 intervalCount_ = std::min(intervalCount_ + 1, config_.intervalHistory);
+                 result_.lastIntervalSamples = interval;
+-                updateCandidates();
++                updateCandidates(scratch);
+             }
+         }
+         previousFraction_ = pendingFraction_;
+@@ -206,7 +229,7 @@
+         haveCrossing_ = true;
+     }
+ 
+-    void updateCandidates() noexcept {
++    void updateCandidates(CrossingVerificationScratch scratch) noexcept {
+         double mean = 0.;
+         for (std::size_t i = 0; i < intervalCount_; ++i) mean += intervals_[i] / intervalCount_;
+         double spread = 0.;
+@@ -231,7 +254,12 @@
+                 spread <= config_.relativeIntervalTolerance;
+             candidate.crossingConfidence = std::min(1., static_cast<double>(intervalCount_) /
+                 config_.requiredIntervals) * std::max(0., 1. - spread / config_.relativeIntervalTolerance);
+-            if (config_.verifyWaveform) verify(candidate);
++            if (config_.verifyWaveform) {
++                if (scratch.pairs != nullptr && scratch.capacity >= config_.maxComparisonPairs)
++                    verifyCached(candidate, scratch);
++                else
++                    verify(candidate);
++            }
+         }
+     }
+ 
+@@ -277,6 +305,50 @@
+         c.waveformReady = true;
+     }
+ 
++    void verifyCached(CrossingPeriodCandidate& c, CrossingVerificationScratch scratch) const noexcept {
++        const double desired = std::ceil(c.periodSamples * config_.comparisonPeriods);
++        const auto pairs = static_cast<std::size_t>(std::clamp(desired,
++            static_cast<double>(config_.minComparisonPairs), static_cast<double>(config_.maxComparisonPairs)));
++        const auto lag = static_cast<std::size_t>(std::floor(c.periodSamples));
++        const double fraction = c.periodSamples - lag;
++        c.requiredComparisonPairs = pairs;
++        c.requiredHistorySamples = pairs + lag + (fraction > 0. ? 1 : 0);
++        if (result_.samplesSeen < c.requiredHistorySamples) return;
++        c.comparedPairs = pairs;
++        double scale = 0.;
++        for (std::size_t j = 0; j < pairs; ++j) {
++            auto& pair = scratch.pairs[j];
++            pair.newest = atAge(j);
++            pair.delayed = delayed(j, lag, fraction);
++            scale = std::max(scale, std::max(std::fabs(pair.newest), std::fabs(pair.delayed)));
++        }
++        if (scale == 0.) return;
++        double mean = 0.;
++        for (std::size_t j = 0; j < pairs; ++j) {
++            auto& pair = scratch.pairs[j];
++            pair.newest = pair.newest / scale;
++            pair.delayed = pair.delayed / scale;
++            mean += (pair.newest + pair.delayed) / (2. * pairs);
++        }
++        double difference = 0., energy = 0.;
++#if defined(__clang__)
++        // Vectorizing this recurrence can split the product from its default
++        // contracted accumulation. Retain the original scalar reduction tree
++        // without changing the caller's contraction policy (including off).
++#pragma clang loop vectorize(disable) interleave(disable)
++#endif
++        for (std::size_t j = 0; j < pairs; ++j) {
++            const double a = scratch.pairs[j].newest - mean;
++            const double b = scratch.pairs[j].delayed - mean;
++            difference += (a - b) * (a - b);
++            energy += a * a + b * b;
++        }
++        if (energy <= 0. || !std::isfinite(energy) || !std::isfinite(difference)) return;
++        c.normalizedDifference = std::clamp(difference / energy, 0., 2.);
++        c.waveformConfidence = std::max(0., 1. - c.normalizedDifference);
++        c.waveformReady = true;
++    }
++
+     CrossingPeriodConfig config_{};
+     std::vector<double> ring_;
+     std::array<double, 64> intervals_{};
+--- /dev/null
++++ b/examples/cpp_crossing_verification_scratch.cpp
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: MIT
++#include <dsp_lab/runtime_period_hints.hpp>
++#include <cmath>
++#include <cstdio>
++#include <vector>
++
++int main() {
++    namespace rt = dsp_lab::runtime;
++    rt::CrossingPeriodConfig config;
++    config.sampleRate = 44100.;
++    config.maxComparisonPairs = std::size_t(std::ceil(config.sampleRate / config.minHz));
++    rt::CrossingPeriodHints hints;
++    // All allocation occurs during setup; the helper retains no scratch view.
++    std::vector<rt::CrossingVerificationPair> pairs(config.maxComparisonPairs);
++    hints.prepare(config);
++    const rt::CrossingVerificationScratch scratch{pairs.data(), pairs.size()};
++    for (int n = 0; n < 2400; ++n)
++        hints.pushWithVerificationScratch(.2 * std::sin(6.283185307179586 * 800. * n / config.sampleRate), scratch);
++    const auto& result = hints.result();
++    std::printf("{\"samples\":%llu,\"candidates\":%zu,\"scratch_pairs\":%zu,\"ready\":%s}\n",
++        static_cast<unsigned long long>(result.samplesSeen), result.candidateCount, pairs.size(),
++        result.candidateCount && result.candidates[0].waveformReady ? "true" : "false");
++    return result.candidateCount && result.candidates[0].waveformReady ? 0 : 1;
++}
+--- /dev/null
++++ b/tests/test_runtime_period_hints_cache.py
+@@ -0,0 +1,182 @@
++"""Exact opt-in crossing verification scratch; no timing or device claims."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import shlex
++import shutil
++import subprocess
++import unittest
++
++from dsp_lab.cpp import compare_programs, get_include, include_flags
++from dsp_lab.workspace import audio_workspace
++
++ROOT = Path(__file__).resolve().parents[1]
++OLD_SHA = 'f5789b9c6985c9503506ebba0308981fe7c0b24c1102579d720ff906c71dcacc'
++RECORDS = '''// Caller-owned temporary verification storage. Capacity is in pair records.
++// The storage is exclusive, writable and nonoverlapping for the whole call.
++struct CrossingVerificationPair {
++    double newest;
++    double delayed;
++};
++
++struct CrossingVerificationScratch {
++    CrossingVerificationPair* pairs = nullptr;
++    std::size_t capacity = 0;
++};
++
++'''
++ENTRY = '''    const CrossingPeriodResult& push(double sample) noexcept {
++        return pushImpl(sample, {});
++    }
++
++    // No storage is retained. Null or capacity < configured maxComparisonPairs
++    // uses the complete literal verifier, even if one candidate would fit.
++    const CrossingPeriodResult& pushWithVerificationScratch(
++        double sample, CrossingVerificationScratch scratch) noexcept {
++        return pushImpl(sample, scratch);
++    }
++
++    bool prepared() const noexcept { return prepared_; }
++    std::size_t historyCapacity() const noexcept { return ring_.size(); }
++    const CrossingPeriodResult& result() const noexcept { return result_; }
++
++private:
++    const CrossingPeriodResult& pushImpl(double sample, CrossingVerificationScratch scratch) noexcept {
++'''
++DISPATCH = '''            if (config_.verifyWaveform) {
++                if (scratch.pairs != nullptr && scratch.capacity >= config_.maxComparisonPairs)
++                    verifyCached(candidate, scratch);
++                else
++                    verify(candidate);
++            }
++'''
++
++
++def replace_once(text, current, old):
++    if text.count(current) != 1:
++        raise AssertionError('Unexpected source projection count: ' + current)
++    return text.replace(current, old, 1)
++
++
++def original_header():
++    """Reverse only additive wiring; bind every original header byte to v29."""
++    text = (get_include() / 'dsp_lab/runtime_period_hints.hpp').read_text()
++    text = replace_once(text, RECORDS, '')
++    text = replace_once(text, ENTRY, '    const CrossingPeriodResult& push(double sample) noexcept {\n')
++    text = replace_once(text, '''        return result_;
++    }
++
++    static void validate''', '''        return result_;
++    }
++
++    bool prepared() const noexcept { return prepared_; }
++    std::size_t historyCapacity() const noexcept { return ring_.size(); }
++    const CrossingPeriodResult& result() const noexcept { return result_; }
++
++private:
++    static void validate''')
++    for current, old in (
++        ('acceptCrossing(scratch);', 'acceptCrossing();'),
++        ('void acceptCrossing(CrossingVerificationScratch scratch)', 'void acceptCrossing()'),
++        ('updateCandidates(scratch);', 'updateCandidates();'),
++        ('void updateCandidates(CrossingVerificationScratch scratch)', 'void updateCandidates()'),
++        (DISPATCH, '            if (config_.verifyWaveform) verify(candidate);\n'),
++    ):
++        text = replace_once(text, current, old)
++    begin = text.index('    void verifyCached(')
++    end = text.index('    CrossingPeriodConfig config_{};', begin)
++    text = text[:begin] + text[end:]
++    if hashlib.sha256(text.encode()).hexdigest() != OLD_SHA:
++        raise AssertionError('Original v29 bodies/layout/config/defaults changed')
++    return text
++
++
++def flags(policy):
++    result = ['-std=c++17', '-O2', '-fno-fast-math', '-Wall', '-Wextra', '-Werror', '-pedantic',
++              *shlex.split(os.environ.get('CXXFLAGS', ''))]
++    return result + (['-ffp-contract=off'] if policy == 'off' else [])
++
++
++def run_contract(policy, *, corrupt=False):
++    """Run the bounded in-process oracle in an owned disposable workspace."""
++    from dsp_lab.provenance import sha256
++    with audio_workspace() as scratch:
++        reference = scratch / 'v29.hpp'
++        reference.write_text(original_header())
++        binary = scratch / 'crossing-cache-contract'
++        command = [os.environ.get('CXX', 'c++'), *flags(policy), *include_flags(),
++                   '-DDSP_LAB_CROSSING_REFERENCE_HEADER="' + reference.as_posix() + '"']
++        if corrupt:
++            command.append('-DDSP_LAB_TEST_CORRUPT_CROSSING_TRACE=1')
++        command += [str(ROOT / 'tests/cpp/runtime_period_hints_cache_test.cpp'), '-o', str(binary)]
++        built = subprocess.run(command, capture_output=True, text=True, timeout=120)
++        if built.returncode:
++            raise AssertionError(built.stdout + built.stderr)
++        digest = sha256(binary)
++        ran = subprocess.run([str(binary)], capture_output=True, text=True, timeout=120)
++        return {'argv': command, 'binary_sha256': digest, 'build_diagnostics': built.stderr,
++                'returncode': ran.returncode, 'stdout': ran.stdout, 'stderr': ran.stderr,
++                'scratch_removed_on_return': True}
++
++
++class CrossingCacheSource(unittest.TestCase):
++    def test_exact_original_projection(self):
++        original_header()
++
++
++@unittest.skipUnless(shutil.which(os.environ.get('CXX', 'c++')), 'C++17 compiler unavailable')
++class CrossingCacheContracts(unittest.TestCase):
++    def test_complete_state_results_fp_and_lifecycle(self):
++        for policy in ('default', 'off'):
++            with self.subTest(policy=policy):
++                report = run_contract(policy)
++                self.assertEqual(report['returncode'], 0, report)
++                record = json.loads(report['stdout'])
++                self.assertIs(record['passed'], True, record)
++                self.assertIs(record['timed'], False, record)
++                self.assertGreater(record['push_calls'], 10000, record)
++                self.assertGreater(record['state_checks'], 10000, record)
++                self.assertGreater(record['fp_boundary_checks'], 10000, record)
++                self.assertGreater(record['short_view_fits_candidates'], 0, record)
++                self.assertGreater(record['mixed_scratch_positive_cases'], 0, record)
++                expected_passes = 2 if platform.machine().lower() in ('arm64', 'aarch64') else 1
++                self.assertEqual(record['fz_passes'], expected_passes, record)
++                self.assertEqual(record['verifier_cases'], 8 * expected_passes, record)
++                self.assertEqual(record['prepare_failure_controls'], 3 * expected_passes, record)
++                self.assertEqual(record['processing_allocations'], 0, record)
++                self.assertEqual(record['processing_frees'], 0, record)
++
++    def test_inactive_candidate_bit_fault_is_detected(self):
++        report = run_contract('default', corrupt=True)
++        self.assertNotEqual(report['returncode'], 0, report)
++        self.assertIn('normalizedDifference', report['stderr'])
++
++    def test_unchanged_behavioral_fixture_against_v29(self):
++        with audio_workspace() as scratch:
++            frozen = scratch / 'include/dsp_lab'
++            frozen.mkdir(parents=True)
++            (frozen / 'runtime_period_hints.hpp').write_text(original_header())
++            for policy in ('default', 'off'):
++                with self.subTest(policy=policy):
++                    report = compare_programs(ROOT / 'tests/cpp/runtime_period_hints_test.cpp',
++                        [frozen.parent, get_include()], [get_include()],
++                        compiler=os.environ.get('CXX', 'c++'), flags=flags(policy), timeout=120)
++                    self.assertTrue(report['equal'], report)
++
++    def test_runnable_example(self):
++        with audio_workspace() as scratch:
++            binary = scratch / 'example'
++            built = subprocess.run([os.environ.get('CXX', 'c++'), *flags('default'), *include_flags(),
++                str(ROOT / 'examples/cpp_crossing_verification_scratch.cpp'), '-o', str(binary)],
++                capture_output=True, text=True, timeout=90)
++            self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
++            ran = subprocess.run([str(binary)], capture_output=True, text=True, timeout=30)
++            self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
++            self.assertEqual(json.loads(ran.stdout),
++                {'samples': 2400, 'candidates': 4, 'scratch_pairs': 679, 'ready': True})
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ b/tests/cpp/runtime_period_hints_cache_test.cpp
+@@ -0,0 +1,543 @@
++// SPDX-License-Identifier: MIT
++// Exact, synthetic cache31 kernel/control probe. No audio I/O or timing.
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++#include <cfenv>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include <type_traits>
++
++#ifndef DSP_LAB_CROSSING_REFERENCE_HEADER
++#error "Define DSP_LAB_CROSSING_REFERENCE_HEADER as the frozen v29 header path"
++#endif
++// Dependencies are included above. Only this test sees implementation state;
++// the frozen reference header's bytes are neither copied nor patched here.
++#if defined(__clang__)
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wkeyword-macro"
++#endif
++#define private public
++#if defined(__clang__)
++#pragma clang diagnostic pop
++#endif
++#define dsp_lab dsp_lab_crossing31_reference
++#include DSP_LAB_CROSSING_REFERENCE_HEADER
++#undef dsp_lab
++#undef DSP_LAB_RUNTIME_PERIOD_HINTS_HPP
++#include <dsp_lab/runtime_period_hints.hpp>
++#undef private
++
++#if defined(__GNUC__) || defined(__clang__)
++#define CROSSING_NOINLINE __attribute__((noinline))
++#else
++#define CROSSING_NOINLINE
++#endif
++
++namespace {
++namespace old = dsp_lab_crossing31_reference::runtime;
++namespace now = dsp_lab::runtime;
++using OldPush = const old::CrossingPeriodResult& (old::CrossingPeriodHints::*)(double) noexcept;
++using CurrentPush = const now::CrossingPeriodResult& (now::CrossingPeriodHints::*)(double) noexcept;
++static_assert(std::is_same<decltype(&old::CrossingPeriodHints::push), OldPush>::value, "frozen push signature");
++static_assert(std::is_same<decltype(&now::CrossingPeriodHints::push), CurrentPush>::value, "old push remains unambiguous");
++static_assert(sizeof(old::CrossingPeriodHints) == sizeof(now::CrossingPeriodHints), "class size unchanged");
++static_assert(alignof(old::CrossingPeriodHints) == alignof(now::CrossingPeriodHints), "class alignment unchanged");
++static_assert(sizeof(old::CrossingPeriodConfig) == sizeof(now::CrossingPeriodConfig), "config size unchanged");
++static_assert(sizeof(old::CrossingPeriodResult) == sizeof(now::CrossingPeriodResult), "result size unchanged");
++static_assert(!std::is_copy_constructible<now::CrossingPeriodHints>::value &&
++              !std::is_move_constructible<now::CrossingPeriodHints>::value, "ownership unchanged");
++
++bool trackMemory = false, failNextAllocation = false;
++std::size_t allocationCalls = 0, deallocationCalls = 0, failedAllocationCalls = 0;
++const char* activeCase = "startup";
++const char* activeRole = "control";
++std::size_t activeSample = 0, activeCandidate = 8;
++bool environmentSaved = false;
++#if defined(__aarch64__)
++std::uint64_t savedControl = 0, savedStatus = 0;
++CROSSING_NOINLINE std::uint64_t readControl() noexcept {
++    std::uint64_t value; __asm__ volatile("mrs %0, fpcr" : "=r"(value) : : "memory"); return value;
++}
++CROSSING_NOINLINE std::uint64_t readStatus() noexcept {
++    std::uint64_t value; __asm__ volatile("mrs %0, fpsr" : "=r"(value) : : "memory"); return value;
++}
++CROSSING_NOINLINE void writeControl(std::uint64_t value) noexcept {
++    __asm__ volatile("msr fpcr, %0\n\tisb" : : "r"(value) : "memory");
++}
++CROSSING_NOINLINE void writeStatus(std::uint64_t value) noexcept {
++    __asm__ volatile("msr fpsr, %0" : : "r"(value) : "memory");
++}
++#else
++std::fenv_t savedEnvironment{};
++#endif
++
++void restoreEnvironment() noexcept {
++    if (!environmentSaved) return;
++#if defined(__aarch64__)
++    writeControl(savedControl); writeStatus(savedStatus);
++#else
++    (void) std::fesetenv(&savedEnvironment);
++#endif
++}
++[[noreturn]] void fail(const char* field, std::uint64_t expected = 0, std::uint64_t actual = 0) {
++    trackMemory = false;
++    std::fprintf(stderr, "FAIL case=%s sample=%zu role=%s candidate=%zu field=%s expected=0x%016llx actual=0x%016llx\n",
++                 activeCase, activeSample, activeRole, activeCandidate, field,
++                 static_cast<unsigned long long>(expected), static_cast<unsigned long long>(actual));
++    restoreEnvironment();
++    std::exit(1);
++}
++void require(bool condition, const char* field) { if (!condition) fail(field); }
++std::uint64_t bits(double value) noexcept {
++    static_assert(sizeof(value) == sizeof(std::uint64_t), "binary64 probe required");
++    std::uint64_t result; std::memcpy(&result, &value, sizeof(result)); return result;
++}
++double number(std::uint64_t value) noexcept {
++    double result; std::memcpy(&result, &value, sizeof(result)); return result;
++}
++struct Counters {
++    std::size_t pushCalls = 0, stateChecks = 0, candidateChecks = 0, doubleChecks = 0, fpChecks = 0;
++    std::size_t crossingEvents = 0, readyCandidates = 0, multipleCandidates = 0, wraps = 0, expirations = 0;
++    std::size_t scratchPositiveCases = 0, mixedScratchPositiveCases = 0, shortFitsCandidates = 0;
++    std::size_t fallbackChecks = 0, verifierCases = 0, failureControls = 0;
++    std::size_t allocationPositiveControls = 0, processingAllocationCalls = 0, processingDeallocationCalls = 0;
++    std::size_t fzPasses = 0;
++} counts;
++void equalDouble(double a, double b, const char* field) {
++    ++counts.doubleChecks;
++    if (bits(a) != bits(b)) fail(field, bits(a), bits(b));
++}
++#define EQ_FIELD(field) do { if (a.field != b.field) fail(#field, static_cast<std::uint64_t>(a.field), static_cast<std::uint64_t>(b.field)); } while (false)
++#define EQ_DOUBLE(field) equalDouble(a.field, b.field, #field)
++template<class A, class B> void equalConfig(const A& a, const B& b) {
++    EQ_DOUBLE(sampleRate); EQ_DOUBLE(minHz); EQ_DOUBLE(maxHz); EQ_DOUBLE(maxCrossingHz);
++    EQ_DOUBLE(center); EQ_DOUBLE(hysteresis);
++    if (static_cast<int>(a.polarity) != static_cast<int>(b.polarity)) fail("config.polarity");
++    EQ_FIELD(intervalHistory); EQ_FIELD(requiredIntervals); EQ_DOUBLE(relativeIntervalTolerance);
++    EQ_DOUBLE(periodBoundToleranceSamples); EQ_FIELD(maxPeriodMultiple); EQ_FIELD(verifyWaveform);
++    EQ_DOUBLE(comparisonPeriods); EQ_FIELD(minComparisonPairs); EQ_FIELD(maxComparisonPairs); EQ_FIELD(maxHistorySamples);
++}
++template<class A, class B> void equalCandidate(const A& a, const B& b) {
++    ++counts.candidateChecks;
++    EQ_DOUBLE(periodSamples); EQ_DOUBLE(frequencyHz); EQ_FIELD(periodMultiple); EQ_FIELD(supportingIntervals);
++    EQ_FIELD(crossingSupported); EQ_DOUBLE(crossingConfidence); EQ_FIELD(requiredComparisonPairs);
++    EQ_FIELD(comparedPairs); EQ_FIELD(requiredHistorySamples); EQ_FIELD(waveformReady);
++    EQ_DOUBLE(normalizedDifference); EQ_DOUBLE(waveformConfidence);
++}
++template<class A, class B> void equalResult(const A& a, const B& b) {
++    EQ_FIELD(updated); EQ_FIELD(crossingDetected); EQ_FIELD(samplesSeen); EQ_FIELD(crossingEndingSample);
++    EQ_DOUBLE(crossingFraction); EQ_DOUBLE(lastIntervalSamples); EQ_DOUBLE(meanIntervalSamples);
++    EQ_DOUBLE(relativeIntervalSpread); EQ_FIELD(intervalCount); EQ_FIELD(candidateCount);
++    // Inactive candidates are included: NaN payloads and signed zeros matter.
++    for (std::size_t i = 0; i < 8; ++i) { activeCandidate = i; equalCandidate(a.candidates[i], b.candidates[i]); }
++    activeCandidate = 8;
++}
++template<class A, class B> void equalState(const A& a, const B& b, const char* role) {
++    activeRole = role; ++counts.stateChecks;
++    equalConfig(a.config_, b.config_); equalResult(a.result_, b.result_);
++    if (a.ring_.size() != b.ring_.size()) fail("ring.size");
++    if (a.ring_.capacity() != b.ring_.capacity()) fail("ring.capacity");
++    for (std::size_t i = 0; i < a.ring_.size(); ++i) equalDouble(a.ring_[i], b.ring_[i], "ring.value");
++    for (std::size_t i = 0; i < 64; ++i) equalDouble(a.intervals_[i], b.intervals_[i], "intervals.value");
++    EQ_DOUBLE(minimumPeriod_); EQ_DOUBLE(maximumPeriod_); EQ_DOUBLE(minimumCrossingPeriod_);
++    EQ_DOUBLE(safeMagnitude_); EQ_DOUBLE(previous_); EQ_DOUBLE(previousFraction_); EQ_DOUBLE(pendingFraction_);
++    EQ_FIELD(write_); EQ_FIELD(intervalWrite_); EQ_FIELD(intervalCount_); EQ_FIELD(sinceCrossing_);
++    EQ_FIELD(sinceConfirmation_); EQ_FIELD(pendingAge_); EQ_FIELD(expirySamples_); EQ_FIELD(prepared_);
++    EQ_FIELD(havePrevious_); EQ_FIELD(armed_); EQ_FIELD(pending_); EQ_FIELD(haveCrossing_);
++    if (a.prepared() != b.prepared() || a.historyCapacity() != b.historyCapacity()) fail("public.storage");
++    equalResult(a.result(), b.result());
++}
++#undef EQ_FIELD
++#undef EQ_DOUBLE
++
++struct Boundary { std::uint64_t control = 0, status = 0; int exceptions = 0; };
++std::uint64_t selectedControl = 0;
++void startBoundary(std::uint64_t seed) noexcept {
++#if defined(__aarch64__)
++    writeStatus(seed);
++#else
++    (void) std::feclearexcept(FE_ALL_EXCEPT);
++    if (seed) (void) std::feraiseexcept(FE_INEXACT);
++#endif
++}
++Boundary endBoundary() noexcept {
++    Boundary b;
++#if defined(__aarch64__)
++    b.control = readControl(); b.status = readStatus();
++#else
++    b.control = static_cast<std::uint64_t>(std::fegetround());
++    b.status = static_cast<std::uint64_t>(std::fetestexcept(FE_ALL_EXCEPT));
++#endif
++    b.exceptions = std::fetestexcept(FE_ALL_EXCEPT); return b;
++}
++template<class Function> CROSSING_NOINLINE Boundary operation(Function function, std::uint64_t seed = 0) {
++    startBoundary(seed); function(); return endBoundary();
++}
++void equalBoundary(const Boundary& a, const Boundary& b, const char* role) {
++    activeRole = role; ++counts.fpChecks;
++    if (a.control != selectedControl || b.control != selectedControl) fail("FP.control.changed", selectedControl, b.control);
++    if (a.status != b.status) fail("FP.status", a.status, b.status);
++    if (a.exceptions != b.exceptions) fail("FP.exceptions", static_cast<std::uint64_t>(a.exceptions), static_cast<std::uint64_t>(b.exceptions));
++}
++old::CrossingPeriodConfig referenceConfig(const now::CrossingPeriodConfig& c) {
++    old::CrossingPeriodConfig r;
++#define COPY(field) r.field = c.field
++    COPY(sampleRate); COPY(minHz); COPY(maxHz); COPY(maxCrossingHz); COPY(center); COPY(hysteresis);
++    r.polarity = static_cast<old::CrossingPolarity>(static_cast<int>(c.polarity));
++    COPY(intervalHistory); COPY(requiredIntervals); COPY(relativeIntervalTolerance); COPY(periodBoundToleranceSamples);
++    COPY(maxPeriodMultiple); COPY(verifyWaveform); COPY(comparisonPeriods); COPY(minComparisonPairs);
++    COPY(maxComparisonPairs); COPY(maxHistorySamples);
++#undef COPY
++    return r;
++}
++constexpr std::uint64_t sentinelNewest = UINT64_C(0x7ff80000c0310001);
++constexpr std::uint64_t sentinelDelayed = UINT64_C(0xfff80000c0310002);
++void fillScratch(std::vector<now::CrossingVerificationPair>& storage) {
++    for (auto& pair : storage) { pair.newest = number(sentinelNewest); pair.delayed = number(sentinelDelayed); }
++}
++bool sentinel(const now::CrossingVerificationPair& pair) {
++    return bits(pair.newest) == sentinelNewest && bits(pair.delayed) == sentinelDelayed;
++}
++void guards(const std::vector<now::CrossingVerificationPair>& storage, const char* role) {
++    activeRole = role; require(sentinel(storage.front()) && sentinel(storage.back()), "scratch.canary");
++}
++struct Fixture {
++    old::CrossingPeriodHints reference;
++    now::CrossingPeriodHints ordinary, cached, nullView, shortView, mixed;
++    std::vector<now::CrossingVerificationPair> cacheStorage, shortStorage, mixedStorage;
++    now::CrossingVerificationScratch cache{}, shortScratch{}, mixedScratch{};
++    std::size_t previousCandidates = 0;
++    Fixture(const now::CrossingPeriodConfig& config, const char* name, bool prepare = true)
++        : cacheStorage(config.maxComparisonPairs + 2), shortStorage(config.maxComparisonPairs + 2),
++          mixedStorage(config.maxComparisonPairs + 2) {
++        activeCase = name; activeSample = 0;
++        fillScratch(cacheStorage); fillScratch(shortStorage); fillScratch(mixedStorage);
++        cache = {cacheStorage.data() + 1, config.maxComparisonPairs};
++        shortScratch = {shortStorage.data() + 1, config.maxComparisonPairs - 1};
++        mixedScratch = {mixedStorage.data() + 1, config.maxComparisonPairs};
++        if (prepare) {
++            const auto rc = referenceConfig(config);
++            const auto boundary = operation([&] { reference.prepare(rc); });
++            equalBoundary(boundary, operation([&] { ordinary.prepare(config); }), "default.prepare");
++            equalBoundary(boundary, operation([&] { cached.prepare(config); }), "cached.prepare");
++            equalBoundary(boundary, operation([&] { nullView.prepare(config); }), "null.prepare");
++            equalBoundary(boundary, operation([&] { shortView.prepare(config); }), "short.prepare");
++            equalBoundary(boundary, operation([&] { mixed.prepare(config); }), "mixed.prepare");
++        }
++        compare();
++    }
++    void compare() {
++        equalState(reference, ordinary, "default"); equalState(reference, cached, "cached");
++        equalState(reference, nullView, "null"); equalState(reference, shortView, "short"); equalState(reference, mixed, "mixed");
++        guards(cacheStorage, "cached"); guards(mixedStorage, "mixed"); guards(shortStorage, "short");
++        for (const auto& pair : shortStorage) { ++counts.fallbackChecks; require(sentinel(pair), "short.view.must.not.write"); }
++    }
++    void step(double sample, std::size_t index) {
++        activeSample = index; const std::uint64_t seed = (index & 1) ? UINT64_C(0x80) : 0;
++        const auto boundary = operation([&] { (void) reference.push(sample); }, seed);
++        equalBoundary(boundary, operation([&] { (void) ordinary.push(sample); }, seed), "default.push");
++        equalBoundary(boundary, operation([&] { (void) cached.pushWithVerificationScratch(sample, cache); }, seed), "cached.push");
++        equalBoundary(boundary, operation([&] { (void) nullView.pushWithVerificationScratch(sample, {nullptr, cache.capacity}); }, seed), "null.push");
++        equalBoundary(boundary, operation([&] { (void) shortView.pushWithVerificationScratch(sample, shortScratch); }, seed), "short.push");
++        equalBoundary(boundary, operation([&] {
++            switch (index % 4) {
++            case 0: (void) mixed.push(sample); break;
++            case 1: (void) mixed.pushWithVerificationScratch(sample, mixedScratch); break;
++            case 2: (void) mixed.pushWithVerificationScratch(sample, {nullptr, cache.capacity}); break;
++            default: (void) mixed.pushWithVerificationScratch(sample, shortScratch); break;
++            }
++        }, seed), "mixed.push");
++        counts.pushCalls += 6;
++#if defined(DSP_LAB_TEST_CORRUPT_CROSSING_TRACE) && DSP_LAB_TEST_CORRUPT_CROSSING_TRACE
++        if (index == 17 && std::strcmp(activeCase, "chronology") == 0)
++            cached.result_.candidates[7].normalizedDifference = number(bits(cached.result_.candidates[7].normalizedDifference) ^ UINT64_C(1));
++#endif
++        compare();
++        const auto& r = reference.result();
++        counts.crossingEvents += r.crossingDetected ? 1 : 0;
++        if (r.updated) for (std::size_t i = 0; i < r.candidateCount; ++i) {
++            counts.readyCandidates += r.candidates[i].waveformReady ? 1 : 0;
++            counts.multipleCandidates += r.candidates[i].periodMultiple > 1 ? 1 : 0;
++            // The short view fits this candidate, yet the configured-max rule
++            // must still choose the complete literal path and leave it intact.
++            counts.shortFitsCandidates += r.candidates[i].comparedPairs != 0 &&
++                r.candidates[i].requiredComparisonPairs < shortScratch.capacity ? 1 : 0;
++        }
++        counts.wraps += !reference.ring_.empty() && reference.write_ == 0 && r.samplesSeen != 0 ? 1 : 0;
++        counts.expirations += r.updated && !r.crossingDetected && r.candidateCount == 0 && previousCandidates != 0 ? 1 : 0;
++        previousCandidates = r.candidateCount;
++    }
++    void reset() {
++        const auto boundary = operation([&] { reference.reset(); });
++        equalBoundary(boundary, operation([&] { ordinary.reset(); }), "default.reset");
++        equalBoundary(boundary, operation([&] { cached.reset(); }), "cached.reset");
++        equalBoundary(boundary, operation([&] { nullView.reset(); }), "null.reset");
++        equalBoundary(boundary, operation([&] { shortView.reset(); }), "short.reset");
++        equalBoundary(boundary, operation([&] { mixed.reset(); }), "mixed.reset");
++        previousCandidates = 0; compare();
++    }
++    void finish(bool mustUseCache, bool mustUseMixed = false) {
++        bool touched = false, mixedTouched = false;
++        for (std::size_t i = 1; i + 1 < cacheStorage.size(); ++i) touched = touched || !sentinel(cacheStorage[i]);
++        for (std::size_t i = 1; i + 1 < mixedStorage.size(); ++i) mixedTouched = mixedTouched || !sentinel(mixedStorage[i]);
++        if (mustUseCache) require(touched, "cached.storage.positive.control");
++        else require(!touched && !mixedTouched, "disabled.or.unprepared.scratch.untouched");
++        if (mustUseMixed) require(mixedTouched, "mixed.storage.positive.control");
++        counts.scratchPositiveCases += touched ? 1 : 0;
++        counts.mixedScratchPositiveCases += mixedTouched ? 1 : 0;
++    }
++};
++
++void beginProcessing() { allocationCalls = deallocationCalls = 0; trackMemory = true; }
++void endProcessing() {
++    trackMemory = false;
++    counts.processingAllocationCalls += allocationCalls; counts.processingDeallocationCalls += deallocationCalls;
++    require(allocationCalls == 0 && deallocationCalls == 0, "processing.allocated.or.freed");
++}
++std::uint32_t randomBits(std::uint32_t& state) noexcept { state ^= state << 13; state ^= state >> 17; state ^= state << 5; return state; }
++void chronology() {
++    const auto crossingBefore = counts.crossingEvents, readyBefore = counts.readyCandidates;
++    const auto multipleBefore = counts.multipleCandidates, wrapsBefore = counts.wraps;
++    const auto expiryBefore = counts.expirations, shortFitsBefore = counts.shortFitsCandidates;
++    now::CrossingPeriodConfig config;
++    config.sampleRate = 44100.; config.hysteresis = .015; config.maxPeriodMultiple = 8;
++    config.periodBoundToleranceSamples = .15; config.minComparisonPairs = 7; config.maxComparisonPairs = 97;
++    config.comparisonPeriods = .47;
++    Fixture f(config, "chronology");
++    std::uint32_t random = 0x31c0ffeeu;
++    constexpr double pi = 3.1415926535897932384626433832795;
++    beginProcessing();
++    for (std::size_t n = 0; n < 3200; ++n) {
++        double sample = 0.;
++        if (n < 800) sample = .25 * std::sin(2. * pi * 800. * static_cast<double>(n) / config.sampleRate - .7);
++        else if (n < 1400) sample = .21 * std::sin(2. * pi * 220. * static_cast<double>(n) / config.sampleRate + .3);
++        else if (n < 1600) sample = (static_cast<double>(randomBits(random)) / 4294967296. - .5) * .5;
++        else if (n >= 1800 && n < 2500) {
++            const double phase = 2. * pi * 311.7 * static_cast<double>(n) / config.sampleRate;
++            sample = .18 * std::sin(phase) + .04 * std::sin(2. * phase + .2);
++        }
++        if (n == 1700) sample = std::numeric_limits<double>::quiet_NaN();
++        if (n == 1750) sample = std::numeric_limits<double>::infinity();
++        if (n == 1800) f.reset();
++        f.step(sample, n);
++    }
++    endProcessing(); f.finish(true, true);
++    require(counts.crossingEvents - crossingBefore > 20 && counts.readyCandidates - readyBefore > 10 &&
++            counts.multipleCandidates - multipleBefore > 10, "chronology.coverage");
++    require(counts.wraps - wrapsBefore > 1 && counts.expirations - expiryBefore > 0, "wrap.and.expiry.coverage");
++    require(counts.shortFitsCandidates > shortFitsBefore, "short.fallback.fits.actual.candidate.control");
++}
++void tinyAndEntryControls() {
++    now::CrossingPeriodConfig config; config.sampleRate = 8000.; config.minHz = 500.; config.maxHz = 1000.;
++    config.maxCrossingHz = 4000.; config.minComparisonPairs = config.maxComparisonPairs = 2;
++    config.maxPeriodMultiple = 8; config.hysteresis = .03;
++    {
++        Fixture f(config, "tiny-two-pairs"); beginProcessing();
++        for (std::size_t n = 0; n < 96; ++n) f.step((n % 8 < 4) ? -.2 : .2, n);
++        endProcessing(); f.finish(true);
++        f.reference.result_.samplesSeen = std::numeric_limits<std::uint64_t>::max();
++        f.ordinary.result_.samplesSeen = f.cached.result_.samplesSeen = f.nullView.result_.samplesSeen =
++            f.shortView.result_.samplesSeen = f.mixed.result_.samplesSeen = std::numeric_limits<std::uint64_t>::max();
++        beginProcessing(); f.step(.125, 96); endProcessing();
++        require(f.reference.result().samplesSeen == 1, "counter.rollover.resets.then.accepts");
++    }
++    {
++        Fixture f(config, "unprepared", false); beginProcessing();
++        f.step(.1, 0); f.step(std::numeric_limits<double>::quiet_NaN(), 1);
++        endProcessing(); f.finish(false);
++    }
++    {
++        config.verifyWaveform = false;
++        Fixture f(config, "verification-disabled"); beginProcessing();
++        for (std::size_t n = 0; n < 8; ++n) f.step(n < 4 ? -.2 : .2, n);
++        endProcessing(); f.finish(false);
++    }
++}
++
++template<class Hints> void putAge(Hints& hints, std::size_t age, double value) {
++    const std::size_t newest = hints.write_ == 0 ? hints.ring_.size() - 1 : hints.write_ - 1;
++    hints.ring_[age <= newest ? newest - age : hints.ring_.size() - (age - newest)] = value;
++}
++void verifierCase(const char* name, std::size_t pairCount, double period, int contents,
++                  bool insufficient, bool poisonExtra, bool expectReady, bool expectInvalid) {
++    activeCase = name; activeSample = 0; activeRole = "verifier";
++    now::CrossingPeriodConfig config; config.sampleRate = 44100.;
++    config.minComparisonPairs = config.maxComparisonPairs = pairCount;
++    old::CrossingPeriodHints reference; now::CrossingPeriodHints literal, cached;
++    reference.prepare(referenceConfig(config)); literal.prepare(config); cached.prepare(config);
++    for (std::size_t age = 0; age < reference.ring_.size(); ++age) {
++        double value = 0.;
++        if (contents == 1) value = .25;
++        if (contents == 2) value = static_cast<double>(static_cast<int>((age * 17) % 127) - 63) / 64.;
++        if (contents == 3) value = number((age & 1) ? UINT64_C(0x8000000000000001) : UINT64_C(2));
++        if (contents == 4) value = (age & 1) ? -std::sqrt(std::numeric_limits<double>::max()) / 32. : std::sqrt(std::numeric_limits<double>::max()) / 32.;
++        putAge(reference, age, value); putAge(literal, age, value); putAge(cached, age, value);
++    }
++    const std::size_t lag = static_cast<std::size_t>(period);
++    const std::size_t needed = pairCount + lag + (period > static_cast<double>(lag) ? 1 : 0);
++    reference.result_.samplesSeen = literal.result_.samplesSeen = cached.result_.samplesSeen = insufficient ? needed - 1 : reference.ring_.size();
++    if (poisonExtra) {
++        const double poison = number(UINT64_C(0x7ff0000000000031));
++        putAge(reference, pairCount + lag, poison); putAge(literal, pairCount + lag, poison); putAge(cached, pairCount + lag, poison);
++    }
++    old::CrossingPeriodCandidate a; now::CrossingPeriodCandidate b, c;
++    a.periodSamples = b.periodSamples = c.periodSamples = period;
++    std::vector<now::CrossingVerificationPair> storage(pairCount + 2); fillScratch(storage);
++    const now::CrossingVerificationScratch scratch{storage.data() + 1, pairCount};
++    beginProcessing();
++    const auto boundary = operation([&] { reference.verify(a); });
++    equalBoundary(boundary, operation([&] { literal.verify(b); }), "literal.verify");
++    equalBoundary(boundary, operation([&] { cached.verifyCached(c, scratch); }), "cached.verify");
++    activeRole = "literal.verify"; equalCandidate(a, b); equalState(reference, literal, "literal.verify");
++    activeRole = "cached.verify"; equalCandidate(a, c); equalState(reference, cached, "cached.verify");
++    guards(storage, "cached.verify"); endProcessing();
++    require(a.waveformReady == expectReady, "verifier.expected.readiness");
++    if (expectInvalid) require((boundary.exceptions & FE_INVALID) != 0, "fractional.poison.positive.control");
++    else if (poisonExtra) require((boundary.exceptions & FE_INVALID) == 0, "integer.extra.read.guard");
++    if (insufficient) for (const auto& pair : storage) require(sentinel(pair), "insufficient.history.scratch.untouched");
++    ++counts.verifierCases;
++}
++void verifierBoundaries() {
++    verifierCase("insufficient", 8, 64.25, 2, true, false, false, false);
++    verifierCase("zero-scale", 8, 64., 0, false, false, false, false);
++    verifierCase("zero-energy", 8, 64., 1, false, false, false, false);
++    verifierCase("integer-poison-guard", 8, 64., 2, false, true, true, false);
++    verifierCase("fractional-poison-control", 8, 64.25, 2, false, true, false, true);
++    // Subnormal readiness depends on FZ. Exact result/state/flags remain checked.
++    activeCase = "tiny-subnormal";
++    const bool fz = (selectedControl & (UINT64_C(1) << 24)) != 0;
++    verifierCase("tiny-subnormal", 8, 64., 3, false, false, !fz, false);
++    verifierCase("safe-large", 8, 64.25, 4, false, false, true, false);
++    verifierCase("max-4096-pairs", 4096, 64.25, 2, false, false, true, false);
++}
++
++void failureControls() {
++    activeCase = "prepare-failures"; activeSample = 0;
++    now::CrossingPeriodConfig config; config.sampleRate = 44100.; config.maxComparisonPairs = 31; config.minComparisonPairs = 2;
++    old::CrossingPeriodHints reference, control; now::CrossingPeriodHints current;
++    reference.prepare(referenceConfig(config)); control.prepare(referenceConfig(config)); current.prepare(config);
++    for (std::size_t n = 0; n < 16; ++n) {
++        const double x = n < 8 ? -.2 : .2;
++        (void) reference.push(x); (void) control.push(x); (void) current.push(x); counts.pushCalls += 3;
++    }
++    const auto unchanged = [&] {
++        equalState(control, reference, "reference.rollback"); equalState(control, current, "current.rollback");
++    };
++    bool oldThrew = false, newThrew = false;
++    auto bad = config; bad.sampleRate = 0.;
++    auto boundary = operation([&] {
++        try { reference.prepare(referenceConfig(bad)); } catch (const std::invalid_argument&) { oldThrew = true; }
++    });
++    equalBoundary(boundary, operation([&] {
++        try { current.prepare(bad); } catch (const std::invalid_argument&) { newThrew = true; }
++    }), "invalid.prepare");
++    require(oldThrew && newThrew, "invalid.prepare.control"); unchanged(); ++counts.failureControls;
++    bad = config; bad.maxHistorySamples = 4; oldThrew = newThrew = false;
++    boundary = operation([&] {
++        try { reference.prepare(referenceConfig(bad)); } catch (const std::length_error&) { oldThrew = true; }
++    });
++    equalBoundary(boundary, operation([&] {
++        try { current.prepare(bad); } catch (const std::length_error&) { newThrew = true; }
++    }), "length.prepare");
++    require(oldThrew && newThrew, "length.prepare.control"); unchanged(); ++counts.failureControls;
++    oldThrew = newThrew = false; failedAllocationCalls = 0;
++    failNextAllocation = true;
++    boundary = operation([&] {
++        try { reference.prepare(referenceConfig(config)); } catch (const std::bad_alloc&) { oldThrew = true; }
++    });
++    require(!failNextAllocation, "reference.badalloc.hook.consumed");
++    failNextAllocation = true;
++    equalBoundary(boundary, operation([&] {
++        try { current.prepare(config); } catch (const std::bad_alloc&) { newThrew = true; }
++    }), "badalloc.prepare");
++    require(!failNextAllocation && failedAllocationCalls == 2 && oldThrew && newThrew, "replacement.badalloc.control");
++    unchanged(); ++counts.failureControls;
++    std::vector<now::CrossingVerificationPair> scratchStorage(config.maxComparisonPairs);
++    const now::CrossingVerificationScratch scratch{scratchStorage.data(), scratchStorage.size()};
++    beginProcessing();
++    bool sawReady = false;
++    for (std::size_t n = 0; n < 256; ++n) {
++        activeSample = n + 16; const double x = n % 64 < 32 ? -.2 : .2;
++        const auto boundary = operation([&] { (void) reference.push(x); });
++        equalBoundary(boundary, operation([&] { (void) control.push(x); }), "rollback.control.continue");
++        equalBoundary(boundary, operation([&] { (void) current.pushWithVerificationScratch(x, scratch); }), "rollback.cached.continue");
++        counts.pushCalls += 3; unchanged();
++        for (std::size_t i = 0; i < reference.result().candidateCount; ++i)
++            sawReady = sawReady || reference.result().candidates[i].waveformReady;
++    }
++    endProcessing();
++    require(reference.result().candidateCount > 0 && sawReady, "rollback.continuation.reaches.waveform.verification");
++}
++void allocationHookControl() {
++    activeCase = "allocation-positive-control";
++    void* (*volatile allocate)(std::size_t) = &::operator new;
++    void (*volatile deallocate)(void*) = &::operator delete;
++    allocationCalls = deallocationCalls = 0; trackMemory = true;
++    void* allocation = allocate(8); deallocate(allocation); trackMemory = false;
++    require(allocationCalls == 1 && deallocationCalls == 1, "allocation.and.free.hooks.positive.control");
++    ++counts.allocationPositiveControls;
++}
++} // namespace
++
++CROSSING_NOINLINE void* operator new(std::size_t size) {
++    if (trackMemory) ++allocationCalls;
++    if (failNextAllocation) { failNextAllocation = false; ++failedAllocationCalls; throw std::bad_alloc(); }
++    if (void* p = std::malloc(size == 0 ? 1 : size)) return p;
++    throw std::bad_alloc();
++}
++CROSSING_NOINLINE void* operator new[](std::size_t size) { return ::operator new(size); }
++CROSSING_NOINLINE void operator delete(void* p) noexcept { if (trackMemory && p) ++deallocationCalls; std::free(p); }
++CROSSING_NOINLINE void operator delete[](void* p) noexcept { ::operator delete(p); }
++CROSSING_NOINLINE void operator delete(void* p, std::size_t) noexcept { ::operator delete(p); }
++CROSSING_NOINLINE void operator delete[](void* p, std::size_t) noexcept { ::operator delete(p); }
++
++int main() {
++#if defined(__aarch64__)
++    savedControl = readControl(); savedStatus = readStatus(); environmentSaved = true;
++    constexpr unsigned passes = 2;
++#else
++    if (std::feholdexcept(&savedEnvironment) != 0) return 2;
++    environmentSaved = true;
++    constexpr unsigned passes = 1;
++#endif
++    for (unsigned fz = 0; fz < passes; ++fz) {
++#if defined(__aarch64__)
++        // Exception traps are masked for deliberate sNaN/failure controls;
++        // preserve and restore the caller's complete original environment.
++        selectedControl = (savedControl & ~((UINT64_C(3) << 22) | (UINT64_C(1) << 24) |
++                                             (UINT64_C(31) << 8) | (UINT64_C(1) << 15))) |
++                          (static_cast<std::uint64_t>(fz) << 24);
++        writeControl(selectedControl); writeStatus(0);
++#else
++        (void) fz;
++        if (std::fesetround(FE_TONEAREST) != 0) fail("RNE.unavailable");
++        selectedControl = static_cast<std::uint64_t>(FE_TONEAREST);
++#endif
++        ++counts.fzPasses;
++        allocationHookControl(); chronology(); tinyAndEntryControls(); verifierBoundaries(); failureControls();
++    }
++    restoreEnvironment(); environmentSaved = false;
++    std::printf("{\"schema\":\"dsp-lab-crossing-cache31-kernel-v1\",\"passed\":true,\"timed\":false,"
++                "\"fz_passes\":%zu,\"push_calls\":%zu,\"state_checks\":%zu,\"candidate_checks\":%zu,"
++                "\"double_bit_checks\":%zu,\"fp_boundary_checks\":%zu,\"crossing_events\":%zu,"
++                "\"ready_candidates\":%zu,\"multiple_candidates\":%zu,\"ring_wraps\":%zu,\"expirations\":%zu,"
++                "\"scratch_positive_cases\":%zu,\"mixed_scratch_positive_cases\":%zu,\"short_view_fits_candidates\":%zu,"
++                "\"fallback_record_checks\":%zu,\"verifier_cases\":%zu,"
++                "\"prepare_failure_controls\":%zu,\"allocation_hook_controls\":%zu,"
++                "\"processing_allocations\":%zu,\"processing_frees\":%zu,\"class_size\":%zu,\"class_alignment\":%zu,"
++                "\"limits\":\"synthetic compiled kernel only; no timing, consumer, device or quality admission\"}\n",
++                counts.fzPasses, counts.pushCalls, counts.stateChecks, counts.candidateChecks, counts.doubleChecks,
++                counts.fpChecks, counts.crossingEvents, counts.readyCandidates, counts.multipleCandidates, counts.wraps,
++                counts.expirations, counts.scratchPositiveCases, counts.mixedScratchPositiveCases, counts.shortFitsCandidates,
++                counts.fallbackChecks, counts.verifierCases,
++                counts.failureControls, counts.allocationPositiveControls, counts.processingAllocationCalls,
++                counts.processingDeallocationCalls, sizeof(now::CrossingPeriodHints), alignof(now::CrossingPeriodHints));
++}
+--- /dev/null
++++ b/tests/cpp/runtime_period_hints_cache_assembly.cpp
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: MIT
++// Inspection only: retain named native assembly boundaries, never time these.
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++#if defined(__clang__)
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wkeyword-macro"
++#endif
++#define private public
++#if defined(__clang__)
++#pragma clang diagnostic pop
++#endif
++#include <dsp_lab/runtime_period_hints.hpp>
++#undef private
++
++using namespace dsp_lab::runtime;
++extern "C" {
++[[gnu::noinline]] void crossing_literal_verify(
++    const CrossingPeriodHints* hints, CrossingPeriodCandidate* candidate) noexcept {
++    hints->verify(*candidate);
++}
++[[gnu::noinline]] void crossing_cached_verify(
++    const CrossingPeriodHints* hints, CrossingPeriodCandidate* candidate,
++    CrossingVerificationPair* pairs, std::size_t capacity) noexcept {
++    hints->verifyCached(*candidate, {pairs, capacity});
++}
++[[gnu::noinline]] const CrossingPeriodResult* crossing_default_push(
++    CrossingPeriodHints* hints, double sample) noexcept {
++    return &hints->push(sample);
++}
++[[gnu::noinline]] const CrossingPeriodResult* crossing_scratch_push(
++    CrossingPeriodHints* hints, double sample,
++    CrossingVerificationPair* pairs, std::size_t capacity) noexcept {
++    return &hints->pushWithVerificationScratch(sample, {pairs, capacity});
++}
++}
+--- /dev/null
++++ b/tests/cpp/runtime_period_hints_cache_diagnostic.cpp
+@@ -0,0 +1,88 @@
++// SPDX-License-Identifier: MIT
++// Reproduce the retained v1 failure and distinguish contracted recurrence trees.
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++#include <cstdio>
++#include <cstring>
++#if defined(__clang__)
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wkeyword-macro"
++#endif
++#define private public
++#if defined(__clang__)
++#pragma clang diagnostic pop
++#endif
++#define dsp_lab dsp_lab_crossing31_reference
++#include DSP_LAB_CROSSING_REFERENCE_HEADER
++#undef dsp_lab
++#undef DSP_LAB_RUNTIME_PERIOD_HINTS_HPP
++#include <dsp_lab/runtime_period_hints.hpp>
++#undef private
++namespace old = dsp_lab_crossing31_reference::runtime;
++namespace now = dsp_lab::runtime;
++std::uint64_t bits(double x) { std::uint64_t r; std::memcpy(&r, &x, 8); return r; }
++[[gnu::noinline]] double roundedProduct(double a, double b) { return a * b; }
++[[gnu::noinline]] double roundedSum(double a, double b) { return a + b; }
++int main() {
++    old::CrossingPeriodConfig a;
++    now::CrossingPeriodConfig b;
++    a.sampleRate = b.sampleRate = 44100.; a.hysteresis = b.hysteresis = .015;
++    a.maxPeriodMultiple = b.maxPeriodMultiple = 8;
++    a.periodBoundToleranceSamples = b.periodBoundToleranceSamples = .15;
++    a.minComparisonPairs = b.minComparisonPairs = 7;
++    a.maxComparisonPairs = b.maxComparisonPairs = 97;
++    a.comparisonPeriods = b.comparisonPeriods = .47;
++    old::CrossingPeriodHints reference; now::CrossingPeriodHints candidate;
++    reference.prepare(a); candidate.prepare(b);
++    std::vector<now::CrossingVerificationPair> scratch(b.maxComparisonPairs);
++    constexpr double pi = 3.1415926535897932384626433832795;
++    for (std::size_t n = 0; n <= 117; ++n) {
++        const double x = .25 * std::sin(2. * pi * 800. * static_cast<double>(n) / a.sampleRate - .7);
++        reference.push(x); candidate.pushWithVerificationScratch(x, {scratch.data(), scratch.size()});
++    }
++    old::CrossingPeriodCandidate ca;
++    now::CrossingPeriodCandidate cb;
++    ca.periodSamples = cb.periodSamples = reference.result().candidates[0].periodSamples;
++    reference.verify(ca); candidate.verifyCached(cb, {scratch.data(), scratch.size()});
++    const auto pairs = ca.requiredComparisonPairs;
++    const auto lag = static_cast<std::size_t>(std::floor(ca.periodSamples));
++    const double fraction = ca.periodSamples - lag;
++    double scale = 0.;
++    for (std::size_t j = 0; j < pairs; ++j)
++        scale = std::max(scale, std::max(std::fabs(reference.atAge(j)), std::fabs(reference.delayed(j, lag, fraction))));
++    double mean = 0.; std::size_t matchingQuotients = 0;
++    for (std::size_t j = 0; j < pairs; ++j) {
++        const double u = reference.atAge(j) / scale, v = reference.delayed(j, lag, fraction) / scale;
++        matchingQuotients += bits(u) == bits(scratch[j].newest) ? 1 : 0;
++        matchingQuotients += bits(v) == bits(scratch[j].delayed) ? 1 : 0;
++        mean += (u + v) / (2. * pairs);
++    }
++    double fused = 0., separate = 0., energy = 0.;
++    std::size_t first = pairs;
++    std::uint64_t firstFused = 0, firstSeparate = 0;
++    for (std::size_t j = 0; j < pairs; ++j) {
++        const double u = scratch[j].newest - mean, v = scratch[j].delayed - mean;
++        const double delta = u - v;
++        fused = std::fma(delta, delta, fused);
++        separate = roundedSum(separate, roundedProduct(delta, delta));
++        energy = roundedSum(energy, std::fma(u, u, roundedProduct(v, v)));
++        if (first == pairs && bits(fused) != bits(separate)) {
++            first = j; firstFused = bits(fused); firstSeparate = bits(separate);
++        }
++    }
++    std::printf("{\"pairs\":%zu,\"matching_normalized_quotients\":%zu,\"first_different_sum_j\":%zu,"
++                "\"first_fused_bits\":\"%016llx\",\"first_separate_bits\":\"%016llx\","
++                "\"old_result_bits\":\"%016llx\",\"cached_result_bits\":\"%016llx\","
++                "\"predicted_fused_result_bits\":\"%016llx\",\"predicted_separate_result_bits\":\"%016llx\"}\n",
++        pairs, matchingQuotients, first, static_cast<unsigned long long>(firstFused),
++        static_cast<unsigned long long>(firstSeparate), static_cast<unsigned long long>(bits(ca.normalizedDifference)),
++        static_cast<unsigned long long>(bits(cb.normalizedDifference)), static_cast<unsigned long long>(bits(fused / energy)),
++        static_cast<unsigned long long>(bits(separate / energy)));
++    return matchingQuotients == 2 * pairs && first < pairs ? 0 : 1;
++}

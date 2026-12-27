@@ -1,0 +1,23 @@
+{
+  "schema": "artifact-snapshot31-deep600-original-process-v1",
+  "argv": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact_snapshot31_deep_regression.py"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/dsp-lab-crossing-cache31-current30-env/bin/python",
+    "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact_snapshot31_deep_regression.py"
+  ],
+  "returncode": 1,
+  "started_unix": 1798204101.438835,
+  "finalized_after_run_case_cleanup": true,
+  "helper_source_sha256": "80f0840a53e94cc7d54b639e343e41d26c3993556ec2f9d0f59e602e3d9cb68d",
+  "regression_source_sha256": "65795c27cf086dcc65203fe82a9c0d906db2d1e7bc12a97912044013219f8f09",
+  "timed": false,
+  "source_modified_before_reproduction": false,
+  "ended_unix": 1798204101.684801,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-deep600-original.log",
+    "sha256": "2e31b97e5922df52a518f0edf946d0cc8fd54e218b9212ae74c724d1af8479e4"
+  }
+}

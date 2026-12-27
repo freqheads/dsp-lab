@@ -1,0 +1,20 @@
+[
+  {
+    "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-source",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -I/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include -std=gnu++17 -o CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o -c /private/tmp/voxshift-opt40-mirror/examples/cpp_paired_real_fft.cpp",
+    "file": "/private/tmp/voxshift-opt40-mirror/examples/cpp_paired_real_fft.cpp",
+    "output": "CMakeFiles/dsp-lab-paired-real-fft-example.dir/examples/cpp_paired_real_fft.cpp.o"
+  },
+  {
+    "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-source",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -I/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include -std=gnu++17 -fno-fast-math -ffp-contract=off -o CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o -c /private/tmp/voxshift-opt40-mirror/tests/cpp/runtime_paired_real_fft_test.cpp",
+    "file": "/private/tmp/voxshift-opt40-mirror/tests/cpp/runtime_paired_real_fft_test.cpp",
+    "output": "CMakeFiles/dsp-lab-paired-real-fft-off-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o"
+  },
+  {
+    "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-source",
+    "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -I/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include -std=gnu++17 -fno-fast-math -ffp-contract=fast -o CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o -c /private/tmp/voxshift-opt40-mirror/tests/cpp/runtime_paired_real_fft_test.cpp",
+    "file": "/private/tmp/voxshift-opt40-mirror/tests/cpp/runtime_paired_real_fft_test.cpp",
+    "output": "CMakeFiles/dsp-lab-paired-real-fft-fast-test.dir/tests/cpp/runtime_paired_real_fft_test.cpp.o"
+  }
+]

@@ -1,0 +1,8 @@
+test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... ok
+test_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... ok
+test_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.801s
+
+OK

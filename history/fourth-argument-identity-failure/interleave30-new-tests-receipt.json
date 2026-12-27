@@ -1,0 +1,478 @@
+{
+  "schema": "dsp-lab-interleaved-replay30-native-test-receipt-v1",
+  "scope": "correctness/state/FP/allocation tests; no callback or throughput admission",
+  "compiler": {
+    "launch": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "resolved": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88",
+    "version_argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "--version"
+    ],
+    "version_exit": 0,
+    "version_stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "version_stderr": "",
+    "xcrun_selected_clang": {
+      "argv": [
+        "xcrun",
+        "--find",
+        "clang++"
+      ],
+      "returncode": 0,
+      "stdout": "/Library/Developer/CommandLineTools/usr/bin/clang++\n",
+      "stderr": "",
+      "resolved": "/Library/Developer/CommandLineTools/usr/bin/clang",
+      "sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+    },
+    "sdk": {
+      "argv": [
+        "xcrun",
+        "--show-sdk-path"
+      ],
+      "returncode": 0,
+      "stdout": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk\n",
+      "stderr": ""
+    },
+    "native_launch": {
+      "resolved": "/usr/bin/c++",
+      "sha256": "61e77a2d557f8677a9da3b403c054c8b6e2d2ba5f6389bce100b55b65977df2e"
+    }
+  },
+  "python": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "a1f6d9dc20d4787a84dc2fe782094a7bac5946f49a962aa0af48a02f0e8d5bc5",
+    "version": "3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)]"
+  },
+  "environment": {
+    "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path:/Users/cnolet/.codex/tmp/arg0-macos/codex-arg0hYshoL:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/Users/cnolet/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/opt/homebrew/bin/gh:/Users/cnolet/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/Applications/ChatGPT.app/Contents/Resources:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++",
+    "CXXFLAGS": "",
+    "PYTHONPATH": "/private/tmp/dsp-lab-lag-interleave30/src",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "platform_machine": "arm64",
+  "source_hashes": {
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_interleave.py": "cda62973304c0ea2a950e327b6d5d0d2b5477e4f1ec2f1d6216df064c9207dee",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_test.cpp": "180af7dcfc042e01ee1ad2816f218fb785fcffe1f71bdfca68b9dfc620509736",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_contracts.cpp": "fa495f5a5ea360dd4ee2ed5581162bfccd9c5627492b2c60591263edc40681dc",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_negative_repair_access.hpp": "bda818ab49b4f27bb283ee325dfbe4f4c800e44435d6b99d342b1349bad6ecab",
+    "/private/tmp/dsp-lab-lag-interleave30/tests/test_runtime_neumaier_soa_twosum.py": "017c1dcb83b2fe233643e5752eda70da4182c62c768d525bbe2e2c059fd14eb3",
+    "/private/tmp/dsp-lab-lag-interleave30/examples/cpp_neumaier_interleave.cpp": "817e6d4a3d24e76e90d8d840e8544e36876cce4904e25a66bc599cca599de0e0",
+    "/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp": "4d28d295e7d863f357267086aadc3146956bb488998cc62b516dfaed9a74bebf",
+    "/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch.hpp": "f14e39ef80b6ed0362702b4641a402b44ba116aa2ef1e91e02c7f53855a3b6ed"
+  },
+  "original29_header_sha256": "2441ee734764c91404fcaf3100ee61dd1a41e434864dd92a015908914ded48b8",
+  "commands": [
+    {
+      "kind": "build-default",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/original-contracts-interleaved.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/default"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "2efd0e3c4b375efceb77318bfc722bf56f05e96efd0d9f7fb46cec9329f3e2bb"
+    },
+    {
+      "kind": "existing-oracle-default",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/default"
+      ],
+      "returncode": 0,
+      "stdout": "configuration passed\noracle passed\nreset passed\ncadence passed\nmoves passed\nsignals passed\ndrift passed\nallocation passed\nrolling pitch contracts passed\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "2efd0e3c4b375efceb77318bfc722bf56f05e96efd0d9f7fb46cec9329f3e2bb"
+    },
+    {
+      "kind": "build-off",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffp-contract=off",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/original-contracts-interleaved.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/off"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "2b05725b4fc6f6a741520e55783ed6274aee95f6070f9c0a9d5b166551bf702d"
+    },
+    {
+      "kind": "existing-oracle-off",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/off"
+      ],
+      "returncode": 0,
+      "stdout": "configuration passed\noracle passed\nreset passed\ncadence passed\nmoves passed\nsignals passed\ndrift passed\nallocation passed\nrolling pitch contracts passed\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "2b05725b4fc6f6a741520e55783ed6274aee95f6070f9c0a9d5b166551bf702d"
+    },
+    {
+      "kind": "build-fast",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffp-contract=fast",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/original-contracts-interleaved.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/fast"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "1d5eac73ae3dd950d33424166b87987a5a857567999c44b05953709cd4b31a31"
+    },
+    {
+      "kind": "existing-oracle-fast",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave original oracle _r_e42ag/fast"
+      ],
+      "returncode": 0,
+      "stdout": "configuration passed\noracle passed\nreset passed\ncadence passed\nmoves passed\nsignals passed\ndrift passed\nallocation passed\nrolling pitch contracts passed\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "1d5eac73ae3dd950d33424166b87987a5a857567999c44b05953709cd4b31a31"
+    },
+    {
+      "kind": "policy-valid",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdin_sha256": "14e90ebc240a8e874f4ab20c930272d6774804b0bcb755a7221f2359f066e75a"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:102:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)2 == RollingYinReplayOrder::serialPairs || (dsp_lab::runtime::RollingYinReplayOrder)2 == RollingYinReplayOrder::interleaved4': Unsupported RollingYin replay order\n  102 |     static_assert(ReplayOrder == RollingYinReplayOrder::serialPairs ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  103 |                   ReplayOrder == RollingYinReplayOrder::interleaved4,\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum, dsp_lab::runtime::RollingYinLagUpdate::deferred8, dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8, 2>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,rt::RollingYinLagUpdate::deferred8,rt::RollingYinStartupLagUpdate::deferred8,static_cast<rt::RollingYinReplayOrder>(2)>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "48fd63aa9da19bf1048df101a264df34b7dc8a32894eb225f39ee0b73080f88b"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:105:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)1 != RollingYinReplayOrder::interleaved4 || ((dsp_lab::runtime::RollingYinBackend)0 == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup)': Interleaved4 replay requires SoA TwoSum with both deferred8 schedules\n  105 |     static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  106 |                   (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::scalar, dsp_lab::runtime::RollingYinLagUpdate::deferred8, dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8, dsp_lab::runtime::RollingYinReplayOrder::interleaved4>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::scalar,rt::RollingYinLagUpdate::deferred8,rt::RollingYinStartupLagUpdate::deferred8,rt::RollingYinReplayOrder::interleaved4>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "4f966136d4a82db03089dc24317709150ad0852236c38d40668351933d8cfea4"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:105:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)1 != RollingYinReplayOrder::interleaved4 || ((dsp_lab::runtime::RollingYinBackend)1 == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup)': Interleaved4 replay requires SoA TwoSum with both deferred8 schedules\n  105 |     static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  106 |                   (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4, dsp_lab::runtime::RollingYinLagUpdate::deferred8, dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8, dsp_lab::runtime::RollingYinReplayOrder::interleaved4>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4,rt::RollingYinLagUpdate::deferred8,rt::RollingYinStartupLagUpdate::deferred8,rt::RollingYinReplayOrder::interleaved4>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "c015ca9bcb50baa151a4123d77132dc0bb4769e01f4849c8966b1ea03b0c0506"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:105:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)1 != RollingYinReplayOrder::interleaved4 || ((dsp_lab::runtime::RollingYinBackend)3 == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup)': Interleaved4 replay requires SoA TwoSum with both deferred8 schedules\n  105 |     static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  106 |                   (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoA, dsp_lab::runtime::RollingYinLagUpdate::deferred8, dsp_lab::runtime::RollingYinStartupLagUpdate::deferred8, dsp_lab::runtime::RollingYinReplayOrder::interleaved4>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoA,rt::RollingYinLagUpdate::deferred8,rt::RollingYinStartupLagUpdate::deferred8,rt::RollingYinReplayOrder::interleaved4>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "02832c87a4ffd17b4ca4091c244b24395373c3bd540efd3bf54587f8ad621f82"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:105:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)1 != RollingYinReplayOrder::interleaved4 || ((dsp_lab::runtime::RollingYinBackend)4 == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup)': Interleaved4 replay requires SoA TwoSum with both deferred8 schedules\n  105 |     static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  106 |                   (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum, dsp_lab::runtime::RollingYinLagUpdate::eager, dsp_lab::runtime::RollingYinStartupLagUpdate::eager, dsp_lab::runtime::RollingYinReplayOrder::interleaved4>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,rt::RollingYinLagUpdate::eager,rt::RollingYinStartupLagUpdate::eager,rt::RollingYinReplayOrder::interleaved4>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "63316460bbea3f7782a4fe9851ef426a61e0c57f0f49fdced4d2664b784aaffc"
+    },
+    {
+      "kind": "policy-intentional-rejection",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-fsyntax-only",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "In file included from <stdin>:1:\n/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp:105:19: error: static assertion failed due to requirement '(dsp_lab::runtime::RollingYinReplayOrder)1 != RollingYinReplayOrder::interleaved4 || ((dsp_lab::runtime::RollingYinBackend)4 == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup)': Interleaved4 replay requires SoA TwoSum with both deferred8 schedules\n  105 |     static_assert(ReplayOrder != RollingYinReplayOrder::interleaved4 ||\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  106 |                   (Backend == RollingYinBackend::neon4SoATwoSum && deferred && deferredStartup),\n      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:3:15: note: in instantiation of template class 'dsp_lab::runtime::NeumaierRollingYin<dsp_lab::runtime::RollingYinBackend::neon4SoATwoSum, dsp_lab::runtime::RollingYinLagUpdate::deferred8, dsp_lab::runtime::RollingYinStartupLagUpdate::eager, dsp_lab::runtime::RollingYinReplayOrder::interleaved4>' requested here\n    3 | static_assert(sizeof(rt::NeumaierRollingYin<rt::RollingYinBackend::neon4SoATwoSum,rt::RollingYinLagUpdate::deferred8,rt::RollingYinStartupLagUpdate::eager,rt::RollingYinReplayOrder::interleaved4>)>0);\n      |               ^\n1 error generated.\n",
+      "stdin_sha256": "79d5555afaa51d99f2c05a74edd2028e21bec4d9f774b14332393ab3bf41f60f"
+    },
+    {
+      "kind": "build-default",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_test.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/default"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "5c6058966fdfc9616f89a0b2c8b7c4f6e9d2b4514e6a85e78ec7cf86dbf71736"
+    },
+    {
+      "kind": "direct-state-default",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/default"
+      ],
+      "returncode": 0,
+      "stdout": "{\"checks\":38004386,\"failures\":0,\"queries\":531076,\"pending_seen\":[true,true,true,true,true,true,true,true],\"forced_flush_seen\":[true,true,true,true,true,true,true,true],\"tiny_window_pending_seen\":[[true,true,true,true,true,true,true,true],[true,true,true,true,true,true,true,true]],\"full_rate\":44100,\"full_window\":704,\"full_cadence\":29,\"drift_samples\":150000,\"requested_replay\":1,\"compiled_replay\":1,\"native_arm_fz_scopes\":2,\"environment_scopes\":2,\"candidate_bytes\":328,\"candidate_alignment\":8,\"original_bytes\":328,\"original_alignment\":8,\"processing_allocations\":0,\"processing_frees\":0}\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "5c6058966fdfc9616f89a0b2c8b7c4f6e9d2b4514e6a85e78ec7cf86dbf71736"
+    },
+    {
+      "kind": "build-off",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffp-contract=off",
+        "-I/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_test.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/off"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "235995d649f29f29c2783b4de3ad70d5ce349fb037598b69e6101306fc0fdc3c"
+    },
+    {
+      "kind": "direct-state-off",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/off"
+      ],
+      "returncode": 0,
+      "stdout": "{\"checks\":38004386,\"failures\":0,\"queries\":531076,\"pending_seen\":[true,true,true,true,true,true,true,true],\"forced_flush_seen\":[true,true,true,true,true,true,true,true],\"tiny_window_pending_seen\":[[true,true,true,true,true,true,true,true],[true,true,true,true,true,true,true,true]],\"full_rate\":44100,\"full_window\":704,\"full_cadence\":29,\"drift_samples\":150000,\"requested_replay\":1,\"compiled_replay\":1,\"native_arm_fz_scopes\":2,\"environment_scopes\":2,\"candidate_bytes\":328,\"candidate_alignment\":8,\"original_bytes\":328,\"original_alignment\":8,\"processing_allocations\":0,\"processing_frees\":0}\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "235995d649f29f29c2783b4de3ad70d5ce349fb037598b69e6101306fc0fdc3c"
+    },
+    {
+      "kind": "build-fast",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffp-contract=fast",
+        "-I/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_test.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/fast"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "e5ba6bdf7ef79119200595dbb2014f1c8fa8ea74a530c871dcc9082fe8f6083e"
+    },
+    {
+      "kind": "direct-state-fast",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/fast"
+      ],
+      "returncode": 0,
+      "stdout": "{\"checks\":38004386,\"failures\":0,\"queries\":531076,\"pending_seen\":[true,true,true,true,true,true,true,true],\"forced_flush_seen\":[true,true,true,true,true,true,true,true],\"tiny_window_pending_seen\":[[true,true,true,true,true,true,true,true],[true,true,true,true,true,true,true,true]],\"full_rate\":44100,\"full_window\":704,\"full_cadence\":29,\"drift_samples\":150000,\"requested_replay\":1,\"compiled_replay\":1,\"native_arm_fz_scopes\":2,\"environment_scopes\":2,\"candidate_bytes\":328,\"candidate_alignment\":8,\"original_bytes\":328,\"original_alignment\":8,\"processing_allocations\":0,\"processing_frees\":0}\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "e5ba6bdf7ef79119200595dbb2014f1c8fa8ea74a530c871dcc9082fe8f6083e"
+    },
+    {
+      "kind": "build-default",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-DDSP_LAB_INTERLEAVE_TEST_CORRUPT=1",
+        "-I/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_test.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/fault"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "5c654f55d262defb2186d8f87f3522436354ff4810f797edc97795f17cc74a58"
+    },
+    {
+      "kind": "intentional-low-component-fault",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave contracts t3hl0y9d/fault"
+      ],
+      "returncode": 1,
+      "stdout": "{\"checks\":38004386,\"failures\":367759,\"queries\":531076,\"pending_seen\":[true,true,true,true,true,true,true,true],\"forced_flush_seen\":[true,true,true,true,true,true,true,true],\"tiny_window_pending_seen\":[[true,true,true,true,true,true,true,true],[true,true,true,true,true,true,true,true]],\"full_rate\":44100,\"full_window\":704,\"full_cadence\":29,\"drift_samples\":150000,\"requested_replay\":1,\"compiled_replay\":1,\"native_arm_fz_scopes\":2,\"environment_scopes\":2,\"candidate_bytes\":328,\"candidate_alignment\":8,\"original_bytes\":328,\"original_alignment\":8,\"processing_allocations\":0,\"processing_frees\":0}\n",
+      "stderr": "DIFFERENCE lag low frame=21 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE same current-query exception flags frame=21\nDIFFERENCE lag low frame=21 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE lag low frame=22 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE same current-query exception flags frame=22\nDIFFERENCE lag low frame=22 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE lag low frame=22 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE lag low frame=23 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE same current-query exception flags frame=23\nDIFFERENCE lag low frame=23 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE lag low frame=24 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE same current-query exception flags frame=24\nDIFFERENCE lag low frame=24 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE lag low frame=25 lag=4 old=0000000000000000 new=39b0000000000000\nDIFFERENCE same current-query exception flags frame=25\nDIFFERENCE lag low frame=25 lag=4 old=0000000000000000 new=39b0000000000000\n",
+      "artifact_sha256_before_cleanup": "5c654f55d262defb2186d8f87f3522436354ff4810f797edc97795f17cc74a58"
+    },
+    {
+      "kind": "build-default",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "/private/tmp/dsp-lab-lag-interleave30/examples/cpp_neumaier_interleave.cpp",
+        "-o",
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave example s7499h5c/example"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "ac13c2cabbe24a0b927ea67d4b3a1b7e1208073c802d425d527d74a893f97b79"
+    },
+    {
+      "kind": "runnable-example",
+      "argv": [
+        "/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/neumaier interleave example s7499h5c/example"
+      ],
+      "returncode": 0,
+      "stdout": "{\"requested_replay\":1,\"compiled_replay\":1,\"first_ready\":1383,\"required_history\":1383,\"maximum_pending\":7}\n",
+      "stderr": "",
+      "artifact_sha256_before_cleanup": "ac13c2cabbe24a0b927ea67d4b3a1b7e1208073c802d425d527d74a893f97b79"
+    }
+  ]
+}

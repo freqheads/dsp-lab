@@ -18,9 +18,12 @@ class ProfileReader(unittest.TestCase):
                         for name, data in items:
                             z.writestr(name, data)
             good = json.dumps(report)
-            put([('Plugin/Profiles/s.json', good), ('Plugin/audio.wav', b'not read')])
+            put([('Plugin/Profiles/s.json', good), ('Plugin/audio.wav', b'not read'),
+                 ('Plugin/Profiles/s-metadata.jsonl', '{"thread_id":1234}\n')])
             result = read_profile_zip(path, prefix='Plugin/Profiles')
             self.assertEqual(result['reports'][0]['report'], report)
+            self.assertEqual(len(result['reports']), 1)
+            self.assertEqual(result['selected_bytes'], len(good.encode()))
             self.assertEqual(len(result['source_zip_sha256']), 64)
             self.assertEqual(list(Path(folder).iterdir()), [path])
             for kwargs in ({'max_file_bytes': 5}, {'max_total_bytes': 5}, {'max_files': 0}):

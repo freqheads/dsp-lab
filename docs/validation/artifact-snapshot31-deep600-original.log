@@ -1,0 +1,2485 @@
+test_valid_six_hundred_level_dict (__main__.DeepArtifactSnapshot.test_valid_six_hundred_level_dict) ... ok
+test_valid_six_hundred_level_list (__main__.DeepArtifactSnapshot.test_valid_six_hundred_level_list) ... ERROR
+
+======================================================================
+ERROR: test_valid_six_hundred_level_list (__main__.DeepArtifactSnapshot.test_valid_six_hundred_level_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact_snapshot31_deep_regression.py", line 49, in test_valid_six_hundred_level_list
+    self.exercise('list')
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact_snapshot31_deep_regression.py", line 41, in exercise
+    copied = artifacts.read_json(path)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 81, in read_json
+    _, entry = self._get(path, True)
+               ~~~~~~~~~^^^^^^^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 151, in _get
+    entry = self._collect(requested, canonical, entry, want_json)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 137, in _collect
+    frozen = self._freeze(parsed)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in _freeze
+    return tuple(cls._freeze(item) for item in value)
+  File "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/provenance.py", line 168, in <genexpr>
+    return tuple(cls._freeze(item) for item in value)
+                 ~~~~~~~~~~~^^^^^^
+RecursionError: maximum recursion depth exceeded
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.072s
+
+FAILED (errors=1)

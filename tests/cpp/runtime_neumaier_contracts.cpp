@@ -19,8 +19,21 @@ namespace {
 #ifndef TEST_DEFERRED
 #define TEST_DEFERRED 0
 #endif
+#ifndef TEST_TWOSUM
+#define TEST_TWOSUM 0
+#endif
+#ifndef TEST_SOA
+#define TEST_SOA 0
+#endif
+static_assert(!(TEST_TWOSUM && TEST_SOA), "Select one independent backend");
 using RollingYin=dsp_lab::runtime::NeumaierRollingYin<
+#if TEST_TWOSUM
+    dsp_lab::runtime::RollingYinBackend::neon4TwoSum,
+#elif TEST_SOA
+    dsp_lab::runtime::RollingYinBackend::neon4SoA,
+#else
     dsp_lab::runtime::RollingYinBackend::neon4,
+#endif
     TEST_DEFERRED ? dsp_lab::runtime::RollingYinLagUpdate::deferred8
                   : dsp_lab::runtime::RollingYinLagUpdate::eager>;
 using dsp_lab::runtime::RollingYinConfig;

@@ -1,0 +1,645 @@
+{
+  "package": "freqheads-dsp-lab",
+  "version": "1.2.0.dev31",
+  "symbols": [
+    {
+      "name": "dsp_lab.signals.generate",
+      "kind": "function",
+      "signature": "(kind, *, sample_rate=48000, seconds=3.0, frequency=1000.0, end_frequency=20000.0, level_db=-12.0, seed=42)",
+      "doc": "Build a stereo float32 stimulus from explicit physical settings.\n\nFrequencies and sample rate are in Hz; duration is in seconds. level_db\ncontrols sine/impulse peak amplitude or Gaussian noise standard deviation.\nNo implicit fades, normalization, or plugin-specific recipes are applied."
+    },
+    {
+      "name": "dsp_lab.signals.level_window",
+      "kind": "function",
+      "signature": "(time, *, start, end, inside, outside)",
+      "doc": "Return inside/outside linear levels, using strict start/end boundaries in seconds."
+    },
+    {
+      "name": "dsp_lab.signals.linear_fade",
+      "kind": "function",
+      "signature": "(time, duration, seconds)",
+      "doc": "Return linear fade-in/out multipliers; duration and fade length are seconds."
+    },
+    {
+      "name": "dsp_lab.signals.log_sweep",
+      "kind": "function",
+      "signature": "(time, start_frequency, end_frequency, amplitude=1.0)",
+      "doc": "Return a logarithmic chirp ending at the last supplied sample timestamp."
+    },
+    {
+      "name": "dsp_lab.signals.normal_noise",
+      "kind": "function",
+      "signature": "(scale, shape, *, seed=42, discard=())",
+      "doc": "Return reproducible Gaussian samples with an explicit RNG draw history.\n\nscale is the standard deviation; shape can be a frame count or array shape.\ndiscard contains (scale, shape) draws to consume first, so a consumer can\nreproduce an existing fixture sequence without retaining discarded audio."
+    },
+    {
+      "name": "dsp_lab.signals.stereo",
+      "kind": "function",
+      "signature": "(left, right=None)",
+      "doc": "Pack left/right sample vectors as (frames, 2) float32; omit right to duplicate left."
+    },
+    {
+      "name": "dsp_lab.signals.time_axis",
+      "kind": "function",
+      "signature": "(sample_rate, frames)",
+      "doc": "Return sample timestamps in seconds, starting at zero and excluding the end."
+    },
+    {
+      "name": "dsp_lab.signals.tone",
+      "kind": "function",
+      "signature": "(time, frequency, amplitude=1.0)",
+      "doc": "Return a sine at frequency Hz and linear peak amplitude for supplied timestamps."
+    },
+    {
+      "name": "dsp_lab.metrics.HarmonicTrajectoryProjection",
+      "kind": "class",
+      "signature": "(harmonic_indices: Tuple[int, ...], complex_sums: Tuple[complex, ...], components: Tuple[complex, ...], magnitudes: Tuple[float, ...], powers: Tuple[float, ...], sample_rate: float, start_frame: int, stop_frame: int, frames: int, channel: int, window: str, window_sum: float, window_sum_squares: float, coherent_gain: float, effective_frames: float, component_scale: float, phase_span_cycles: float, step_frequency_range_hz: Tuple[float, float], signed_harmonics: Tuple[int, ...], basis_gram: Tuple[Tuple[complex, ...], ...], basis_rank: int, condition_number: Optional[float], max_basis_leakage: float, image_leakage: Tuple[float, ...]) -> None",
+      "doc": "Detached immutable values from a supplied-phase harmonic projection.\n\nTuple fields ``harmonic_indices``, ``complex_sums``, ``components``,\n``magnitudes``, ``powers`` and ``image_leakage`` have H entries in caller\norder. Complex sums are raw weighted sample sums; components are complex\npeak-amplitude coefficients, magnitudes their absolute values, and powers\nare magnitude squared / 2 in squared sample units. Powers are sinusoidal\nmean-square proxies, not an additive decomposition of signal energy.\n\nSupport is [start_frame, stop_frame), ``frames`` samples, and one channel.\n``window_sum``, ``window_sum_squares``, ``coherent_gain`` (sum / frames),\n``effective_frames`` (sum squared / sum of squares), and ``component_scale``\n(2 / sum) record the gain convention. ``phase_span_cycles`` spans the first\nthrough last selected sample centers; ``step_frequency_range_hz`` bounds\nsample-to-sample phase increments times sample_rate, not a continuous-time\ninstantaneous-frequency estimate.\n\n``signed_harmonics`` orders the diagnostic basis as DC, +H, -H.\n``basis_gram[i][j]`` is mean_window(exp(2j*pi*(k_j-k_i)*phase_cycles)).\nIts off-diagonals quantify finite-window coupling; ``image_leakage`` is\nabs(Gram[+h,-h]), and ``max_basis_leakage`` includes DC and every other\nsigned basis. ``basis_rank`` uses B*float64_epsilon*largest singular value\nfor B=2*H+1. ``condition_number`` is the Gram's singular-value ratio, or\nNone when numerically rank deficient. These diagnostics neither correct\nprojections nor bound contamination by unmodeled signals. No conditioning\nthreshold or pass/fail policy is imposed. Complex values require explicit\nreal/imaginary encoding for JSON. No audio, mutable arrays, or reset state\nare retained or owned by this result.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.metrics.aligned_by_correlation",
+      "kind": "function",
+      "signature": "(reference, candidate, *, maxlag, channel=0)",
+      "doc": "Trim two (frames, channels) arrays using a measured correlation peak.\n\nmaxlag bounds the search in samples; channel selects the timing reference.\nA negative returned lag means the candidate is later. This operation fits\ntiming and is separate from waveform.compare(), whose default offset is zero."
+    },
+    {
+      "name": "dsp_lab.metrics.band_energy_db",
+      "kind": "function",
+      "signature": "(audio, sample_rate, edges, *, nperseg, noverlap, power_floor)",
+      "doc": "Measure channelwise, time-resolved STFT energy inside explicit frequency bands.\n\naudio is (frames, channels), edges are Hz, and nperseg/noverlap are samples.\npower_floor is a linear energy floor before 10*log10. The caller supplies\nevery spectral-analysis setting instead of inheriting a plugin objective."
+    },
+    {
+      "name": "dsp_lab.metrics.db",
+      "kind": "function",
+      "signature": "(value, *, floor=1e-12)",
+      "doc": "Convert a linear amplitude ratio to dB, clamping to the supplied positive floor."
+    },
+    {
+      "name": "dsp_lab.metrics.harmonic_components",
+      "kind": "function",
+      "signature": "(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, channel=0)",
+      "doc": "Project a finite region onto exact harmonics with a rectangular window.\n\nAudio is (frames, channels), frequency/sample_rate are Hz, and region bounds\nare integer sample indices. Return complex peak-amplitude components in\nharmonic order, omitting harmonics at/above Nyquist. Phase uses absolute\nrecording time (frame zero), so changing start_frame does not reset phase.\nThis is an unfitted Fourier projection, not fitted delay/gain or FFT-bin\ninterpolation. Choose coherent steady regions explicitly: leakage and\nnonstationarity can otherwise contaminate components. No windowing or DC\nsubtraction is inferred. Requires NumPy; malformed/nonfinite inputs raise\nValueError. Values are complex, so callers must encode real/imaginary parts\nexplicitly when writing JSON."
+    },
+    {
+      "name": "dsp_lab.metrics.harmonic_levels",
+      "kind": "function",
+      "signature": "(audio, frequency, sample_rate, *, start_frame=0, stop_frame=None, max_harmonics=10, min_frames=0, channel=0)",
+      "doc": "Measure windowed harmonic amplitudes in dB for a caller-selected region.\n\nfrequency/sample_rate are Hz; start_frame/stop_frame are sample indices.\nThe channel, minimum region length, and harmonic count are caller policy.\nHarmonics at or above Nyquist are omitted; short regions return an empty list."
+    },
+    {
+      "name": "dsp_lab.metrics.harmonic_trajectory_projection",
+      "kind": "function",
+      "signature": "(audio: object, phase_cycles: object, sample_rate: float, *, harmonic_indices: Sequence[int], start_frame: int = 0, stop_frame: Optional[int] = None, channel: int = 0, window: str = 'hann') -> dsp_lab.metrics.HarmonicTrajectoryProjection",
+      "doc": "Project real audio onto explicitly supplied harmonic phase trajectories.\n\n``audio`` is finite real (frames, channels); ``phase_cycles`` is a finite\nreal (frames,) unwrapped fundamental phase in cycles, supplied independently\nby the caller for every audio frame. Phase is never reset at start_frame.\n``sample_rate`` is positive Hz; bounds select [start_frame, stop_frame),\nat least three frames. ``harmonic_indices`` is a nonempty sequence of unique\npositive integers; its order is preserved. Over the selected region every\nphase increment must be positive and, multiplied by the largest requested\nharmonic, strictly below 0.5 cycles/sample. This sampled Nyquist check cannot\nexclude between-sample modulation or aliasing already present in the audio.\n``window`` is 'hann' (symmetric numpy.hanning, as in harmonic_levels) or\n'rectangular'. No harmonic is silently omitted and no channel is mixed.\n\nIn float64/complex128 arithmetic, P_h=sum(w*x*exp(-2j*pi*h*phase_cycles)),\nC_h=2*P_h/sum(w), magnitude=abs(C_h), power=abs(C_h)**2/2. These are raw\nunfitted projections: no gain, phase, polarity, delay, DC removal, basis\ninversion, resampling or audio alteration is performed. For a stationary\ntrajectory, Hann magnitudes agree with harmonic_levels up to floating-point\nexpression ordering. Finite support couples positive/negative harmonics\nand DC; inspect the returned signed-basis Gram, rank, image leakage and\nconditioning before interpreting a coefficient as a sinusoid's amplitude.\nLeakage from arbitrary unmodeled content has no universal bound here.\n\nA projection onto an expected trajectory is NOT independent F0 selection,\ntracking, voicing, pitch-correctness, sonic or latency evidence. A known\nsynthetic glide/vibrato can qualify the source's expected bands; consumers\nretain separate independent-pitch and complete-renderer acceptance tests.\nNo expected pitch is communicated to any renderer by this analysis API.\n\nReturns detached immutable scalar/tuple values; caller owns inputs and\noutput lifetime. There is no state, reset, file I/O or plugin interaction.\nNumPy is imported only on use. Invalid shape, phase/Hz range, bounds,\nchannel, harmonics, window, nonfinite/complex input, or arithmetic overflow\nraises ValueError. Working storage is O(frames*(2*H+1)+(2*H+1)**2)."
+    },
+    {
+      "name": "dsp_lab.metrics.rms",
+      "kind": "function",
+      "signature": "(audio, *, dtype=None)",
+      "doc": "Measure linear RMS; dtype lets the caller explicitly choose accumulation precision."
+    },
+    {
+      "name": "dsp_lab.quality.windowed_residual_metrics",
+      "kind": "function",
+      "signature": "(reference, candidate, *, supports, normalization_floor, level_floor)",
+      "doc": "Measure residuals independently in exact caller-supplied frame supports.\n\n``reference`` and ``candidate`` are equal, nonempty finite real numeric\narrays shaped (frames, channels). Both are converted separately to float64\nBEFORE candidate-reference subtraction. ``supports`` is a nonempty iterable\nof integer (start, stop) pairs with 0 <= start < stop <= frames. Boolean\nindices are invalid; NumPy integer indices are accepted. Supports may\noverlap, repeat or be out of order, and their exact order/bounds are retained.\nNo windows, masks, exclusions, channels, gain, delay or phase are inferred.\n\nReturn a detached JSON-safe dict with one ``supports`` entry per supplied\nsupport and one ``channels`` entry per channel. For each support/channel:\n``reference_rms_fs``, ``candidate_rms_fs`` and ``residual_rms_fs`` are linear\nRMS; ``nrms`` is residual RMS / max(reference RMS, normalization_floor).\n``max_abs_error_fs`` is max(abs(candidate-reference)); its ``*_frame`` is\nthe first absolute recording-frame index attaining that maximum, including\nthe support's first frame when all residuals are zero. Raw per-signal RMS,\nDC, absolute peak, samples strictly beyond 1 FS, and floored RMS dBFS are\nreturned independently. ``level_delta_db`` is candidate minus reference\nfloored RMS dBFS; ``peak_increase_fs`` is candidate peak minus reference\npeak; ``residual_dc_fs`` is the mean signed residual. No limiting or\nnormalization is applied to input samples. Floors are caller-supplied\nstrictly positive finite real scalars, in linear amplitude/sample units.\n\nAdjacent RESIDUAL differences use right-frame ownership: for each integer\nk in [max(start, 1), stop), measure e[k]-e[k-1], where e=candidate-reference.\nThus a support starting after frame zero explicitly reads its predecessor\nresidual and cannot lose a boundary edge. ``adjacent_start_frame``,\n``adjacent_stop_frame``, ``adjacent_frames`` and\n``adjacent_predecessor_frame`` expose that edge support/dependency.\n``max_adjacent_residual_difference_fs`` and\n``adjacent_residual_rms_fs`` summarize those edges, not raw audio slopes.\nThe maximum's ``*_frame`` is its first right-hand recording frame. A\nsupport containing only recording frame zero has no edge: both values are\nzero and its maximum frame and predecessor are None.\n\nAll arithmetic/accumulation is float64. RMS and means use peak scaling to\navoid square/sum overflow and preserve very quiet nonzero values. Invalid\naudio, shapes, supports or floors, or unrepresentable float64 residuals,\nedge differences or ratios raise ValueError; no NaN/infinity is returned.\nNumPy is imported only on use. Inputs are never changed; no audio, array,\nfile, plugin, sample-rate policy, reset state or threshold is retained.\nWorking storage is O(frames*channels + largest_support*channels); reporting\ncosts O(number_of_supports*channels). This is a measurement, not a sonic,\npitch, spectral, listening, latency or acceptance verdict."
+    },
+    {
+      "name": "dsp_lab.pitch.yin_f0",
+      "kind": "function",
+      "signature": "(audio, sample_rate, *, fmin, fmax, threshold=0.15, rms_floor=1e-06, start_frame=0, stop_frame=None, channel=0)",
+      "doc": "Estimate stationary fundamental frequency using full-rate YIN.\n\n``audio`` is a finite real mono ``(frames,)`` or ``(frames, channels)``\narray. Frequencies and ``sample_rate`` are Hz, region bounds are integer\nframe indices, and ``rms_floor`` is a nonnegative linear sample amplitude.\nThe selected region must contain at least ``2*(floor(sample_rate/fmin)+1)``\nframes. Only the selected channel is analyzed; no channels are mixed.\n\nSearch every integer lag from ``ceil(sample_rate/fmax)`` through\n``floor(sample_rate/fmin)``. Each squared-difference sum uses the SAME\n``N-max_lag-1`` source frames. Cumulative mean normalization starts at lag\none, including lags below the search minimum. Pick the first descending\nlocal minimum strictly below ``threshold``, then refine its period by a\nquadratic displacement bounded to +/-0.5 sample and the supplied Hz range.\nThere is no expected/target pitch, resampling, amplitude normalization,\nwindow, frame omission, or previous-pitch state. To avoid cancellation from\nDC, evaluate the translation-invariant difference on ``x-x[0]``. This\ndeterministic numerical conditioning leaves the input and raw RMS unchanged.\n\nReturn a detached, finite JSON-compatible dictionary. ``voiced`` means\nthe input RMS meets its floor and a below-threshold minimum exists.\n``frequency_hz`` and ``period_samples`` are None otherwise; ``reason`` is\n``voiced``, ``below_rms_floor``, or ``no_threshold_minimum``. ``confidence``\nis one minus the selected integer-lag normalized difference, a periodicity\nmeasure, NOT a calibrated probability or an octave-certainty guarantee.\n``candidates`` retains every below-threshold local minimum in increasing\nlag order, including subharmonic alternatives. ``lags_samples``,\n``difference`` and ``normalized_difference`` retain the whole curve from\nzero through max_lag+1, including the right-neighbor analysis sample.\n``analysis`` records region, settings, channel, and fixed comparison length.\n\nThis is one stationary-region estimate, not a tracker or voicing classifier.\nStrong harmonics, missing fundamentals, modulation, noise and out-of-band\ninput can produce octave errors or plausible in-band period multiples.\nConsumers must retain alternatives and define their own confidence and\nfunctional acceptance rules. The function neither mutates nor owns audio,\nwrites files, loads plugins, nor opens a workspace. Requires NumPy.\nInvalid shape/region/settings, nonfinite/complex data, insufficient frames,\nor energy outside float64's finite range raise ValueError."
+    },
+    {
+      "name": "dsp_lab.audio.read_float32_stereo",
+      "kind": "function",
+      "signature": "(path, sample_rate=48000)",
+      "doc": "Read stereo IEEE float32 WAV without changing amplitude, rate, or channel count."
+    },
+    {
+      "name": "dsp_lab.audio.read_stereo",
+      "kind": "function",
+      "signature": "(p, sample_rate=44100)",
+      "doc": "Read finite stereo WAV at the selected rate, normalizing integer PCM to float.\n\nUnsigned PCM8 is centered at 128; signed PCM uses its negative full-scale\nmagnitude. Floating-point input retains its scale. No resampling is done."
+    },
+    {
+      "name": "dsp_lab.pcm.write_pcm24",
+      "kind": "function",
+      "signature": "(path, audio, rate)",
+      "doc": "Write (2, frames) channel-first audio as stereo signed 24-bit PCM.\n\nReject nonfinite/out-of-range samples instead of silently clipping them.\nThe 8388607 multiplier intentionally maps positive full scale exactly;\nexported integer PCM is interleaved left/right, least-significant byte first."
+    },
+    {
+      "name": "dsp_lab.midi.encode_event",
+      "kind": "function",
+      "signature": "(kind, note, value, *, bend_range_semitones)",
+      "doc": "Encode a standard note/controller event with an explicit bend range.\n\nnote and note velocity use MIDI integers. Wheel/pressure/sustain values use\n0..1; bend values and bend_range_semitones use semitones. Event timestamps\nare assigned by the consumer, independently of this message encoding."
+    },
+    {
+      "name": "dsp_lab.waveform.compare",
+      "kind": "function",
+      "signature": "(reference, candidate, rate, offset=0)",
+      "doc": "Compare equal-size stereo arrays at a known rate with an explicit sample offset.\n\nNo automatic alignment, gain fitting or polarity correction is performed.\nPositive offset means the candidate arrives later, so its start is trimmed.\nReturn scalar measurements; the consumer defines its acceptance criteria."
+    },
+    {
+      "name": "dsp_lab.waveform.read_wav",
+      "kind": "function",
+      "signature": "(path)",
+      "doc": "Read stereo signed PCM16/24/32 WAV into (frames, 2) float64 at its stored rate."
+    },
+    {
+      "name": "dsp_lab.waveform.stats",
+      "kind": "function",
+      "signature": "(audio)",
+      "doc": "Summarize level, per-channel DC, silence and near-full-scale sample counts."
+    },
+    {
+      "name": "dsp_lab.hosts.apply_controls",
+      "kind": "function",
+      "signature": "(plugin, controls, *, numeric_atol=1e-06)",
+      "doc": "Set an explicit control map, then return JSON-safe physical-unit readbacks.\n\nAll requested controls are set before any readback is accepted, so coupled\ncontrols cannot silently invalidate an earlier check. Names, units, enum\nstrings and tolerance come from the caller. Host wrapper objects are\nconverted according to the requested bool/string/numeric type."
+    },
+    {
+      "name": "dsp_lab.hosts.load_plugin",
+      "kind": "function",
+      "signature": "(path, **kwargs)",
+      "doc": "Load through the optional host backend without importing it for WAV-only work."
+    },
+    {
+      "name": "dsp_lab.hosts.render_float32",
+      "kind": "function",
+      "signature": "(command, source)",
+      "doc": "Run an external renderer using stereo interleaved little-endian float32 I/O.\n\nsource is (frames, 2). command already contains the consumer-specific control\narguments. Validate byte count and finite samples; do not normalize, align,\ncompensate latency, or mix stderr into the binary stdout stream."
+    },
+    {
+      "name": "dsp_lab.capture.capture_effect",
+      "kind": "function",
+      "signature": "(plugin_path, input_path, output_dir, controls, *, sample_rate=48000, block=512, reset=True, plugin_name=None, parameter_atol=1e-06)",
+      "doc": "Capture one float32 stereo input with a fresh effect instance.\n\nThe caller owns parameter names/units and readback tolerance. sample_rate is\nHz and block is frames per process call. reset selects the host's reset and\nlatency-compensation behavior. output_dir must be new; failed runs retain\nfailure.json, while successful runs include audio and a provenance manifest."
+    },
+    {
+      "name": "dsp_lab.archive.validate_capture_archive",
+      "kind": "function",
+      "signature": "(manifest_path, input_path, output_path, *, plugin_path, expected=None, readback=None, numeric_atol=1e-06)",
+      "doc": "Validate immutable capture files and explicit consumer policy before reuse.\n\nArgs:\n    manifest_path: Existing finite JSON object with ``status='captured'``,\n        ``plugin_sha256`` and input/output hashes. Audio hashes may use\n        nested ``input.sha256``/``output.sha256`` (DSP Lab captures) or\n        flat ``input_sha256``/``output_sha256`` fields. When both are\n        present, both must agree with current bytes.\n    input_path: Exact input file whose bytes must match the manifest.\n    output_path: Exact retained output file; it is hashed, never rendered.\n    plugin_path: Existing reference file/bundle to compare against every\n        archived ``plugin_sha256`` entry. No plugin or licensing code loads.\n    expected: Optional finite JSON object of top-level manifest fields to\n        match exactly, e.g. settings, sample_rate, block_size, reset and\n        normalization. Nested objects are compared completely; extra\n        top-level manifest fields are preserved. Bool is distinct from int.\n    readback: Optional requested scalar control dictionary. Each requested\n        bool/string must match its type/value; numeric controls must be\n        finite and within ``numeric_atol`` absolute units. Extra archived\n        readback controls are permitted.\n    numeric_atol: Finite nonnegative tolerance in caller control units.\n\nReturns:\n    Parsed manifest dictionary, unchanged. The helper does not copy files,\n    rewrite provenance, choose timing policy or assert sonic equivalence.\n\nRaises:\n    ValueError: Malformed/nonfinite metadata, missing required identity,\n        mismatched bytes, policy or controls. Missing/unreadable files raise\n        their normal ``OSError`` subclass. All checks are read-only."
+    },
+    {
+      "name": "dsp_lab.workspace.audio_workspace",
+      "kind": "function",
+      "signature": "()",
+      "doc": "Keep a single case's generated media out of the repository and reports."
+    },
+    {
+      "name": "dsp_lab.workspace.run_case",
+      "kind": "function",
+      "signature": "(command, **kwargs)",
+      "doc": "Use absolute input/executable paths; {audio_dir} names scratch outputs."
+    },
+    {
+      "name": "dsp_lab.hygiene.audio_header",
+      "kind": "function",
+      "signature": "(head)",
+      "doc": "Recognize supported audio/array signatures even when the filename is misleading."
+    },
+    {
+      "name": "dsp_lab.hygiene.violations",
+      "kind": "function",
+      "signature": "(repo)",
+      "doc": "Return indexed paths containing audio/sample arrays, inspecting staged Git blobs."
+    },
+    {
+      "name": "dsp_lab.profiling.read_profile_zip",
+      "kind": "function",
+      "signature": "(path, *, prefix, max_files=256, max_file_bytes=2097152, max_total_bytes=33554432)",
+      "doc": "Read selected schema-1 runtime-profile reports without extracting files.\n\n``prefix`` is an explicit relative POSIX directory in the caller's export.\nOnly its direct ``*.json`` members are read. Paths, symlinks, duplicate names,\nduplicate JSON keys, nonfinite numbers and invalid report envelopes fail.\nBounds are positive integers; compressed streams are read with a byte cap.\nEmpty selections fail. Returns source/member SHA-256 hashes and unmodified\nparsed reports; no averaging or timing/overhead correction is applied.\nCaller owns the ZIP and chooses where a resulting report is written."
+    },
+    {
+      "name": "dsp_lab.provenance.ArtifactSnapshot",
+      "kind": "class",
+      "signature": "()",
+      "doc": "Reuse captured file identities and JSON within one explicit operation.\n\nCreate a new instance for every validation operation, close it before the\nnext child/process operation, and serialize its use. This is a read-only,\noperation-local captured view, not an atomic filesystem snapshot or live\nproof against concurrent writers. Qualified input files must stay quiescent\nthroughout the operation. There is no global, persistent or cross-instance\ncache; directories and directory membership are not cached.\n\nPaths resolve strictly. Each first collection really hashes file content;\nbinary content is streamed in 1 MiB chunks and is not retained. JSON-first\ncalls parse those same hashed bytes. Hash-first then JSON must reread and\nrehash the file and match the prior digest/version before parsing. JSON\ndecoding matches Path.read_text()/json.loads, including default encoding,\nuniversal newlines and errors. Returned identities and JSON are fresh\nordinary dict/list/scalar copies; internal parsed data is immutable.\n\nDescriptor/path identity and size/mtime/ctime checks reject normal mutation\nor replacement during collection and on reuse; access time is excluded.\nMetadata never substitutes for the first content hash. Missing/unreadable\nfiles and malformed JSON retain their normal exceptions. An inconsistent\nversion raises ValueError. Any failed request poisons the instance without\nretry; later requests raise RuntimeError. close() drops owned memory and\nis idempotent; use after close also raises RuntimeError. No caller file,\nclock, process or environment is changed. No optional dependency is used.",
+      "methods": [
+        {
+          "name": "close",
+          "signature": "(self)",
+          "doc": "Discard all owned file/JSON records; existing caller copies survive."
+        },
+        {
+          "name": "identity",
+          "signature": "(self, path)",
+          "doc": "Return a fresh {'path': canonical absolute path, 'sha256': digest}."
+        },
+        {
+          "name": "read_json",
+          "signature": "(self, path)",
+          "doc": "Return fresh ordinary JSON data parsed from this operation's hashed bytes."
+        },
+        {
+          "name": "sha256",
+          "signature": "(self, path)",
+          "doc": "Return the operation's streamed SHA256 digest for a strict file path."
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.provenance.bundle_hashes",
+      "kind": "function",
+      "signature": "(path)",
+      "doc": "Hash one existing file or every regular file of a directory bundle.\n\nReturns ``{relative_posix_path: sha256}`` for a directory, or\n``{filename: sha256}`` for a single file. Paths and contents are explicit;\nno plugin is loaded. Missing paths and empty directories are rejected.\nSymbolic-link files are hashed by their target bytes, like :func:`sha256`."
+    },
+    {
+      "name": "dsp_lab.provenance.sha256",
+      "kind": "function",
+      "signature": "(path)",
+      "doc": "Hash file bytes in bounded chunks so large captures do not need to fit in RAM."
+    },
+    {
+      "name": "dsp_lab.provenance.toolchain",
+      "kind": "function",
+      "signature": "()",
+      "doc": "Identify the package and, when pip recorded it, its source commit.\n\nDirect Git installs carry a commit in direct_url.json. Ordinary wheel\ninstalls may only identify the version; editable installs are marked so\nmutable development code is distinguishable in capture evidence."
+    },
+    {
+      "name": "dsp_lab.provenance.write_json",
+      "kind": "function",
+      "signature": "(path, value)",
+      "doc": "Write finite JSON, then atomically replace the report without exposing partial bytes."
+    },
+    {
+      "name": "dsp_lab.campaign.completed_cases",
+      "kind": "function",
+      "signature": "(function, cases, jobs=2)",
+      "doc": "Yield results as bounded independent cases finish, propagating worker errors.\n\nfunction owns each case's settings, files, and validation. Consumers choose\nIDs, output directories, result ordering, retry/resume policy and summaries.\nKeep benchmark timing separate from concurrently executed workloads."
+    },
+    {
+      "name": "dsp_lab.benchmark.paired_order",
+      "kind": "function",
+      "signature": "(pair_count)",
+      "doc": "Return sequential A/B, B/A run orders for an explicit positive pair count.\n\nEach two-tuple contains ``reference`` and ``candidate`` exactly once. Across\ntwo pairs this forms ABBA. The caller executes them serially, recording the\norder and source/build/environment identity. No worker, command, timer or\nrandom generator is started. Invalid/bool counts raise ``ValueError``."
+    },
+    {
+      "name": "dsp_lab.benchmark.summarize_pairs",
+      "kind": "function",
+      "signature": "(pairs)",
+      "doc": "Return raw pairs and unfitted descriptive wall/process-CPU statistics.\n\n``pairs`` is a nonempty iterable of mappings containing ``reference`` and\n``candidate`` timing records accepted by :func:`validate_sample`. Members\nof each pair must have equal iterations and equal declared warmup counts.\nOptional ``order`` must contain both canonical labels once; other finite\nJSON pair metadata is retained. No requirement is imposed on the number of\npairs or a speedup threshold; those are experiment policy.\n\nRaw elapsed times normalize by the explicit iteration count. Per-pair\nspeedup is reference/candidate; reduction percent is\n``100 * (1-candidate/reference)``. Summaries report min/median/max and median\nabsolute deviation (MAD), not confidence intervals or a significance claim.\nIf either CPU total in any pair is zero, paired CPU ratio/reduction summary\nfields are ``None`` rather than dropping that pair. Every raw record stays\nin ``pairs``. Output/checksum equality, compiler/hardware comparability,\ncallback deadlines, listening acceptance and pass/fail remain caller policy.\nNo processes, files, fits, retries, exclusions or concurrent jobs are used.\nInvalid/empty inputs and nonfinite derived ratios raise ``ValueError``."
+    },
+    {
+      "name": "dsp_lab.benchmark.validate_sample",
+      "kind": "function",
+      "signature": "(sample)",
+      "doc": "Copy one raw timing record, rejecting malformed/nonfinite measurements.\n\nRequired fields: ``wall_seconds`` (positive), ``cpu_seconds`` (nonnegative)\nand ``iterations`` (positive integer, excluding bool). Optional\n``warmup_iterations`` is a nonnegative integer. Times are raw elapsed totals\nfor the batch, including timer/call/fence overhead, before normalization.\nZero CPU time is retained for low-resolution clocks; a paired CPU ratio\ninvolving zero is undefined. Additional finite JSON metadata/checksums are\npreserved in the detached result. Does not read files, run a command, alter\ncontrols or assert that workload output/quality is correct. The consumer\nmust independently validate/consume output and declare the clock backend.\nRaises ``ValueError`` without mutating the input."
+    },
+    {
+      "name": "dsp_lab.inspection.inspect_binary",
+      "kind": "function",
+      "signature": "(path, mode='symbols', tool=None)",
+      "doc": "Run an installed symbol/disassembly tool against one executable file.\n\nmode chooses an nm-compatible symbol reader or objdump-compatible -d output.\nNo shell is involved. Return the exact command, executable digest and tool\noutput; architecture-specific interpretation remains with the consumer."
+    },
+    {
+      "name": "dsp_lab.browser.BrowserCheckFailed",
+      "kind": "class",
+      "signature": "(message, output_dir)",
+      "doc": "A browser launch, suite, protocol or timeout failure.\n\n``output_dir`` points to the preserved diagnostics. An existing output\ndirectory is rejected separately by FileExistsError, before it is modified.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.browser.browser_check",
+      "kind": "function",
+      "signature": "(target, output_dir, *, checks=None, browser=None, node='node', viewport=(1320, 850), timeout=120.0, launch_timeout=15.0, fail_on_console_error=True, metadata=None)",
+      "doc": "Run browser checks in a fresh, owned Chrome/Chromium process.\n\nArgs:\n    target: Local HTML file/directory, file URL, or explicit HTTP(S) URL.\n    output_dir: New directory for JSON, logs and screenshots. Never reused.\n    checks: Optional consumer ``.mjs`` exporting ``default async (page)``.\n        Omitting it checks document content and loaded image/font assets.\n    browser: Chrome/Chromium executable; autodetected when omitted.\n    node: Node.js 22+ executable. No npm dependency or browser download.\n    viewport: Positive integer ``(width, height)`` viewport request in pixels.\n    timeout: Positive finite deadline for the Node suite, in seconds.\n    launch_timeout: Positive finite browser-readiness deadline, in seconds.\n    fail_on_console_error: Fail for browser exceptions/error-level logs.\n    metadata: Optional finite JSON object supplied by the plugin adapter.\n\nReturns:\n    Report dict with status, named checks, provenance and artifact names.\n\nRaises:\n    FileExistsError: Output directory exists; it remains untouched.\n    ValueError: Invalid inputs before a browser is started.\n    BrowserCheckFailed: Launch, test or timeout failure; diagnostics remain\n        in ``error.output_dir``. Browser/profile cleanup still runs.\n\nThe process uses an ephemeral profile and loopback-only DevTools connection;\nit never attaches to a user's running browser. No audio DSP, parameter\nmapping or screenshot-similarity threshold is inferred. Kill/crash cannot\nexecute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread\nSIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API."
+    },
+    {
+      "name": "dsp_lab.listening.prepare_abx",
+      "kind": "function",
+      "signature": "(pairs, output_dir, *, answer_key, seed, trials_per_pair=4, metadata=None)",
+      "doc": "Create a fresh local ABX page and a separate private assignment manifest.\n\n``pairs`` is a sequence of dictionaries with distinct string ``id``, optional\nparticipant-visible ``label``, and two source paths ``first``/``second``.\nOptional ``first_sha256``/``second_sha256`` must match the source files.\nSources must be existing WAV files. Audio bytes are copied unchanged to\nopaque, per-trial filenames; X has a distinct filename even when matching A.\n\n``seed`` is an explicit integer (not a secret); keep it with the answer key.\n``trials_per_pair`` must be a positive multiple of four: every pair receives\nequal counts of both A/B assignments crossed with both X choices. Trial order\nis shuffled reproducibly. The output and answer-key paths must not exist,\nand the key must be outside the public output tree. The private key records\nsource paths, hashes, assignments, seed and finite JSON metadata. The public\npage contains no assignment key, hashes, seed or processor identity.\n\nReturns paths/counts; no listener answers are collected by Python. The page\nexports choices without grading or identity claims. Developer tools, timing,\nsource waveforms or access to the key can unblind a technically able listener;\nuse an independent facilitator and restrict key/source access for formal work.\nMissing files raise OSError, bad arguments/identity raise ValueError, and\nexisting output/key paths raise FileExistsError. Failed preparation retains\nits new output directory with failure.json; original captures are untouched."
+    },
+    {
+      "name": "dsp_lab.images.FrameLayers",
+      "kind": "class",
+      "signature": "(base: Any, assets: Tuple[Any, ...], placements: Tuple[dsp_lab.images.FramePlacement, ...], frame_count: int, output_pixels: int) -> None",
+      "doc": "Owned, detached images and frozen records for an opaque frame sequence.\n\n``base`` is a Pillow RGBA image; ``assets`` is a tuple of RGBA patch images.\n``placements`` contains inclusive frame ranges; ``frame_count`` is positive.\n``output_pixels`` counts base pixels plus each unique asset's bounding-box\narea, including transparent holes. Images remain mutable Pillow objects:\ntreat them as read-only to retain exact reconstruction. Inputs are never\nborrowed. The caller owns this result and must ``close()`` it, or use it as\na context manager. Separately reconstructed images are owned by the caller.",
+      "methods": [
+        {
+          "name": "close",
+          "signature": "(self) -> None",
+          "doc": "Close the detached base and all unique patch images; safe to repeat.\n\nInput images and independently reconstructed frames are unaffected.\nImage operations after closing follow Pillow's closed-image errors."
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.images.FramePlacement",
+      "kind": "class",
+      "signature": "(asset_id: int, x: int, y: int, first: int, last: int) -> None",
+      "doc": "One asset placement, active on inclusive zero-based ``first..last``.\n\n``asset_id`` indexes ``FrameLayers.assets``. ``x`` and ``y`` are integer\npixel offsets from the base's upper-left corner. These frozen records are\nproduced by ``factor_opaque_frames``; there are no control/SDK semantics.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.images.factor_opaque_frames",
+      "kind": "function",
+      "signature": "(frames: Iterable[Any], *, max_output_pixels: int, base: Optional[Any] = None) -> dsp_lab.images.FrameLayers",
+      "doc": "Factor equal-size opaque Pillow RGBA frames into exact reusable patches.\n\n``frames`` must contain at least one positive-size, 8-bit RGBA Pillow image;\nall alpha bytes must be 255. ``base`` is an optional image with the same\ncontract and dimensions, defaulting to the first frame. Inputs are read but\nnever changed or closed. Output images are detached, owned by the returned\n``FrameLayers``, and require ``close()`` or context-manager cleanup.\n\nEach pixel's consecutive run of the same non-base RGBA value contributes\nto the group for inclusive frame indices ``(first, last)``. Every group\nbecomes one minimal bounding-box patch with original colors/alpha 255 at\nits pixels and (0, 0, 0, 0) everywhere else. Identical patch bitmaps are\ndeduplicated globally, independent of placement/range. Source-over active\npatches onto a fresh base copy reproduces every input byte, with no resize,\nquantization, color-space conversion, alpha approximation or file I/O.\n\n``max_output_pixels`` is a required positive Python int (bool rejected).\nIt bounds the base area plus unique patch bounding-box areas, including\ntransparent holes. A new unique patch is rejected before its bitmap is\nallocated if it would exceed this budget; duplicate placements cost no\nadditional output pixels. It is not a total-memory or input-size limit:\nworking arrays are O(width * height), plus O(frame_count) input references\nand emitted placement records. There is no full sequence pixel stack.\nThe caller must independently bound input dimensions/frame count if needed.\n\nRaises TypeError for invalid image/budget types, ValueError for empty frames,\nnon-RGBA/nonopaque/mismatched images or an exceeded pixel budget. Dependency\nImportError and allocation MemoryError propagate. On any failure newly\ncreated output images are closed; caller input ownership is unchanged."
+    },
+    {
+      "name": "dsp_lab.images.reconstruct_frame",
+      "kind": "function",
+      "signature": "(layers: dsp_lab.images.FrameLayers, index: int) -> Any",
+      "doc": "Return an owned Pillow RGBA reconstruction at zero-based ``index``.\n\n``layers`` must be an unmodified, open result of ``factor_opaque_frames``.\nActive inclusive-range patches are composited source-over onto a detached\nbase copy. Patch alpha is only 0 or 255, so each output channel is exactly\nthe base byte or original patch byte; integer alpha rounding is irrelevant.\nNo files are accessed. The caller must close the returned image.\n\nRaises TypeError for non-FrameLayers input or a non-Python-int/bool index,\nIndexError for an index outside ``0..frame_count-1``, and Pillow's ValueError\nfor closed images. Failed composition closes its new result before raising."
+    },
+    {
+      "name": "dsp_lab.cpp.benchmark_programs",
+      "kind": "function",
+      "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), repetitions=5, warmups=1, timeout=120.0) -> dict",
+      "doc": "Time two builds of one finite deterministic workload in serial pairs.\n\nBy default include paths select implementations and compiler flags match.\nOptional candidate_flags explicitly replaces flags for the candidate only.\nEach process runs the complete caller-defined workload. Warmup runs are\ndiscarded; measured pair order alternates reference-first/candidate-first.\nWall seconds include process startup/teardown and OS scheduling. This is\nneither per-callback deadline evidence nor target-device CPU utilization.\nDo not run concurrent workloads while collecting a benchmark. A positive\nspeedup does not assert output equivalence: check ``stdout_equal`` and use\nan independent functional/audio oracle as well.\n\nReturn every measured wall duration/order, per-variant median, relative\nmedian speedup (reference/candidate), stdout hashes, compiler/build/run\nprovenance. Stdout must be deterministic across all runs of each build;\notherwise raise ValueError. Nonzero exits raise CalledProcessError, and\ntimeout is seconds per compilation or process. Repetitions must be >=3,\nwarmups >=0, timeout positive. Scratch binaries/outputs are always removed;\ncaller source and include trees are never modified. No persistent audio."
+    },
+    {
+      "name": "dsp_lab.cpp.cmake_dir",
+      "kind": "function",
+      "signature": "() -> pathlib._local.Path",
+      "doc": "Return the directory to pass as -DDSPLab_DIR=... to CMake."
+    },
+    {
+      "name": "dsp_lab.cpp.compare_git_revision",
+      "kind": "function",
+      "signature": "(source: pathlib._local.Path, repository: pathlib._local.Path, revision: str, *, source_paths=('include',), include_subdirs=('include',), extra_includes=(), compiler='c++', flags=('-std=c++17', '-O2'), arguments=(), timeout=120.0) -> dict",
+      "doc": "Compare a working tree probe with an immutable Git source revision.\n\nExports only tracked C/C++ source/header files below ``source_paths`` into\nan owned temporary directory. ``include_subdirs`` are relative to both\nexported and working roots. ``extra_includes`` supply shared external\ndependencies to both builds. No checkout, index, branch or SDK is changed;\nno Git network operation is performed. The reference commit must exist\nlocally. Symlinks/nonregular archive members and escaping paths are rejected.\nReturns compare_programs' report plus the full reference commit and exported\nsource SHA256s. Exceptions and timeouts follow compare_programs; invalid\nrelative paths raise ValueError. This is source parity at one explicit build\nrecipe; it is not a vendor-reference or device qualification API."
+    },
+    {
+      "name": "dsp_lab.cpp.compare_programs",
+      "kind": "function",
+      "signature": "(source: pathlib._local.Path, reference_includes, candidate_includes, *, compiler='c++', flags=('-std=c++17', '-O2'), candidate_flags=None, arguments=(), timeout=120.0) -> dict",
+      "doc": "Compile one deterministic probe against two implementations and compare bytes.\n\n``source`` is an absolute/relative C++ source file; each includes iterable\nsupplies include directories in priority order. ``flags`` and ``arguments``\nare argv tokens passed without shell evaluation. The probe writes its\ndeterministic result stream to stdout and diagnostics to stderr. Each\nprogram runs in an independent scratch directory with identical arguments.\nOptional candidate_flags replaces flags for the candidate only.\nNo gain, latency, polarity or normalization fitting is applied. Stderr is\nreturned separately. Raises subprocess.CalledProcessError on compile/run\nfailure and subprocess.TimeoutExpired on timeout (seconds per process).\nTemporary sources/binaries/results are removed on success and failure.\nReturns equality, byte counts, output and actual binary SHA256s, first differing byte, compiler\nversion, source hash and build argv. This verifies the supplied probe and\nplatform, not listening acceptance or arbitrary host/device behavior."
+    },
+    {
+      "name": "dsp_lab.cpp.get_include",
+      "kind": "function",
+      "signature": "() -> pathlib._local.Path",
+      "doc": "Return the directory to pass to a C++ compiler's -I option."
+    },
+    {
+      "name": "dsp_lab.cpp.include_flags",
+      "kind": "function",
+      "signature": "() -> list[str]",
+      "doc": "Return compiler argument tokens for the installed C++ headers.\n\nPass the returned list directly to a compiler subprocess (never shell-join\nit). Paths containing spaces remain one argument. Does not fetch or copy\nheaders, allocate native state, or require Python in a compiled plugin."
+    },
+    {
+      "name": "dsp_lab.cpp.run_mpc_build",
+      "kind": "function",
+      "signature": "(sdk: pathlib._local.Path, arguments: list[str], *, extra_flags=(), optimization=None, target_flags=None)",
+      "doc": "Invoke an external MPC SDK builder with installed headers and explicit flags.\n\n``sdk`` is its checkout directory; ``arguments`` are the builder's argv\ntokens including the plugin path. ``extra_flags`` are compiler argv tokens,\nappended last after the shared include path. The SDK file is never edited.\nOptional optimization is O1/O2/O3/Os/Oz for release only; SDK debug flags\nare preserved. The selected release flag is applied after SDK flag assembly.\ntarget_flags optionally maps native/arm32/arm64 to argv sequences appended\nonly inside the corresponding build method. This allows external objects,\ndefines and includes to differ by target without changing the SDK checkout.\nValues are copied; flags never leak between sequential builds or failures.\nExternal source/object paths and container mounts remain the caller's policy.\nRaises ValueError if its COMMON_FLAGS/main/Builder interface is incompatible.\nReturns the builder's result; build failures retain the builder's behavior.\nThis setup-only API imports the user-selected SDK Python code in process."
+    },
+    {
+      "name": "dsp_lab.cpp.runtime_mounts",
+      "kind": "function",
+      "signature": "(mounts) -> list",
+      "doc": "Return SDK-style (host, guest) mounts including installed runtime headers.\n\nExisting mounts are retained; the explicit header mount maps to\n/dsp-lab-include and longest host paths come first for nested-path\ntranslation. The input iterable is not mutated. No container is started and\nno directory is copied. Intended for builders that mount external include\ndirectories when compiling inside Docker/Podman."
+    },
+    {
+      "name": "dsp_lab.cpp.vital_include_flags",
+      "kind": "function",
+      "signature": "(framework_dir: pathlib._local.Path) -> list[str]",
+      "doc": "Validate an explicit external Vital pin and return compiler argv tokens.\n\n``framework_dir`` contains upstream ``poly_values.h``. The installed source\nlock fixes its origin/revision and SHA256; missing or different bytes raise\nValueError before compilation. No file is downloaded, copied or modified.\nThe returned opt-in, exact-header and system-include tokens are passed as a\nlist to a compiler; use shlex.join only when a shell recipe is unavoidable.\nThey add the optional GPL-3.0-or-later dependency to the consuming binary;\nsee docs/VITAL_RUNTIME.md for arithmetic and distribution contracts. This\nsetup-only check neither selects a processing stage nor alters FP flags."
+    },
+    {
+      "name": "dsp_lab.cmsis.compile_f32",
+      "kind": "function",
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f32 FIR kernels; see compile_fir for build policies."
+    },
+    {
+      "name": "dsp_lab.cmsis.compile_f64",
+      "kind": "function",
+      "signature": "(source, output, **kwargs)",
+      "doc": "Compile the f64 FIR kernels; see compile_fir for build policies."
+    },
+    {
+      "name": "dsp_lab.cmsis.compile_fir",
+      "kind": "function",
+      "signature": "(source, output, *, sample_type='f64', **kwargs)",
+      "doc": "Compile explicit pinned sources, never fetch or modify them.\n\nsample_type is f32 or f64. compiler and flags are argv sequences; neon and\nloop_unroll are explicit booleans. expected_revision verifies Git HEAD.\nThe returned defines/includes must also be used by the C++ consumer.\nOutput must be fresh. Diagnostics/source/object hashes remain in build.json\non success or failure; caller owns eventual artifact cleanup."
+    },
+    {
+      "name": "dsp_lab.firmware.words.WordFormat",
+      "kind": "class",
+      "signature": "(storage_bytes: int, payload_bits: int, byteorder: str, signed: bool = False, bit_offset: int = 0) -> None",
+      "doc": "Describe storage bytes, meaningful payload bits, byte order and signedness.\n\nFor example, a 24-bit DSP may use three packed bytes on disk or a 24-bit\npayload in a four-byte debugger slot. These are distinct explicit formats.\nPadding bits must be zero; bit_offset selects low padding before the\npayload. Signedness applies to the payload, not its storage slot.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.words.WordReader",
+      "kind": "class",
+      "signature": "(data: bytes, format: dsp_lab.firmware.words.WordFormat, *, base_address: int = 0, address_step: int = 1)",
+      "doc": "Read words by index or address without allocating an entire decoded snapshot.\n\n``base_address`` is the address of index zero; ``address_step`` is the\nnumber of address units occupied by each word. Indexing validates the\nselected payload. Use ``decode_words`` when every word must be validated.",
+      "methods": [
+        {
+          "name": "word_at",
+          "signature": "(self, address: int) -> int",
+          "doc": "Read a processor address, rejecting misalignment and out-of-image access."
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.words.decode_words",
+      "kind": "function",
+      "signature": "(data: bytes, format: dsp_lab.firmware.words.WordFormat, *, expected_words=None) -> list",
+      "doc": "Decode and validate every word; optionally require an exact word count."
+    },
+    {
+      "name": "dsp_lab.firmware.words.encode_words",
+      "kind": "function",
+      "signature": "(values: Iterable[int], format: dsp_lab.firmware.words.WordFormat) -> bytes",
+      "doc": "Encode signed/unsigned payloads with zero storage padding and explicit endianness."
+    },
+    {
+      "name": "dsp_lab.firmware.words.read_hex_words",
+      "kind": "function",
+      "signature": "(text: str, *, word_bits: int) -> list",
+      "doc": "Parse whitespace-separated hexadecimal words and validate their unsigned width."
+    },
+    {
+      "name": "dsp_lab.firmware.words.sign_extend",
+      "kind": "function",
+      "signature": "(value: int, bits: int) -> int",
+      "doc": "Interpret an unsigned ``bits``-wide payload as a signed two's-complement value."
+    },
+    {
+      "name": "dsp_lab.firmware.containers.Chunk",
+      "kind": "class",
+      "signature": "(tag: bytes, header_offset: int, payload_offset: int, payload: bytes) -> None",
+      "doc": "One decoded header with absolute byte offsets and an uninterpreted payload.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.containers.ChunkSpec",
+      "kind": "class",
+      "signature": "(tag_bytes: int = 4, length_bytes: int = 4, byteorder: str = 'big', alignment: int = 1, length_includes_header: bool = False) -> None",
+      "doc": "Describe a tag/length header and payload alignment, without assuming IFF.\n\nAlignment is relative to the supplied ``start`` position. Length fields\ndescribe payload bytes unless ``length_includes_header`` is selected.\nContainer magic, model names and section meanings belong to the caller.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.containers.iter_chunks",
+      "kind": "function",
+      "signature": "(data: bytes, *, spec: dsp_lab.firmware.containers.ChunkSpec = ChunkSpec(tag_bytes=4, length_bytes=4, byteorder='big', alignment=1, length_includes_header=False), start: int = 0, end=None) -> Iterator[dsp_lab.firmware.containers.Chunk]",
+      "doc": "Yield bounded chunks, rejecting incomplete headers, payloads and padding."
+    },
+    {
+      "name": "dsp_lab.firmware.containers.iter_record_payloads",
+      "kind": "function",
+      "signature": "(data: bytes, *, record_size: int, payload_offset: int, payload_size: int, trailer_bytes: int = 0)",
+      "doc": "Yield ``(index, record_offset, payload)`` for a caller-described fixed record.\n\nCounter fields, record identifiers and checks belong in the device adapter.\nA fixed trailer may be excluded explicitly; partial records are rejected."
+    },
+    {
+      "name": "dsp_lab.firmware.memory.MemoryDifference",
+      "kind": "class",
+      "signature": "(space: str, address: int, before: Optional[int], after: Optional[int]) -> None",
+      "doc": "One changed word; None means the address is absent from that image.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.memory.SparseMemory",
+      "kind": "class",
+      "signature": "(*, word_bits: int, spaces)",
+      "doc": "Store unsigned words in caller-named address spaces with explicit write policy.",
+      "methods": [
+        {
+          "name": "diff",
+          "signature": "(self, other)",
+          "doc": "Return ordered changed addresses; compare words exactly without numeric fitting."
+        },
+        {
+          "name": "read",
+          "signature": "(self, space: str, address: int, count: int, *, fill=None, address_step: int = 1) -> list",
+          "doc": "Read consecutive words; missing addresses raise KeyError unless fill is supplied."
+        },
+        {
+          "name": "to_dict",
+          "signature": "(self) -> dict",
+          "doc": "Return a detached dictionary suitable for a caller's existing report format."
+        },
+        {
+          "name": "write",
+          "signature": "(self, space: str, address: int, values, *, overlap: str = 'error', address_step: int = 1) -> list",
+          "doc": "Atomically write consecutive addresses; return addresses already present.\n\n``error`` rejects every overlap, ``replace`` overwrites it, and ``verify``\npermits only identical existing words. A rejected write changes nothing.\naddress_step selects the spacing between words (for example, four byte\naddresses per word). Routing, packed commands and entry points stay in\nthe adapter."
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.traces.compare_traces",
+      "kind": "function",
+      "signature": "(reference, candidate, *, fields, atol=0.0, rtol=0.0, max_differences=20)",
+      "doc": "Compare selected numeric fields at matching record indices.\n\nDefaults compare integer/register words exactly, without float conversion.\nNonzero atol/rtol explicitly enable approximate comparison. Missing fields,\nnonfinite values and unequal record counts are errors, not skipped records."
+    },
+    {
+      "name": "dsp_lab.firmware.traces.read_jsonl_trace",
+      "kind": "function",
+      "signature": "(path)",
+      "doc": "Read nonempty JSON-object lines; field meanings remain part of the caller's schema."
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.Architecture",
+      "kind": "class",
+      "signature": "(name: str, word_bits: int, address_step: int = 1) -> None",
+      "doc": "Describe instruction words and how their indices advance processor addresses.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.BackendRegistry",
+      "kind": "class",
+      "signature": "()",
+      "doc": "Register decoder factories explicitly, with opt-in installed-plugin discovery.",
+      "methods": [
+        {
+          "name": "create",
+          "signature": "(self, name, **options)",
+          "doc": "Construct a registered backend with its documented backend-specific options."
+        },
+        {
+          "name": "load_entry_points",
+          "signature": "(self, *, group='dsp_lab.disassemblers')",
+          "doc": "Load explicitly requested installed factories from the standard entry-point group.\n\nOptional plugins are ordinary installed Python code. Discovery is never\nperformed just by importing DSP Lab or constructing a registry."
+        },
+        {
+          "name": "names",
+          "signature": "(self)",
+          "doc": "Return registered names without instantiating or importing optional tools."
+        },
+        {
+          "name": "register",
+          "signature": "(self, name, factory, *, replace=False)",
+          "doc": "Add a callable factory; reject accidental duplicate backend names."
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.DisassemblerBackend",
+      "kind": "class",
+      "signature": "(*args, **kwargs)",
+      "doc": "Implement this batch interface to add a processor without changing DSP Lab.\n\nA backend may use a Python library, a native extension, or one external tool\ninvocation. It owns decoding; the common driver checks input coverage and\naddress accounting. Listings are candidates, not proof of executable code.",
+      "methods": [
+        {
+          "name": "disassemble",
+          "signature": "(self, words: Sequence[int], *, base_address: int) -> Iterable[dsp_lab.firmware.backends.base.Instruction]",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.HexWordBackend",
+      "kind": "class",
+      "signature": "(*, word_bits=8, address_step=1)",
+      "doc": "Produce a lossless raw-word listing when instruction semantics are unavailable.",
+      "methods": [
+        {
+          "name": "disassemble",
+          "signature": "(self, words, *, base_address)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.Instruction",
+      "kind": "class",
+      "signature": "(address: int, words: tuple, text: str) -> None",
+      "doc": "One listing record, including the exact input words consumed by the decoder.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.firmware.backends.base.disassemble",
+      "kind": "function",
+      "signature": "(words, backend: dsp_lab.firmware.backends.base.DisassemblerBackend, *, base_address: int = 0)",
+      "doc": "Yield validated instructions; reject invented words, gaps and incomplete coverage.\n\nThe backend's address_step defines address units independently of storage\nbyte width. No device memory map, entry point or firmware version is assumed.\nConsume the iterator fully to validate coverage of the complete input."
+    },
+    {
+      "name": "dsp_lab.firmware.backends.command.JsonCommandBackend",
+      "kind": "class",
+      "signature": "(*, architecture: dsp_lab.firmware.backends.base.Architecture, command, timeout=30)",
+      "doc": "Adapt a process that reads one JSON request and writes an instruction list.\n\nRequest keys: schema_version, architecture, word_bits, address_step,\nbase_address and words. Response: a JSON list of objects with address, words\nand text. Diagnostics belong on stderr; argv is executed without a shell.",
+      "methods": [
+        {
+          "name": "disassemble",
+          "signature": "(self, words, *, base_address)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.backends.dsp56300.Dsp56300Backend",
+      "kind": "class",
+      "signature": "(*, executable, timeout=30)",
+      "doc": "Run a compiled DSP56300 driver once, with temporary word input and explicit base.\n\nBuild the packaged driver against the optional upstream DSP56300 library.\nThe backend does not identify models, reconstruct containers or infer code\nentry points. Those decisions belong to a device adapter.",
+      "methods": [
+        {
+          "name": "disassemble",
+          "signature": "(self, words, *, base_address)",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "dsp_lab.firmware.backends.dsp56300.driver_source",
+      "kind": "function",
+      "signature": "() -> pathlib._local.Path",
+      "doc": "Return the packaged C++ wrapper source to build with the upstream disassembler."
+    }
+  ]
+}

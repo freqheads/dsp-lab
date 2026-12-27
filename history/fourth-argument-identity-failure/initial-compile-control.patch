@@ -1,0 +1,11 @@
+--- a/tests/cpp/runtime_neumaier_interleave_test.cpp
++++ b/tests/cpp/runtime_neumaier_interleave_test.cpp
+@@ -301,8 +301,6 @@
+ void operator delete[](void* p, std::size_t) noexcept { ::operator delete(p); }
+ 
+ int main() {
+-    require(Candidate::requestedReplayOrder == rt::RollingYinReplayOrder::interleaved4,
+-            "the fixture exercises the explicitly requested interleaved policy");
+     const auto rounding = std::fegetround();
+ #if defined(__aarch64__)
+     std::uint64_t originalFpcr, originalFpsr;

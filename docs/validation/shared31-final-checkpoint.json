@@ -1,0 +1,184 @@
+{
+  "schema": "shared31-final-checkpoint-v1",
+  "status": "ready_for_root_review_not_committed_or_published",
+  "version": "1.2.0.dev31",
+  "base_commit": "3899aa593cbab81867d9a358a6d928b57a76e8dd",
+  "published_runtime30_commit": "8a2b8359943843c3a99485769f4d340724faedc1",
+  "scope": "Opt-in caller-owned crossing verification scratch on retained interleave30; separate operation-local host provenance ArtifactSnapshot API with iterative deep JSON conversion. No consumer pin, DSP topology/tuning, acceptance policy or floating-point setting change.",
+  "patch_order": [
+    {
+      "path": "docs/validation/crossing-cache31-current30-port.patch",
+      "sha256": "b5e804a6752a129796162c8f07581a21d8b079a758f6755c5d57c8300f583b40"
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep01-source.patch",
+      "sha256": "d59fb1108f828d4ab40764285a9c801269842825b8b8a4e61bb03abf9094ef57"
+    }
+  ],
+  "source_audit": {
+    "path": "docs/validation/artifact-snapshot31-deep01-source.json",
+    "sha256": "b6c37b460eb69329aa218091408f3910b18e77052a2cffc4e122c6f644e2b5bb"
+  },
+  "qualified": {
+    "focused": {
+      "helper_tests": 17,
+      "archive_tests": 8,
+      "atomic_tests": 1,
+      "public_api_symbols": 87,
+      "process_receipts": [
+        {
+          "path": "docs/validation/artifact-snapshot31-deep01-tests-process.json",
+          "sha256": "b959ab9f8d85352d77a1e871fb7d438448fab5854d4e3ec1995d471c09860165"
+        },
+        {
+          "path": "docs/validation/artifact-snapshot31-deep01-archive-process.json",
+          "sha256": "1c8bb324dd229bce38946622239576f56f92c54ed0803c20f730c7d0d121b282"
+        },
+        {
+          "path": "docs/validation/artifact-snapshot31-deep01-atomic-process.json",
+          "sha256": "77fa96577a02b52c9547875e2db2221fec815655927fdced17443bb828c88bc8"
+        },
+        {
+          "path": "docs/validation/artifact-snapshot31-deep01-api-generate-process.json",
+          "sha256": "f04740625594b4e81816ac12cebbcfd83968be69fa4a6d89c39de6872d9df407"
+        },
+        {
+          "path": "docs/validation/artifact-snapshot31-deep01-api-check-process.json",
+          "sha256": "de96ce26dfd246e58d34abac15db42f01d2f579550f37645339e71692ffb0028"
+        }
+      ]
+    },
+    "native_cache31": {
+      "result": "pass",
+      "receipt": {
+        "path": "docs/validation/crossing-cache31-current30-native-cache.json",
+        "sha256": "a322f98bdc57eaaeea4dcd062e291be863f9eeeb8920a4ef674bb52f55068686"
+      },
+      "interpretation": "Native macOS correctness/state/FP/allocation evidence only; no A55 execution or callback admission."
+    },
+    "a55_compile_assembly": {
+      "result": "pass",
+      "receipt": {
+        "path": "docs/validation/crossing-cache31-current30-a55.json",
+        "sha256": "8368c2995b0cc402e0c3e7d0d072789b6e36acc2432ca9f8a29f181555d8421b"
+      },
+      "executed": false,
+      "performance_claim": false
+    },
+    "repository_unittest": {
+      "tests": 259,
+      "skipped": 3,
+      "skip_reason": "External pinned Vital header not supplied",
+      "exit_code": 0,
+      "receipt": {
+        "path": "docs/validation/shared31-full03/unittest-process.json",
+        "sha256": "00eb6c8198f0b90e257a1bdb09e961a6cb3f53b7349380626b0b5ec3194eecd3"
+      }
+    },
+    "cmake": {
+      "tests_passed": 65,
+      "tests_total": 65,
+      "installed_headers_hash_equal": 59,
+      "native_installed_examples": [
+        "cpp-neumaier-interleave",
+        "cpp-crossing-verification-scratch"
+      ],
+      "receipt": {
+        "path": "docs/validation/shared31-cmake01/scope.json",
+        "sha256": "fe58d04d0ee1a5efaa8a380e34acefac0e6cd4fff3ad8ed578b18cab87baf096"
+      }
+    },
+    "packaging": {
+      "wheel_and_sdist_build": "pass",
+      "fresh_noneditable_local_wheel_install": "pass",
+      "installed_helper_tests": 17,
+      "installed_header_hashes_equal": 59,
+      "packaged_resource_hashes_equal": 66,
+      "python_sources_hash_equal": [
+        "__init__.py",
+        "provenance.py",
+        "cpp.py"
+      ],
+      "optional_dependencies_absent": [
+        "numpy",
+        "scipy",
+        "PIL",
+        "mido",
+        "pedalboard"
+      ],
+      "base_import_and_cli": "pass",
+      "wheel_installed_cmake_examples": [
+        "cpp-neumaier-interleave",
+        "cpp-crossing-verification-scratch"
+      ],
+      "receipt": {
+        "path": "docs/validation/shared31-package01/scope.json",
+        "sha256": "16404f645e204744680ef1c444a03fccb917e64bebfd636e6f45b710c22ac3e4"
+      }
+    },
+    "final_hygiene": {
+      "api_symbols": 87,
+      "git_diff_check": "pass",
+      "ordered_patch_replay_equals_all_19_current_maintained_files": true,
+      "receipt": {
+        "path": "docs/validation/shared31-hygiene01/scope.json",
+        "sha256": "f5d7aaa5125eda6c9d75797ec19af9e40f0d2e68f909338dc9fbccdd9d18acf6"
+      }
+    }
+  },
+  "retained_failures": [
+    {
+      "path": "docs/validation/crossing-cache31-v29",
+      "kind": "Original rejected-v1 one-ULP evidence and original qualification preserved."
+    },
+    {
+      "path": "docs/validation/crossing-cache31-current30-a55-failures",
+      "kind": "Initial assembly-output tooling failure; compiler returned zero but produced no .s, collector rejected it."
+    },
+    {
+      "path": "docs/validation/artifact-snapshot31-deep600-original-process.json",
+      "kind": "Unchanged recursive helper: two valid deep600 cases, one RecursionError, child exit 1. Iterative correction subsequently passes both."
+    },
+    {
+      "path": "docs/validation/shared31-full01",
+      "kind": "Tool timeout at 1 second, tool exit 124, no completed child result claimed. Empty attributable scratch removed; receipt intentionally remains unfinalized."
+    },
+    {
+      "path": "docs/validation/shared31-full02",
+      "kind": "Actual 259-test child exit 1 (one failure/five errors/six skips): literal c++ bypassed CXX and lacked coherent libc++ includes. Source/tests unchanged; full03 with reviewed PATH passes."
+    }
+  ],
+  "historical_helper_records": "Original pre-deep600 19-file byte-exact archive and old source/patch/14-test receipts retained; current helper evidence uses deep01 names.",
+  "cleanup": {
+    "a55_scratch": {
+      "path": "docs/validation/crossing-cache31-current30-a55-cleanup.json",
+      "sha256": "677aff54efea107266f75fd6df4829ca53a381d69d029a2b430f56b0165f51cf"
+    },
+    "full01_empty_timeout_scratch": {
+      "path": "docs/validation/shared31-full01/scratch-cleanup.json",
+      "sha256": "5644de5530bd1d258b490c90646c2a301266d425e7cf2611cc64ae4d76d5fc24"
+    },
+    "full02_and_full03_run_case_cleanup_finalized": true,
+    "cmake_build_install_consumer_scratch_removed": true,
+    "package_source_dist_wheel_env_and_consumer_scratch_removed": true,
+    "hygiene_base_archive_and_replay_scratch_removed": true,
+    "dev31_editable_environment_retained_for_root_review": "/private/tmp/dsp-lab-crossing-cache31-current30-env",
+    "shared_tool_and_frozen_environments_mutated": false,
+    "owned_jobs_active": false
+  },
+  "publication_manifest": "docs/validation/shared31-publication-files.json",
+  "remaining_gates": [
+    "Root review and immutable publication/fresh Git-pin installation as applicable.",
+    "Complete consumer qualification and any actual A55/device execution, callback/headroom/tail/performance/listening acceptance remain separate."
+  ],
+  "not_performed": [
+    "commit",
+    "push",
+    "merge",
+    "consumer pin change",
+    "SDK installation",
+    "device execution or restart",
+    "callback timing campaign",
+    "hardware performance claim"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "dsp-lab-rolling-numeric-helpers-validation-v1",
+  "version": "1.2.0.dev18",
+  "base_commit": "2622d17fb39a2eabbfcf75d0a3481e92b730eb2d",
+  "shared_header_sha256": {
+    "runtime_pitch_neumaier.hpp": "f011ce724ab83467b63759a6d5ec122a7c2ee2116b03942c6499eb82157c6959",
+    "runtime_resampling_float.hpp": "0fa19f200a435c8b874fa95abd59b397044a2d8662b6ea187c02957d0c55d132"
+  },
+  "suite": {
+    "tests_run": 201,
+    "skipped": 3,
+    "result": "passed",
+    "log_sha256": "ae526d9022f5a5816d35ba354dfd09a800e214a5cbf618b6aabf829a1390671b",
+    "command": "python -m unittest discover -s tests -v",
+    "environment": "macOS Apple Clang, Python3.13, explicit macOS SDK standard library includes; CMake on PATH"
+  },
+  "expected_skips": [
+    "test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle",
+    "test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header",
+    "test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example"
+  ],
+  "focused": {
+    "focused": "O2 -fno-fast-math, contraction fast/off, -Wall -Wextra -Werror -pedantic direct repair contracts and example, plus focused Python repair cohort passed; actual direct binaries retained",
+    "shared_suite": "200 tests; OK skipped=3. Performed before worker023 API-test addition. Exact complete source freeze verified against all 292 manifest files at build001/source.",
+    "skip_context": "CMake added to PATH. Three previous CMake-unavailable skips executed; three unsupplied external Vital-header skips remain.",
+    "api": "Initial stale dev17 metadata failure retained api001; root authorized/generated one-line dev18 refresh; api002 passes 84 public symbols.",
+    "packaging": "Initial build001 missing setuptools backend failure retained. After root supplied setuptools/wheel in fresh dev env, fresh build002 wheel+sdist passed; all packaged runtime/CMake/browser/backend resources hash-verified; sdist patched seam verified.",
+    "wheel_consumer": "Fresh isolated local wheel install, no network/dependencies, outside source tree; installed f011/0fa headers exact, retained actual repair contracts fast/off and example passed.",
+    "cmake": "All 39 CTests passed, words+repair examples passed, install headers exact; compile_commands and actual executables retained. worker023 target already in CMake-start manifest; only generated API index changed during run.",
+    "worker023_followup": "Affected complete test_runtime_api module and fresh CMake public-coordinate-view target/CTest passed in newapi001. Original 200-suite not rerun or overwritten."
+  },
+  "resource_checks": {
+    "wheel_sdist_resources_hash_checked": 47,
+    "cmake_tests_passed": 39,
+    "python_api_symbols": 84,
+    "public_coordinate_view_methods": 14
+  },
+  "retained_setup_failures": [
+    "Original root C++ include-path failure",
+    "Test-only Clang keyword-macro warning before narrow fix",
+    "Generated API index contained previous development version",
+    "Fresh build environment initially lacked setuptools backend"
+  ],
+  "worker_receipt_sha256": "62c1f617f15dd9664bef0090b39f525c5512471adebd9aad11a581a12d15b0c6",
+  "scope": "Explicit opt-in generic APIs. Ordinary paths remain unchanged; full consumer, ARM/device CPU, sound, response and lifetime-rounding acceptance remain separate. No universal or production qualification claim."
+}

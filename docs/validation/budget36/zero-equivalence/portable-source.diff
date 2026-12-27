@@ -1,0 +1,13 @@
+--- historical/zero-equivalence36.cpp
++++ zero-equivalence36-portable.cpp
+@@ -1,6 +1,9 @@
+ // Frozen member-level same-platform preservation probe; no audio output.
+ #define BlockedRollingYin8 FrozenBlockedRollingYin8
+-#include "/private/tmp/voxshift-practical35-tools-env/lib/python3.13/site-packages/dsp_lab/include/dsp_lab/runtime_blocked_yin.hpp"
++#ifndef DSP_LAB_FROZEN_BLOCKED_YIN_HEADER
++#error "Supply DSP_LAB_FROZEN_BLOCKED_YIN_HEADER as a quoted frozen runtime_blocked_yin.hpp path"
++#endif
++#include DSP_LAB_FROZEN_BLOCKED_YIN_HEADER
+ #undef BlockedRollingYin8
+ #include <dsp_lab/runtime_blocked_yin.hpp>
+ #include <cfenv>

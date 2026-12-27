@@ -1,0 +1,784 @@
+{
+  "schema": "dsp-lab-interleave30-backend5-assembly-v1",
+  "created_unix": 1798191943.060443,
+  "source": {
+    "path": "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+    "sha256": "d5a655afca514b2bc34c5e07542bc82818eff6886bbd0a568d1b9b58a29227d6"
+  },
+  "header_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "timing": false,
+  "device_execution": false,
+  "scope": "Static wrapper/flush instruction and stack-access inspection; includes guards/fallback/prologue; not executed-cycle counts or proof of callback benefit",
+  "compilers": {
+    "/private/tmp/dsp-lab-magnitude25-tools/c++": {
+      "sha256": "574f93aa61978c73f9c66819cf2fe47c38c776068091edcc34271a49ae7aed88",
+      "version": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+    },
+    "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig": {
+      "sha256": "90b31f6630e0489bc4f6fd41b70dcfde8fce434636cff15a61d57061b10a4abb",
+      "version": "0.13.0\n"
+    }
+  },
+  "cases": [
+    {
+      "target": "apple-arm64",
+      "policy": "default",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-klsxwt0u/assembly.s"
+      ],
+      "cache_environment": {},
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-klsxwt0u",
+      "cleanup": "audio_workspace; raw assembly/caches removed after hash and scalar inspection",
+      "raw_assembly_sha256": "162e1725751b3af5b8523b6d8276180c20de901cbd1c06740e82553b835a140c",
+      "raw_assembly_bytes": 96311,
+      "functions": [
+        {
+          "name": "_serial_four",
+          "instructions": 181,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_four",
+          "instructions": 296,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_serial_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 406,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 270,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 531,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 795,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        }
+      ]
+    },
+    {
+      "target": "apple-arm64",
+      "policy": "off",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dlc2ak0u/assembly.s"
+      ],
+      "cache_environment": {},
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dlc2ak0u",
+      "cleanup": "audio_workspace; raw assembly/caches removed after hash and scalar inspection",
+      "raw_assembly_sha256": "162e1725751b3af5b8523b6d8276180c20de901cbd1c06740e82553b835a140c",
+      "raw_assembly_bytes": 96311,
+      "functions": [
+        {
+          "name": "_serial_four",
+          "instructions": 181,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_four",
+          "instructions": 296,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_serial_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 406,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 270,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 531,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 795,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        }
+      ]
+    },
+    {
+      "target": "apple-arm64",
+      "policy": "fast",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=fast",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2e3jv44u/assembly.s"
+      ],
+      "cache_environment": {},
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2e3jv44u",
+      "cleanup": "audio_workspace; raw assembly/caches removed after hash and scalar inspection",
+      "raw_assembly_sha256": "162e1725751b3af5b8523b6d8276180c20de901cbd1c06740e82553b835a140c",
+      "raw_assembly_bytes": 96311,
+      "functions": [
+        {
+          "name": "_serial_four",
+          "instructions": 181,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_four",
+          "instructions": 296,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_serial_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_interleaved_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 406,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 270,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 531,
+          "stack_accesses": [
+            "stp\tx20, x19, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #160]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-24]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #72]",
+            "str\tx8, [sp, #8]",
+            "ldr\td0, [sp, #72]",
+            "ldr\td0, [sp, #80]",
+            "ldr\tx11, [sp, #8]",
+            "ldur\tx8, [x29, #-24]",
+            "ldp\tx29, x30, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 795,
+          "stack_accesses": [
+            "stp\tx24, x23, [sp, #144]            ; 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #160]            ; 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #176]            ; 16-byte Folded Spill",
+            "stp\tx29, x30, [sp, #192]            ; 16-byte Folded Spill",
+            "stur\tx8, [x29, #-56]",
+            "ldur\tx8, [x29, #-56]",
+            "ldp\tx29, x30, [sp, #192]            ; 16-byte Folded Reload",
+            "ldp\tx20, x19, [sp, #176]            ; 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #160]            ; 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #144]            ; 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t___stack_chk_fail"
+          ]
+        },
+        {
+          "name": "__ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td0, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "__ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 108,
+          "stack_accesses": [
+            "str\td2, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td1, [sp, #8]",
+            "ldr\td1, [sp, #8]"
+          ],
+          "branch_calls": []
+        }
+      ]
+    },
+    {
+      "target": "a55-linux-cross",
+      "policy": "fast",
+      "argv": [
+        "/private/tmp/voxshift-fft-published27-env/lib/python3.13/site-packages/ziglang/zig",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu",
+        "-mcpu=cortex_a55",
+        "-std=c++17",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=fast",
+        "-I/private/tmp/dsp-lab-lag-interleave30/src/dsp_lab/include",
+        "-S",
+        "/private/tmp/dsp-lab-lag-interleave30/tests/cpp/runtime_neumaier_interleave_assembly.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-378ui9y4/assembly.s"
+      ],
+      "cache_environment": {
+        "ZIG_LOCAL_CACHE_DIR": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-378ui9y4/local-cache",
+        "ZIG_GLOBAL_CACHE_DIR": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-378ui9y4/global-cache"
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "scratch": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-378ui9y4",
+      "cleanup": "audio_workspace; raw assembly/caches removed after hash and scalar inspection",
+      "raw_assembly_sha256": "6c868c1d6358460204a5a33bcaed3dbb2660c034b4185c8e7d94bccc7705713f",
+      "raw_assembly_bytes": 2870269,
+      "functions": [
+        {
+          "name": "serial_four",
+          "instructions": 181,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "interleaved_four",
+          "instructions": 298,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "serial_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "interleaved_flush",
+          "instructions": 1,
+          "stack_accesses": [],
+          "branch_calls": []
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 483,
+          "stack_accesses": [
+            "stp\tx30, x21, [sp, #128]            // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #144]            // 16-byte Folded Spill",
+            "ldp\tx20, x19, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x21, [sp, #128]            // 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #64]",
+            "str\tx8, [sp]",
+            "ldr\td0, [sp, #64]",
+            "ldr\td0, [sp, #72]",
+            "ldr\tx11, [sp]",
+            "ldp\tx20, x19, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x21, [sp, #128]            // 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t_ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm"
+          ]
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 358,
+          "stack_accesses": [
+            "stp\tx30, x23, [sp, #128]            // 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #144]            // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #160]            // 16-byte Folded Spill",
+            "ldp\tx20, x19, [sp, #160]            // 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x23, [sp, #128]            // 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm"
+          ]
+        },
+        {
+          "name": "_ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td1, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td3, [sp, #8]",
+            "ldr\td3, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE4ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 278,
+          "stack_accesses": [
+            "str\tx27, [sp, #-80]!                // 8-byte Folded Spill",
+            "stp\tx26, x25, [sp, #16]             // 16-byte Folded Spill",
+            "stp\tx24, x23, [sp, #32]             // 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #48]             // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #64]             // 16-byte Folded Spill",
+            "str\td1, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "ldp\tx20, x19, [sp, #64]             // 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #48]             // 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #32]             // 16-byte Folded Reload",
+            "ldp\tx26, x25, [sp, #16]             // 16-byte Folded Reload",
+            "ldr\tx27, [sp], #80                  // 8-byte Folded Reload",
+            "str\td3, [sp, #8]",
+            "ldr\td4, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td3, [sp, #8]",
+            "ldr\td4, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE12flushPendingEv",
+          "instructions": 610,
+          "stack_accesses": [
+            "stp\tx30, x21, [sp, #128]            // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #144]            // 16-byte Folded Spill",
+            "ldp\tx20, x19, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x21, [sp, #128]            // 16-byte Folded Reload",
+            "stp\td0, d1, [sp, #64]",
+            "str\tx8, [sp]",
+            "ldr\td0, [sp, #64]",
+            "ldr\td0, [sp, #72]",
+            "ldr\tx11, [sp]",
+            "ldp\tx20, x19, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x21, [sp, #128]            // 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t_ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm"
+          ]
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE19flushStartupPendingEv",
+          "instructions": 884,
+          "stack_accesses": [
+            "stp\tx30, x23, [sp, #128]            // 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #144]            // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #160]            // 16-byte Folded Spill",
+            "ldp\tx20, x19, [sp, #160]            // 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #144]            // 16-byte Folded Reload",
+            "ldp\tx30, x23, [sp, #128]            // 16-byte Folded Reload"
+          ],
+          "branch_calls": [
+            "bl\t_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+            "bl\t_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm"
+          ]
+        },
+        {
+          "name": "_ZNK7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE9replayLagEmRNS5_3SumERm",
+          "instructions": 99,
+          "stack_accesses": [
+            "str\td1, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td3, [sp, #8]",
+            "ldr\td3, [sp, #8]"
+          ],
+          "branch_calls": []
+        },
+        {
+          "name": "_ZN7dsp_lab7runtime18NeumaierRollingYinILNS0_17RollingYinBackendE5ELNS0_19RollingYinLagUpdateE1ELNS0_26RollingYinStartupLagUpdateE1EE16replayStartupLagEm",
+          "instructions": 278,
+          "stack_accesses": [
+            "str\tx27, [sp, #-80]!                // 8-byte Folded Spill",
+            "stp\tx26, x25, [sp, #16]             // 16-byte Folded Spill",
+            "stp\tx24, x23, [sp, #32]             // 16-byte Folded Spill",
+            "stp\tx22, x21, [sp, #48]             // 16-byte Folded Spill",
+            "stp\tx20, x19, [sp, #64]             // 16-byte Folded Spill",
+            "str\td1, [sp, #8]",
+            "ldr\td3, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "ldp\tx20, x19, [sp, #64]             // 16-byte Folded Reload",
+            "ldp\tx22, x21, [sp, #48]             // 16-byte Folded Reload",
+            "ldp\tx24, x23, [sp, #32]             // 16-byte Folded Reload",
+            "ldp\tx26, x25, [sp, #16]             // 16-byte Folded Reload",
+            "ldr\tx27, [sp], #80                  // 8-byte Folded Reload",
+            "str\td3, [sp, #8]",
+            "ldr\td4, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]",
+            "str\td3, [sp, #8]",
+            "ldr\td4, [sp, #8]",
+            "str\td2, [sp, #8]",
+            "ldr\td2, [sp, #8]"
+          ],
+          "branch_calls": []
+        }
+      ]
+    }
+  ]
+}

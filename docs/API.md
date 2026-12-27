@@ -39,12 +39,15 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Export PCM24 | `pcm.write_pcm24` |
 | Compare renders | `quality.windowed_residual_metrics`, `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
+| Evaluate blocked sample-online YIN | `experimental::BlockedRollingYin8` with explicit eight-divisible window; [nonexact arithmetic and timing contract](api/blocked-yin.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |
 | Schedule cases | `campaign.completed_cases` |
 | Evaluate optional Faust/Signalsmith candidates | [Runnable external DSP studies and preservation gates](api/faust.md) |
 | Measure CPU work serially | `<dsp_lab/benchmark.hpp>` and `benchmark.paired_order`, `validate_sample`, `summarize_pairs`; [timing contract](api/benchmark.md) |
+| Pace explicit experiment callbacks | Optional `<dsp_lab/callback_cadence.hpp>`; [absolute releases, lateness and rebase](api/callback-cadence.md) |
+| Observe actual callback thread/core | Optional `<dsp_lab/runtime_thread_observation.hpp>`; [native validity and worker-only read-only scheduling lookup](api/thread-observation.md), composed with existing `profile::ThreadClock`/`Session` |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
 | Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |
@@ -56,8 +59,11 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Inspect standard executables | `inspection.inspect_binary` |
 | Use C++ word helpers | `<dsp_lab/words.hpp>` and CMake target `DSPLab::analysis` |
 | Evaluate optional four-lane Vital float interpolation | `runtime_vital.hpp`, `vitalInterpolate4`, and explicit `DSPLab::vital_runtime` opt-in; [external pin and GPL contract](VITAL_RUNTIME.md) |
+| Evaluate optional degree-nine power-basis cached histories | `<dsp_lab/runtime_cached_power9_history.hpp>` and explicit `CachedPower9History`; [setup, session, fallback and numerical contract](api/cached-power9.md) |
 | Compute scalar meter/bar rectangles | `<dsp_lab/ui_scalar_widgets.hpp>` and `dsp_lab::ui::{scalarMeterCapGeometry,scalarColourBarGeometry}` |
 | Release optional worker-owned storage safely | `<dsp_lab/rt_resource.hpp>` and `dsp_lab::rt::SpscResource<T>` |
+| Transfer bounded records between one producer and consumer | Optional `<dsp_lab/rt_spsc_queue.hpp>`; [queue ownership and spans](api/spsc-queue.md) |
+| Run an optional bounded polling worker | Optional `<dsp_lab/rt_bounded_worker.hpp>`; [lifecycle, full/empty, FP and latency policies](api/bounded-worker.md) |
 | Compute generic line/fill geometry | `<dsp_lab/ui_plotter.hpp>` and `dsp_lab::ui::scalarPlotterGeometry` (not an MPC scalar model) |
 | Smooth neighboring display values | `<dsp_lab/ui_spectrum.hpp>` and `dsp_lab::ui::smoothSpectrumNeighbors` |
 
@@ -138,10 +144,16 @@ plugin bundle hashes cover its files. Failed runs retain `failure.json` and
 propagate the error. Instrument startup and device-specific state belong in a
 consumer adapter; reuse the loader, control helper and transport underneath it.
 
-`hosts.render_float32(command, source)` sends interleaved little-endian stereo
+`hosts.render_float32(command, source, *, timeout=None)` sends interleaved little-endian stereo
 float32 on stdin and validates equally sized finite output on stdout. Pass argv,
 not a shell command. Diagnostics belong on stderr. The adapter owns command
-flags, controls, warmup and device protocol.
+flags, controls, warmup and device protocol. Optional `timeout` is elapsed
+seconds forwarded to `subprocess.run`; `None` retains the unbounded default.
+`subprocess.TimeoutExpired` propagates after the immediate child is killed and
+waited for. Caller-owned scratch and descendant/process-group cleanup remain
+the caller's responsibility; use `workspace.audio_workspace`/`run_case` for
+their declared lifetimes and keep a whole-study budget separate. This timeout
+does not bound initial input validation or supply an audio callback deadline.
 
 ## Cases, scratch files and reproducibility
 
@@ -172,6 +184,36 @@ substitutes `{audio_dir}`. Give surviving reports absolute paths.
 commit when available; editable installs are marked. Pin a full commit or release
 in an experiment environment, and record exact native/reference binaries and
 inputs alongside sample rate, block size, reset and latency policy.
+
+`ArtifactSnapshot` reuses captured file digests and parsed JSON within one
+explicit validation operation. Create a fresh instance for every child boundary
+and close it before executing that child:
+
+```python
+from dsp_lab.provenance import ArtifactSnapshot
+
+with ArtifactSnapshot() as artifacts:
+    manifest = artifacts.read_json('/absolute/final-manifest.json')
+    identity = artifacts.identity('/absolute/final-manifest.json')
+    binary_digest = artifacts.sha256('/absolute/plugin.so')
+    # Keep every existing source, policy, process-exit and cleanup check here.
+# The next operation creates a new ArtifactSnapshot and reads real content again.
+```
+
+JSON-first hashes and parses the same collected bytes once. Hash-first keeps
+only a streaming digest; a later JSON request rereads and rehashes those bytes,
+then requires the same digest and file version before parsing. Returned values
+are fresh ordinary dict/list/scalar copies, safe to pass to `write_json`.
+Missing/unreadable files and JSON errors propagate; inconsistent versions fail
+without silently refreshing. Any collection/parse failure poisons that scope.
+Close clears its owned records. No global or cross-child cache is introduced.
+
+This is an operation-local captured view of quiescent files. It does not supply
+an atomic filesystem/tree snapshot or prove live contents under arbitrary
+concurrent mutation. Strict paths and descriptor/path version checks reject
+normal replacement/mutation; metadata never replaces initial content hashing.
+Binary bytes are not retained; JSON needs memory for its bytes and parsed tree.
+The helper changes no files, DSP, acceptance gates or timing measurements.
 
 ## Firmware, chips and C++
 
@@ -279,3 +321,13 @@ bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
 
 For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurements on exact caller-supplied supports, use [`quality.windowed_residual_metrics`](api/quality.md). Floors and all acceptance thresholds remain caller policy.
+
+The [optional compact RNE spline factors](api/spline-compact.md) document explicit owner/preparation APIs, independent factor oracles and FP lifetime/exception-timing limits.
+
+The [experimental bounded exponential API](api/bounded-exp.md) describes optional normal-input attempts, FP environment rejection, retained original APIs and Decimal sample gates.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+The additive [experimental causal FFT-YIN API](api/fft-yin.md) documents raw
+curves, generic resolution, explicit setup/collector policies, ambiguity and
+unavailable-query RMS. Existing rolling tracker entry points remain unchanged.

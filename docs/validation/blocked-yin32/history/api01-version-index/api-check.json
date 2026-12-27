@@ -1,0 +1,22 @@
+{
+  "schema": "dsp-lab-blocked32-api-check-v1",
+  "argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tools/build_api_docs.py",
+    "--output",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/docs",
+    "--check"
+  ],
+  "actual_args": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/tools/build_api_docs.py",
+    "--output",
+    "/private/tmp/dsp-lab-blocked-yin33-integration/docs",
+    "--check"
+  ],
+  "actual_exit": 1,
+  "shared_workspace_closed": true,
+  "log_sha256": "67d2ab62181d6a93b7316b8c118cd99ca889ec806a01e1a00cc1dac05340079d"
+}

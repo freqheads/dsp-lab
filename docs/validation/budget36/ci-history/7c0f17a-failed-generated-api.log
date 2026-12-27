@@ -1,0 +1,13 @@
+test (ubuntu-latest, 3.13)	Check generated API reference	﻿2026-12-25T23:37:18.4919546Z ##[group]Run python tools/build_api_docs.py --output docs --check
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4919918Z ^[[36;1mpython tools/build_api_docs.py --output docs --check^[[0m
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4948340Z shell: /usr/bin/bash -e {0}
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4948728Z env:
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4948950Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4949274Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4949590Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4949880Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4950164Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4950448Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.4950687Z ##[endgroup]
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.6833043Z Regenerate stale API docs: api-index.json
+test (ubuntu-latest, 3.13)	Check generated API reference	2026-12-25T23:37:18.7163525Z ##[error]Process completed with exit code 1.

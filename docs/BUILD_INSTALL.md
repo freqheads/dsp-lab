@@ -189,3 +189,24 @@ code and need neither this package nor Python on the user's MPC/DAW machine.
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+The optional bounded hypotenuse API is header-only and needs no extra package
+or link library. Include `<dsp_lab/runtime_bounded_hypot.hpp>` explicitly and
+use the [documented FP/domain contract](api/bounded-hypot.md). With examples
+and tests enabled, CMake builds its example and default/off contract probes.
+
+The cached-history push traversal uses the existing headers/targets and adds
+no runtime dependency or API option. With `DSP_LAB_BUILD_TESTS=ON`, the
+`dsp-lab-cached-push-spans-{default,off,rounding-aware}` tests compare frozen
+dev25 and current complete observation streams; the latter two recipes require
+Clang/GNU. Rebuild a consumer only after explicitly upgrading its immutable
+pin. These preservation checks do not qualify whole-plugin quality or CPU cost.
+
+Experimental FFT-YIN is header-only with no external FFT/backend dependency.
+Use the immutable pin containing `runtime_fft_yin.hpp`, explicit setup options,
+and [the API example](api/fft-yin.md). Enabling examples/tests adds
+`dsp-lab-fft-yin-example` and `dsp-lab-fft-yin-{curve,tracker}-{default,off}`
+contracts. Local Clang/GCC contraction controls require those compilers;
+tests honor `CXX`/`CXXFLAGS` and the active installed/source include resource.
+Rebuild consumers after an explicit pin upgrade; no Python/shared runtime is
+needed in the released plugin. No ordinary tracker alias changes automatically.

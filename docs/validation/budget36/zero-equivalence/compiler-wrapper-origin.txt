@@ -1,0 +1,3 @@
+#!/bin/sh
+task_sdk=$(xcrun --show-sdk-path) || exit 1
+exec /usr/bin/c++ -isysroot "$task_sdk" -isystem "$task_sdk/usr/include/c++/v1" "$@"
