@@ -1,0 +1,19 @@
+test_failure_transactions_and_controlled_small_stack (test_runtime_heap_staged_setup.HeapStagedSetup.test_failure_transactions_and_controlled_small_stack) ... ERROR
+test_old_default_and_heap_complete_streams (test_runtime_heap_staged_setup.HeapStagedSetup.test_old_default_and_heap_complete_streams) ... ok
+
+======================================================================
+ERROR: test_failure_transactions_and_controlled_small_stack (test_runtime_heap_staged_setup.HeapStagedSetup.test_failure_transactions_and_controlled_small_stack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/voxshift-worker41-setup-stack/tests/test_runtime_heap_staged_setup.py", line 96, in test_failure_transactions_and_controlled_small_stack
+    ran.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 508, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cw2ti7vj/setup-contract']' returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 2 tests in 13.900s
+
+FAILED (errors=1)

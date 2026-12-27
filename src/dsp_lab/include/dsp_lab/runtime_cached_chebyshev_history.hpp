@@ -6,6 +6,8 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <memory>
+#include <new>
 #include <vector>
 #include <type_traits>
 #if defined(__aarch64__)
@@ -90,11 +92,34 @@ public:
     bool prepare(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
         return prepareReference(reference);
     }
+    // Explicit setup-only alternatives: heap-stage the exported full bank.
+    // Allocation/export/projection failure preserves the complete old plan.
+    bool prepareHeapStaged(const WindowedSincReader<double,Taps,Phases>& reference) noexcept {
+        return prepareReferenceHeapStaged(reference);
+    }
+    template<std::size_t PreparedPhases>
+    bool prepareHeapStaged(const FloatStoredSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
+        return prepareReferenceHeapStaged(reference);
+    }
+    template<std::size_t PreparedPhases>
+    bool prepareHeapStaged(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
+        return prepareReferenceHeapStaged(reference);
+    }
 private:
     template<class Reference>
     bool prepareReference(const Reference& reference) noexcept {
         std::array<double,(Phases+1)*Taps> bank{};
         if(!reference.exportLinearCoefficientBank(bank))return false;
+        return prepareBank(bank);
+    }
+    template<class Reference>
+    bool prepareReferenceHeapStaged(const Reference& reference) noexcept {
+        using Bank=std::array<double,(Phases+1)*Taps>;
+        std::unique_ptr<Bank> bank{new (std::nothrow) Bank{}};
+        if(!bank || !reference.exportLinearCoefficientBank(*bank))return false;
+        return prepareBank(*bank);
+    }
+    bool prepareBank(const std::array<double,(Phases+1)*Taps>& bank) noexcept {
         Coefficients next{};
         constexpr double pi=3.141592653589793238462643383279502884;
         for(std::size_t j=0;j<ProjectionNodes;++j){
@@ -130,6 +155,10 @@ public:
     bool prepare(const ChebyshevSincBasisPlan& source) noexcept {
         if(!source.ready_)return false;
         *this=source;return true;
+    }
+    // A prepared-plan copy needs no bank export or heap scratch.
+    bool prepareHeapStaged(const ChebyshevSincBasisPlan& source) noexcept {
+        return prepare(source);
     }
     bool ready()const noexcept{return ready_;}
     double absoluteCoefficientSum()const noexcept{return l1_;}
@@ -220,6 +249,18 @@ public:
         floatCoefficients_=nextFloat;
         plan_=nextPlan;frames_.swap(next);histories_=histories;bound_=maximumMagnitude;
         capacity_=capacity;prepared_=true;reset(histories);return true;
+    }
+    // The only added scratch allocation is the projected reference bank.
+    // Existing cache-frame allocation/throw/transaction behavior is reused.
+    template<class Reference>
+    bool prepareHeapStaged(const Histories& histories,float maximumMagnitude,const Reference& reference){
+        if(!std::isnormal(maximumMagnitude)||maximumMagnitude<=0.f)return false;
+        for(auto* h:histories)if(!h||!h->prepared()||h->capacity()<Taps+2||
+            h->maximumMagnitude()!=maximumMagnitude)return false;
+        const auto capacity=histories[0]->capacity();
+        for(auto* h:histories)if(h->capacity()!=capacity)return false;
+        Plan projected;if(!projected.prepareHeapStaged(reference))return false;
+        return prepare(histories,maximumMagnitude,projected);
     }
     bool reset(const Histories& histories)noexcept{
         if(!prepared_||!sameOwners(histories))return false;

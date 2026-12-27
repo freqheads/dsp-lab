@@ -122,6 +122,14 @@ public:
                 converted))return false;
         summary_=converted.summary();return true;
     }
+    // Explicit reference-projection scratch policy. All conversion, bound,
+    // frame allocation, owner/reset and processing behavior stays on prepare.
+    template<class Reference>
+    bool prepareHeapStaged(const Histories& histories,float maximumMagnitude,const Reference& reference){
+        typename Cache::Plan source;
+        if(!source.prepareHeapStaged(reference))return false;
+        return prepare(histories,maximumMagnitude,source);
+    }
     bool reset(const Histories& histories)noexcept{return cache_.reset(histories);}
     bool pushAfterWrite(const Histories& histories)noexcept{return cache_.pushAfterWrite(histories);}
     bool tryRead(const Histories& histories,double age,Values& output)const noexcept{

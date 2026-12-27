@@ -17,6 +17,7 @@ public:
     static constexpr std::size_t leftSupport = Taps / 2 - 1;
     static constexpr std::size_t rightSupport = Taps / 2;
     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept;
+    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept;
     bool readHistory(const rt::DelayLine<T>& history,
                      std::size_t preparedCapacity, double age,
                      T& output) const noexcept;
@@ -57,13 +58,10 @@ floating-point behavior matters; cross-toolchain bit equality is not promised.
 
 The bank is fixed instance-owned storage of
 `(Phases+1)*Taps*sizeof(double)` bytes: 524,800 bytes with defaults, excluding
-small configuration fields. Preparation uses one nothrow heap allocation for
-another bank of that size and evaluates trigonometric functions; schedule it
-outside audio processing. Allocation failure returns false and preserves the
-complete prior bank/configuration. The temporary is released before returning;
-the instance still owns its ordinary inline bank and no persistent pointer is
-added. Preparation does not throw, acquire a lock or perform I/O. Reads allocate
-nothing, throw no exceptions, acquire no locks and perform no I/O. This does not change `DelayLine::prepare`,
+small configuration fields. Preparation uses another bank of bounded temporary
+storage and evaluates trigonometric functions; schedule it outside audio
+processing. Neither preparation nor reading allocates memory, throws,
+acquires a lock or performs I/O. This does not change `DelayLine::prepare`,
 which separately allocates the source ring. Reads use `O(Taps)` work and are
 const and stateless. There is no stream state to reset in the reader.
 Serialize preparation against all reads; independently owned readers do not
@@ -71,8 +69,18 @@ share mutable state. A successfully prepared reader may serve concurrent const
 reads when its source data is synchronized and preparation cannot run at the
 same time. No source pointer or `DelayLine` reference is retained.
 
-Invalid cutoff/phase policy returns false before allocating. Allocation failure
-or nonfinite preparation arithmetic returns false
+`prepareHeapStaged` is an explicit setup-only alternative for callers whose
+setup thread cannot hold the temporary bank on its stack. It uses the same
+literal coefficient design and commit path with one temporary nothrow heap
+allocation. Invalid cutoff/interpolation returns false before allocation;
+allocation or design failure returns false and preserves the complete previous
+reader. Scratch is released before return. The ordinary `prepare` remains
+allocation-free and still needs its documented setup stack. Neither method
+changes reader layout, inline-bank ownership, read arithmetic or audio delay.
+The [heap-staged setup guide](heap-staged-setup.md) covers the float reader and
+projected-cache variants, their failure contracts and qualification limits.
+
+Invalid cutoff/phase policy or nonfinite preparation arithmetic returns false
 and preserves the complete previous bank and configuration. Reading before
 successful preparation returns false. A finite-support Lanczos kernel is an
 approximation: it has passband error and finite rejection. No universal

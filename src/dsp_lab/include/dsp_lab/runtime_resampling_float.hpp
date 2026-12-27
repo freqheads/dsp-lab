@@ -110,9 +110,17 @@ public:
     static constexpr std::size_t leftSupport = Legacy::leftSupport;
     static constexpr std::size_t rightSupport = Legacy::rightSupport;
 
-    // Setup only. Temporary banks use nothrow heap staging, including the
-    // nested legacy preparation; any failure preserves the complete reader.
+    // Transactional; allocations, if any, remain legacy preparation semantics.
     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept {
+        Legacy next;
+        if (!next.prepare(cutoff, interpolation)) return false;
+        decltype(coefficients_) narrowed{};
+        return prepareWithBanks(next, narrowed, interpolation);
+    }
+
+    // Explicit setup-only alternative. Both this stage and nested legacy
+    // design scratch use nothrow heap allocation, with complete rollback.
+    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept {
         if (!std::isfinite(cutoff) || !(cutoff > 0. && cutoff <= 1.) ||
             (interpolation != SincPhaseInterpolation::nearest &&
              interpolation != SincPhaseInterpolation::linear)) return false;
@@ -122,10 +130,14 @@ public:
         };
         std::unique_ptr<PreparationStage> staged{
             new (std::nothrow) PreparationStage{} };
-        if (!staged) return false;
-        auto& next = staged->next;
-        if (!next.prepare(cutoff, interpolation)) return false;
-        auto& narrowed = staged->narrowed;
+        if (!staged || !staged->next.prepareHeapStaged(cutoff, interpolation)) return false;
+        return prepareWithBanks(staged->next, staged->narrowed, interpolation);
+    }
+
+private:
+    bool prepareWithBanks(const Legacy& next,
+                          std::array<float, (PreparedPhases + 1) * Taps>& narrowed,
+                          SincPhaseInterpolation interpolation) noexcept {
         bool eligible = true;
         for (std::size_t i=0; i<narrowed.size(); ++i) {
             // Select exact nested rows after the original full-bank double design
@@ -144,6 +156,7 @@ public:
         return true;
     }
 
+public:
     template<SincMixedBackend Backend>
     static constexpr SincMixedBackend compiledBackend() noexcept {
         static_assert(Backend==SincMixedBackend::portableFma || Backend==SincMixedBackend::neon4,
@@ -1089,6 +1102,17 @@ public:
     bool prepare(double cutoff,SincPhaseInterpolation interpolation,SincFloatDeltaPolicy policy) noexcept {
         if(policy!=SincFloatDeltaPolicy::roundToNearestLifetime)return false;
         if(!reader_.prepare(cutoff,interpolation))return false;
+        return prepareDeltas();
+    }
+    // Optional setup scratch policy; all prepared-delta lifetime/arithmetic
+    // checks and existing owner layout remain the same as ordinary prepare.
+    bool prepareHeapStaged(double cutoff,SincPhaseInterpolation interpolation,SincFloatDeltaPolicy policy) noexcept {
+        if(policy!=SincFloatDeltaPolicy::roundToNearestLifetime)return false;
+        if(!reader_.prepareHeapStaged(cutoff,interpolation))return false;
+        return prepareDeltas();
+    }
+private:
+    bool prepareDeltas() noexcept {
         deltas_.ready=false;
         if(!reader_.mixedReady_ || std::fegetround()!=FE_TONEAREST)return true;
         for(std::size_t row=0;row<PreparedPhases;++row)
@@ -1097,6 +1121,7 @@ public:
                         reader_.coefficients_[(row+1)*Taps+tap],deltas_.values[row*Taps+tap]))return true;
         deltas_.ready=true;return true;
     }
+public:
     bool preparedFloatDeltasReady() const noexcept {return deltas_.ready;}
     template<SincMixedBackend Backend>
     static constexpr SincMixedBackend compiledBackend() noexcept {

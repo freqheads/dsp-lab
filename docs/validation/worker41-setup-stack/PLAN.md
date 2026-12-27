@@ -1,87 +1,94 @@
-# Transactional sinc setup scratch: prospective review
+# Optional heap-staged setup: prospective review
 
-Status: source patch only. No test, target execution or failed Worker41 rerun has
-been performed for this patch. Base: published
-`a78841f89c93baeea496ae19b5ce8a5354c995ee`; branch
+Status: focused shared checks completed; see [RESULTS.md](RESULTS.md). No whole
+SDK worker rerun, device or performance execution. Base
+`a78841f89c93baeea496ae19b5ce8a5354c995ee`, isolated branch
 `codex/voxshift-worker41-setup-stack`.
 
-## Trigger and scope
+The first pre-test proposal is retained in local commit `1ed7633`; it changed
+default preparation allocation behavior. Root review superseded it before any
+test. The current proposal preserves ordinary allocation-free sinc setup and
+adds explicit `prepareHeapStaged` paths. Existing zero-setup-allocation tests
+and quality thresholds are unchanged.
+
+## Trigger and exact call chain
 
 VoxShift Worker41 native01 failed its first capture during worker SDK prepare.
 The preserved OS report identifies a stack-guard fault in
-`FloatStoredSincReader<double,64,1024,256>::prepare`. Independent assembly-only
-reconstruction measured its native01 static frame as 1,049,808 bytes, exceeding
-the reported 496 KiB writable worker stack. The source contains a 524,800-byte
-fallback reader bank and a 65,792-byte narrowed bank, and the nested strict
-reader designs another 524,800-byte bank transactionally.
+`FloatStoredSincReader<double,64,1024,256>::prepare`, with a 496 KiB writable
+worker stack. Independent exact native01 assembly measured:
 
-The correction changes only setup scratch storage in
-`runtime_resampling.hpp` and `runtime_resampling_float.hpp`. Reader member
-layout, signatures, `noexcept`, coefficient arithmetic/normalization, public
-reads, sample/phase ownership and latency stay unchanged. No thread creation,
-thread/global stack-default, worker, placement, consumer source or pin change.
+- FloatStored preparation: 1,049,808-byte static frame.
+- Later Chebyshev basis reference projection: 530,192-byte static frame.
+- RealtimeEngine preparation: 15,808-byte static frame, plus smaller callers.
 
-A separate measured 530,192-byte Chebyshev basis-plan preparation frame is an
-additional setup hazard. That method is currently outside this initial patch;
-root review must resolve its scope before a whole SDK worker rerun is possible.
+The sinc source contains 524,800-byte fallback/design banks and a 65,792-byte
+narrowed bank; the Chebyshev projection exports another 524,800-byte bank.
+Both measured unsafe frames must be covered before any new whole SDK worker
+attempt. The original native01 remains failed and unchanged.
 
-## Exact contract change
+## Reviewed source boundary
 
-`WindowedSincReader::prepare` previously made no heap allocation. A valid call
-now obtains one value-initialized temporary coefficient bank with nothrow
-allocation, returning false on allocation failure. It performs the same literal
-design/normalization loop and assigns bank/configuration only after success.
-The temporary is deleted on success or failure before return.
+Four shared runtime headers gain setup-only optional entry points:
 
-`FloatStoredSincReader::prepare` first rejects the same invalid cutoff and
-interpolation domain, then obtains one nothrow staging object containing its
-temporary fallback reader and narrowed coefficient bank. Nested fallback
-prepare obtains the strict reader's one scratch allocation. Failure at either
-site returns false without modifying the previous complete reader. Success
-copies the same staged tables/flags as before. The ordinary wrapper and
-PreparedFloatDelta wrapper still own inline banks and no additional pointer.
+1. `runtime_resampling.hpp`: strict `prepareHeapStaged`; stack and heap staging
+   call the same literal design/normalization/commit helper.
+2. `runtime_resampling_float.hpp`: FloatStored `prepareHeapStaged` stages the
+   fallback reader/narrowed bank together and calls nested strict heap setup.
+   Ordinary and heap variants call the same narrowing/commit helper. The
+   PreparedFloatDelta wrapper adds the matching policy-aware method, sharing
+   its existing delta-completion loop.
+3. `runtime_cached_chebyshev_history.hpp`: projected-plan heap export staging,
+   the same literal projection/commit helper, and a plan-copy overload requiring
+   no heap scratch. CachedChebyshev validates metadata, prepares a projected
+   plan via that path, then reuses ordinary prepared-plan cache setup.
+4. `runtime_cached_power9_history.hpp`: thin heap-projection wrapper preparing
+   the small source plan, then calling existing Power9 setup with that prepared
+   plan. The qualified VoxShift role selects Estrin Power9, so this caller is
+   necessary in addition to the third-header method.
 
-Thus valid FloatStored setup has two transient allocations, and ordinary strict
-setup has one. Invalid domain calls allocate nothing. Setup remains outside
-audio processing; reads, queries and ordinary memberwise copy/move retain their
-existing allocation behavior. There is no reader reset method. Setup allocation
-and allocator/new-handler side effects are a declared contract change; this
-patch makes no setup FP-status/trap-timing equivalence promise.
+No object members/layout, read expressions, source owner, thread, global stack
+default, worker, placement, audio delay or consumer source/pin is changed.
+Setup arithmetic expressions are shared literally, but new inline context
+requires exact original/default/new-path qualification before a numerical claim.
 
-## Review gates before target execution
+Allocation/failure behavior is specified in
+[`heap-staged-setup.md`](../../api/heap-staged-setup.md). New reader/plan staging
+uses nothrow allocation and false+complete rollback; existing cache-frame
+allocation/exception transactions remain. All temporary storage is released.
 
-Root reviews the exact header/doc diff and the allocation contract above.
-Then write/inspect the following focused tests before running them:
+Root's later consumer research selector will default to zero and select only
+`reader_.prepareHeapStaged` plus `cachedSource_.prepareHeapStaged` in the common
+profile3/backend6/no-hybrid experiment. Current production source/defaults and
+requirements are untouched here.
 
-1. Complete original/candidate deterministic output streams through DSP Lab
-   `compare_git_revision` against full local a788 runtime sources, independently
-   under the actual production contraction recipe and `-ffp-contract=off`.
-   Include strict bank export, float/nested phase grids, nearest/linear,
-   cutoff changes, source-history/periodic reads, fallback/quiet/nonfinite
-   output transactions and owner sizes/copy/reprepare. Compare every emitted
-   status/value bit without fitting, trimming or tolerances.
-2. Allocation failure at every new site: a fresh and previously prepared strict
-   reader, FloatStored outer allocation and nested strict allocation, and the
-   PreparedFloatDelta wrapper. Require false, no exception, complete old-state
-   read/export/view preservation, freed temporary allocations and unchanged
-   caller FP controls. Invalid cutoff/interpolation must make zero attempts.
-3. Change the existing strict-reader allocation check to assert one setup
-   allocation separately from zero processing allocations. Preserve its
-   analytic/support/error thresholds and source probes unchanged.
-4. Candidate-only setup on one explicitly created, controlled 512 KiB pthread
-   stack, with all large reader/test owners on the heap and explicit RNE. Test
-   strict/FloatStored/PreparedFloatDelta preparation and repeat/invalid cases;
-   no DSP SDK, worker pipeline, pacing, timing or device access. Record the
-   stack attribute/readback and actual compiled stack-usage evidence. A
-   baseline expected-crash child is optional and requires separate binding;
-   it is not permission to rerun the failed whole SDK worker.
-5. Affected shared tests, full shared suite, API/package/header/CMake checks,
-   then complete-consumer unfitted qualification under production/off. Only
-   after a separately reviewed, published immutable pin and complete setup
-   hazards are resolved may root authorize a new whole SDK worker attempt.
+## Prospective gates after final pre-test review
 
-Use shared DSP Lab temporary workspaces and provenance/compare APIs. Disable
-core dumps before any child process, retain exact source/argv/binary/input
-hashes and all failures, and remove only owned generated files after durable
-evidence. The original native01 evidence remains unchanged. No performance,
-callback admission, loaded-project, hardware or listening claim follows.
+- DSP Lab `compare_git_revision` against full local a788 headers: old versus
+  current default streams, then current default versus heap streams, each with
+  actual production contraction and contraction off. Emit all coefficient,
+  status, output, owner-size, fallback/quiet/nonfinite, copy/reprepare and
+  history/reset/session observations; no fitting, tolerance or skipped rows.
+- Fault injection at each new nothrow staging site, fresh and previously
+  prepared, plus the existing throwing cache-frame allocation. Require exact
+  prior bank/flag/stream/session preservation and no leaked scratch. Invalid
+  domain/history/prepared-reference cases use their documented allocation order.
+- Existing strict zero-setup/processing-allocation check stays unchanged; add
+  optional-path setup allocation counts separately and require no processing
+  allocations. Preserve all existing analytic/support/error thresholds.
+- Candidate opt-in setup only on one explicitly controlled pthread whose
+  attribute is 480 KiB and reported stack is positive and at most 496 KiB,
+  stack, with large reader/test owners on the heap and explicit RNE. Cover
+  strict/FloatStored/PreparedFloatDelta, Chebyshev plan/cache and selected
+  Power9 setup/reprepare. Record stack attributes/readback and compiler static
+  frames. The two stack APIs need not report identical sizes. No SDK, failed
+  worker, pacing or device execution. No baseline-crash
+  child without a separate prospective binding.
+- Affected shared tests, full shared suite, API/package/header/CMake checks,
+  then complete-consumer unfitted qualification under production/off. Root
+  owns publication/pin/integration and any subsequent worker authorization.
+
+Use shared DSP Lab temporary workspaces and provenance/comparison APIs, core
+limit zero before children, exact source/argv/binary/input hashes, retained
+failures and verified owned-scratch cleanup. A kernel or small-stack pass gives
+no CPU, callback admission, current MPC project, device or listening result.

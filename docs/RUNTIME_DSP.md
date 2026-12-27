@@ -1078,24 +1078,29 @@ Cutoff is a finite fraction of Nyquist in (0,1]; interpolation is `nearest` or
 `linear`. The original complete fallback bank is designed and normalized in
 double, then exact nested rows are selected and narrowed once to the float
 bank. The smaller grid is never directly redesigned. Invalid preparation returns
-false without changing the old reader. Invalid cutoff/interpolation is rejected
-before allocation. Valid setup uses two temporary nothrow heap allocations: an
-outer stage containing the fallback reader and narrowed bank, plus the nested
-strict reader's design bank. Failure of either allocation returns false without
-changing any previous bank/flag. Both temporaries are released before return.
-Success may retain a valid double bank
+false without changing the old reader. Success may retain a valid double bank
 with an ineligible float path. A reduced grid uses the float path only for
 linear interpolation; nearest selects the full original fallback bank.
 
 The object owns inline coefficient banks and flags, not audio. Preparation and
-large copies/moves belong outside processing. The preparation scratch is on
-the heap; copying/moving a large owner can still require the caller's own
-storage/stack budget. Ordinary memberwise copies/moves copy complete banks and
+large temporaries/copies/moves belong outside processing and require the host's
+setup stack budget. Ordinary memberwise copies/moves copy complete banks and
 flags without allocation but cost O(bank size). No persistent borrow, shared
 pointer, read cache, lazy initialization, runtime backend field or output queue
 is stored. There is no reset method: prepare outside processing. Reads perform
 no allocation, coefficient design, transcendental design, reader mutation,
 locks or host I/O.
+
+For an explicit alternative to the large setup stack, use
+`prepareHeapStaged(cutoff, interpolation)`. It keeps the same inline-bank owner,
+signatures of existing methods and read/normalization arithmetic, but obtains
+temporary banks with nothrow heap allocation. Ordinary `prepare` stays
+allocation-free with its existing stack requirement. Matching opt-in methods
+exist on `WindowedSincReader`, `PreparedFloatDeltaSincReader`,
+`ChebyshevSincBasisPlan`, `CachedChebyshevHistory` and `CachedPower9History`.
+The [full setup-only API and failure contracts](api/heap-staged-setup.md)
+distinguish scratch allocation failures from the caches' existing throwing
+frame-storage allocation, and require complete-consumer qualification.
 
 The no-policy `readHistory(DelayLine<Output>,capacity,age,output)` and
 `readPeriodic(Output*,size,position,output)` use strict double arithmetic. Float
