@@ -1,0 +1,1 @@
+{"python": "/private/tmp/voxshift-interleave30-published-env/bin/python", "module": "/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/__init__.py", "include": "/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/include", "metadata": {"package": "freqheads-dsp-lab", "version": "1.2.0.dev36", "source_commit": "8a2b8359943843c3a99485769f4d340724faedc1"}}

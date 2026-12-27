@@ -1,0 +1,35 @@
+{
+  "schema": "dsp-lab-worker41-placement-final-source-qualification-v1",
+  "source_checkpoint": "9b687483581aa77ca3e3f89326a05d7250fc337d",
+  "exact_transplant_checkpoint": "ff2acf589c7b1b3c224bb74352dab588ae0b8c4d",
+  "base": "a78841f89c93baeea496ae19b5ce8a5354c995ee",
+  "all_old64_headers_unchanged": true,
+  "new_header_sha256": "2cfec10c157e152d16d251c841caa92f4a0b4e0c304375c40882bb0c68c372a4",
+  "phases": {
+    "python": {
+      "path": "python01/result.json",
+      "sha256": "6ffdec3ba3ca49946dd698c96220e8b1b650976e4759f763648b624baceb5d18",
+      "status": "passed"
+    },
+    "distribution": {
+      "path": "distribution01/result.json",
+      "sha256": "04b0365a0658ab1813713caaaaec04548cbf385c3d7b9720ef2d324b83402ab8",
+      "status": "passed"
+    },
+    "cmake": {
+      "path": "cmake01/result.json",
+      "sha256": "b8c75242227a4790cc6ea27a46a8da2021d7e36424ae396f674ca004c2517c0b",
+      "status": "passed"
+    }
+  },
+  "python_tests": 272,
+  "python_skips": 3,
+  "CMake_tests": 71,
+  "all65_wheel_sdist_and_CMake_install_headers_exact": true,
+  "new_header_only_runtime_addition": true,
+  "actual_ARM_execution": false,
+  "CPU_timing": false,
+  "device_action": false,
+  "consumer_pin_or_default_changed": false,
+  "all_owned_test_scratch_removed": true
+}

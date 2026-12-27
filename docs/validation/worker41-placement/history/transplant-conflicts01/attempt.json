@@ -1,0 +1,32 @@
+{
+  "schema": "dsp-lab-worker41-transplant-conflict-v1",
+  "argv": [
+    "git",
+    "cherry-pick",
+    "--no-commit",
+    "d3e846f065775c83675aef5d7430f9ff16f81b85"
+  ],
+  "returncode": 1,
+  "base": "a78841f89c93baeea496ae19b5ce8a5354c995ee",
+  "conflicted_files": [
+    {
+      "source": "CMakeLists.txt",
+      "source_sha256": "332480ef06d08a847d24e31010b4567377130c85269471b3f18f73dfafa5702c",
+      "retained": "docs/validation/worker41-placement/history/transplant-conflicts01/CMakeLists.txt.gz",
+      "gzip_sha256": "3082aa396a80de5b5c5903d67a39b6ce05f91fe0618f4fc2fd79aa06801cde57"
+    },
+    {
+      "source": "docs/CPP.md",
+      "source_sha256": "6a857e73a9fa45caa4eb3ab2fedace47f35af48be9c20fc06da3c3f8756cab77",
+      "retained": "docs/validation/worker41-placement/history/transplant-conflicts01/docs__CPP.md.gz",
+      "gzip_sha256": "905979b86a800973f1f4208ce959222f6f2a0de5a599b5d856d52fa982674911"
+    },
+    {
+      "source": "docs/RUNTIME_DSP.md",
+      "source_sha256": "7867ca1fd6b35c1689e1d1f5142e2a3b860888136c041cc3136dc40d7608ea1f",
+      "retained": "docs/validation/worker41-placement/history/transplant-conflicts01/docs__RUNTIME_DSP.md.gz",
+      "gzip_sha256": "0231fe88b6d3be54fdceb396b88d69344e8d67d35daa12cdc039fbbb199caafb"
+    }
+  ],
+  "resolution_policy": "Restore each a788 file and apply only new feature additions; do not take older lineage replacements. New placement header/test are exact d3e."
+}

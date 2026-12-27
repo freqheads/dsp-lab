@@ -1,0 +1,110 @@
+{
+  "schema": "dsp-lab-worker41-pool-focused-v1",
+  "exact_transplant_checkpoint": "ff2acf589c7b1b3c224bb74352dab588ae0b8c4d",
+  "all_old64_headers_unchanged": true,
+  "header_sha256": "2cfec10c157e152d16d251c841caa92f4a0b4e0c304375c40882bb0c68c372a4",
+  "test_sha256": "5e2167b6d2a61efe1e2dde0df2e9be147c2b81ebbe838cb2450a88588af979f0",
+  "steps": [
+    {
+      "name": "cmake-configure",
+      "argv": [
+        "/private/tmp/voxshift-host38/git-consumer-env/bin/cmake",
+        "-S",
+        "/private/tmp/voxshift-worker41-dsp-lab",
+        "-B",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/build",
+        "-DDSP_LAB_BUILD_TESTS=ON",
+        "-DCMAKE_CXX_COMPILER=/private/tmp/dsp-lab-magnitude25-tools/c++"
+      ],
+      "returncode": 0,
+      "log_sha256": "4f79d194155b48da5d728c34dd878ab4e80f099ce590e9a7f02ef75cd18cd63d"
+    },
+    {
+      "name": "cmake-build",
+      "argv": [
+        "/private/tmp/voxshift-host38/git-consumer-env/bin/cmake",
+        "--build",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/build",
+        "--parallel",
+        "2",
+        "--target",
+        "dsp-lab-runtime-thread-placement-test"
+      ],
+      "returncode": 0,
+      "log_sha256": "47b6fed37275b319034c1b3fa01cb29b8eed2f68329600e2972c7570d930d126"
+    },
+    {
+      "name": "native-placement-contract",
+      "argv": [
+        "/private/tmp/voxshift-host38/git-consumer-env/bin/ctest",
+        "--test-dir",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/build",
+        "--output-on-failure",
+        "-R",
+        "^dsp-lab-runtime-thread-placement$"
+      ],
+      "returncode": 0,
+      "log_sha256": "84489574dc9262ed80ffcf8f0cf0594d0d5a0f480d533bd75c8b7b0a93583928"
+    },
+    {
+      "name": "native-example-compile",
+      "argv": [
+        "/private/tmp/dsp-lab-magnitude25-tools/c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-I/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/include",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/pool-example.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/example"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-example-run",
+      "argv": [
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/example"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ARM64-compile",
+      "argv": [
+        "/private/tmp/voxshift-interleave30-published-env/bin/python",
+        "-B",
+        "-m",
+        "ziglang",
+        "c++",
+        "-target",
+        "aarch64-linux-gnu.2.31",
+        "-mcpu=cortex_a55",
+        "-D_GNU_SOURCE",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-pthread",
+        "-I/private/tmp/voxshift-worker41-dsp-lab/src/dsp_lab/include",
+        "/private/tmp/voxshift-worker41-dsp-lab/tests/cpp/runtime_thread_placement_test.cpp",
+        "-o",
+        "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-3_82eqix/placement-arm64"
+      ],
+      "returncode": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ARM_execution": false,
+  "device_action": false,
+  "CPU_timing": false,
+  "ARM64_binary_sha256_before_cleanup": "4f0dc4fdf07bf3a3f9b446c128c445c0dd4305299e28a7e1832ff2494a007744",
+  "status": "pool_topology_portable_contract_example_and_ARM64_compile_passed",
+  "owned_workspace_removed": true
+}

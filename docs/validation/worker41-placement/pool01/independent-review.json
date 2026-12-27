@@ -1,0 +1,12 @@
+{
+  "schema": "dsp-lab-worker41-pool-independent-review-v1",
+  "review": "Read-only independent source/header/test/API review found no pool-specific lifecycle or mask-expansion blocker. No builds or execution by reviewer.",
+  "header_sha256": "2cfec10c157e152d16d251c841caa92f4a0b4e0c304375c40882bb0c68c372a4",
+  "test_sha256": "5e2167b6d2a61efe1e2dde0df2e9be147c2b81ebbe838cb2450a88588af979f0",
+  "limits": [
+    "Setup selection is bounded O(CPU_SETSIZE squared); keep outside callbacks.",
+    "No CPU reservation, exclusive use, implicit host-thread move or concurrent-project acceptance.",
+    "Actual GNU Linux ARM64 execution remains separate from portable pass and AArch64 cross-compile.",
+    "Explicit restore/readback while target remains live is required; destructor alone cannot report success."
+  ]
+}

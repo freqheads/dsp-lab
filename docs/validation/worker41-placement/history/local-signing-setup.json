@@ -1,0 +1,13 @@
+{
+  "schema": "dsp-lab-worker41-local-signing-setup-v1",
+  "attempt": [
+    "git",
+    "commit",
+    "-m",
+    "Add published thread placement on the qualified runtime"
+  ],
+  "returncode": 128,
+  "reason": "Configured GPG pinentry lacked a TTY; no commit was created.",
+  "resolution": "Earlier user authorization to use unsigned commits was confirmed by root. Task-local commits use git -c commit.gpgsign=false only; global config and key state remain unchanged.",
+  "source_or_test_gate_changes": false
+}

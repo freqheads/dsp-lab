@@ -1,0 +1,221 @@
+{
+  "schema": "dsp-lab-worker41-placement-retained-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3306,
+      "sha256": "fa30835ad2a06607a281ef1859be885d8396e37abf85b55c43486fd0f98398cf"
+    },
+    {
+      "path": "cmake01/placement-compile-command.json",
+      "bytes": 659,
+      "sha256": "371200a063aad69ff5d184d24d5267606a294a11d3c78fcd13437bf9dd57ee30"
+    },
+    {
+      "path": "cmake01/result.json",
+      "bytes": 10886,
+      "sha256": "b8c75242227a4790cc6ea27a46a8da2021d7e36424ae396f674ca004c2517c0b"
+    },
+    {
+      "path": "cmake01/source-binding.log",
+      "bytes": 356,
+      "sha256": "cb3d81b5fc52205f5d0ac97fed5d3cae05b3a2fc5cf3ef2450bb41822cc0eb22"
+    },
+    {
+      "path": "cmake01/source-cmake-configure.log",
+      "bytes": 604,
+      "sha256": "eaca7a3349f210ad6e1f19525d18ef65f01a5c97bcd04cb4a1cc568a7b79cea9"
+    },
+    {
+      "path": "cmake01/source-cmake-full-build.log",
+      "bytes": 24633,
+      "sha256": "9cf01bf2b87fdab25f5f701119213199d97aab82e5d1723991ed3e55ff420801"
+    },
+    {
+      "path": "cmake01/source-cmake-full-tests.log",
+      "bytes": 9102,
+      "sha256": "3af37569ab21d84cf8f63fbec561b2314aec8ececbcbf01f08dbaaa1f4072837"
+    },
+    {
+      "path": "cmake01/source-cmake-install.log",
+      "bytes": 10666,
+      "sha256": "8e031ff8789e03f7273adad2a79145af15f4845a27a3064f40d39651ceacf7d4"
+    },
+    {
+      "path": "distribution01/build-wheel-sdist.log",
+      "bytes": 103366,
+      "sha256": "ba55ac5850d4358b1f1577db8660b5f04832a0b9db29eb38528cbebcabf3a843"
+    },
+    {
+      "path": "distribution01/install-wheel-target.log",
+      "bytes": 167,
+      "sha256": "7357c23f1ef99a097e6151023b43afaaa322f788e202da58577117cf5592da54"
+    },
+    {
+      "path": "distribution01/result.json",
+      "bytes": 13297,
+      "sha256": "04b0365a0658ab1813713caaaaec04548cbf385c3d7b9720ef2d324b83402ab8"
+    },
+    {
+      "path": "distribution01/source-binding.log",
+      "bytes": 356,
+      "sha256": "cb3d81b5fc52205f5d0ac97fed5d3cae05b3a2fc5cf3ef2450bb41822cc0eb22"
+    },
+    {
+      "path": "distribution01/wheel-base-import.log",
+      "bytes": 357,
+      "sha256": "4092bcacd438f2677da44deb02b445fee50aa78ed9dfcdc4a0351bece923b5e7"
+    },
+    {
+      "path": "distribution01/wheel-consumer-build.log",
+      "bytes": 264,
+      "sha256": "95b600cfa626282c7b5793b0e40b4bd7a4c084af117f0dc1ed2e8a3f3de51b0d"
+    },
+    {
+      "path": "distribution01/wheel-consumer-compile-commands.json",
+      "bytes": 1267,
+      "sha256": "af4514c64d1df3ea75bed4fad2670aa3e5bfa0c4c0d4283852363007993c83f8"
+    },
+    {
+      "path": "distribution01/wheel-consumer-configure.log",
+      "bytes": 604,
+      "sha256": "dd5db24885e8fef75e03eba56d8b5b60b19f83579b547a67027c277767854a02"
+    },
+    {
+      "path": "distribution01/wheel-consumer-tests.log",
+      "bytes": 349,
+      "sha256": "1edcbf25234984db611b051be1d3d66d47d941bd71120be83744bf1066e29ad7"
+    },
+    {
+      "path": "history/local-signing-setup.json",
+      "bytes": 508,
+      "sha256": "dac0cf5b63466d3e208d5b7efa01d2a7a4fde2fe028251449ae5fbd61561e8ad"
+    },
+    {
+      "path": "history/transplant-conflicts01/CMakeLists.txt.gz",
+      "bytes": 5639,
+      "sha256": "3082aa396a80de5b5c5903d67a39b6ce05f91fe0618f4fc2fd79aa06801cde57"
+    },
+    {
+      "path": "history/transplant-conflicts01/attempt.json",
+      "bytes": 1439,
+      "sha256": "eac5cadb0d65a3bdf75d6d329cf691b4b42910e11106a34877209cffd4ae071e"
+    },
+    {
+      "path": "history/transplant-conflicts01/docs__CPP.md.gz",
+      "bytes": 5122,
+      "sha256": "905979b86a800973f1f4208ce959222f6f2a0de5a599b5d856d52fa982674911"
+    },
+    {
+      "path": "history/transplant-conflicts01/docs__RUNTIME_DSP.md.gz",
+      "bytes": 42731,
+      "sha256": "0231fe88b6d3be54fdceb396b88d69344e8d67d35daa12cdc039fbbb199caafb"
+    },
+    {
+      "path": "pool01/ARM64-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pool01/cmake-build.log",
+      "bytes": 252,
+      "sha256": "47b6fed37275b319034c1b3fa01cb29b8eed2f68329600e2972c7570d930d126"
+    },
+    {
+      "path": "pool01/cmake-configure.log",
+      "bytes": 604,
+      "sha256": "4f79d194155b48da5d728c34dd878ab4e80f099ce590e9a7f02ef75cd18cd63d"
+    },
+    {
+      "path": "pool01/independent-review.json",
+      "bytes": 814,
+      "sha256": "a785d7f73003be66b2e25da66808403bf9187dc25b555993b5648fec7a9e5d63"
+    },
+    {
+      "path": "pool01/native-example-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pool01/native-example-run.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pool01/native-placement-contract.log",
+      "bytes": 287,
+      "sha256": "84489574dc9262ed80ffcf8f0cf0594d0d5a0f480d533bd75c8b7b0a93583928"
+    },
+    {
+      "path": "pool01/result.json",
+      "bytes": 3931,
+      "sha256": "6f6b563dc92151f52a798d7887b849529aa585eb422c76b4dff8f7570ec393da"
+    },
+    {
+      "path": "python01/api-drift.log",
+      "bytes": 29,
+      "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429"
+    },
+    {
+      "path": "python01/full-unittest.log",
+      "bytes": 40993,
+      "sha256": "9a8278122da45f850c14f53664b96567c949ea85bea8f18db04991e343d3a9b2"
+    },
+    {
+      "path": "python01/result.json",
+      "bytes": 9500,
+      "sha256": "6ffdec3ba3ca49946dd698c96220e8b1b650976e4759f763648b624baceb5d18"
+    },
+    {
+      "path": "python01/source-binding.log",
+      "bytes": 356,
+      "sha256": "cb3d81b5fc52205f5d0ac97fed5d3cae05b3a2fc5cf3ef2450bb41822cc0eb22"
+    },
+    {
+      "path": "qualify41.py",
+      "bytes": 11149,
+      "sha256": "0d2a3838f7cb9214ebe1a6ad5bd80a38739e26124579970749143c1c346b0e7f"
+    },
+    {
+      "path": "source-publication.json",
+      "bytes": 534,
+      "sha256": "ff4753d6b3f1fdff60fbb863118e71c4cd18bbbe77308c6af051314da5d26869"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1279,
+      "sha256": "f5064c902e42e46d442fb4ac8cf8ea6eaf8201b8d4b4ec116013455d5834b36c"
+    },
+    {
+      "path": "transplant01/result.json",
+      "bytes": 9274,
+      "sha256": "a76832c60bd66affacc3919479f368ca1f33b705b3bead13a93b15981d936b3b"
+    },
+    {
+      "path": "transplant02/ARM64-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "transplant02/cmake-build.log",
+      "bytes": 252,
+      "sha256": "47b6fed37275b319034c1b3fa01cb29b8eed2f68329600e2972c7570d930d126"
+    },
+    {
+      "path": "transplant02/cmake-configure.log",
+      "bytes": 604,
+      "sha256": "a8676a29741ca84d22e41eea65d4fe1e3e5b95e67c82a1ceb05676124a55cb32"
+    },
+    {
+      "path": "transplant02/native-placement-contract.log",
+      "bytes": 287,
+      "sha256": "c17950c8900e69adef65523c7a0b53f2498f17e19ec6026a3bbe778cd38c5c35"
+    },
+    {
+      "path": "transplant02/result.json",
+      "bytes": 11402,
+      "sha256": "fe4b506cbbccbce2c7b4aaada81be748c08d5b3fb6dc8da4177d0e5f0b68ac58"
+    }
+  ],
+  "no_audio_binaries_environments_or_build_caches_retained": true
+}
