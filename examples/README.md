@@ -145,3 +145,10 @@ explicit external source trees. They do not enable production backends.
 - [Compact exact RNE spline factors](cpp_spline_compact.cpp): explicit setup owner, ordinary-value/derivative checks and [FP lifetime/exception contract](../docs/api/spline-compact.md).
 
 - [Optional bounded exponential](cpp_bounded_exp.cpp): an explicit normal-input attempt with original libm fallback and [FP/domain limits](../docs/api/bounded-exp.md).
+
+## Qualitative local A/B page
+
+`python examples/listening_ab.py --output /local/listening/demo --answer-key /local/private/demo-key.json`
+creates a two-case page from four generated tone WAVs, preserving and reusing
+their bytes. The source fixtures are temporary; the caller owns the resulting
+page/assets and private key. See the [API guide](../docs/api/listening-ab.md).

@@ -251,6 +251,8 @@ JavaScript contracts and the [browser guide](BROWSER_CHECKS.md) for consumer sui
 
 ## Blind listening preparation
 
+Use [`dsp_lab.listening.prepare_ab`](api/listening-ab.md) for qualitative local
+A/B cases with deduplicated raw WAV assets and a separate private key.
 Use `dsp_lab.listening.prepare_abx` for reproducible, unchanged local audio stimuli,
 counterbalanced trials and a separate private assignment key. Read [the listening
 guide](LISTENING.md) for API contracts and the limits of discrimination evidence.

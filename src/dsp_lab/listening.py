@@ -1,4 +1,4 @@
-"""Prepare local, counterbalanced ABX listening sessions without altering audio.
+"""Prepare local qualitative A/B or counterbalanced ABX sessions unchanged.
 
 This module creates stimuli and records answers; it does not conduct listening,
 choose an equivalence margin, score identity, or normalize/align recordings.
@@ -127,4 +127,146 @@ def prepare_abx(pairs, output_dir, *, answer_key, seed, trials_per_pair=4, metad
                 'answer_key':str(key),'trial_count':len(public),'session_id':session_id}
     except Exception as error:
         write_json(output/'failure.json',{'status':'failed','error':str(error)})
+        raise
+
+
+_AB_PAGE = r'''<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Local A/B listening</title>
+<style>body{font:18px system-ui;max-width:800px;margin:3rem auto;padding:1rem}audio{width:100%}select{font:inherit;padding:.4rem}</style>
+<h1>Local A/B listening</h1>
+<p>Choose a case and compare A with B. Record your observations separately. These raw recordings retain their original levels, startup, delay and tails.</p>
+<label for="case">Case</label> <select id="case"></select>
+<h2>A</h2><audio id="audio-a" aria-label="Recording A" controls preload="none"></audio>
+<h2>B</h2><audio id="audio-b" aria-label="Recording B" controls preload="none"></audio>
+<script id="session-data" type="application/json">__DATA__</script>
+<script>
+const session=JSON.parse(document.querySelector('#session-data').textContent);
+const choice=document.querySelector('#case');
+const players={A:document.querySelector('#audio-a'),B:document.querySelector('#audio-b')};
+for(const item of session.cases){const option=document.createElement('option');option.value=item.id;option.textContent=item.label;choice.append(option)}
+function show(){const item=session.cases.find(c=>c.id===choice.value);for(const role of ['A','B']){players[role].pause();players[role].src=item.audio[role];players[role].load()}}
+choice.addEventListener('change',show);
+for(const player of Object.values(players))player.addEventListener('play',()=>{for(const other of Object.values(players))if(other!==player)other.pause()});
+show();
+</script></html>'''
+
+
+def prepare_ab(pairs, output_dir, *, answer_key, seed, metadata=None):
+    """Create a qualitative local A/B page with unchanged, deduplicated WAVs.
+
+    ``pairs`` is a nonempty sequence of dictionaries with distinct nonempty
+    string ``id`` and existing ``first``/``second`` WAV paths. Optional
+    ``first_sha256``/``second_sha256`` must match source bytes. An optional
+    string ``label`` stays private, like the id and original filenames. No
+    decoding, trimming, alignment, normalization, conversion or rendering occurs.
+
+    ``seed`` is an explicit integer, not a secret. For a given ordered pair
+    sequence and seed, case order, one A/B assignment per case and opaque asset
+    names are reproducible. Each unique source SHA-256 is copied only once and
+    verified after copying; repeated content reuses the same public asset.
+    Two pairs with four distinct recordings therefore produce four WAV assets.
+
+    Both output directory and ``answer_key`` must be new. The key must resolve
+    outside the public output tree. It is mode 0600 and contains source paths,
+    hashes, ids, assignments, seed and optional finite-JSON ``metadata`` dict.
+    The public JSON/HTML contains neutral numbered cases and opaque A/B paths,
+    without those private fields. Keep sources/key/seed away from listeners;
+    unchanged levels, file sizes, waveforms or developer tools can unblind them.
+
+    Returns absolute ``index``, ``session`` and ``answer_key`` paths plus
+    ``case_count``, ``asset_count`` and ``session_id``. Open the index locally;
+    standard audio controls play one recording at a time. There is no X, trial
+    procedure, answer collection, grading, statistics or network/upload code.
+    This prepares qualitative comparisons, not a listening or equivalence verdict.
+
+    Bad arguments/hashes raise ValueError, missing/unreadable files OSError,
+    and existing output/key FileExistsError. Original files remain untouched.
+    A failure after creation retains its new output with a generic failure.json
+    containing only status/error type; no private error text is placed publicly.
+    The caller owns successful and failed session cleanup. No optional package
+    dependencies or player/browser processes are started by this function.
+    """
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise ValueError('An explicit integer seed is required')
+    if metadata is not None and not isinstance(metadata, dict):
+        raise ValueError('metadata must be a finite JSON object')
+    json.dumps(metadata, allow_nan=False)
+    output = Path(output_dir).resolve()
+    key = Path(answer_key).resolve()
+    if output == key or output in key.parents:
+        raise ValueError('The private answer key must be outside the public output tree')
+    if output.exists():
+        raise FileExistsError(output)
+    if key.exists():
+        raise FileExistsError(key)
+    items = []
+    identifiers = set()
+    for pair in pairs:
+        if not isinstance(pair, dict):
+            raise ValueError('Pairs must be dictionaries')
+        identity = pair.get('id')
+        if not isinstance(identity, str) or not identity or identity in identifiers:
+            raise ValueError('Pair ids must be distinct nonempty strings')
+        identifiers.add(identity)
+        item = {'id': identity}
+        if 'label' in pair:
+            if not isinstance(pair['label'], str):
+                raise ValueError('Pair labels must be strings')
+            item['label'] = pair['label']
+        for role in ('first', 'second'):
+            if role not in pair:
+                raise ValueError('Each pair needs first and second WAV paths')
+            source = Path(pair[role]).resolve(strict=True)
+            if not source.is_file() or source.suffix.lower() != '.wav':
+                raise ValueError('Stimuli must be WAV files')
+            digest = sha256(source)
+            if role+'_sha256' in pair and pair[role+'_sha256'] != digest:
+                raise ValueError('Stimulus hash mismatch')
+            item[role] = {'path': str(source), 'sha256': digest}
+        items.append(item)
+    if not items:
+        raise ValueError('At least one pair is required')
+    rng = random.Random(seed)
+    ordered = list(items)
+    rng.shuffle(ordered)
+    output.mkdir(parents=True, exist_ok=False)
+    try:
+        media = output/'media'
+        media.mkdir()
+        assets = {}
+        public = []
+        assignments = []
+        for number, item in enumerate(ordered, 1):
+            case_id = f'C{number:04d}'
+            a, b = ('second', 'first') if rng.getrandbits(1) else ('first', 'second')
+            audio = {}
+            for button, role in (('A', a), ('B', b)):
+                source = item[role]
+                if source['sha256'] not in assets:
+                    filename = f'{len(assets)+1:04d}-{rng.getrandbits(128):032x}.wav'
+                    destination = media/filename
+                    shutil.copyfile(source['path'], destination)
+                    if sha256(destination) != source['sha256']:
+                        raise ValueError('Copied stimulus hash mismatch')
+                    assets[source['sha256']] = 'media/'+filename
+                audio[button] = assets[source['sha256']]
+            public.append({'id': case_id, 'label': f'Case {number}', 'audio': audio})
+            assignments.append({'case_id': case_id, 'pair_id': item['id'], 'A': a, 'B': b})
+        import hashlib
+        session_id = hashlib.sha256(json.dumps(public, sort_keys=True).encode()).hexdigest()
+        session = {'schema': 'dsp-lab-ab-session-v1', 'session_id': session_id,
+                   'cases': public}
+        write_json(output/'session.json', session)
+        payload = json.dumps(session, allow_nan=False).replace('<', '\\u003c')
+        (output/'index.html').write_text(_AB_PAGE.replace('__DATA__', payload))
+        write_json(key, {'schema': 'dsp-lab-ab-key-v1', 'session_id': session_id,
+                        'seed': seed, 'pairs': items, 'cases': assignments,
+                        'metadata': metadata or {},
+                        'policy': 'byte-preserved audio; no alignment, normalization or grading'})
+        key.chmod(0o600)
+        return {'index': str(output/'index.html'), 'session': str(output/'session.json'),
+                'answer_key': str(key), 'case_count': len(public),
+                'asset_count': len(assets), 'session_id': session_id}
+    except Exception as error:
+        write_json(output/'failure.json', {'status': 'failed', 'error_type': type(error).__name__})
         raise
