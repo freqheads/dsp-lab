@@ -1,0 +1,21 @@
+{
+  "schema": "dsp-lab-blocked32-cmake-skipped-followup-v1",
+  "status": "passed",
+  "scope": "Exactly three prior CMake-unavailable skips, unchanged product/tests; original full-suite receipt retains all six skips.",
+  "argv": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,'/private/tmp/dsp-lab-blocked-yin33-integration/tests');s=unittest.defaultTestLoader.loadTestsFromNames([\"test_cmsis_pin.CmsisPin\",\"test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected\"]);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(0 if r.wasSuccessful() and r.testsRun==3 and not r.skipped else 1)"
+  ],
+  "cmake": "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+  "cmake_sha256": "c184007ffe4122d32968aec3570036e7f119de12ddf6129942475846ab6909af",
+  "actual_args": [
+    "/private/tmp/dsp-lab-blocked-yin33-env/bin/python",
+    "-B",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,'/private/tmp/dsp-lab-blocked-yin33-integration/tests');s=unittest.defaultTestLoader.loadTestsFromNames([\"test_cmsis_pin.CmsisPin\",\"test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected\"]);r=unittest.TextTestRunner(verbosity=2).run(s);sys.exit(0 if r.wasSuccessful() and r.testsRun==3 and not r.skipped else 1)"
+  ],
+  "actual_exit": 0,
+  "shared_workspace_closed": true
+}

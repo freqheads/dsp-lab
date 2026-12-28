@@ -1,0 +1,369 @@
+diff --git a/docs/RUNTIME_DSP.md b/docs/RUNTIME_DSP.md
+index d3b12f9..4fa0832 100644
+--- a/docs/RUNTIME_DSP.md
++++ b/docs/RUNTIME_DSP.md
+@@ -1091,6 +1091,17 @@ is stored. There is no reset method: prepare outside processing. Reads perform
+ no allocation, coefficient design, transcendental design, reader mutation,
+ locks or host I/O.
+ 
++For an explicit alternative to the large setup stack, use
++`prepareHeapStaged(cutoff, interpolation)`. It keeps the same inline-bank owner,
++signatures of existing methods and read/normalization arithmetic, but obtains
++temporary banks with nothrow heap allocation. Ordinary `prepare` stays
++allocation-free with its existing stack requirement. Matching opt-in methods
++exist on `WindowedSincReader`, `PreparedFloatDeltaSincReader`,
++`ChebyshevSincBasisPlan`, `CachedChebyshevHistory` and `CachedPower9History`.
++The [full setup-only API and failure contracts](api/heap-staged-setup.md)
++distinguish scratch allocation failures from the caches' existing throwing
++frame-storage allocation, and require complete-consumer qualification.
++
+ The no-policy `readHistory(DelayLine<Output>,capacity,age,output)` and
+ `readPeriodic(Output*,size,position,output)` use strict double arithmetic. Float
+ storage overloads use double geometry/interpolation/arithmetic over the already
+diff --git a/docs/api/resampling.md b/docs/api/resampling.md
+index 3d518ec..5f57df7 100644
+--- a/docs/api/resampling.md
++++ b/docs/api/resampling.md
+@@ -17,6 +17,7 @@ public:
+     static constexpr std::size_t leftSupport = Taps / 2 - 1;
+     static constexpr std::size_t rightSupport = Taps / 2;
+     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept;
++    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept;
+     bool readHistory(const rt::DelayLine<T>& history,
+                      std::size_t preparedCapacity, double age,
+                      T& output) const noexcept;
+@@ -68,6 +69,17 @@ share mutable state. A successfully prepared reader may serve concurrent const
+ reads when its source data is synchronized and preparation cannot run at the
+ same time. No source pointer or `DelayLine` reference is retained.
+ 
++`prepareHeapStaged` is an explicit setup-only alternative for callers whose
++setup thread cannot hold the temporary bank on its stack. It uses the same
++literal coefficient design and commit path with one temporary nothrow heap
++allocation. Invalid cutoff/interpolation returns false before allocation;
++allocation or design failure returns false and preserves the complete previous
++reader. Scratch is released before return. The ordinary `prepare` remains
++allocation-free and still needs its documented setup stack. Neither method
++changes reader layout, inline-bank ownership, read arithmetic or audio delay.
++The [heap-staged setup guide](heap-staged-setup.md) covers the float reader and
++projected-cache variants, their failure contracts and qualification limits.
++
+ Invalid cutoff/phase policy or nonfinite preparation arithmetic returns false
+ and preserves the complete previous bank and configuration. Reading before
+ successful preparation returns false. A finite-support Lanczos kernel is an
+diff --git a/docs/validation/worker41-setup-stack/PLAN.md b/docs/validation/worker41-setup-stack/PLAN.md
+new file mode 100644
+index 0000000..9bac07a
+--- /dev/null
++++ b/docs/validation/worker41-setup-stack/PLAN.md
+@@ -0,0 +1,91 @@
++# Optional heap-staged setup: prospective review
++
++Status: revised source patch only; no tests, builds or target execution. Base
++`a78841f89c93baeea496ae19b5ce8a5354c995ee`, isolated branch
++`codex/voxshift-worker41-setup-stack`.
++
++The first pre-test proposal is retained in local commit `1ed7633`; it changed
++default preparation allocation behavior. Root review superseded it before any
++test. The current proposal preserves ordinary allocation-free sinc setup and
++adds explicit `prepareHeapStaged` paths. Existing zero-setup-allocation tests
++and quality thresholds are unchanged.
++
++## Trigger and exact call chain
++
++VoxShift Worker41 native01 failed its first capture during worker SDK prepare.
++The preserved OS report identifies a stack-guard fault in
++`FloatStoredSincReader<double,64,1024,256>::prepare`, with a 496 KiB writable
++worker stack. Independent exact native01 assembly measured:
++
++- FloatStored preparation: 1,049,808-byte static frame.
++- Later Chebyshev basis reference projection: 530,192-byte static frame.
++- RealtimeEngine preparation: 15,808-byte static frame, plus smaller callers.
++
++The sinc source contains 524,800-byte fallback/design banks and a 65,792-byte
++narrowed bank; the Chebyshev projection exports another 524,800-byte bank.
++Both measured unsafe frames must be covered before any new whole SDK worker
++attempt. The original native01 remains failed and unchanged.
++
++## Reviewed source boundary
++
++Four shared runtime headers gain setup-only optional entry points:
++
++1. `runtime_resampling.hpp`: strict `prepareHeapStaged`; stack and heap staging
++   call the same literal design/normalization/commit helper.
++2. `runtime_resampling_float.hpp`: FloatStored `prepareHeapStaged` stages the
++   fallback reader/narrowed bank together and calls nested strict heap setup.
++   Ordinary and heap variants call the same narrowing/commit helper. The
++   PreparedFloatDelta wrapper adds the matching policy-aware method, sharing
++   its existing delta-completion loop.
++3. `runtime_cached_chebyshev_history.hpp`: projected-plan heap export staging,
++   the same literal projection/commit helper, and a plan-copy overload requiring
++   no heap scratch. CachedChebyshev validates metadata, prepares a projected
++   plan via that path, then reuses ordinary prepared-plan cache setup.
++4. `runtime_cached_power9_history.hpp`: thin heap-projection wrapper preparing
++   the small source plan, then calling existing Power9 setup with that prepared
++   plan. The qualified VoxShift role selects Estrin Power9, so this caller is
++   necessary in addition to the third-header method.
++
++No object members/layout, read expressions, source owner, thread, global stack
++default, worker, placement, audio delay or consumer source/pin is changed.
++Setup arithmetic expressions are shared literally, but new inline context
++requires exact original/default/new-path qualification before a numerical claim.
++
++Allocation/failure behavior is specified in
++[`heap-staged-setup.md`](../../api/heap-staged-setup.md). New reader/plan staging
++uses nothrow allocation and false+complete rollback; existing cache-frame
++allocation/exception transactions remain. All temporary storage is released.
++
++Root's later consumer research selector will default to zero and select only
++`reader_.prepareHeapStaged` plus `cachedSource_.prepareHeapStaged` in the common
++profile3/backend6/no-hybrid experiment. Current production source/defaults and
++requirements are untouched here.
++
++## Prospective gates after final pre-test review
++
++- DSP Lab `compare_git_revision` against full local a788 headers: old versus
++  current default streams, then current default versus heap streams, each with
++  actual production contraction and contraction off. Emit all coefficient,
++  status, output, owner-size, fallback/quiet/nonfinite, copy/reprepare and
++  history/reset/session observations; no fitting, tolerance or skipped rows.
++- Fault injection at each new nothrow staging site, fresh and previously
++  prepared, plus the existing throwing cache-frame allocation. Require exact
++  prior bank/flag/stream/session preservation and no leaked scratch. Invalid
++  domain/history/prepared-reference cases use their documented allocation order.
++- Existing strict zero-setup/processing-allocation check stays unchanged; add
++  optional-path setup allocation counts separately and require no processing
++  allocations. Preserve all existing analytic/support/error thresholds.
++- Candidate opt-in setup only on one explicitly controlled 512 KiB pthread
++  stack, with large reader/test owners on the heap and explicit RNE. Cover
++  strict/FloatStored/PreparedFloatDelta, Chebyshev plan/cache and selected
++  Power9 setup/reprepare. Record stack attributes/readback and compiler static
++  frames. No SDK, failed worker, pacing or device execution. No baseline-crash
++  child without a separate prospective binding.
++- Affected shared tests, full shared suite, API/package/header/CMake checks,
++  then complete-consumer unfitted qualification under production/off. Root
++  owns publication/pin/integration and any subsequent worker authorization.
++
++Use shared DSP Lab temporary workspaces and provenance/comparison APIs, core
++limit zero before children, exact source/argv/binary/input hashes, retained
++failures and verified owned-scratch cleanup. A kernel or small-stack pass gives
++no CPU, callback admission, current MPC project, device or listening result.
+diff --git a/src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp b/src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp
+index 8150aa4..4909a6a 100644
+--- a/src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_cached_chebyshev_history.hpp
+@@ -6,6 +6,8 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <limits>
++#include <memory>
++#include <new>
+ #include <vector>
+ #include <type_traits>
+ #if defined(__aarch64__)
+@@ -90,11 +92,34 @@ public:
+     bool prepare(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
+         return prepareReference(reference);
+     }
++    // Explicit setup-only alternatives: heap-stage the exported full bank.
++    // Allocation/export/projection failure preserves the complete old plan.
++    bool prepareHeapStaged(const WindowedSincReader<double,Taps,Phases>& reference) noexcept {
++        return prepareReferenceHeapStaged(reference);
++    }
++    template<std::size_t PreparedPhases>
++    bool prepareHeapStaged(const FloatStoredSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
++        return prepareReferenceHeapStaged(reference);
++    }
++    template<std::size_t PreparedPhases>
++    bool prepareHeapStaged(const PreparedFloatDeltaSincReader<double,Taps,Phases,PreparedPhases>& reference) noexcept {
++        return prepareReferenceHeapStaged(reference);
++    }
+ private:
+     template<class Reference>
+     bool prepareReference(const Reference& reference) noexcept {
+         std::array<double,(Phases+1)*Taps> bank{};
+         if(!reference.exportLinearCoefficientBank(bank))return false;
++        return prepareBank(bank);
++    }
++    template<class Reference>
++    bool prepareReferenceHeapStaged(const Reference& reference) noexcept {
++        using Bank=std::array<double,(Phases+1)*Taps>;
++        std::unique_ptr<Bank> bank{new (std::nothrow) Bank{}};
++        if(!bank || !reference.exportLinearCoefficientBank(*bank))return false;
++        return prepareBank(*bank);
++    }
++    bool prepareBank(const std::array<double,(Phases+1)*Taps>& bank) noexcept {
+         Coefficients next{};
+         constexpr double pi=3.141592653589793238462643383279502884;
+         for(std::size_t j=0;j<ProjectionNodes;++j){
+@@ -131,6 +156,10 @@ public:
+         if(!source.ready_)return false;
+         *this=source;return true;
+     }
++    // A prepared-plan copy needs no bank export or heap scratch.
++    bool prepareHeapStaged(const ChebyshevSincBasisPlan& source) noexcept {
++        return prepare(source);
++    }
+     bool ready()const noexcept{return ready_;}
+     double absoluteCoefficientSum()const noexcept{return l1_;}
+     const Coefficients& coefficients()const noexcept{return coefficients_;}
+@@ -221,6 +250,18 @@ public:
+         plan_=nextPlan;frames_.swap(next);histories_=histories;bound_=maximumMagnitude;
+         capacity_=capacity;prepared_=true;reset(histories);return true;
+     }
++    // The only added scratch allocation is the projected reference bank.
++    // Existing cache-frame allocation/throw/transaction behavior is reused.
++    template<class Reference>
++    bool prepareHeapStaged(const Histories& histories,float maximumMagnitude,const Reference& reference){
++        if(!std::isnormal(maximumMagnitude)||maximumMagnitude<=0.f)return false;
++        for(auto* h:histories)if(!h||!h->prepared()||h->capacity()<Taps+2||
++            h->maximumMagnitude()!=maximumMagnitude)return false;
++        const auto capacity=histories[0]->capacity();
++        for(auto* h:histories)if(h->capacity()!=capacity)return false;
++        Plan projected;if(!projected.prepareHeapStaged(reference))return false;
++        return prepare(histories,maximumMagnitude,projected);
++    }
+     bool reset(const Histories& histories)noexcept{
+         if(!prepared_||!sameOwners(histories))return false;
+         invalidateReadSessions();
+diff --git a/src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp b/src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp
+index b4a49af..27bf954 100644
+--- a/src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_cached_power9_history.hpp
+@@ -122,6 +122,14 @@ public:
+                 converted))return false;
+         summary_=converted.summary();return true;
+     }
++    // Explicit reference-projection scratch policy. All conversion, bound,
++    // frame allocation, owner/reset and processing behavior stays on prepare.
++    template<class Reference>
++    bool prepareHeapStaged(const Histories& histories,float maximumMagnitude,const Reference& reference){
++        typename Cache::Plan source;
++        if(!source.prepareHeapStaged(reference))return false;
++        return prepare(histories,maximumMagnitude,source);
++    }
+     bool reset(const Histories& histories)noexcept{return cache_.reset(histories);}
+     bool pushAfterWrite(const Histories& histories)noexcept{return cache_.pushAfterWrite(histories);}
+     bool tryRead(const Histories& histories,double age,Values& output)const noexcept{
+diff --git a/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp b/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp
+index 3517abc..1eacd74 100644
+--- a/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_resampling.hpp
+@@ -5,6 +5,8 @@
+ #include <cmath>
+ #include <cstddef>
+ #include <limits>
++#include <memory>
++#include <new>
+ #include <type_traits>
+ 
+ namespace dsp_lab::runtime {
+@@ -38,6 +40,24 @@ class WindowedSincReader {
+             (interpolation != SincPhaseInterpolation::nearest &&
+              interpolation != SincPhaseInterpolation::linear)) return false;
+         decltype(coefficients_) next{};
++        return prepareWithBank(cutoff, interpolation, next);
++    }
++
++    // Explicit setup-only alternative. A failed nothrow scratch allocation
++    // preserves the complete reader. The ordinary prepare remains allocation-free.
++    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept {
++        if (!std::isfinite(cutoff) || !(cutoff > 0. && cutoff <= 1.) ||
++            (interpolation != SincPhaseInterpolation::nearest &&
++             interpolation != SincPhaseInterpolation::linear)) return false;
++        std::unique_ptr<decltype(coefficients_)> staged{
++            new (std::nothrow) decltype(coefficients_){} };
++        if (!staged) return false;
++        return prepareWithBank(cutoff, interpolation, *staged);
++    }
++
++  private:
++    bool prepareWithBank(double cutoff, SincPhaseInterpolation interpolation,
++                         std::array<double, (Phases + 1) * Taps>& next) noexcept {
+         for (std::size_t phase = 0; phase <= Phases; ++phase) {
+             const double fraction = static_cast<double>(phase) / static_cast<double>(Phases);
+             double sum = 0.;
+@@ -60,6 +80,7 @@ class WindowedSincReader {
+         return true;
+     }
+ 
++  public:
+     // Setup-only exact normalized bank export; never redesigns coefficients.
+     // Unprepared/nearest mode preserves output. No allocation or FP mode change.
+     bool exportLinearCoefficientBank(std::array<double,(Phases+1)*Taps>& output) const noexcept {
+diff --git a/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp b/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp
+index 1d2efa8..9d736b1 100644
+--- a/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp
++++ b/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp
+@@ -12,6 +12,8 @@
+ #include <cstdint>
+ #include <cstring>
+ #include <limits>
++#include <memory>
++#include <new>
+ #include <type_traits>
+ #if defined(__aarch64__)
+ #include <arm_neon.h>
+@@ -113,6 +115,29 @@ public:
+         Legacy next;
+         if (!next.prepare(cutoff, interpolation)) return false;
+         decltype(coefficients_) narrowed{};
++        return prepareWithBanks(next, narrowed, interpolation);
++    }
++
++    // Explicit setup-only alternative. Both this stage and nested legacy
++    // design scratch use nothrow heap allocation, with complete rollback.
++    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept {
++        if (!std::isfinite(cutoff) || !(cutoff > 0. && cutoff <= 1.) ||
++            (interpolation != SincPhaseInterpolation::nearest &&
++             interpolation != SincPhaseInterpolation::linear)) return false;
++        struct PreparationStage {
++            Legacy next;
++            decltype(coefficients_) narrowed;
++        };
++        std::unique_ptr<PreparationStage> staged{
++            new (std::nothrow) PreparationStage{} };
++        if (!staged || !staged->next.prepareHeapStaged(cutoff, interpolation)) return false;
++        return prepareWithBanks(staged->next, staged->narrowed, interpolation);
++    }
++
++private:
++    bool prepareWithBanks(const Legacy& next,
++                          std::array<float, (PreparedPhases + 1) * Taps>& narrowed,
++                          SincPhaseInterpolation interpolation) noexcept {
+         bool eligible = true;
+         for (std::size_t i=0; i<narrowed.size(); ++i) {
+             // Select exact nested rows after the original full-bank double design
+@@ -131,6 +156,7 @@ public:
+         return true;
+     }
+ 
++public:
+     template<SincMixedBackend Backend>
+     static constexpr SincMixedBackend compiledBackend() noexcept {
+         static_assert(Backend==SincMixedBackend::portableFma || Backend==SincMixedBackend::neon4,
+@@ -1076,6 +1102,17 @@ public:
+     bool prepare(double cutoff,SincPhaseInterpolation interpolation,SincFloatDeltaPolicy policy) noexcept {
+         if(policy!=SincFloatDeltaPolicy::roundToNearestLifetime)return false;
+         if(!reader_.prepare(cutoff,interpolation))return false;
++        return prepareDeltas();
++    }
++    // Optional setup scratch policy; all prepared-delta lifetime/arithmetic
++    // checks and existing owner layout remain the same as ordinary prepare.
++    bool prepareHeapStaged(double cutoff,SincPhaseInterpolation interpolation,SincFloatDeltaPolicy policy) noexcept {
++        if(policy!=SincFloatDeltaPolicy::roundToNearestLifetime)return false;
++        if(!reader_.prepareHeapStaged(cutoff,interpolation))return false;
++        return prepareDeltas();
++    }
++private:
++    bool prepareDeltas() noexcept {
+         deltas_.ready=false;
+         if(!reader_.mixedReady_ || std::fegetround()!=FE_TONEAREST)return true;
+         for(std::size_t row=0;row<PreparedPhases;++row)
+@@ -1084,6 +1121,7 @@ public:
+                         reader_.coefficients_[(row+1)*Taps+tap],deltas_.values[row*Taps+tap]))return true;
+         deltas_.ready=true;return true;
+     }
++public:
+     bool preparedFloatDeltasReady() const noexcept {return deltas_.ready;}
+     template<SincMixedBackend Backend>
+     static constexpr SincMixedBackend compiledBackend() noexcept {

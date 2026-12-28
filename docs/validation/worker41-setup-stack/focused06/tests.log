@@ -1,0 +1,6 @@
+test_failure_transactions_and_controlled_small_stack (test_runtime_heap_staged_setup.HeapStagedSetup.test_failure_transactions_and_controlled_small_stack) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.388s
+
+OK

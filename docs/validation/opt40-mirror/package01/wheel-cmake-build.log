@@ -1,0 +1,9 @@
+[ 16%] Building CXX object CMakeFiles/pair-example.dir/example.cpp.o
+[ 33%] Building CXX object CMakeFiles/pair-off.dir/contract.cpp.o
+[ 50%] Linking CXX executable pair-example
+[ 50%] Built target pair-example
+[ 66%] Linking CXX executable pair-off
+[ 83%] Building CXX object CMakeFiles/pair-fast.dir/contract.cpp.o
+[ 83%] Built target pair-off
+[100%] Linking CXX executable pair-fast
+[100%] Built target pair-fast

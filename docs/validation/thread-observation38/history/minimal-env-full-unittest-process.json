@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/private/tmp/voxshift-hybrid37/pinned-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "started_unix": 1798260409.3039591,
+  "environment": {
+    "PYTHONPATH": "src",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++"
+  },
+  "scope": "fullsharedfunctionaltests,notCPUbenchmark",
+  "returncode": 1,
+  "ended_unix": 1798260657.5740092,
+  "log_sha256": "f0142607e59a691beb8e8bf7aac42800cc5c84a56de57be635173f217addef13"
+}

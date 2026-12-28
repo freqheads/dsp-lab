@@ -1,0 +1,30 @@
+{
+  "schema": "dsp-lab-rejected-render-fft28-v1",
+  "immutable_source": "6fd999b8fa89183fc27d8815918e4b2e60a3b5ca",
+  "disposition": "Remove optional finite/bank additions from the next prospective package; retain published source/history and exact failed consumer/CI evidence. Existing default API/arithmetic and thresholds unchanged.",
+  "local_mac_component_package": "237 tests/3 optional skips,67CTest,81examples pass; scoped evidence retained at original commit.",
+  "Linux_CI": "Exact-head51735556852 and51735562562 fail. Finite and bank strict component bits differ under GCC default contraction; contraction-off controls pass. No compiler/flag/tolerance workaround accepted.",
+  "consumer_Mac_and_MPC_quality": "Both20-case/60native/60MPC preflight cohorts passed unchanged quality/pitch/bridge gates.",
+  "MPC_complete_callback_failures": {
+    "rate_hz": 44100,
+    "frames": 128,
+    "deadline_ms": 2.9024943310657596,
+    "finite": {
+      "timed_cases": 2,
+      "pairs_each": 6,
+      "untimed_cases": 18,
+      "cold_wall_and_CPU_miss_callbacks": 3,
+      "max_wall_ms": 5.26003
+    },
+    "bank": {
+      "timed_cases": 2,
+      "pairs_each": 6,
+      "untimed_cases": 18,
+      "cold_wall_and_CPU_miss_callbacks": 7,
+      "max_wall_ms": 5.690842
+    }
+  },
+  "main_default_or_release_promotion": false,
+  "failed_source_not_erased_or_rewritten": true,
+  "next_candidate": "Optional appended SoA TwoSum backend retaining deferred8/startup8, original histories, cadence and original strict gates; source proposal is separate from any performance result."
+}

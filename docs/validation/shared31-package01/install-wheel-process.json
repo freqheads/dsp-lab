@@ -1,0 +1,35 @@
+{
+  "schema": "shared31-package01-process-v1",
+  "stage": "install-wheel",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "pip",
+    "install",
+    "--no-index",
+    "--no-deps",
+    "--no-cache-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist/freqheads_dsp_lab-1.2.0.dev31-py3-none-any.whl"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/wheel-env/bin/python",
+    "-I",
+    "-m",
+    "pip",
+    "install",
+    "--no-index",
+    "--no-deps",
+    "--no-cache-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-2oqppvum/dist/freqheads_dsp_lab-1.2.0.dev31-py3-none-any.whl"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205767.6777449,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205769.88533,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-package01/install-wheel.log",
+    "sha256": "2e33c418d6894f66df541d517c654748baba49174752928927804e6ff45327c9"
+  }
+}

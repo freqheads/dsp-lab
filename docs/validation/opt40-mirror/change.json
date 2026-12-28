@@ -1,0 +1,7 @@
+{
+  "path": "/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_paired_real_fft.hpp",
+  "baseline_sha256": "13a117e5b7719828f826c1f6b54cf68e6c727c2f78c2e83ba04160009f5f78f0",
+  "candidate_sha256": "b05caa88442bffabd571405804fc2e4ecbec1a0a97fcc7c456a4ca75faa2e2a7",
+  "replacements": 4,
+  "scope": "Only mirror-index unsigned remainder to mask after existing power-of-two admission."
+}

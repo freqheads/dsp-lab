@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "_ZN3vox14RealtimeEngine12captureCycleEdd": 1,
+    "_ZN7dsp_lab7runtime19CrossingPeriodHints14acceptCrossingENS0_27CrossingVerificationScratchE": 1,
+    "_ZNK7dsp_lab7runtime9Radix2FFTILi2048EdE3runERNSt3__15arrayINS3_7complexIdEELm2048EEEb": 1,
+    "_ZNK7dsp_lab7runtime17PreparedRadix2FFTILm8192EdE9runPrefixEPNSt3__17complexIdEEmmb": 1,
+    "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE22readPeriodicWithPolicyILNS0_18SincMixedPrecisionE0ELNS0_16SincMixedBackendE1EEEbPKfmdRd": 1,
+    "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE12readPeriodicEPKfmdRd": 1
+  },
+  "udiv": [
+    {
+      "line": 98359,
+      "function": "_ZN3vox14RealtimeEngine12captureCycleEdd",
+      "location": ".loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+      "instruction": "udiv\tx8, x9, x8",
+      "context": [
+        "\t//DEBUG_VALUE: half <- $x22",
+        "\t//DEBUG_VALUE: i <- 0",
+        "\t.loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+        "\tudiv\tx8, x9, x8",
+        ".Ltmp10590:",
+        "\t//DEBUG_VALUE: stride <- undef",
+        "\t.loc\t50 65 13 is_stmt 1              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:65:13"
+      ]
+    },
+    {
+      "line": 102428,
+      "function": "_ZN7dsp_lab7runtime19CrossingPeriodHints14acceptCrossingENS0_27CrossingVerificationScratchE",
+      "location": ".loc\t14 220 55                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:220:55",
+      "instruction": "udiv\tx11, x10, x9",
+      "context": [
+        ".Ltmp11065:",
+        "\t//DEBUG_VALUE: operator[]:this <- undef",
+        "\t.loc\t14 220 55                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:220:55",
+        "\tudiv\tx11, x10, x9",
+        "\t.loc\t14 221 58                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:221:58",
+        "\tadd\tx13, x12, #1",
+        "\t.loc\t14 221 34 is_stmt 0             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp:221:34"
+      ]
+    },
+    {
+      "line": 119234,
+      "function": "_ZNK7dsp_lab7runtime9Radix2FFTILi2048EdE3runERNSt3__15arrayINS3_7complexIdEELm2048EEEb",
+      "location": ".loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+      "instruction": "udiv\tx8, x9, x8",
+      "context": [
+        "\tlsl\tx26, x23, #4",
+        ".Ltmp13162:",
+        "\t.loc\t50 64 45                        // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_fft.hpp:64:45",
+        "\tudiv\tx8, x9, x8",
+        ".Ltmp13163:",
+        "\t//DEBUG_VALUE: stride <- undef",
+        "\t//DEBUG_VALUE: i <- 0"
+      ]
+    },
+    {
+      "line": 130411,
+      "function": "_ZNK7dsp_lab7runtime17PreparedRadix2FFTILm8192EdE9runPrefixEPNSt3__17complexIdEEmmb",
+      "location": ".loc\t52 78 58 is_stmt 0              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp:78:58",
+      "instruction": "udiv\tx29, x8, x9",
+      "context": [
+        "\tmov\tx19, xzr",
+        "\tmov\tx10, xzr",
+        "\t.loc\t52 78 58 is_stmt 0              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_prepared_fft.hpp:78:58",
+        "\tudiv\tx29, x8, x9",
+        ".Ltmp14364:",
+        "\t//DEBUG_VALUE: offset <- 0",
+        "\t//DEBUG_VALUE: stride <- $fp"
+      ]
+    },
+    {
+      "line": 145775,
+      "function": "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE22readPeriodicWithPolicyILNS0_18SincMixedPrecisionE0ELNS0_16SincMixedBackendE1EEEbPKfmdRd",
+      "location": ".loc\t19 576 62 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:576:62",
+      "instruction": "udiv\tx10, x9, x2",
+      "context": [
+        "\t.loc\t19 0 12 is_stmt 0               // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:0:12",
+        "\tmov\tw9, #31                         // =0x1f",
+        "\t.loc\t19 576 62 is_stmt 1             // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:576:62",
+        "\tudiv\tx10, x9, x2",
+        "\t.loc\t19 572 12                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:572:12",
+        "\tfadd\td1, d1, d2",
+        ".Ltmp16024:"
+      ]
+    },
+    {
+      "line": 146565,
+      "function": "_ZNK7dsp_lab7runtime21FloatStoredSincReaderIdLm64ELm1024ELm256EE21CoefficientPolicyViewILNS0_18SincGeometryPolicyE1ELNS0_22SincPeriodicWrapPolicyE1ELb0EE12readPeriodicEPKfmdRd",
+      "location": ".loc\t19 518 62                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:518:62",
+      "instruction": "udiv\tx11, x10, x2",
+      "context": [
+        "\tmovi\td1, #0000000000000000",
+        ".Ltmp16118:",
+        "\t.loc\t19 518 62                       // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:518:62",
+        "\tudiv\tx11, x10, x2",
+        ".Ltmp16119:",
+        "\t.loc\t19 521 9 is_stmt 1              // /private/tmp/voxshift-opt40-mirror/src/dsp_lab/include/dsp_lab/runtime_resampling_float.hpp:521:9",
+        "\tadd\tx8, x8, x9, lsl #9"
+      ]
+    }
+  ]
+}

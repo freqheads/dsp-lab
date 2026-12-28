@@ -1,0 +1,13 @@
+test_callback_partition_does_not_change_any_result (test_runtime_period_hints.CrossingPeriodContracts.test_callback_partition_does_not_change_any_result) ... ok
+test_configuration_bounds_and_disabled_verification (test_runtime_period_hints.CrossingPeriodContracts.test_configuration_bounds_and_disabled_verification) ... ok
+test_fractional_crossing_timing_and_observed_history (test_runtime_period_hints.CrossingPeriodContracts.test_fractional_crossing_timing_and_observed_history) ... ok
+test_harmonic_missing_fundamental_and_noise_ambiguity_is_visible (test_runtime_period_hints.CrossingPeriodContracts.test_harmonic_missing_fundamental_and_noise_ambiguity_is_visible) ... ok
+test_prepared_processing_reset_and_queries_do_not_allocate (test_runtime_period_hints.CrossingPeriodContracts.test_prepared_processing_reset_and_queries_do_not_allocate) ... ok
+test_reset_rate_change_nonfinite_and_expiration (test_runtime_period_hints.CrossingPeriodContracts.test_reset_rate_change_nonfinite_and_expiration) ... ok
+test_sine_period_adaptive_history_phase_dc_level_and_polarity (test_runtime_period_hints.CrossingPeriodContracts.test_sine_period_adaptive_history_phase_dc_level_and_polarity) ... ok
+test_wrapped_fractional_waveform_comparison_matches_independent_oracle (test_runtime_period_hints.CrossingPeriodContracts.test_wrapped_fractional_waveform_comparison_matches_independent_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.317s
+
+OK

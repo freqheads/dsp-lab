@@ -1,0 +1,422 @@
+{
+  "schema": "dsp-lab-blocked32-retained-evidence-index-v1",
+  "scope": "Existing shared validation receipts/source, derived summaries and exact bounded cleanup evidence; no qualification rerun.",
+  "self_excluded": "index.json is excluded from its own content hash inventory.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4254,
+      "sha256": "dae787df68d9054258160a6d879ba66d241d13f51f47b6fb17f2fdc9b68a3f7d"
+    },
+    {
+      "path": "api-check-corrected-observed.json",
+      "bytes": 892,
+      "sha256": "b7220e3959eabda09df7bc2411863cfcd19a9f0b2eddad3886162071dd06a7c8"
+    },
+    {
+      "path": "api-regenerated/api-index.json",
+      "bytes": 61207,
+      "sha256": "7e8c903818c9e68071d86fac6bc9640ea601ed5c2e44446faba2680b83f1d542"
+    },
+    {
+      "path": "api-regenerated/reference.md",
+      "bytes": 56504,
+      "sha256": "841a8c1a7e14a0f0eff0fbb5ae1a0e6e11f38ef84dea0c534d1ce43058b8553e"
+    },
+    {
+      "path": "cleanup-plan.json",
+      "bytes": 758950,
+      "sha256": "2d73bb4edb0bafeef65fa28369acd1d094f229e8ca333ecf089c338e3b25f5e1"
+    },
+    {
+      "path": "cleanup-result.json",
+      "bytes": 2122,
+      "sha256": "18232233cab1b530a41fa639cded89ce5b5bfb8583c6737d61ae09ca1782b271"
+    },
+    {
+      "path": "cleanup32.py",
+      "bytes": 5752,
+      "sha256": "0b5e5bfeb191c47a2504025e779ab16e50dfb6622afc4f5dc2f7d40104950fe2"
+    },
+    {
+      "path": "cmake/CMakeCXXCompiler.cmake",
+      "bytes": 6621,
+      "sha256": "81b3c8d6d079993db982cf22fcd1edad1f516f825cd19fa90f68b1ca6ce55e59"
+    },
+    {
+      "path": "cmake/CMakeCache.txt",
+      "bytes": 17931,
+      "sha256": "5b2b073f7075e604d90d0569d9cd25e5568c10dd2fbc603cb4286c61a4ecdc82"
+    },
+    {
+      "path": "cmake/CMakeConfigureLog.yaml",
+      "bytes": 98798,
+      "sha256": "0784fd1f7379de8b909cc3d56cb9bf66c6451d34ada431caedafa2f68246b532"
+    },
+    {
+      "path": "cmake/CTestCostData.txt",
+      "bytes": 2608,
+      "sha256": "a67f5b03796a412f413d4bd5ef9cea6b5a3bc719b09c8335d7ae387ee220a10c"
+    },
+    {
+      "path": "cmake/CTestTestfile.cmake",
+      "bytes": 31919,
+      "sha256": "2ebb4b64897c14194a7cbfff3ce18ef6aac230e3b7f310d0d42f29af5664f532"
+    },
+    {
+      "path": "cmake/DSPLabConfig.cmake",
+      "bytes": 991,
+      "sha256": "a2ff9bc8d7db0226beaf1651da33858f985df4e82a910d97e4b005d20f80fb37"
+    },
+    {
+      "path": "cmake/DSPLabConfigVersion.cmake",
+      "bytes": 2762,
+      "sha256": "59dda01bdd6a1b8a62941c79508f6cd186bbfa23cd82c2b31fa2b8a39d45970d"
+    },
+    {
+      "path": "cmake/blocked-yin-contracts.jsonl",
+      "bytes": 1454,
+      "sha256": "09d77f00f17e56b8103ec80df4629da67a29be502a3d53cae7e0fbc29e3a96bc"
+    },
+    {
+      "path": "cmake/blocked-yin-default.json",
+      "bytes": 832,
+      "sha256": "4271143048c1f317b6e54ffeec0af5076992d4e1ffb9eb4584ccc652fa4fe39a"
+    },
+    {
+      "path": "cmake/blocked-yin-off.json",
+      "bytes": 832,
+      "sha256": "4271143048c1f317b6e54ffeec0af5076992d4e1ffb9eb4584ccc652fa4fe39a"
+    },
+    {
+      "path": "cmake/build.log",
+      "bytes": 23269,
+      "sha256": "ddedf6c5198ebedf87420a0d7d18a1c9e9dd105218b229de77833347850623bb"
+    },
+    {
+      "path": "cmake/compile_commands.json",
+      "bytes": 63435,
+      "sha256": "07a3b787fb2f2e4742791618365f159dc509bfa001d71259c58ca20c185aa078"
+    },
+    {
+      "path": "cmake/configure.log",
+      "bytes": 561,
+      "sha256": "5e4fe71369c834434f842a4e95a5eaa2e3359c59fe6589aa3930ba3ea26bbb70"
+    },
+    {
+      "path": "cmake/ctest-summary.json",
+      "bytes": 15081,
+      "sha256": "8d8607fc29f0d0ad745f53f91b5dd1cf69e7a81bc8cc55026f64cc6336106904"
+    },
+    {
+      "path": "cmake/example.log",
+      "bytes": 302,
+      "sha256": "107c4921aefdbcb378bada8772eb6b039d9d62d3769560d386a65a4c7a2eb6aa"
+    },
+    {
+      "path": "cmake/install.log",
+      "bytes": 7013,
+      "sha256": "36cf476a0ed6a61ef26f2b7ea2d02a840b06961c2bb175a39776a40774c66604"
+    },
+    {
+      "path": "cmake/install_manifest.txt",
+      "bytes": 5834,
+      "sha256": "648259047827cd631dd969a3917aee324dc39faf8c6005274c68b3dffd0d6bc9"
+    },
+    {
+      "path": "cmake/receipt.json",
+      "bytes": 9978,
+      "sha256": "709fd5edb188b7b81ccbbf5531b409f876c71259c1942daa2b2009b2fb491142"
+    },
+    {
+      "path": "cmake-availability-followup.json",
+      "bytes": 1441,
+      "sha256": "91b1321082fa7aecdfe34af1cf195f89db201934981163f64a97749e89157134"
+    },
+    {
+      "path": "cmake-availability-followup.log",
+      "bytes": 479,
+      "sha256": "3470c5dfffdf1bfef9b5550847d37c63b398b8047a24bc3815a87f38b356e74a"
+    },
+    {
+      "path": "environment/constraints.txt",
+      "bytes": 100,
+      "sha256": "71274a163baf985e5102adb70890c095e1884f67428e3970c0ecbc090aeeea5c"
+    },
+    {
+      "path": "environment/development-env.json",
+      "bytes": 6563,
+      "sha256": "737f0a038218c25eec0ec010290eb4654d388479ee6a4f80a53e023a0db3db15"
+    },
+    {
+      "path": "focused.json",
+      "bytes": 41037,
+      "sha256": "78ab08505e7ad4238e5cb8911f28e5af04ee258a904ccb40eafe241cbc1cddbb"
+    },
+    {
+      "path": "focused.log",
+      "bytes": 350,
+      "sha256": "984892a6979d13d1d468877083037f98312199ecb1b028c6743a78f3c219de12"
+    },
+    {
+      "path": "full-python/receipt.json",
+      "bytes": 71435,
+      "sha256": "cc6c8523a649dcc68f2ee8aefe23f9058588a2918c28a10023e8ba95a3b00a9a"
+    },
+    {
+      "path": "full-python/suite.log",
+      "bytes": 39420,
+      "sha256": "5ec5720a0c3123b25e2e34f6048340b8ea4aa393d3f3b71d2aae98370dcf7f12"
+    },
+    {
+      "path": "generic-source-preparation.json",
+      "bytes": 5701,
+      "sha256": "905a723ef5e647318b847c507255ba2689b71c5718164cd306b955bcd223a8b6"
+    },
+    {
+      "path": "history/api01-version-index/api-check.json",
+      "bytes": 697,
+      "sha256": "6e293be5b13624b1118b8fd132522ff0658705d35b8e6b8d36067001166a72a3"
+    },
+    {
+      "path": "history/api01-version-index/api-check.log",
+      "bytes": 42,
+      "sha256": "67d2ab62181d6a93b7316b8c118cd99ca889ec806a01e1a00cc1dac05340079d"
+    },
+    {
+      "path": "history/api01-version-index/api-index-before.json",
+      "bytes": 61207,
+      "sha256": "ae9a95c75f87a62e734a6dae41fb981b026912500310cb10c310fe47ebddac60"
+    },
+    {
+      "path": "history/api01-version-index/correction.json",
+      "bytes": 184,
+      "sha256": "9d23bd4afc80440524515dfe53c20d75944810259a61b6019acc462538da7920"
+    },
+    {
+      "path": "history/cmake-launcher01-missing-tool/cmake/configure.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "history/cmake-launcher01-missing-tool/cmake/receipt.json",
+      "bytes": 304,
+      "sha256": "49b8e77edccb65f19dcc78c8c9ed52265597184ba20f9fe9807aa2046d7e33ba"
+    },
+    {
+      "path": "history/cmake-launcher01-missing-tool/failure.json",
+      "bytes": 361,
+      "sha256": "885374be3b7ea20b8c4604229a8177cb7c3bf41401e46aed73817b2198dd1bf3"
+    },
+    {
+      "path": "history/cmake-launcher01-missing-tool/run_cmake32.py",
+      "bytes": 3110,
+      "sha256": "2aa8fb7047ea9bd95fd4b901e79f20d05da95307381f5edaa8e73395ac8590ae"
+    },
+    {
+      "path": "history/launcher01-cwd-keyword/failure.json",
+      "bytes": 341,
+      "sha256": "a61f1acef5dd27ba81ef3c2427a538966561ff87739027b533784941ba5c9ed6"
+    },
+    {
+      "path": "history/launcher01-cwd-keyword/focused.json",
+      "bytes": 40443,
+      "sha256": "d9da34cd4e1a01153b02cb51a28044d589dbf24ccad823c110fe6a384440333f"
+    },
+    {
+      "path": "history/launcher01-cwd-keyword/focused.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "history/retention01-padded-ctest/failure.json",
+      "bytes": 477,
+      "sha256": "457f343f5a4e35b5f11240506a2e34be57c0ff7b262b13d0ebe7634538675510"
+    },
+    {
+      "path": "history/retention01-padded-ctest/retain32.py",
+      "bytes": 12814,
+      "sha256": "32193c603f9912312cbada80547558678ae4a64bdf7afd17b5df62c596df51e3"
+    },
+    {
+      "path": "package32/base-cli-process.json",
+      "bytes": 776,
+      "sha256": "875e3030aabba7a12b258303b14fce5be9b07057a9fe49df43136f2abda699d2"
+    },
+    {
+      "path": "package32/base-cli.log",
+      "bytes": 1076,
+      "sha256": "0109b8280b852a05759043b9c4a8823ae2fbd1161bbf2f4547c1dc9c2671ad7f"
+    },
+    {
+      "path": "package32/build-process.json",
+      "bytes": 1072,
+      "sha256": "dd0bdead58cd294e976aada9be9583db02171535e72c17fdb9d94b7242c7e679"
+    },
+    {
+      "path": "package32/build.log",
+      "bytes": 78547,
+      "sha256": "2473f7db3e80abe2fb2a1013dc6b548b1295c08b9d78e0f55f2263e43665e52e"
+    },
+    {
+      "path": "package32/expected-resources.json",
+      "bytes": 7912,
+      "sha256": "9fbc281e4e15a56265be8720f63f4b49a843d2027b947040e3a389697e6c3a05"
+    },
+    {
+      "path": "package32/install-wheel-process.json",
+      "bytes": 1178,
+      "sha256": "225ade2ea4414cdcb151804a0d536fd9396931ea5c82c18c6a83ef1424515daf"
+    },
+    {
+      "path": "package32/install-wheel.log",
+      "bytes": 249,
+      "sha256": "9f80bf3cb6b00dfd1f8f9698b988e8bbaed698b54bef8dd1acbed515006f3c29"
+    },
+    {
+      "path": "package32/installed-helper-process.json",
+      "bytes": 1044,
+      "sha256": "350dde2bff70ff2df6377ad09c7ac5f0992816c63eeed12c31df274148cb1f28"
+    },
+    {
+      "path": "package32/installed-helper.log",
+      "bytes": 3049,
+      "sha256": "4c073a32e8164545406a564ec5fda216d1ec610be976f6e59d1ca26e798dfb77"
+    },
+    {
+      "path": "package32/resources-base-import-process.json",
+      "bytes": 1042,
+      "sha256": "c53a98a851fd1402451552c69762cb6896b18403c81cde71d4a9139e9cf8278b"
+    },
+    {
+      "path": "package32/resources-base-import.log",
+      "bytes": 918,
+      "sha256": "1a6a866335766166f4d4a0c597af768a773ef34fa637600288f9ae9bc7423ee8"
+    },
+    {
+      "path": "package32/scope.json",
+      "bytes": 6896,
+      "sha256": "8186695e2ff448092f3cf49e5be13590a19797dda826fb41fe3596546efcfd82"
+    },
+    {
+      "path": "package32/venv-process.json",
+      "bytes": 805,
+      "sha256": "07e23aaab98a07c4b6e02db83e33cca3454eccb07a9a67de5a1b35831ccdcf9a"
+    },
+    {
+      "path": "package32/venv.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package32/wheel-consumer-blocked-yin-process.json",
+      "bytes": 734,
+      "sha256": "5d4f9447ca44ab983a5ab32a5725cf342ea98ca62eee556cb25b12707ccc37b0"
+    },
+    {
+      "path": "package32/wheel-consumer-blocked-yin.log",
+      "bytes": 302,
+      "sha256": "107c4921aefdbcb378bada8772eb6b039d9d62d3769560d386a65a4c7a2eb6aa"
+    },
+    {
+      "path": "package32/wheel-consumer-build-process.json",
+      "bytes": 1190,
+      "sha256": "c728f6b2fedad9fe5594af2029963f1de0ab6621d7a84de6cf428e824702ced0"
+    },
+    {
+      "path": "package32/wheel-consumer-build.log",
+      "bytes": 590,
+      "sha256": "c2020c8576e3e57174d898410c41396965d41b1c7c6293f0fd2ed8343bf0a235"
+    },
+    {
+      "path": "package32/wheel-consumer-configure-process.json",
+      "bytes": 1690,
+      "sha256": "89190d42ccf8d6a076fde4be48d27687e9d104c7e4279e09a14047d2b9b6b067"
+    },
+    {
+      "path": "package32/wheel-consumer-configure.log",
+      "bytes": 494,
+      "sha256": "25b894e30a6cdad1f5aaca5513ca5196f65fec36972d664fca7151b3340bbc4f"
+    },
+    {
+      "path": "package32/wheel-consumer-crossing-process.json",
+      "bytes": 763,
+      "sha256": "aba76a931c942abcb9edc9c789abc9ca4ca8dcf497e1940c4b7ba5a57a793355"
+    },
+    {
+      "path": "package32/wheel-consumer-crossing.log",
+      "bytes": 65,
+      "sha256": "04fb796cd389c2e2c702d3a865f45f6b7280525c10f52897f1209228523a7559"
+    },
+    {
+      "path": "package32/wheel-consumer-interleave-process.json",
+      "bytes": 747,
+      "sha256": "b8647568f1a011562141156217a5f06cd5aecfcb7690c47b74a57434a14ec848"
+    },
+    {
+      "path": "package32/wheel-consumer-interleave.log",
+      "bytes": 106,
+      "sha256": "6772719e569b7814485806c3c14da8388486738da572cffb318f9733ae7411c6"
+    },
+    {
+      "path": "package32-check.py",
+      "bytes": 2343,
+      "sha256": "59147edd22545eb07de5d72be4394f62d925e348b7d8a42224380f018870a909"
+    },
+    {
+      "path": "package32-run.py",
+      "bytes": 8581,
+      "sha256": "6011452966892ad84241ebbe922f3bf114ed8cb896ee8ca206b292166c5f98f0"
+    },
+    {
+      "path": "protected-source-identities.json",
+      "bytes": 43628,
+      "sha256": "06d01a5c31c6a2feb66de466e6b06c13ee5dd3566acbb194925bd4600415ff78"
+    },
+    {
+      "path": "retain32.py",
+      "bytes": 13013,
+      "sha256": "ab8e1c84b8002ddfa8816901e03a57604cc325fb14ee3d2d550de9305d87b0fc"
+    },
+    {
+      "path": "retention-copies.json",
+      "bytes": 27176,
+      "sha256": "b90ce9056879c32703b5042428818ff90f1b0cfcd18296955c49edd36393e921"
+    },
+    {
+      "path": "run_cmake32.py",
+      "bytes": 3300,
+      "sha256": "97bac2248f7424207e5cb1892627ad065dce8c3cc3f78dc7d43c21eb49db6b18"
+    },
+    {
+      "path": "run_full_suite32.py",
+      "bytes": 2868,
+      "sha256": "f4f0e830260759bc602e283bb2928073b79d3128f6e4f586366d8e84a7c46ae7"
+    },
+    {
+      "path": "status.json",
+      "bytes": 4751,
+      "sha256": "a4f4204be8841485f44f6edf86846b7301dc99c9a4ca287255ef023fce0537e6"
+    }
+  ],
+  "file_count_excluding_index": 79,
+  "bytes_excluding_index": 1683318,
+  "excluded_payloads": [
+    "audio",
+    "binaries",
+    "wheels",
+    "environment archives"
+  ],
+  "original_raw_ctest_log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/cmake/ctest.log",
+    "bytes": 250737,
+    "sha256": "1294e0f0ab9b02f4f070976fc32ed66dcb90f8d41b5b0de2e5c9b2645e01e60c",
+    "preserved_externally": true
+  },
+  "post_retention_editorial_correction": {
+    "file": "README.md",
+    "before_sha256": "90aeaefaa7186d693bd289bbac31bd22298a971b3f74731e28217f746a53e65d",
+    "change": "all eight phase masks -> all eight phases; the three actual masks each equal255",
+    "validation_data_changed": false
+  }
+}

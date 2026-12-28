@@ -1,0 +1,7 @@
+test_analytic_support_transactional_and_allocation_contracts (test_runtime_resampling.ResamplingRuntime.test_analytic_support_transactional_and_allocation_contracts) ... ok
+test_documented_example (test_runtime_resampling.ResamplingRuntime.test_documented_example) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.718s
+
+OK

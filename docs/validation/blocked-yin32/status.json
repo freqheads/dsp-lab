@@ -1,0 +1,95 @@
+{
+  "schema": "dsp-lab-blocked32-shared-validation-status-v1",
+  "status": "retained-and-owned-cmake-scratch-cleaned",
+  "scope": "Shared native quality/contracts, CMake/install and wheel packaging; no callback CPU/device/consumer admission.",
+  "focused": {
+    "methods": 2,
+    "actual_exit": 0,
+    "recipes": [
+      "compiler-default",
+      "off"
+    ],
+    "example": true
+  },
+  "full_python": {
+    "methods": 261,
+    "original_skips": 6,
+    "actual_exit": 0,
+    "original_skip_rows": [
+      "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... skipped 'CMake unavailable'",
+      "test_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... skipped 'CMake unavailable'",
+      "test_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'",
+      "test_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... skipped 'CMake unavailable'",
+      "test_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'",
+      "test_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'"
+    ],
+    "unchanged_source_observed": true
+  },
+  "cmake_availability_followup": {
+    "methods": 3,
+    "skips": 0,
+    "actual_exit": 0,
+    "method_rows": [
+      "test_different_source_is_not_silently_accepted (test_cmsis_pin.CmsisPin.test_different_source_is_not_silently_accepted) ... ok",
+      "test_missing_pin_is_a_clear_error (test_cmsis_pin.CmsisPin.test_missing_pin_is_a_clear_error) ... ok",
+      "test_cmake_default_is_independent_and_bad_pin_is_rejected (test_vital_api.VitalRuntime.test_cmake_default_is_independent_and_bad_pin_is_rejected) ... ok"
+    ],
+    "original_full_suite_skip_record_unchanged": true
+  },
+  "remaining_optional_external_vital_skips": [
+    "test_cmake_build_rechecks_changed_external_header (test_vital_api.VitalRuntime.test_cmake_build_rechecks_changed_external_header) ... skipped 'External Vital header and CMake required'",
+    "test_external_header_pin_and_scalar_oracle (test_vital_api.VitalRuntime.test_external_header_pin_and_scalar_oracle) ... skipped 'External pinned Vital header not supplied'",
+    "test_packaged_cmake_target_builds_example (test_vital_api.VitalRuntime.test_packaged_cmake_target_builds_example) ... skipped 'External Vital header and CMake required'"
+  ],
+  "cmake": {
+    "stages": 5,
+    "all_actual_exits": 0,
+    "ctest_passed": 67,
+    "ctest_failed": 0,
+    "example_passed": true,
+    "installed_headers": 60,
+    "raw_ctest_log": {
+      "path": "/private/tmp/dsp-lab-blocked-yin33-validation/cmake/ctest.log",
+      "bytes": 250737,
+      "sha256": "1294e0f0ab9b02f4f070976fc32ed66dcb90f8d41b5b0de2e5c9b2645e01e60c"
+    }
+  },
+  "package": {
+    "stages": 11,
+    "all_actual_exits": 0,
+    "outer_workspace_removed": true,
+    "installed_wheel_examples": 3,
+    "sdist_header_hashes_equal": 60,
+    "fresh_base_optional_dependencies_absent": true
+  },
+  "api": {
+    "symbols": 87,
+    "symbols_unchanged": true,
+    "only_index_change": "version dev31 to dev32",
+    "corrected_check_actual_exit": 0,
+    "corrected_check_evidence_kind": "Root transcription of the observed exec_command result; not a rerun or a claimed subprocess-generated receipt"
+  },
+  "failures_retained": [
+    "launcher cwd conflict before tests/compiler launch",
+    "CMake executable discovery before configure/compiler launch",
+    "API check exit1 from stale generated version metadata"
+  ],
+  "header_sha256": "bcb803d48c1f6dbbda94a5b1de41e0a01e7dfad6a951898b67cac436deee03b3",
+  "protected_sources_unchanged": true,
+  "cleanup": {
+    "result_sha256": "18232233cab1b530a41fa639cded89ce5b5bfb8583c6737d61ae09ca1782b271",
+    "plan_sha256": "2d73bb4edb0bafeef65fa28369acd1d094f229e8ca333ecf089c338e3b25f5e1",
+    "exact_roots_absent": [
+      "/private/tmp/dsp-lab-blocked-yin33-cmake-build",
+      "/private/tmp/dsp-lab-blocked-yin33-cmake-install"
+    ],
+    "removed_regular_files": 1370,
+    "removed_regular_file_logical_bytes": 21002943,
+    "removed_regular_file_allocated_bytes": 25468928,
+    "protected_sources_unchanged": true
+  },
+  "retention_only_failure": {
+    "path": "history/retention01-padded-ctest/failure.json",
+    "correction": "Whitespace-tolerant CTest row parser; no qualification rerun or original evidence change."
+  }
+}

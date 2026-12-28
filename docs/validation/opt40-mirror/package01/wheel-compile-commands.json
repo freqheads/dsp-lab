@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel",
+  "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -isystem /private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/include -std=gnu++17 -o CMakeFiles/pair-example.dir/example.cpp.o -c /private/tmp/voxshift-opt40-shared-checks/wheel-consumer/example.cpp",
+  "file": "/private/tmp/voxshift-opt40-shared-checks/wheel-consumer/example.cpp",
+  "output": "CMakeFiles/pair-example.dir/example.cpp.o"
+},
+{
+  "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel",
+  "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -isystem /private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/include -std=gnu++17 -O2 -fno-fast-math -ffp-contract=off -o CMakeFiles/pair-off.dir/contract.cpp.o -c /private/tmp/voxshift-opt40-shared-checks/wheel-consumer/contract.cpp",
+  "file": "/private/tmp/voxshift-opt40-shared-checks/wheel-consumer/contract.cpp",
+  "output": "CMakeFiles/pair-off.dir/contract.cpp.o"
+},
+{
+  "directory": "/private/tmp/voxshift-opt40-shared-checks/cmake-wheel",
+  "command": "/private/tmp/dsp-lab-magnitude25-tools/c++  -isystem /private/tmp/voxshift-opt40-shared-checks/wheel-site/dsp_lab/include -std=gnu++17 -O2 -fno-fast-math -ffp-contract=fast -o CMakeFiles/pair-fast.dir/contract.cpp.o -c /private/tmp/voxshift-opt40-shared-checks/wheel-consumer/contract.cpp",
+  "file": "/private/tmp/voxshift-opt40-shared-checks/wheel-consumer/contract.cpp",
+  "output": "CMakeFiles/pair-fast.dir/contract.cpp.o"
+}
+]

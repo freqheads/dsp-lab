@@ -17,6 +17,7 @@ public:
     static constexpr std::size_t leftSupport = Taps / 2 - 1;
     static constexpr std::size_t rightSupport = Taps / 2;
     bool prepare(double cutoff, SincPhaseInterpolation interpolation) noexcept;
+    bool prepareHeapStaged(double cutoff, SincPhaseInterpolation interpolation) noexcept;
     bool readHistory(const rt::DelayLine<T>& history,
                      std::size_t preparedCapacity, double age,
                      T& output) const noexcept;
@@ -67,6 +68,17 @@ Serialize preparation against all reads; independently owned readers do not
 share mutable state. A successfully prepared reader may serve concurrent const
 reads when its source data is synchronized and preparation cannot run at the
 same time. No source pointer or `DelayLine` reference is retained.
+
+`prepareHeapStaged` is an explicit setup-only alternative for callers whose
+setup thread cannot hold the temporary bank on its stack. It uses the same
+literal coefficient design and commit path with one temporary nothrow heap
+allocation. Invalid cutoff/interpolation returns false before allocation;
+allocation or design failure returns false and preserves the complete previous
+reader. Scratch is released before return. The ordinary `prepare` remains
+allocation-free and still needs its documented setup stack. Neither method
+changes reader layout, inline-bank ownership, read arithmetic or audio delay.
+The [heap-staged setup guide](heap-staged-setup.md) covers the float reader and
+projected-cache variants, their failure contracts and qualification limits.
 
 Invalid cutoff/phase policy or nonfinite preparation arithmetic returns false
 and preserves the complete previous bank and configuration. Reading before

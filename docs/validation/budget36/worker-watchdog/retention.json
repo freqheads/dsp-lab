@@ -1,0 +1,25 @@
+{
+  "schema": "dsp-lab36-worker-watchdog-retention-v1",
+  "unix": 1798244782.825135,
+  "base_commit": "9010bd50a0b08f38efdf98a4c5e7f1c176990312",
+  "runtime_files_changed": false,
+  "test_change": "Bounded batch of eight poll operations; optional polling delay defaults1ms, ordered regression uses3ms. Five-second watchdog and2048 checks retained.",
+  "files": {
+    "README.md": "b5fbb8f052d901e86c19435452bcb65faf2e722a62f74a401d61fd31f7fad3fd",
+    "checkpoint.json": "0e69ea50900fd262c07ecd62d8facd26f0aed3043ca5a2201fc705b8ffe4f5d4",
+    "cmake-build-worker-only.log": "071360b315444995e1aad44e9f9390b6251e0b84c429a47bf87924980b3c2b01",
+    "cmake-configure.log": "f426096d9a76e4123502062b4de3011479992073578bdca2f2c78c6f6eab4162",
+    "compile-fixed3ms.log": "abc30023955fb1415cb6df613a2f287897377fa4b0a607d322483e2bd51a91d1",
+    "compile-old3ms.log": "abc30023955fb1415cb6df613a2f287897377fa4b0a607d322483e2bd51a91d1",
+    "ctest-worker-only.log": "79150cbedf89e55d1ebb9fe6abcbfed905fcc6ff2704dcbad826d90c138e23b2",
+    "focused-three-unittests.log": "ea946f5be717c08e9b3e52104fbb9dd2ffd7921f1c48c14202548b503f262c81",
+    "original-binding.json": "d1d1722b70a836cf912ee4ca9b0287462c04472ece09e0358b0bd916ff382ebe",
+    "qualify.py": "991e8ba6a9c510107047e02c95de8232436860e9d83860fdcef758b04e7e940a",
+    "rt_bounded_worker_test.old3ms.cpp": "0af41d8573d405799fde19cd0816835f9b46e18e55645819bd51de4e01be37b5",
+    "rt_bounded_worker_test.original.cpp": "ac2c390e4859a94f0e22395b358f5fa88b7e3e214412b2b9d60033e967328c6f",
+    "run-fixed3ms.log": "9021f3b0f31df23b8b654f71c4be05b211552105319aef18e822880453e29e29",
+    "run-old3ms.log": "677d16477f1d781dd85696f3a339a7b68af770adf8992f17fc2d83982871d4a5",
+    "test-pacing-fix.diff": "db876e8bd79de2cc3b57d2d5cd66ee616018738e3292e1a742180a634dcd9f27"
+  },
+  "full_suite_in_progress_not_claimed_passing": true
+}

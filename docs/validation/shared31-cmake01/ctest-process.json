@@ -1,0 +1,29 @@
+{
+  "schema": "shared31-cmake01-process-v1",
+  "stage": "ctest",
+  "argv": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/ctest",
+    "--test-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jo4lt3qm/build",
+    "--output-on-failure",
+    "--parallel",
+    "1"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/ctest",
+    "--test-dir",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jo4lt3qm/build",
+    "--output-on-failure",
+    "--parallel",
+    "1"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205728.603178,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205744.8106828,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-cmake01/ctest.log",
+    "sha256": "ff783da3034725be51d39c44a9efd7c6a36a00732d5c874ed8e3ab2239abbb0d"
+  }
+}

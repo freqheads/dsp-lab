@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/private/tmp/voxshift-host38/git-consumer-env/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_runtime_paired_real_fft.py",
+    "-v"
+  ],
+  "cwd": "/private/tmp/voxshift-opt40-mirror",
+  "env_overrides": {
+    "PYTHONPATH": "/private/tmp/voxshift-opt40-mirror/src",
+    "CXX": "/private/tmp/dsp-lab-magnitude25-tools/c++"
+  },
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_two_real_transforms_and_example (test_runtime_paired_real_fft.PairedRealFFTContracts.test_two_real_transforms_and_example) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 3.791s\n\nOK\n"
+}

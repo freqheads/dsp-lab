@@ -1,0 +1,75 @@
+{
+  "schema": "shared31-hygiene01-scope-v1",
+  "base": "3899aa593cbab81867d9a358a6d928b57a76e8dd",
+  "timed": false,
+  "outer_workspace": "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-g3dqpx8w",
+  "outer_workspace_removed": true,
+  "patches": [
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-port.patch",
+      "sha256": "b5e804a6752a129796162c8f07581a21d8b079a758f6755c5d57c8300f583b40"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-deep01-source.patch",
+      "sha256": "d59fb1108f828d4ab40764285a9c801269842825b8b8a4e61bb03abf9094ef57"
+    }
+  ],
+  "stages": [
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/api-check-process.json",
+      "sha256": "d3b9201e5f731806d0742738b1302e2966116382e6e95ccb9bd61065213d9cb8"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/diff-check-process.json",
+      "sha256": "e0e3912ce296f74f71ab3e0e62c4f08e5c70d247eb597527c08797edb9c43b2d"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/base-archive-process.json",
+      "sha256": "91a2dafbdb00785cd4fc9d3a91a6979994dac0925773a2a8aaeecd43d362fa90"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch1-check-process.json",
+      "sha256": "505f21e9a4b06918333e4a85c4107bfa7d58de1de9de6b826dba2812eb7c83ca"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch1-apply-process.json",
+      "sha256": "2700b28bdc213cb7b1ac397e6c658fa0de3a802f8d9fd32ad3b6739dcba467fc"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch2-check-process.json",
+      "sha256": "38af316585782fa341a15e05c7e95e3455801499452d2291ca9dde06081d8397"
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-hygiene01/patch2-apply-process.json",
+      "sha256": "0a9ebc7645c8f4d037039f752880501e4966aaba427456b6d22d83b00410b4c5"
+    }
+  ],
+  "replayed_files": {
+    "CMakeLists.txt": "b9a3f83b67dcf0d1f79eee8ffe858b16665b0c6e3fad1a3516e5ce4aa7c5030d",
+    "docs/API.md": "8351cf99584e43481082e4a99a968681f019f3f0b842ddf63331055c9042692b",
+    "docs/CPP.md": "6848983bb1b25f58187faba67eb42052f3a6c93d047ae75a98cdaf9baa95daae",
+    "docs/DEVELOPING.md": "549265e5f3887142cadafda7a0df2497e05d2253c64008692fd3f9add3d7e8cb",
+    "docs/RUNTIME_DSP.md": "4f96ebd9ffbeb2275ee09a55dadfe981991df6c63943e1972df89113b6e9f952",
+    "docs/api-index.json": "ae9a95c75f87a62e734a6dae41fb981b026912500310cb10c310fe47ebddac60",
+    "docs/api/period-hints.md": "c6e9a3a636a6641880c5bae72f09edd89b0563a2c31926132e62af031e88677b",
+    "docs/reference.md": "841a8c1a7e14a0f0eff0fbb5ae1a0e6e11f38ef84dea0c534d1ce43058b8553e",
+    "examples/CMakeLists.txt": "46e0cda260b1570d46c32508fb738209c8013c32b3068a6b1e4176636b345ebd",
+    "examples/cpp_crossing_verification_scratch.cpp": "e9511a88edb2add9cf9f5274d5f44c2566800374676f43491d14c1cd8316b796",
+    "pyproject.toml": "1b9fd7ef69bbd6be36990b726b0447c24e9339ca009f98f26fa212fe067ac5f6",
+    "src/dsp_lab/__init__.py": "bd342f770e26589c2047036e9fc45084b5bfa55441a803e6d975c9d3d5a6cdc7",
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+    "src/dsp_lab/provenance.py": "f4528223580540d48d6530c3c1c8c4239b0b75711bcc43b665599d0de9f8fb33",
+    "tests/cpp/runtime_period_hints_cache_assembly.cpp": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196",
+    "tests/cpp/runtime_period_hints_cache_diagnostic.cpp": "fbb4bf4402465ee876091e9d4e14b5aff045706908c3dd01a945daf27de80220",
+    "tests/cpp/runtime_period_hints_cache_test.cpp": "b43910120991633c316d598c557d1764951bbcdd9400b8f5bc3f1a83a496b170",
+    "tests/test_artifact_snapshot.py": "d25895577543e8b014e6cfa750091e20231051aefa81d32f187a4236b22d1a3b",
+    "tests/test_runtime_period_hints_cache.py": "f6650a3fa10e296cb70bfe7072776b548b5279cb2677e95f4283ff02e10cd11a"
+  },
+  "patch_replay_equals_current_source": true,
+  "neumaier_header": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_pitch_neumaier.hpp",
+    "sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c"
+  },
+  "status": "pass",
+  "finalized_after_outer_cleanup": true
+}

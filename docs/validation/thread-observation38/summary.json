@@ -1,0 +1,45 @@
+{
+  "schema": "dsp-lab-thread-observation38-qualification-v1",
+  "base_commit": "8ab2dd68f2c4a01ec5f209355d6c2ea31759b7ec",
+  "scope": "Additive actual-thread observations and worker-only Session JSONL metadata; no DSP kernel changes",
+  "headers": {
+    "runtime_thread_observation.hpp": "7b6d8e45299c4763459a7582e8999c98b43e71c6e08b01f18a36bb805e1ab503",
+    "runtime_profile.hpp": "f20cd1c3128e09625f09dede93d0221eeb32731710a1a333d8483e53d6fe81e7"
+  },
+  "full_suite": {
+    "ran": 272,
+    "returncode": 0,
+    "skipped": 6,
+    "seconds": 245.405
+  },
+  "cmake_followup": {
+    "ran": 3,
+    "returncode": 0,
+    "skipped": 0,
+    "seconds": 3.143,
+    "reason": "Cover the three earlier CMake-availability skips only"
+  },
+  "remaining_skips": "Three optional Vital external-header tests: reviewed upstream header not supplied",
+  "package": {
+    "passed": true,
+    "steps": 11,
+    "packaged_headers": 64,
+    "wheel_sdist": true,
+    "fresh_wheel_install": true,
+    "source_cmake_install": true,
+    "installed_wheel_consumer": true
+  },
+  "linux": "AArch64 Cortex-A55 cross-compile only; actual native functions visible in assembly; no Linux or device execution",
+  "limits": [
+    "Actual ID execution was on macOS; injected backends cover Linux query/failure routing",
+    "No CPU benchmark, complete plugin/host admission, device capture, install or restart",
+    "No hard-RT or bounded OS query latency claim"
+  ],
+  "setup_history": [
+    "Minimal task env lacked mido/Pillow; a read-only fully provisioned interpreter completed suite",
+    "Project venv lacked setuptools; no historical environment was modified",
+    "CMake initially unavailable on PATH; existing absolute CMake completed package checks",
+    "That external CMake later disappeared; new task-owned CMake 4.5.1 completed the three follow-ups",
+    "Sandbox network pip could not resolve the package index; approved network retry populated only a new task-owned consumer env"
+  ]
+}

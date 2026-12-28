@@ -1,0 +1,25 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "resources-base-import",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-env/bin/python",
+    "-I",
+    "/private/tmp/dsp-lab-blocked-yin33-validation/package32-check.py",
+    "/private/tmp/dsp-lab-blocked-yin33-validation/package32/expected-resources.json"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-env/bin/python",
+    "-I",
+    "/private/tmp/dsp-lab-blocked-yin33-validation/package32-check.py",
+    "/private/tmp/dsp-lab-blocked-yin33-validation/package32/expected-resources.json"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215684.100718,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215684.3022451,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/resources-base-import.log",
+    "sha256": "1a6a866335766166f4d4a0c597af768a773ef34fa637600288f9ae9bc7423ee8"
+  }
+}

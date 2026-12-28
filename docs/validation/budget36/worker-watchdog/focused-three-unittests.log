@@ -1,0 +1,10 @@
+
+STDERR:
+test_documented_example (test_rt_bounded_worker.RTBoundedWorker.test_documented_example) ... ok
+test_throwing_processor_is_rejected_at_compile_time (test_rt_bounded_worker.RTBoundedWorker.test_throwing_processor_is_rejected_at_compile_time) ... ok
+test_transport_lifecycle_errors_and_callback_allocations (test_rt_bounded_worker.RTBoundedWorker.test_transport_lifecycle_errors_and_callback_allocations) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.357s
+
+OK

@@ -1,0 +1,153 @@
+Test project /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-0yvqgqcj/build
+      Start  1: dsp-lab-prepared-fft-off
+ 1/74 Test  #1: dsp-lab-prepared-fft-off .....................   Passed    0.67 sec
+      Start  2: dsp-lab-prepared-fft-fast
+ 2/74 Test  #2: dsp-lab-prepared-fft-fast ....................   Passed    0.60 sec
+      Start  3: dsp-lab-coordinate-view-api
+ 3/74 Test  #3: dsp-lab-coordinate-view-api ..................   Passed    0.18 sec
+      Start  4: dsp-lab-runtime-resampling
+ 4/74 Test  #4: dsp-lab-runtime-resampling ...................   Passed    0.33 sec
+      Start  5: dsp-lab-runtime-period-hints
+ 5/74 Test  #5: dsp-lab-runtime-period-hints .................   Passed    0.35 sec
+      Start  6: dsp-lab-runtime-lpc
+ 6/74 Test  #6: dsp-lab-runtime-lpc ..........................   Passed    0.27 sec
+      Start  7: dsp-lab-burg-lpc-off
+ 7/74 Test  #7: dsp-lab-burg-lpc-off .........................   Passed    0.18 sec
+      Start  8: dsp-lab-burg-lpc-fast
+ 8/74 Test  #8: dsp-lab-burg-lpc-fast ........................   Passed    0.18 sec
+      Start  9: dsp-lab-lpc-conditioning-off
+ 9/74 Test  #9: dsp-lab-lpc-conditioning-off .................   Passed    0.16 sec
+      Start 10: dsp-lab-lpc-conditioning-fast
+10/74 Test #10: dsp-lab-lpc-conditioning-fast ................   Passed    0.25 sec
+      Start 11: dsp-lab-spline-off
+11/74 Test #11: dsp-lab-spline-off ...........................   Passed    0.16 sec
+      Start 12: dsp-lab-spline-fast
+12/74 Test #12: dsp-lab-spline-fast ..........................   Passed    0.18 sec
+      Start 13: dsp-lab-delayed-last-vector
+13/74 Test #13: dsp-lab-delayed-last-vector ..................   Passed    0.18 sec
+      Start 14: dsp-lab-delayed-last-scalar
+14/74 Test #14: dsp-lab-delayed-last-scalar ..................   Passed    0.25 sec
+      Start 15: dsp-lab-cpu-policies-vector
+15/74 Test #15: dsp-lab-cpu-policies-vector ..................   Passed    0.21 sec
+      Start 16: dsp-lab-cpu-policies-scalar
+16/74 Test #16: dsp-lab-cpu-policies-scalar ..................   Passed    0.15 sec
+      Start 17: dsp-lab-heap-staged-setup-production
+17/74 Test #17: dsp-lab-heap-staged-setup-production .........   Passed    0.17 sec
+      Start 18: dsp-lab-heap-staged-small-stack-production
+18/74 Test #18: dsp-lab-heap-staged-small-stack-production ...   Passed    0.01 sec
+      Start 19: dsp-lab-heap-staged-setup-off
+19/74 Test #19: dsp-lab-heap-staged-setup-off ................   Passed    0.18 sec
+      Start 20: dsp-lab-heap-staged-small-stack-off
+20/74 Test #20: dsp-lab-heap-staged-small-stack-off ..........   Passed    0.02 sec
+      Start 21: dsp-lab-runtime-profile
+21/74 Test #21: dsp-lab-runtime-profile ......................   Passed    0.24 sec
+      Start 22: dsp-lab-thread-observation
+22/74 Test #22: dsp-lab-thread-observation ...................   Passed    0.30 sec
+      Start 23: dsp-lab-runtime
+23/74 Test #23: dsp-lab-runtime ..............................   Passed    0.20 sec
+      Start 24: dsp-lab-fir
+24/74 Test #24: dsp-lab-fir ..................................   Passed    0.22 sec
+      Start 25: dsp-lab-runtime-pitch
+25/74 Test #25: dsp-lab-runtime-pitch ........................   Passed    4.41 sec
+      Start 26: dsp-lab-runtime-pitch-contract-fast
+26/74 Test #26: dsp-lab-runtime-pitch-contract-fast ..........   Passed    4.49 sec
+      Start 27: dsp-lab-negative-difference-off
+27/74 Test #27: dsp-lab-negative-difference-off ..............   Passed    0.18 sec
+      Start 28: dsp-lab-negative-difference-fast
+28/74 Test #28: dsp-lab-negative-difference-fast .............   Passed    0.16 sec
+      Start 29: dsp-lab-neumaier-policies-off
+29/74 Test #29: dsp-lab-neumaier-policies-off ................   Passed    0.21 sec
+      Start 30: dsp-lab-neumaier-policies-fast
+30/74 Test #30: dsp-lab-neumaier-policies-fast ...............   Passed    0.20 sec
+      Start 31: dsp-lab-neumaier-soa-twosum-default
+31/74 Test #31: dsp-lab-neumaier-soa-twosum-default ..........   Passed    0.27 sec
+      Start 32: dsp-lab-neumaier-soa-twosum-off
+32/74 Test #32: dsp-lab-neumaier-soa-twosum-off ..............   Passed    0.18 sec
+      Start 33: dsp-lab-neumaier-startup-off
+33/74 Test #33: dsp-lab-neumaier-startup-off .................   Passed   17.57 sec
+      Start 34: dsp-lab-neumaier-startup-fast
+34/74 Test #34: dsp-lab-neumaier-startup-fast ................   Passed   17.35 sec
+      Start 35: dsp-lab-negative-difference-example
+35/74 Test #35: dsp-lab-negative-difference-example ..........   Passed    0.28 sec
+      Start 36: dsp-lab-ui-plotter
+36/74 Test #36: dsp-lab-ui-plotter ...........................   Passed    0.21 sec
+      Start 37: dsp-lab-ui-spectrum
+37/74 Test #37: dsp-lab-ui-spectrum ..........................   Passed    0.17 sec
+      Start 38: dsp-lab-ui-scalar-widgets
+38/74 Test #38: dsp-lab-ui-scalar-widgets ....................   Passed    0.16 sec
+      Start 39: dsp-lab-runtime-pair-vector
+39/74 Test #39: dsp-lab-runtime-pair-vector ..................   Passed    0.18 sec
+      Start 40: dsp-lab-runtime-pair-scalar
+40/74 Test #40: dsp-lab-runtime-pair-scalar ..................   Passed    0.20 sec
+      Start 41: dsp-lab-rt-resource
+41/74 Test #41: dsp-lab-rt-resource ..........................   Passed    0.28 sec
+      Start 42: dsp-lab-spsc-queue
+42/74 Test #42: dsp-lab-spsc-queue ...........................   Passed    0.33 sec
+      Start 43: dsp-lab-bounded-worker
+43/74 Test #43: dsp-lab-bounded-worker .......................   Passed    1.22 sec
+      Start 44: dsp-lab-runtime-blocks
+44/74 Test #44: dsp-lab-runtime-blocks .......................   Passed    0.21 sec
+      Start 45: dsp-lab-paired-real-fft-off
+45/74 Test #45: dsp-lab-paired-real-fft-off ..................   Passed    0.47 sec
+      Start 46: dsp-lab-paired-real-fft-fast
+46/74 Test #46: dsp-lab-paired-real-fft-fast .................   Passed    0.41 sec
+      Start 47: dsp-lab-paired-cache-view-off
+47/74 Test #47: dsp-lab-paired-cache-view-off ................   Passed    0.44 sec
+      Start 48: dsp-lab-cached-read-session-off
+48/74 Test #48: dsp-lab-cached-read-session-off ..............   Passed    0.32 sec
+      Start 49: dsp-lab-paired-cache-view-fast
+49/74 Test #49: dsp-lab-paired-cache-view-fast ...............   Passed    0.44 sec
+      Start 50: dsp-lab-cached-read-session-fast
+50/74 Test #50: dsp-lab-cached-read-session-fast .............   Passed    0.35 sec
+      Start 51: dsp-lab-binary-scale-product-off
+51/74 Test #51: dsp-lab-binary-scale-product-off .............   Passed    0.33 sec
+      Start 52: dsp-lab-binary-scale-product-fast
+52/74 Test #52: dsp-lab-binary-scale-product-fast ............   Passed    0.31 sec
+      Start 53: dsp-lab-certified-periodic-off
+53/74 Test #53: dsp-lab-certified-periodic-off ...............   Passed    0.70 sec
+      Start 54: dsp-lab-certified-periodic-fast
+54/74 Test #54: dsp-lab-certified-periodic-fast ..............   Passed    0.60 sec
+      Start 55: dsp-lab-cached-power9-off
+55/74 Test #55: dsp-lab-cached-power9-off ....................   Passed    0.63 sec
+      Start 56: dsp-lab-cached-power9-fallback-off
+56/74 Test #56: dsp-lab-cached-power9-fallback-off ...........   Passed    0.21 sec
+      Start 57: dsp-lab-cached-power9-fast
+57/74 Test #57: dsp-lab-cached-power9-fast ...................   Passed    0.62 sec
+      Start 58: dsp-lab-cached-power9-fallback-fast
+58/74 Test #58: dsp-lab-cached-power9-fallback-fast ..........   Passed    0.19 sec
+      Start 59: dsp-lab-cached-push-spans-default
+59/74 Test #59: dsp-lab-cached-push-spans-default ............   Passed    0.43 sec
+      Start 60: dsp-lab-cached-push-spans-off
+60/74 Test #60: dsp-lab-cached-push-spans-off ................   Passed    0.35 sec
+      Start 61: dsp-lab-cached-push-spans-rounding-aware
+61/74 Test #61: dsp-lab-cached-push-spans-rounding-aware .....   Passed    0.39 sec
+      Start 62: dsp-lab-spline-compact-off
+62/74 Test #62: dsp-lab-spline-compact-off ...................   Passed    1.29 sec
+      Start 63: dsp-lab-spline-compact-fast
+63/74 Test #63: dsp-lab-spline-compact-fast ..................   Passed    1.23 sec
+      Start 64: dsp-lab-bounded-exp
+64/74 Test #64: dsp-lab-bounded-exp ..........................   Passed    0.16 sec
+      Start 65: dsp-lab-exact-unary-cache-off
+65/74 Test #65: dsp-lab-exact-unary-cache-off ................   Passed    0.17 sec
+      Start 66: dsp-lab-exact-unary-cache-fast
+66/74 Test #66: dsp-lab-exact-unary-cache-fast ...............   Passed    0.15 sec
+      Start 67: dsp-lab-bounded-hypot-default
+67/74 Test #67: dsp-lab-bounded-hypot-default ................   Passed    0.16 sec
+      Start 68: dsp-lab-bounded-hypot-off
+68/74 Test #68: dsp-lab-bounded-hypot-off ....................   Passed    0.20 sec
+      Start 69: dsp-lab-fft-yin-curve-default
+69/74 Test #69: dsp-lab-fft-yin-curve-default ................   Passed    0.17 sec
+      Start 70: dsp-lab-fft-yin-tracker-default
+70/74 Test #70: dsp-lab-fft-yin-tracker-default ..............   Passed    0.21 sec
+      Start 71: dsp-lab-fft-yin-curve-off
+71/74 Test #71: dsp-lab-fft-yin-curve-off ....................   Passed    0.18 sec
+      Start 72: dsp-lab-fft-yin-tracker-off
+72/74 Test #72: dsp-lab-fft-yin-tracker-off ..................   Passed    0.21 sec
+      Start 73: dsp-lab-blocked-yin-default
+73/74 Test #73: dsp-lab-blocked-yin-default ..................   Passed    0.48 sec
+      Start 74: dsp-lab-blocked-yin-off
+74/74 Test #74: dsp-lab-blocked-yin-off ......................   Passed    0.38 sec
+
+100% tests passed out of 74
+
+Total Test time (real) =  66.82 sec

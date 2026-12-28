@@ -1,0 +1,9 @@
+{
+  "schema": "dsp-lab-blocked32-retention-parser-failure-v1",
+  "scope": "Metadata-only retention/summary parsing; no tests, compiler or cleanup launched",
+  "actual_tool_exit": 1,
+  "exception": "AssertionError: len(results) == 67; single-digit CTest rows use padded Test  #1",
+  "correction": "Accept one or more whitespace characters between Test and #; unchanged original logs and qualification results.",
+  "copied_evidence_preserved": true,
+  "cleanup_started": false
+}

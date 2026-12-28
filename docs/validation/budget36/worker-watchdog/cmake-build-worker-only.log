@@ -1,0 +1,5 @@
+[ 50%] Building CXX object CMakeFiles/dsp-lab-bounded-worker-test.dir/tests/cpp/rt_bounded_worker_test.cpp.o
+[100%] Linking CXX executable dsp-lab-bounded-worker-test
+[100%] Built target dsp-lab-bounded-worker-test
+
+STDERR:

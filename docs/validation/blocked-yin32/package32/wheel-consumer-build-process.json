@@ -1,0 +1,35 @@
+{
+  "schema": "package32-process-v1",
+  "stage": "wheel-consumer-build",
+  "argv": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "--build",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer",
+    "--parallel",
+    "2",
+    "--target",
+    "cpp-neumaier-interleave",
+    "cpp-crossing-verification-scratch",
+    "cpp-blocked-yin"
+  ],
+  "actual_completed_process_args": [
+    "/private/tmp/fatstack-memory-tools-venv/lib/python3.13/site-packages/cmake/data/bin/cmake",
+    "--build",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-i6aozedx/wheel-consumer",
+    "--parallel",
+    "2",
+    "--target",
+    "cpp-neumaier-interleave",
+    "cpp-crossing-verification-scratch",
+    "cpp-blocked-yin"
+  ],
+  "returncode": 0,
+  "started_unix": 1798215685.7427368,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798215688.774573,
+  "log": {
+    "path": "/private/tmp/dsp-lab-blocked-yin33-validation/package32/wheel-consumer-build.log",
+    "sha256": "c2020c8576e3e57174d898410c41396965d41b1c7c6293f0fd2ed8343bf0a235"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "shared31-bounded-checkpoint-v1",
+  "created_unix": 1798201456.465203,
+  "status": "passed_bounded_native_kernel_and_offline_provenance_API_checks",
+  "timed": false,
+  "source_base": "3899aa593cbab81867d9a358a6d928b57a76e8dd",
+  "working_tree_uncommitted": true,
+  "kernel_header_sha256": "d8549238c958f1052d7d1e7ae01883123af92f52ff1eff45cd8eb05a55a3e145",
+  "preserved_Neumaier30_sha256": "50184ad11b2b6bd6d9a0a4125cbb81d50d41a5463f4d1c113907abdc2a28782c",
+  "kernel_native_result": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-native-cache.json",
+    "sha256": "a322f98bdc57eaaeea4dcd062e291be863f9eeeb8920a4ef674bb52f55068686"
+  },
+  "native_cache_tests": 5,
+  "existing_period_hints_tests": 8,
+  "artifact_snapshot_tests": 14,
+  "existing_archive_tests": 8,
+  "existing_atomic_provenance_test": 1,
+  "public_API_symbols": 87,
+  "processes": {
+    "tests": {
+      "process": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-tests-process.json",
+        "sha256": "373f884836e1e21efe9585f100d746d66f7c9f3e390784588f7cef8702269fb5"
+      },
+      "log": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-tests.log",
+        "sha256": "7ffa55189019199f1d62aa8c83d3df91c9698f3dc7d02c10468ef119ef308ec1"
+      },
+      "returncode": 0,
+      "tail": "acement_while_collecting_is_rejected) ... ok\ntest_symlink_retarget_within_one_operation_is_rejected (test_artifact_snapshot.ArtifactSnapshotTests.test_symlink_retarget_within_one_operation_is_rejected) ... ok\ntest_text_encoding_newlines_and_BOM_errors_match_existing_json_loads (test_artifact_snapshot.ArtifactSnapshotTests.test_text_encoding_newlines_and_BOM_errors_match_existing_json_loads) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.123s\n\nOK\n"
+    },
+    "archive": {
+      "process": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-archive-process.json",
+        "sha256": "1426e1ef8beda15b3c94aec536d2de4e276f3e6f4b9440cb63767f1537597f36"
+      },
+      "log": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-archive.log",
+        "sha256": "38f1f0b6d854bb44118934201904f704dbfa43fee91b19bbb0449d0a590ad62d"
+      },
+      "returncode": 0,
+      "tail": "d_arguments (test_archive.CaptureArchive.test_invalid_manifest_status_and_arguments) ... ok\ntest_nested_and_flat_manifests_preserve_archived_provenance_and_bytes (test_archive.CaptureArchive.test_nested_and_flat_manifests_preserve_archived_provenance_and_bytes) ... ok\ntest_readback_tolerance_types_and_finite_values (test_archive.CaptureArchive.test_readback_tolerance_types_and_finite_values) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.133s\n\nOK\n"
+    },
+    "atomic": {
+      "process": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-atomic-process.json",
+        "sha256": "aca80236b1fb6cbc596a020e7d8c35a6e0d4a0b29a44781b255812387c91c094"
+      },
+      "log": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-atomic.log",
+        "sha256": "951ed07b65d5df196edbf53f249284c80fc465a5e3c541b57adfa09d7cdb7d27"
+      },
+      "returncode": 0,
+      "tail": "test_atomic_reports_leave_previous_value_on_invalid_json (test_shared_tools.SharedTools.test_atomic_reports_leave_previous_value_on_invalid_json) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\n"
+    },
+    "api-generate": {
+      "process": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-generate-process.json",
+        "sha256": "34c0f8dc08115a29943e1dda482948c45ca53fb6d5c75505d4cba459cdf7ad21"
+      },
+      "log": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-generate.log",
+        "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429"
+      },
+      "returncode": 0,
+      "tail": "87 public symbols documented\n"
+    },
+    "api-check": {
+      "process": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-check-process.json",
+        "sha256": "c489b37df4c81e70e02051180a0141e2b9d44c54b224029c03267abed15e4825"
+      },
+      "log": {
+        "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-api-check.log",
+        "sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429"
+      },
+      "returncode": 0,
+      "tail": "87 public symbols documented\n"
+    }
+  },
+  "checks": {
+    "tests": true,
+    "archive": true,
+    "atomic": true,
+    "api-generate": true,
+    "api-check": true,
+    "sha256_source_body_unchanged": true,
+    "bundle_hashes_source_body_unchanged": true,
+    "toolchain_source_body_unchanged": true,
+    "write_json_source_body_unchanged": true
+  },
+  "separate_patches": {
+    "crossing_cache_port": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-current30-port.patch",
+      "sha256": "b5e804a6752a129796162c8f07581a21d8b079a758f6755c5d57c8300f583b40"
+    },
+    "ArtifactSnapshot": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/artifact-snapshot31-source.patch",
+      "sha256": "6b30901a32807fac8c2d576c36be096e8a7ed8336f2783c5bba12bab0c42b8b4"
+    }
+  },
+  "cleanup": {
+    "known_native_workspaces_absent": {
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yzrco_ps/plugin-audio-test-aof1e96a": true,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yzrco_ps/plugin-audio-test-h8sri_t_": true,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yzrco_ps/plugin-audio-test-o70rkdk2": true,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yzrco_ps/plugin-audio-test-r4cs6duq": true,
+      "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-yzrco_ps/plugin-audio-test-yew1_ybn": true
+    },
+    "other_test_workspaces": "Successful existing audio_workspace/run_case context returns establish cleanup; no unexposed path or broad temp sweep is claimed.",
+    "owned_bytecode_directories_removed": [
+      "src/dsp_lab/firmware/backends/__pycache__",
+      "src/dsp_lab/firmware/__pycache__",
+      "src/dsp_lab/__pycache__"
+    ],
+    "active_environment_and_editable_metadata_retained": true
+  },
+  "broad_repository_CMake_package_or_A55_checks_started": false,
+  "device_execution": false,
+  "publication_commit_push_pin_or_SDK_install": false,
+  "heavy_jobs_active": false
+}

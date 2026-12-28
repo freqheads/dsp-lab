@@ -1,0 +1,39 @@
+{
+  "schema": "dsp-lab-host38-package-check-v1",
+  "started_unix": 1798260592.08198,
+  "recipe_sha256": "9f5be880c7ce9032e4751e71cf15060f73d35f9e4f7304145530e6443f6a5555",
+  "steps": [
+    {
+      "name": "api-check",
+      "argv": [
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.venv/bin/python",
+        "tools/build_api_docs.py",
+        "--output",
+        "docs",
+        "--check"
+      ],
+      "cwd": "/private/tmp/voxshift-host38/dsp-lab",
+      "started_unix": 1798260592.0821471,
+      "returncode": 0,
+      "ended_unix": 1798260593.406475,
+      "log_sha256": "39d65903d37540ec97a0d9464993ebd28eb670862e41d0a34b2bff1318b11429"
+    },
+    {
+      "name": "package-build",
+      "argv": [
+        "/Users/cnolet/Documents/ChatGPT/VoxShift Plugin/.venv/bin/python",
+        "-m",
+        "build",
+        "--no-isolation",
+        "--outdir",
+        "/private/tmp/voxshift-host38/package"
+      ],
+      "cwd": "/private/tmp/voxshift-host38/dsp-lab",
+      "started_unix": 1798260593.4130719,
+      "returncode": 1,
+      "ended_unix": 1798260593.6826382,
+      "log_sha256": "b8caa42948ea486834c79a3ac56dcc7207c3619da212e7b8019d0122e7cd8a79"
+    }
+  ],
+  "ended_unix": 1798260593.689423
+}

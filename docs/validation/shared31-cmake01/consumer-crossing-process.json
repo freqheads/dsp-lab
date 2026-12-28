@@ -1,0 +1,19 @@
+{
+  "schema": "shared31-cmake01-process-v1",
+  "stage": "consumer-crossing",
+  "argv": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jo4lt3qm/consumer/cpp-crossing-verification-scratch"
+  ],
+  "actual_completed_process_args": [
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-jo4lt3qm/consumer/cpp-crossing-verification-scratch"
+  ],
+  "returncode": 0,
+  "started_unix": 1798205748.369691,
+  "timed": false,
+  "finalized_after_run_case_cleanup": true,
+  "ended_unix": 1798205748.528291,
+  "log": {
+    "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/shared31-cmake01/consumer-crossing.log",
+    "sha256": "04fb796cd389c2e2c702d3a865f45f6b7280525c10f52897f1209228523a7559"
+  }
+}

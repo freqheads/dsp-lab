@@ -1,0 +1,139 @@
+{
+  "schema": "crossing-cache31-gcc-fallback-focused-summary-v1",
+  "status": "passed-native-clang-gcc-ci-pending",
+  "timed": false,
+  "source": {
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+      "sha256": "5dcc077e719241373d8c58356f84ebb1766575167afce56517bd64184b5c7e22"
+    },
+    "tests/cpp/runtime_period_hints_cache_test.cpp": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/cpp/runtime_period_hints_cache_test.cpp",
+      "sha256": "5d4a800a7126c840ef959d5d92ac6ac0f5c94bc5903a9cf0260ef4834e6f35b0"
+    },
+    "tests/test_runtime_period_hints_cache.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/tests/test_runtime_period_hints_cache.py",
+      "sha256": "d09f165a6bc4d0db323a27f7247357a5a05387b9117887b8c2ef9312a6cd8f03"
+    },
+    "docs/api/period-hints.md": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/api/period-hints.md",
+      "sha256": "89888c48dcb4fd3659eab11ee74d7377ce74b36149e945456be3fb385d2c9000"
+    }
+  },
+  "evidence": {
+    "crossing-cache31-gcc-failed51793919282.json": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-failed51793919282.json",
+      "sha256": "702a1bab6d1eb6baa2db316dcbf5fe64c3e7f8bc183bcd4c87711fa06196818e"
+    },
+    "crossing-cache31-gcc-failed51793919282.log": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-failed51793919282.log",
+      "sha256": "e71113add1c380bce462b2c39741743c3698fec71285f832b6ff935093d9d065"
+    },
+    "crossing-cache31-gcc-fallback-run.py": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-run.py",
+      "sha256": "c1ab7463fec91351c531ce2b70a0041501eb198d6a0d6b975e76ce38a524e4cf"
+    },
+    "crossing-cache31-gcc-fallback-cache-process.json": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cache-process.json",
+      "sha256": "62bf6d876a22e92cdc505d4d2dc2a188d62a446434018c1ca7c394dc791c01db"
+    },
+    "crossing-cache31-gcc-fallback-cache.json": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cache.json",
+      "sha256": "151a188d65dafd5a73a0ef3ab50d6bea4519770b03cb757f135947c060ef17a6"
+    },
+    "crossing-cache31-gcc-fallback-cache.log": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cache.log",
+      "sha256": "5880b7a015d19abff344f2351a9bf2973b98f7e1f63a7e9818de6e9356a6d923"
+    },
+    "crossing-cache31-gcc-fallback-period-process.json": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-period-process.json",
+      "sha256": "e3eab3ae1d1aac5d74d80360c51f69c1314f7e69f8f889abf9e9a25f1873e1bc"
+    },
+    "crossing-cache31-gcc-fallback-period.log": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-period.log",
+      "sha256": "401784cb16d9ff5172ad23fe8ef02438f93886e350e6f751a0555320bfd83ec8"
+    },
+    "crossing-cache31-gcc-fallback-cleanup.json": {
+      "path": "/private/tmp/dsp-lab-crossing-cache31-current30/docs/validation/crossing-cache31-gcc-fallback-cleanup.json",
+      "sha256": "101ac4959ed53353f69eddf858b5a7e9e8d003e9f25198105c7e83879a856348"
+    }
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "checks": {
+    "cache_tests": {
+      "tests": 5,
+      "passed": true,
+      "policies": [
+        "default",
+        "off"
+      ],
+      "fz_passes_per_policy": 2,
+      "backend": "cached",
+      "scratch_positive_cases_per_policy": 4,
+      "mixed_scratch_positive_cases_per_policy": 2,
+      "original_v29_projection_passed": true,
+      "injected_inactive_slot_fault_returncode": 1
+    },
+    "original_period_hints_tests": {
+      "tests": 8,
+      "passed": true,
+      "policies": [
+        "off",
+        "fast"
+      ]
+    },
+    "default_behavior_comparisons": {
+      "policies": [
+        "default",
+        "off"
+      ],
+      "equal": true
+    },
+    "process_exits": {
+      "cache": 0,
+      "period": 0
+    },
+    "cleanup": true
+  },
+  "retained_linux_failure": {
+    "repository": "freqheads/dsp-lab",
+    "run_id": 51793919282,
+    "job_id": 160121423480,
+    "source_head_commit": "20de0e85fc43929372553e7b6573b6c6cfaf40e5",
+    "tested_merge_commit": "b0d41f8fd68a87a770283d304d1facb38bf797af",
+    "runner": "Ubuntu 26.04.1 x64",
+    "python": "3.13.18",
+    "compiler_recipe": "c++ -std=c++17 -O2 -fno-fast-math -Wall -Wextra -Werror -pedantic; default contraction",
+    "field": "chronology sample=283 role=cached candidate=0 normalizedDifference",
+    "expected_bits": "0x3eb474a6db8fe308",
+    "actual_bits": "0x3eb474a6db8fe309",
+    "suite_tests": 259,
+    "suite_failures": 1,
+    "suite_skipped": 4,
+    "full_job_log_retained": true
+  },
+  "implementation": "verifyCached uses verify(c) without touching scratch for __GNUC__ && !__clang__; cached arithmetic unchanged elsewhere; existing original projection unchanged. Fixture reports backend and asserts untouched fallback scratch, including direct verifier calls, while retaining cached positive-write controls. Exact result/state/FP/allocation assertions unchanged.",
+  "qualification_limits": [
+    "No local GCC execution; post-fix GCC must pass remote CI after publication.",
+    "Native Clang passing does not prove GCC fallback.",
+    "No full-suite or package rerun in this focused task.",
+    "No consumer pin/header/environment changes; consumer32 still compiles published runtime30.",
+    "No benchmark, device, private audio, consumer sound or throughput claim."
+  ],
+  "changed_paths": [
+    "src/dsp_lab/include/dsp_lab/runtime_period_hints.hpp",
+    "tests/cpp/runtime_period_hints_cache_test.cpp",
+    "tests/test_runtime_period_hints_cache.py",
+    "docs/api/period-hints.md",
+    "docs/validation/crossing-cache31-gcc-failed51793919282.json",
+    "docs/validation/crossing-cache31-gcc-failed51793919282.log",
+    "docs/validation/crossing-cache31-gcc-fallback-run.py",
+    "docs/validation/crossing-cache31-gcc-fallback-cache-process.json",
+    "docs/validation/crossing-cache31-gcc-fallback-cache.json",
+    "docs/validation/crossing-cache31-gcc-fallback-cache.log",
+    "docs/validation/crossing-cache31-gcc-fallback-period-process.json",
+    "docs/validation/crossing-cache31-gcc-fallback-period.log",
+    "docs/validation/crossing-cache31-gcc-fallback-cleanup.json",
+    "docs/validation/crossing-cache31-gcc-fallback-summary.json"
+  ]
+}

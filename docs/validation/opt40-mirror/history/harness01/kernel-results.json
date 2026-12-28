@@ -1,0 +1,30 @@
+[
+  {
+    "role": "baseline",
+    "contraction": "off",
+    "compile_argv": [
+      "/private/tmp/dsp-lab-magnitude25-tools/c++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Werror",
+      "-pedantic",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-I/private/tmp/voxshift-opt40-render/mirror40-01/baseline-include",
+      "-I/private/tmp/voxshift-opt40-mirror/src/dsp_lab/include",
+      "/private/tmp/voxshift-opt40-render/mirror40-01/exact_kernel.cpp",
+      "-o",
+      "/private/tmp/voxshift-opt40-render/mirror40-01/baseline-off-kernel"
+    ],
+    "compile_rc": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_rc": 2,
+    "stdout": "",
+    "stderr": "FAIL forwardL check7\n",
+    "binary_sha256": "3dba7565b4c165feefa42b821d610276b256340918add78f5ee79e6bda3b76d6",
+    "transcript_sha256": "4729f146cdc193457c338636ef153c3a1329ab199447f35b9c7849d124309352",
+    "transcript_bytes": 786448
+  }
+]

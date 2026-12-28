@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cfenv>
 #include <memory>
 #include <type_traits>
 namespace rt=dsp_lab::runtime;
@@ -26,20 +27,50 @@ int main(){
     CHECK(reader->exportLinearCoefficientBank(*bank));CHECK(strict->exportLinearCoefficientBank(*original));
     CHECK(std::memcmp(bank->data(),original->data(),sizeof(*bank))==0);
     rt::ChebyshevSincBasisPlan<9> plan;CHECK(plan.prepare(*reader));const auto prior=plan.coefficients();
+    // Prepared coefficient differences retain the full double export. Cache
+    // projection must use that bank, including transactional setup failures.
+    CHECK(std::fegetround()==FE_TONEAREST);
+    auto prepared=std::make_unique<rt::PreparedFloatDeltaSincReader<double,64,1024,256>>();
+    rt::ChebyshevSincBasisPlan<9> preparedPlan;
+    CHECK(!preparedPlan.prepare(*prepared));CHECK(!preparedPlan.ready());
+    CHECK(prepared->prepare(1.,rt::SincPhaseInterpolation::linear,
+        rt::SincFloatDeltaPolicy::roundToNearestLifetime));
+    CHECK(prepared->preparedFloatDeltasReady());CHECK(preparedPlan.prepare(*prepared));
+    CHECK(std::memcmp(prior.data(),preparedPlan.coefficients().data(),sizeof(prior))==0);
+    CHECK(bits(plan.absoluteCoefficientSum())==bits(preparedPlan.absoluteCoefficientSum()));
+    CHECK(prepared->prepare(1.,rt::SincPhaseInterpolation::nearest,
+        rt::SincFloatDeltaPolicy::roundToNearestLifetime));
+    CHECK(!preparedPlan.prepare(*prepared));
+    CHECK(std::memcmp(prior.data(),preparedPlan.coefficients().data(),sizeof(prior))==0);
+    CHECK(prepared->prepare(1.,rt::SincPhaseInterpolation::linear,
+        rt::SincFloatDeltaPolicy::roundToNearestLifetime));
     CHECK(reader->prepare(1.,rt::SincPhaseInterpolation::nearest));CHECK(!plan.prepare(*reader));
     CHECK(std::memcmp(prior.data(),plan.coefficients().data(),sizeof(prior))==0);
     CHECK(reader->prepare(1.,rt::SincPhaseInterpolation::linear));
     rt::CertifiedDelayHistory<float> left,right;CHECK(left.prepare(160,8.f));CHECK(right.prepare(160,8.f));
-    const D::Histories h{&left,&right};D d;F f;N n;
+    const D::Histories h{&left,&right};D d,preparedD;F f,preparedF;N n,preparedN;
     CHECK(d.prepare(h,8.f,*reader));CHECK(f.prepare(h,8.f,*reader));CHECK(n.prepare(h,8.f,*reader));
+    CHECK(preparedD.prepare(h,8.f,*prepared));CHECK(preparedF.prepare(h,8.f,*prepared));CHECK(preparedN.prepare(h,8.f,*prepared));
     const auto marker=left.discontinuityEpoch();CHECK(marker==left.epoch());
     for(std::size_t i=0;i<300;++i){CHECK(left.write(float(int(i%19)-9)/32.f));CHECK(right.write(float(int(i%13)-6)/32.f));
-        CHECK(d.pushAfterWrite(h));CHECK(f.pushAfterWrite(h));CHECK(n.pushAfterWrite(h));CHECK(left.discontinuityEpoch()==marker);}
+        CHECK(d.pushAfterWrite(h));CHECK(f.pushAfterWrite(h));CHECK(n.pushAfterWrite(h));CHECK(left.discontinuityEpoch()==marker);
+        CHECK(preparedD.pushAfterWrite(h));CHECK(preparedF.pushAfterWrite(h));CHECK(preparedN.pushAfterWrite(h));}
+    std::size_t preparedHits=0;
     for(double age:{32.,32.5,64.125,126.75}){F::Values portable{},neon{};
         CHECK(f.tryRead(h,age,portable));CHECK(n.tryRead(h,age,neon));
-        for(std::size_t c=0;c<2;++c)CHECK(bits(portable[c])==bits(neon[c]));}
+        for(std::size_t c=0;c<2;++c)CHECK(bits(portable[c])==bits(neon[c]));
+        const auto comparePrepared=[&](const auto& cache){F::Values values{123.,-321.};CHECK(cache.tryRead(h,age,values));
+            for(std::size_t c=0;c<2;++c)CHECK(bits(values[c])==bits(portable[c]));};
+        comparePrepared(preparedF);comparePrepared(preparedN);
+        D::Values originalD{123.,-321.},candidateD=originalD;
+        const bool originalOkay=d.tryRead(h,age,originalD),preparedOkay=preparedD.tryRead(h,age,candidateD);
+        CHECK(originalOkay==preparedOkay);preparedHits+=preparedOkay;
+        for(std::size_t c=0;c<2;++c)CHECK(bits(originalD[c])==bits(candidateD[c]));}
+    CHECK(preparedHits>0);
     CHECK(left.reset());CHECK(left.discontinuityEpoch()==left.epoch());CHECK(left.discontinuityEpoch()!=marker);
     D::Values output{123.,-321.},guard=output;CHECK(!d.tryRead(h,64.5,output)&&output==guard);
+    output=guard;CHECK(!preparedD.tryRead(h,64.5,output)&&output==guard);CHECK(preparedD.reset(h));
+    output=guard;CHECK(!preparedD.tryRead(h,64.5,output)&&output==guard);
     CHECK(left.write(.25f));CHECK(right.write(-.25f));CHECK(d.pushAfterWrite(h));
     output=guard;CHECK(!d.tryRead(h,64.5,output)&&output==guard);
     // A small public epoch makes nonwrapping exhaustion practical to exercise.

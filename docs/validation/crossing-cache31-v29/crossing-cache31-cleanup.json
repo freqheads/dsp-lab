@@ -1,0 +1,37 @@
+{
+  "schema": "crossing-cache31-cleanup-v1",
+  "known_workspace_exists": {
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg": false,
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok": false,
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-uzzfgmk5": false,
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd": false,
+    "-DDSP_LAB_CROSSING_REFERENCE_HEADER=\"/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-x2le2uir": false,
+    "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-aha3bodg": false,
+    "-I/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-cjkf4c1_": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-6dtouv6j": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-c2l4o2qg": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-dh1u1uiy": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-edzelzok": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-j4ei3il0": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-no9ptosh": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-rgpf_c2r": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-tnsa7kw7": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-uzzfgmk5": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-wwatkdkd": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-x2le2uir": false,
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-y4tt22p1": false
+  },
+  "all_known_workspaces_absent": true,
+  "removed_owned_bytecode_caches": [
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31/src/dsp_lab/__pycache__",
+      "logical_bytes": 39781
+    },
+    {
+      "path": "/private/tmp/dsp-lab-crossing-cache31/tests/__pycache__",
+      "logical_bytes": 12739
+    }
+  ],
+  "remaining_owned_bytecode_caches": [],
+  "source_clone_retained": "Unique uncommitted maintained source/docs/tests and Git store retained for parent review. No generated binaries/assembly/cache roots retained."
+}

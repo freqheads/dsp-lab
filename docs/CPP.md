@@ -5,9 +5,18 @@ DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
 projects; reusable mechanisms compose the shared runtime. A Python installation needs no C++ compiler.
 
+The optional [blocked rolling YIN API](api/blocked-yin.md) groups positive
+eight-sample difference sums and reconstructs current-window query edges.
+It deliberately changes accumulation; it neither replaces existing trackers
+nor shortens the configured acquisition history. Select it explicitly and
+qualify the complete consumer before claiming sound or callback improvements.
+
 For bounded, past-only crossing and waveform-repeat evidence, include the
 opt-in [period-hints API](api/period-hints.md). It reports period support and
 ambiguity without selecting a fundamental, shaping input or producing audio.
+Its optional `pushWithVerificationScratch` entry point borrows setup-owned pair
+storage per call; ordinary pushes and null/short-storage fallbacks retain the
+literal verifier. See the guide for capacity, ownership and numerical limits.
 
 For an optional order-24 Burg predictor fit using caller-owned fixed scratch,
 include the [Burg LPC API](api/burg-lpc.md). It returns the existing `LpcModel`
@@ -177,8 +186,37 @@ display bandwidth, power/dB units, or a temporal response. See the
 
 ## Performance building blocks
 
+The optional `<dsp_lab/callback_cadence.hpp>` supplies a positive-period,
+absolute steady-clock release schedule for experiments. Waiting is outside
+measurement; records expose scheduled/actual/deadline timestamps and lateness.
+Overdue releases are preserved; a planned no-callback pause requires explicit
+rebase. See [units, rounding, ownership and errors](api/callback-cadence.md).
+It uses the existing `DSPLab::analysis` include target independently of DSP.
+
 [Paired double arithmetic, exact zero-input certificates and serial process timing](RUNTIME_PERFORMANCE.md) document their policies, ownership, examples and limits. These are opt-in APIs; existing kernels and consumer behavior are unchanged.
 
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+The optional [actual-thread observation API](api/thread-observation.md) adds
+native TID/core validity and worker-only read-only Linux scheduling snapshots.
+
+## Optional compact spline preparation
+
+The [compact RNE spline API](api/spline-compact.md) adds an explicit fixed-storage factor owner to `runtime_spline.hpp`. Use [cpp_spline_compact.cpp](../examples/cpp_spline_compact.cpp) for a standalone example. No target flag, external library or automatic replacement is introduced; ordinary spline defaults remain unchanged.
+
+The optional [bounded normal-input exponential](api/bounded-exp.md) is a separate experimental header. It requires native binary64, explicit failure fallback and reviewed FP settings; it is not included as a default math backend.
+
+Optional C++ exact value reuse is documented in the [exact unary cache API](api/exact-unary-cache.md).
+
+For explicit normal-domain magnitude approximation, include
+`<dsp_lab/runtime_bounded_hypot.hpp>` and follow the
+[bounded hypot contract](api/bounded-hypot.md). CMake builds the standalone
+`dsp-lab-bounded-hypot-example` when examples are enabled. The aggregate runtime
+header and existing magnitude operations remain unchanged.
+
+For explicit causal FFT raw differences and experimental pitch resolution,
+include `<dsp_lab/runtime_fft_yin.hpp>` and read the [FFT-YIN contract](api/fft-yin.md).
+`cpp_fft_yin.cpp` uses a setup-derived explicit owner and no Python runtime.
+The CMake example target is `dsp-lab-fft-yin-example`; ordinary tracker and
+aggregate runtime headers do not opt in automatically.

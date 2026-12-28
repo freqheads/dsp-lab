@@ -1,0 +1,15 @@
+{
+  "schema": "dsp-lab-blocked32-corrected-api-tool-observation-v1",
+  "evidence_kind": "Root transcription of the observed exec_command result; not a rerun or a claimed subprocess-generated receipt",
+  "command": "/private/tmp/dsp-lab-blocked-yin33-env/bin/python -B /private/tmp/dsp-lab-blocked-yin33-integration/tools/build_api_docs.py --output /private/tmp/dsp-lab-blocked-yin33-integration/docs --check",
+  "observed_tool_result": {
+    "chunk_id": "eaaf4c",
+    "wall_time_seconds": 0.170334792,
+    "exit_code": 0,
+    "original_token_count": 8,
+    "output": "87 public symbols documented\n"
+  },
+  "prior_failure": "history/api01-version-index/api-check.json",
+  "correction": "Generated package version metadata dev31 to dev32 only; all87 symbol records and reference.md unchanged",
+  "current_api_index_sha256": "7e8c903818c9e68071d86fac6bc9640ea601ed5c2e44446faba2680b83f1d542"
+}

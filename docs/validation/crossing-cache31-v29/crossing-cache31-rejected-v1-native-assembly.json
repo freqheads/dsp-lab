@@ -1,0 +1,126 @@
+{
+  "schema": "crossing-cache31-assembly-v1",
+  "status": "rejected-v1-default-inspection",
+  "source_sha256": "3d49decaa3874a2d70953be4b461072eab5a6e04a59c4214dc9b24f3e7f5a196",
+  "header_sha256": "15523512b01b9b1d99b728560671f33db9eafdfb97b8398197fc8394b8942a15",
+  "timed": false,
+  "argv": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-isystem",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "-Isrc/dsp_lab/include",
+    "-S",
+    "/private/tmp/dsp-lab-crossing-cache31/tests/cpp/runtime_period_hints_cache_assembly.cpp",
+    "-o",
+    "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-j4ei3il0/native-default.s"
+  ],
+  "returncode": 0,
+  "diagnostics": "",
+  "assembly_sha256": "5767afb1a8106e9321481de6817d7e286e80404b9d38dba2a12003c454caacc1",
+  "functions": {
+    "_crossing_literal_verify": {
+      "assembly": "_crossing_literal_verify:               ; @crossing_literal_verify\n\t.cfi_startproc\n; %bb.0:\n\tb\t__ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 0,
+        "fmadd": 0,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 0,
+        "fsub": 0,
+        "fmul": 0,
+        "ldr": 0,
+        "str": 0,
+        "ldp": 0,
+        "stp": 0
+      }
+    },
+    "__ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE": {
+      "assembly": "__ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE: ; @_ZNK7dsp_lab7runtime19CrossingPeriodHints6verifyERNS0_23CrossingPeriodCandidateE\n\t.cfi_startproc\n; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]\n\tucvtf\td3, d3\n\tfcmp\td1, d3\n\tfcsel\td3, d3, d1, gt\n\tfcmp\td1, d2\n\tfcsel\td1, d2, d3, mi\n\tfcvtzu\tx8, d1\n\tfrintm\td1, d0\n\tfcvtmu\tx9, d0\n\tfcvtzu\td1, d1\n\tucvtf\td1, d1\n\tfsub\td0, d0, d1\n\tstr\tx8, [x1, #48]\n\tfcmp\td0, #0.0\n\tcinc\tx10, x9, gt\n\tldr\tx11, [x0, #680]\n\tadd\tx10, x10, x8\n\tcmp\tx11, x10\n\tstr\tx10, [x1, #64]\n\tb.lo\tLBB1_21\n; %bb.1:\n\tstr\tx8, [x1, #56]\n\tcbz\tx8, LBB1_21\n; %bb.2:\n\tmov\tx10, #0                         ; =0x0\n\tldr\tx11, [x0, #1568]\n\tldr\tx12, [x0, #136]\n\tneg\tx13, x9\n\tmovi.2d\tv1, #0000000000000000\n\tmov\tx14, #-1                        ; =0xffffffffffffffff\n\tb\tLBB1_6\nLBB1_3:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tadd\tx16, x17, x16, asr #3\n\tadd\tx17, x13, x14\n\tadd\tx16, x17, x16\n\tsub\tx16, x16, #1\nLBB1_4:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x16, lsl #3]\n\tfsub\td3, d3, d2\n\tfmadd\td2, d0, d3, d2\nLBB1_5:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td3, [x12, x15, lsl #3]\n\tfabs\td3, d3\n\tfabs\td2, d2\n\tfcmp\td3, d2\n\tfcsel\td2, d2, d3, mi\n\tfcmp\td1, d2\n\tfcsel\td1, d2, d1, mi\n\tadd\tx10, x10, #1\n\tsub\tx14, x14, #1\n\tadd\tx15, x8, x14\n\tcmn\tx15, #1\n\tb.eq\tLBB1_20\nLBB1_6:                                 ; =>This Inner Loop Header: Depth=1\n\tmov\tx16, x11\n\tcbnz\tx11, LBB1_8\n; %bb.7:                                ;   in Loop: Header=BB1_6 Depth=1\n\tldp\tx16, x15, [x0, #136]\n\tsub\tx15, x15, x16\n\tasr\tx16, x15, #3\nLBB1_8:                                 ;   in Loop: Header=BB1_6 Depth=1\n\tsub\tx15, x16, #1\n\tsubs\tx15, x15, x10\n\tb.hs\tLBB1_10\n; %bb.9:                                ;   in Loop: Header=BB1_6 Depth=1\n\tldr\tx15, [x0, #144]\n\tsub\tx15, x15, x12\n\tadd\tx15, x16, x15, asr #3\n\tadd\tx15, x14, x15\nLBB1_10:                                ;   in Loop: Header=BB1_6 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_12\n; %bb.11:                               ;   in Loop: Header=BB1_6 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tasr\tx17, x16, #3\nLBB1_12:                                ;   in Loop: Header=BB1_6 Depth=1\n\tsub\tx2, x17, #1\n\tadd\tx16, x10, x9\n\tcmp\tx16, x2\n\tb.ls\tLBB1_14\n; %bb.13:                               ;   in Loop: Header=BB1_6 Depth=1\n\tldr\tx2, [x0, #144]\n\tsub\tx2, x2, x12\n\tadd\tx17, x17, x2, asr #3\n\tadd\tx2, x13, x14\n\tadd\tx17, x2, x17\n\tb\tLBB1_15\nLBB1_14:                                ;   in Loop: Header=BB1_6 Depth=1\n\tsub\tx17, x2, x16\nLBB1_15:                                ;   in Loop: Header=BB1_6 Depth=1\n\tldr\td2, [x12, x17, lsl #3]\n\tfcmp\td0, #0.0\n\tb.eq\tLBB1_5\n; %bb.16:                               ;   in Loop: Header=BB1_6 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_18\n; %bb.17:                               ;   in Loop: Header=BB1_6 Depth=1\n\tldr\tx17, [x0, #144]\n\tsub\tx17, x17, x12\n\tasr\tx17, x17, #3\nLBB1_18:                                ;   in Loop: Header=BB1_6 Depth=1\n\tadd\tx2, x9, x10\n\tadd\tx3, x2, #1\n\tsub\tx2, x17, #1\n\tcmp\tx3, x2\n\tb.hi\tLBB1_3\n; %bb.19:                               ;   in Loop: Header=BB1_6 Depth=1\n\tadd\tx16, x16, #1\n\tsub\tx16, x2, x16\n\tb\tLBB1_4\nLBB1_20:\n\tfcmp\td1, #0.0\n\tb.ne\tLBB1_22\nLBB1_21:\n\tret\nLBB1_22:\n\tmov\tx10, #0                         ; =0x0\n\tucvtf\td2, x8\n\tldr\tx11, [x0, #1568]\n\tfadd\td3, d2, d2\n\tldr\tx12, [x0, #136]\n\tneg\tx13, x9\n\tmovi.2d\tv2, #0000000000000000\n\tmov\tx14, #-1                        ; =0xffffffffffffffff\n\tb\tLBB1_26\nLBB1_23:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tadd\tx16, x17, x16, asr #3\n\tadd\tx17, x13, x14\n\tadd\tx16, x17, x16\n\tsub\tx16, x16, #1\nLBB1_24:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x16, lsl #3]\n\tfsub\td5, d5, d4\n\tfmadd\td4, d0, d5, d4\nLBB1_25:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td5, [x12, x15, lsl #3]\n\tfdiv\td5, d5, d1\n\tfdiv\td4, d4, d1\n\tfadd\td4, d5, d4\n\tfdiv\td4, d4, d3\n\tfadd\td2, d2, d4\n\tadd\tx10, x10, #1\n\tsub\tx14, x14, #1\n\tadd\tx15, x8, x14\n\tcmn\tx15, #1\n\tb.eq\tLBB1_40\nLBB1_26:                                ; =>This Inner Loop Header: Depth=1\n\tmov\tx16, x11\n\tcbnz\tx11, LBB1_28\n; %bb.27:                               ;   in Loop: Header=BB1_26 Depth=1\n\tldp\tx16, x15, [x0, #136]\n\tsub\tx15, x15, x16\n\tasr\tx16, x15, #3\nLBB1_28:                                ;   in Loop: Header=BB1_26 Depth=1\n\tsub\tx15, x16, #1\n\tsubs\tx15, x15, x10\n\tb.hs\tLBB1_30\n; %bb.29:                               ;   in Loop: Header=BB1_26 Depth=1\n\tldr\tx15, [x0, #144]\n\tsub\tx15, x15, x12\n\tadd\tx15, x16, x15, asr #3\n\tadd\tx15, x14, x15\nLBB1_30:                                ;   in Loop: Header=BB1_26 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_32\n; %bb.31:                               ;   in Loop: Header=BB1_26 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tasr\tx17, x16, #3\nLBB1_32:                                ;   in Loop: Header=BB1_26 Depth=1\n\tsub\tx2, x17, #1\n\tadd\tx16, x10, x9\n\tcmp\tx16, x2\n\tb.ls\tLBB1_34\n; %bb.33:                               ;   in Loop: Header=BB1_26 Depth=1\n\tldr\tx2, [x0, #144]\n\tsub\tx2, x2, x12\n\tadd\tx17, x17, x2, asr #3\n\tadd\tx2, x13, x14\n\tadd\tx17, x2, x17\n\tb\tLBB1_35\nLBB1_34:                                ;   in Loop: Header=BB1_26 Depth=1\n\tsub\tx17, x2, x16\nLBB1_35:                                ;   in Loop: Header=BB1_26 Depth=1\n\tldr\td4, [x12, x17, lsl #3]\n\tfcmp\td0, #0.0\n\tb.eq\tLBB1_25\n; %bb.36:                               ;   in Loop: Header=BB1_26 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_38\n; %bb.37:                               ;   in Loop: Header=BB1_26 Depth=1\n\tldr\tx17, [x0, #144]\n\tsub\tx17, x17, x12\n\tasr\tx17, x17, #3\nLBB1_38:                                ;   in Loop: Header=BB1_26 Depth=1\n\tadd\tx2, x9, x10\n\tadd\tx3, x2, #1\n\tsub\tx2, x17, #1\n\tcmp\tx3, x2\n\tb.hi\tLBB1_23\n; %bb.39:                               ;   in Loop: Header=BB1_26 Depth=1\n\tadd\tx16, x16, #1\n\tsub\tx16, x2, x16\n\tb\tLBB1_24\nLBB1_40:\n\tmov\tx10, #0                         ; =0x0\n\tldr\tx11, [x0, #1568]\n\tldr\tx12, [x0, #136]\n\tneg\tx13, x9\n\tmovi.2d\tv3, #0000000000000000\n\tmov\tx14, #-1                        ; =0xffffffffffffffff\n\tmovi.2d\tv4, #0000000000000000\n\tb\tLBB1_44\nLBB1_41:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tadd\tx16, x17, x16, asr #3\n\tadd\tx17, x13, x14\n\tadd\tx16, x17, x16\n\tsub\tx16, x16, #1\nLBB1_42:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x16, lsl #3]\n\tfsub\td6, d6, d5\n\tfmadd\td5, d0, d6, d5\nLBB1_43:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td6, [x12, x15, lsl #3]\n\tfdiv\td6, d6, d1\n\tfsub\td6, d6, d2\n\tfdiv\td5, d5, d1\n\tfsub\td5, d5, d2\n\tfsub\td7, d6, d5\n\tfmadd\td4, d7, d7, d4\n\tfmul\td5, d5, d5\n\tfmadd\td5, d6, d6, d5\n\tfadd\td3, d3, d5\n\tadd\tx10, x10, #1\n\tsub\tx14, x14, #1\n\tadd\tx15, x8, x14\n\tcmn\tx15, #1\n\tb.eq\tLBB1_58\nLBB1_44:                                ; =>This Inner Loop Header: Depth=1\n\tmov\tx16, x11\n\tcbnz\tx11, LBB1_46\n; %bb.45:                               ;   in Loop: Header=BB1_44 Depth=1\n\tldp\tx16, x15, [x0, #136]\n\tsub\tx15, x15, x16\n\tasr\tx16, x15, #3\nLBB1_46:                                ;   in Loop: Header=BB1_44 Depth=1\n\tsub\tx15, x16, #1\n\tsubs\tx15, x15, x10\n\tb.hs\tLBB1_48\n; %bb.47:                               ;   in Loop: Header=BB1_44 Depth=1\n\tldr\tx15, [x0, #144]\n\tsub\tx15, x15, x12\n\tadd\tx15, x16, x15, asr #3\n\tadd\tx15, x14, x15\nLBB1_48:                                ;   in Loop: Header=BB1_44 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_50\n; %bb.49:                               ;   in Loop: Header=BB1_44 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tasr\tx17, x16, #3\nLBB1_50:                                ;   in Loop: Header=BB1_44 Depth=1\n\tsub\tx2, x17, #1\n\tadd\tx16, x10, x9\n\tcmp\tx16, x2\n\tb.ls\tLBB1_52\n; %bb.51:                               ;   in Loop: Header=BB1_44 Depth=1\n\tldr\tx2, [x0, #144]\n\tsub\tx2, x2, x12\n\tadd\tx17, x17, x2, asr #3\n\tadd\tx2, x13, x14\n\tadd\tx17, x2, x17\n\tb\tLBB1_53\nLBB1_52:                                ;   in Loop: Header=BB1_44 Depth=1\n\tsub\tx17, x2, x16\nLBB1_53:                                ;   in Loop: Header=BB1_44 Depth=1\n\tldr\td5, [x12, x17, lsl #3]\n\tfcmp\td0, #0.0\n\tb.eq\tLBB1_43\n; %bb.54:                               ;   in Loop: Header=BB1_44 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB1_56\n; %bb.55:                               ;   in Loop: Header=BB1_44 Depth=1\n\tldr\tx17, [x0, #144]\n\tsub\tx17, x17, x12\n\tasr\tx17, x17, #3\nLBB1_56:                                ;   in Loop: Header=BB1_44 Depth=1\n\tadd\tx2, x9, x10\n\tadd\tx3, x2, #1\n\tsub\tx2, x17, #1\n\tcmp\tx3, x2\n\tb.hi\tLBB1_41\n; %bb.57:                               ;   in Loop: Header=BB1_44 Depth=1\n\tadd\tx16, x16, #1\n\tsub\tx16, x2, x16\n\tb\tLBB1_42\nLBB1_58:\n\tfmov\tx9, d3\n\tand\tx8, x9, #0x7fffffffffffffff\n\tmov\tx10, #-4503599627370496         ; =0xfff0000000000000\n\tadd\tx8, x8, x10\n\tlsr\tx10, x8, #53\n\tsub\tx11, x9, #1\n\tfmov\tx8, d4\n\tand\tx8, x8, #0x7fffffffffffffff\n\tmov\tx12, #9218868437227405312       ; =0x7ff0000000000000\n\tcmp\tx8, x12\n\tcset\tw8, lt\n\tcmp\tx9, #0\n\tmov\tw9, #1022                       ; =0x3fe\n\tccmp\tx10, x9, #2, ge\n\tmov\tx9, #4503599627370494           ; =0xffffffffffffe\n\tccmp\tx11, x9, #0, hi\n\tb.hi\tLBB1_21\n; %bb.59:\n\ttbz\tw8, #0, LBB1_21\n; %bb.60:\n\tfdiv\td0, d4, d3\n\tfmov\td1, #2.00000000\n\tfcmp\td0, d1\n\tfcsel\td1, d1, d0, gt\n\tfcmp\td0, #0.0\n\tmovi.2d\tv0, #0000000000000000\n\tfcsel\td1, d0, d1, mi\n\tfmov\td2, #1.00000000\n\tfsub\td2, d2, d1\n\tfmaxnm\td0, d2, d0\n\tstp\td1, d0, [x1, #80]\n\tmov\tw8, #1                          ; =0x1\n\tstrb\tw8, [x1, #72]\n\tret\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 6,
+        "fmadd": 5,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 4,
+        "fsub": 8,
+        "fmul": 2,
+        "ldr": 33,
+        "str": 3,
+        "ldp": 4,
+        "stp": 1
+      }
+    },
+    "_crossing_cached_verify": {
+      "assembly": "_crossing_cached_verify:                ; @crossing_cached_verify\n\t.cfi_startproc\n; %bb.0:\n\tb\t__ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 0,
+        "fmadd": 0,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 0,
+        "fsub": 0,
+        "fmul": 0,
+        "ldr": 0,
+        "str": 0,
+        "ldp": 0,
+        "stp": 0
+      }
+    },
+    "__ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE": {
+      "assembly": "__ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE: ; @_ZNK7dsp_lab7runtime19CrossingPeriodHints12verifyCachedERNS0_23CrossingPeriodCandidateENS0_27CrossingVerificationScratchE\n\t.cfi_startproc\n; %bb.0:\n\tldr\td0, [x1]\n\tldp\td1, d2, [x0, #104]\n\tfmul\td1, d0, d1\n\tfrintp\td1, d1\n\tucvtf\td2, d2\n\tldr\td3, [x0, #120]\n\tucvtf\td3, d3\n\tfcmp\td1, d3\n\tfcsel\td3, d3, d1, gt\n\tfcmp\td1, d2\n\tfcsel\td1, d2, d3, mi\n\tfcvtzu\tx8, d1\n\tfrintm\td1, d0\n\tfcvtmu\tx9, d0\n\tfcvtzu\td1, d1\n\tucvtf\td1, d1\n\tfsub\td0, d0, d1\n\tstr\tx8, [x1, #48]\n\tfcmp\td0, #0.0\n\tcinc\tx10, x9, gt\n\tldr\tx11, [x0, #680]\n\tadd\tx10, x10, x8\n\tcmp\tx11, x10\n\tstr\tx10, [x1, #64]\n\tb.lo\tLBB3_21\n; %bb.1:\n\tstr\tx8, [x1, #56]\n\tcbz\tx8, LBB3_21\n; %bb.2:\n\tmov\tx10, #0                         ; =0x0\n\tldr\tx11, [x0, #1568]\n\tldr\tx12, [x0, #136]\n\tadd\tx13, x2, #8\n\tneg\tx14, x9\n\tmovi.2d\tv1, #0000000000000000\n\tmov\tx15, #-1                        ; =0xffffffffffffffff\n\tb\tLBB3_6\nLBB3_3:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tadd\tx16, x17, x16, asr #3\n\tadd\tx17, x14, x15\n\tadd\tx16, x17, x16\n\tsub\tx16, x16, #1\nLBB3_4:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tldr\td4, [x12, x16, lsl #3]\n\tfsub\td4, d4, d3\n\tfmadd\td3, d0, d4, d3\nLBB3_5:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tstr\td3, [x13], #16\n\tfabs\td2, d2\n\tfabs\td3, d3\n\tfcmp\td2, d3\n\tfcsel\td2, d3, d2, mi\n\tfcmp\td1, d2\n\tfcsel\td1, d2, d1, mi\n\tadd\tx10, x10, #1\n\tsub\tx15, x15, #1\n\tadd\tx16, x8, x15\n\tcmn\tx16, #1\n\tb.eq\tLBB3_20\nLBB3_6:                                 ; =>This Inner Loop Header: Depth=1\n\tmov\tx16, x11\n\tcbnz\tx11, LBB3_8\n; %bb.7:                                ;   in Loop: Header=BB3_6 Depth=1\n\tldp\tx17, x16, [x0, #136]\n\tsub\tx16, x16, x17\n\tasr\tx16, x16, #3\nLBB3_8:                                 ;   in Loop: Header=BB3_6 Depth=1\n\tsub\tx17, x16, #1\n\tsubs\tx17, x17, x10\n\tb.hs\tLBB3_10\n; %bb.9:                                ;   in Loop: Header=BB3_6 Depth=1\n\tldr\tx17, [x0, #144]\n\tsub\tx17, x17, x12\n\tadd\tx16, x16, x17, asr #3\n\tadd\tx17, x15, x16\nLBB3_10:                                ;   in Loop: Header=BB3_6 Depth=1\n\tldr\td2, [x12, x17, lsl #3]\n\tstur\td2, [x13, #-8]\n\tmov\tx17, x11\n\tcbnz\tx11, LBB3_12\n; %bb.11:                               ;   in Loop: Header=BB3_6 Depth=1\n\tldr\tx16, [x0, #144]\n\tsub\tx16, x16, x12\n\tasr\tx17, x16, #3\nLBB3_12:                                ;   in Loop: Header=BB3_6 Depth=1\n\tsub\tx3, x17, #1\n\tadd\tx16, x10, x9\n\tcmp\tx16, x3\n\tb.ls\tLBB3_14\n; %bb.13:                               ;   in Loop: Header=BB3_6 Depth=1\n\tldr\tx3, [x0, #144]\n\tsub\tx3, x3, x12\n\tadd\tx17, x17, x3, asr #3\n\tadd\tx3, x14, x15\n\tadd\tx17, x3, x17\n\tb\tLBB3_15\nLBB3_14:                                ;   in Loop: Header=BB3_6 Depth=1\n\tsub\tx17, x3, x16\nLBB3_15:                                ;   in Loop: Header=BB3_6 Depth=1\n\tldr\td3, [x12, x17, lsl #3]\n\tfcmp\td0, #0.0\n\tb.eq\tLBB3_5\n; %bb.16:                               ;   in Loop: Header=BB3_6 Depth=1\n\tmov\tx17, x11\n\tcbnz\tx11, LBB3_18\n; %bb.17:                               ;   in Loop: Header=BB3_6 Depth=1\n\tldr\tx17, [x0, #144]\n\tsub\tx17, x17, x12\n\tasr\tx17, x17, #3\nLBB3_18:                                ;   in Loop: Header=BB3_6 Depth=1\n\tadd\tx3, x9, x10\n\tadd\tx4, x3, #1\n\tsub\tx3, x17, #1\n\tcmp\tx4, x3\n\tb.hi\tLBB3_3\n; %bb.19:                               ;   in Loop: Header=BB3_6 Depth=1\n\tadd\tx16, x16, #1\n\tsub\tx16, x3, x16\n\tb\tLBB3_4\nLBB3_20:\n\tfcmp\td1, #0.0\n\tb.ne\tLBB3_22\nLBB3_21:\n\tret\nLBB3_22:\n\tucvtf\td0, x8\n\tfadd\td2, d0, d0\n\tcmp\tx8, #8\n\tb.hs\tLBB3_24\n; %bb.23:\n\tmov\tx9, #0                          ; =0x0\n\tmovi.2d\tv0, #0000000000000000\n\tb\tLBB3_27\nLBB3_24:\n\tdup.2d\tv3, v2[0]\n\tand\tx9, x8, #0xfffffffffffffff8\n\tdup.2d\tv4, v1[0]\n\tadd\tx10, x2, #64\n\tmovi.2d\tv0, #0000000000000000\n\tmov\tx11, x9\nLBB3_25:                                ; =>This Inner Loop Header: Depth=1\n\tsub\tx12, x10, #64\n\tld2.2d\t{ v5, v6 }, [x12]\n\tsub\tx13, x10, #32\n\tld2.2d\t{ v16, v17 }, [x13]\n\tmov\tx14, x10\n\tld2.2d\t{ v18, v19 }, [x14], #32\n\tld2.2d\t{ v20, v21 }, [x14]\n\tfdiv.2d\tv22, v5, v4\n\tfdiv.2d\tv23, v6, v4\n\tst2.2d\t{ v22, v23 }, [x12]\n\tfdiv.2d\tv5, v16, v4\n\tfdiv.2d\tv6, v17, v4\n\tst2.2d\t{ v5, v6 }, [x13]\n\tfdiv.2d\tv16, v18, v4\n\tfdiv.2d\tv17, v19, v4\n\tst2.2d\t{ v16, v17 }, [x10]\n\tfdiv.2d\tv18, v20, v4\n\tfdiv.2d\tv19, v21, v4\n\tst2.2d\t{ v18, v19 }, [x14]\n\tfadd.2d\tv7, v22, v23\n\tfadd.2d\tv5, v5, v6\n\tfadd.2d\tv6, v16, v17\n\tfadd.2d\tv16, v18, v19\n\tfdiv.2d\tv7, v7, v3\n\tmov\td17, v7[1]\n\tfdiv.2d\tv5, v5, v3\n\tmov\td18, v5[1]\n\tfdiv.2d\tv6, v6, v3\n\tmov\td19, v6[1]\n\tfdiv.2d\tv16, v16, v3\n\tmov\td20, v16[1]\n\tfadd\td0, d0, d7\n\tfadd\td0, d0, d17\n\tfadd\td0, d0, d5\n\tfadd\td0, d0, d18\n\tfadd\td0, d0, d6\n\tfadd\td0, d0, d19\n\tfadd\td0, d0, d16\n\tfadd\td0, d0, d20\n\tadd\tx10, x10, #128\n\tsubs\tx11, x11, #8\n\tb.ne\tLBB3_25\n; %bb.26:\n\tcmp\tx9, x8\n\tb.eq\tLBB3_29\nLBB3_27:\n\tdup.2d\tv1, v1[0]\n\tsub\tx10, x8, x9\n\tadd\tx9, x2, x9, lsl #4\nLBB3_28:                                ; =>This Inner Loop Header: Depth=1\n\tldr\tq3, [x9]\n\tfdiv.2d\tv3, v3, v1\n\tstr\tq3, [x9], #16\n\tfaddp.2d\td3, v3\n\tfdiv\td3, d3, d2\n\tfadd\td0, d0, d3\n\tsubs\tx10, x10, #1\n\tb.ne\tLBB3_28\nLBB3_29:\n\tcmp\tx8, #8\n\tb.hs\tLBB3_31\n; %bb.30:\n\tmov\tx9, #0                          ; =0x0\n\tmovi.2d\tv1, #0000000000000000\n\tmovi.2d\tv2, #0000000000000000\n\tb\tLBB3_34\nLBB3_31:\n\tand\tx9, x8, #0xfffffffffffffff8\n\tdup.2d\tv3, v0[0]\n\tadd\tx10, x2, #64\n\tmovi.2d\tv1, #0000000000000000\n\tmov\tx11, x9\n\tmovi.2d\tv2, #0000000000000000\nLBB3_32:                                ; =>This Inner Loop Header: Depth=1\n\tsub\tx12, x10, #64\n\tld2.2d\t{ v4, v5 }, [x12]\n\tsub\tx12, x10, #32\n\tld2.2d\t{ v6, v7 }, [x12]\n\tmov\tx12, x10\n\tld2.2d\t{ v16, v17 }, [x12], #32\n\tld2.2d\t{ v18, v19 }, [x12]\n\tfsub.2d\tv20, v4, v3\n\tfsub.2d\tv21, v6, v3\n\tfsub.2d\tv22, v16, v3\n\tfsub.2d\tv23, v18, v3\n\tfsub.2d\tv4, v5, v3\n\tfsub.2d\tv5, v7, v3\n\tfsub.2d\tv6, v17, v3\n\tfsub.2d\tv7, v19, v3\n\tfsub.2d\tv16, v20, v4\n\tfsub.2d\tv17, v21, v5\n\tfsub.2d\tv18, v22, v6\n\tfsub.2d\tv19, v23, v7\n\tfmul.2d\tv16, v16, v16\n\tmov\td24, v16[1]\n\tfmul.2d\tv17, v17, v17\n\tmov\td25, v17[1]\n\tfmul.2d\tv18, v18, v18\n\tmov\td26, v18[1]\n\tfmul.2d\tv19, v19, v19\n\tmov\td27, v19[1]\n\tfmul.2d\tv4, v4, v4\n\tfmul.2d\tv5, v5, v5\n\tfmul.2d\tv6, v6, v6\n\tfmul.2d\tv7, v7, v7\n\tfmla.2d\tv4, v20, v20\n\tmov\td20, v4[1]\n\tfmla.2d\tv5, v21, v21\n\tmov\td21, v5[1]\n\tfmla.2d\tv6, v22, v22\n\tmov\td22, v6[1]\n\tfmla.2d\tv7, v23, v23\n\tmov\td23, v7[1]\n\tfadd\td1, d1, d4\n\tfadd\td1, d1, d20\n\tfadd\td1, d1, d5\n\tfadd\td1, d1, d21\n\tfadd\td1, d1, d6\n\tfadd\td1, d1, d22\n\tfadd\td1, d1, d7\n\tfadd\td1, d1, d23\n\tfadd\td2, d2, d16\n\tfadd\td2, d2, d24\n\tfadd\td2, d2, d17\n\tfadd\td2, d2, d25\n\tfadd\td2, d2, d18\n\tfadd\td2, d2, d26\n\tfadd\td2, d2, d19\n\tfadd\td2, d2, d27\n\tadd\tx10, x10, #128\n\tsubs\tx11, x11, #8\n\tb.ne\tLBB3_32\n; %bb.33:\n\tcmp\tx9, x8\n\tb.eq\tLBB3_36\nLBB3_34:\n\tsub\tx8, x8, x9\n\tadd\tx9, x2, x9, lsl #4\n\tadd\tx9, x9, #8\nLBB3_35:                                ; =>This Inner Loop Header: Depth=1\n\tldp\td3, d4, [x9, #-8]\n\tfsub\td3, d3, d0\n\tfsub\td4, d4, d0\n\tfsub\td5, d3, d4\n\tfmadd\td2, d5, d5, d2\n\tfmul\td4, d4, d4\n\tfmadd\td3, d3, d3, d4\n\tfadd\td1, d1, d3\n\tadd\tx9, x9, #16\n\tsubs\tx8, x8, #1\n\tb.ne\tLBB3_35\nLBB3_36:\n\tfmov\tx9, d1\n\tand\tx8, x9, #0x7fffffffffffffff\n\tmov\tx10, #-4503599627370496         ; =0xfff0000000000000\n\tadd\tx8, x8, x10\n\tlsr\tx10, x8, #53\n\tsub\tx11, x9, #1\n\tfmov\tx8, d2\n\tand\tx8, x8, #0x7fffffffffffffff\n\tmov\tx12, #9218868437227405312       ; =0x7ff0000000000000\n\tcmp\tx8, x12\n\tcset\tw8, lt\n\tcmp\tx9, #0\n\tmov\tw9, #1022                       ; =0x3fe\n\tccmp\tx10, x9, #2, ge\n\tmov\tx9, #4503599627370494           ; =0xffffffffffffe\n\tccmp\tx11, x9, #0, hi\n\tb.hi\tLBB3_21\n; %bb.37:\n\ttbz\tw8, #0, LBB3_21\n; %bb.38:\n\tfdiv\td0, d2, d1\n\tfmov\td1, #2.00000000\n\tfcmp\td0, d1\n\tfcsel\td1, d1, d0, gt\n\tfcmp\td0, #0.0\n\tmovi.2d\tv0, #0000000000000000\n\tfcsel\td1, d0, d1, mi\n\tfmov\td2, #1.00000000\n\tfsub\td2, d2, d1\n\tfmaxnm\td0, d2, d0\n\tstp\td1, d0, [x1, #80]\n\tmov\tw8, #1                          ; =0x1\n\tstrb\tw8, [x1, #72]\n\tret\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 2,
+        "fmadd": 3,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 27,
+        "fsub": 6,
+        "fmul": 2,
+        "ldr": 14,
+        "str": 5,
+        "ldp": 3,
+        "stp": 1
+      }
+    },
+    "_crossing_default_push": {
+      "assembly": "_crossing_default_push:                 ; @crossing_default_push\n\t.cfi_startproc\n; %bb.0:\n\tmov\tx1, #0                          ; =0x0\n\tmov\tx2, #0                          ; =0x0\n\tb\t__ZN7dsp_lab7runtime19CrossingPeriodHints8pushImplEdNS0_27CrossingVerificationScratchE\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 0,
+        "fmadd": 0,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 0,
+        "fsub": 0,
+        "fmul": 0,
+        "ldr": 0,
+        "str": 0,
+        "ldp": 0,
+        "stp": 0
+      }
+    },
+    "_crossing_scratch_push": {
+      "assembly": "_crossing_scratch_push:                 ; @crossing_scratch_push\n\t.cfi_startproc\n; %bb.0:\n\tb\t__ZN7dsp_lab7runtime19CrossingPeriodHints8pushImplEdNS0_27CrossingVerificationScratchE\n\t.cfi_endproc",
+      "instruction_counts": {
+        "fdiv": 0,
+        "fmadd": 0,
+        "fmsub": 0,
+        "fnmadd": 0,
+        "fadd": 0,
+        "fsub": 0,
+        "fmul": 0,
+        "ldr": 0,
+        "str": 0,
+        "ldp": 0,
+        "stp": 0
+      }
+    }
+  },
+  "scratch_removed_on_return": true
+}
