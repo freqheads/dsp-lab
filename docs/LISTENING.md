@@ -1,4 +1,13 @@
-# Prepare local blind ABX listening
+# Prepare local blind listening
+
+For a small qualitative comparison, use
+[`dsp_lab.listening.prepare_ab`](api/listening-ab.md). It creates neutral cases
+with A/B controls and copies each unique unchanged WAV once. Two pairs with
+four distinct recordings use four assets. Its key stays outside the public
+session, and it collects no answers or statistics. The linked guide includes
+the full API and a runnable synthetic example.
+
+## Counterbalanced ABX sessions
 
 `dsp_lab.listening.prepare_abx` creates a local, participant-facing page from
 explicit pairs of captured WAVs. It copies the original bytes to opaque filenames;

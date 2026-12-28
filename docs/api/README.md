@@ -17,6 +17,8 @@ workspace, provenance and inspection functions. See [usage](../USAGE.md) for
 examples and [comparison objectives](../COMPARISON_OBJECTIVES.md) before choosing
 measurement policies or acceptance gates.
 
+- [Qualitative A/B preparation](listening-ab.md): `prepare_ab`, reused raw assets,
+  neutral public cases and a separate private key.
 - [Blind listening preparation](../LISTENING.md): `prepare_abx`, stimulus identity,
   counterbalancing, private keys and interpretation limits.
 - [Complex harmonics](harmonics.md): exact-frequency projections with explicit

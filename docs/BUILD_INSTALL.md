@@ -46,6 +46,11 @@ that interpreter too. Existing release downloads need none of these packages.
 
 ## Choose optional packages
 
+Qualitative [`prepare_ab`](api/listening-ab.md) page preparation needs only the
+base package and supplied WAV files. It starts no browser and requires no host,
+analysis or browser-tool extra. Use the immutable commit containing the API;
+an older consumer pin remains unchanged.
+
 | Installation | Provides |
 | --- | --- |
 | `pip install .` | CLI help/version, temporary workspaces, Git audio checks, hashing/reporting, scheduling, binary inspection |

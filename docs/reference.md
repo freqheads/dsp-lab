@@ -763,6 +763,46 @@ mapping or screenshot-similarity threshold is inferred. Kill/crash cannot
 execute Python cleanup; ordinary failures, deadlines, Ctrl-C and main-thread
 SIGTERM do. See docs/api/browser.md for the JavaScript BrowserPage API.
 
+## dsp_lab.listening.prepare_ab
+
+```python
+dsp_lab.listening.prepare_ab(pairs, output_dir, *, answer_key, seed, metadata=None)
+```
+
+Create a qualitative local A/B page with unchanged, deduplicated WAVs.
+
+``pairs`` is a nonempty sequence of dictionaries with distinct nonempty
+string ``id`` and existing ``first``/``second`` WAV paths. Optional
+``first_sha256``/``second_sha256`` must match source bytes. An optional
+string ``label`` stays private, like the id and original filenames. No
+decoding, trimming, alignment, normalization, conversion or rendering occurs.
+
+``seed`` is an explicit integer, not a secret. For a given ordered pair
+sequence and seed, case order, one A/B assignment per case and opaque asset
+names are reproducible. Each unique source SHA-256 is copied only once and
+verified after copying; repeated content reuses the same public asset.
+Two pairs with four distinct recordings therefore produce four WAV assets.
+
+Both output directory and ``answer_key`` must be new. The key must resolve
+outside the public output tree. It is mode 0600 and contains source paths,
+hashes, ids, assignments, seed and optional finite-JSON ``metadata`` dict.
+The public JSON/HTML contains neutral numbered cases and opaque A/B paths,
+without those private fields. Keep sources/key/seed away from listeners;
+unchanged levels, file sizes, waveforms or developer tools can unblind them.
+
+Returns absolute ``index``, ``session`` and ``answer_key`` paths plus
+``case_count``, ``asset_count`` and ``session_id``. Open the index locally;
+standard audio controls play one recording at a time. There is no X, trial
+procedure, answer collection, grading, statistics or network/upload code.
+This prepares qualitative comparisons, not a listening or equivalence verdict.
+
+Bad arguments/hashes raise ValueError, missing/unreadable files OSError,
+and existing output/key FileExistsError. Original files remain untouched.
+A failure after creation retains its new output with a generic failure.json
+containing only status/error type; no private error text is placed publicly.
+The caller owns successful and failed session cleanup. No optional package
+dependencies or player/browser processes are started by this function.
+
 ## dsp_lab.listening.prepare_abx
 
 ```python
