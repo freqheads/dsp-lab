@@ -138,3 +138,11 @@ instrument the C objects as well as the test driver when using sanitizers.
 The ordinary suite tests the portable FIR and build-helper failure paths without
 downloading CMSIS. See the [optional FIR guide](api/cmsis_fir.md) for dependency
 and arithmetic contracts; each consumer must test its complete engine separately.
+
+## Local input ownership
+
+Generic filesystem qualification and safe plain-tar inspection/materialization
+belong in `paths` and `tar_io`; adapters supply prefixes, suffixes, byte/count
+limits, receipt schemas and source identities. Test failure cleanup and unchanged
+original archives. Maintain [the local input contract](api/local_inputs.md),
+generated API index and synthetic example together.

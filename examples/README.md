@@ -168,3 +168,9 @@ Expected output: `0.0625 0.25 0.375 0.25 0.0625`. CMake builds
 `dsp-lab-ui-spectrum-example`, or `cpp-ui-spectrum` in the installed-package
 consumer. The [API contract](../docs/UI_SPECTRUM.md) separates spatial averaging
 from temporal smoothing and leaves the display policy to the consumer.
+
+## Local input archives
+
+`python examples/local_inputs.py` validates a synthetic completed plain tar,
+extracts selected bytes into a new owned directory and checks its metadata.
+It needs only the base package and removes its temporary files.

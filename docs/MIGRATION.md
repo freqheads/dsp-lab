@@ -85,3 +85,14 @@ copyright/license notices. FATSTACK's fastapprox implementation and BSD notice
 stay in FATSTACK and are supplied through math callbacks; they are not copied
 into the MIT runtime. Sound-specific signal chains and coefficient design stay
 with each plugin. See [the API and compatibility contracts](RUNTIME_DSP.md).
+
+## Local input and completed tar mechanisms
+
+The standard-library `paths` and `tar_io` mechanisms were extracted from
+Virion `2de4e2e1682ce37e439e33eb1583eb8f366ac40b`
+(`comparison/user_preset_corpus.py` and `comparison/mpc_user_preset_snapshot.py`).
+Their generic path qualification, archive validation, selected extraction and
+owned cleanup now accept explicit consumer policy. Receipt schemas, source
+identities, device acquisition and preset parsing stay in the consumer. Existing
+MIT licensing is retained; no private presets, firmware, capture audio or vendor
+implementation is included. Shared failure tests use synthetic archives.

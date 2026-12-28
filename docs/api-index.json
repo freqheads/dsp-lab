@@ -219,6 +219,24 @@
       "doc": "Write finite JSON, then atomically replace the report without exposing partial bytes."
     },
     {
+      "name": "dsp_lab.paths.local_path",
+      "kind": "function",
+      "signature": "(value, *, exists=True, linux_filesystems=('ext2', 'ext3', 'ext4', 'xfs', 'btrfs', 'tmpfs', 'overlay', 'zfs', 'ramfs'))",
+      "doc": "Return an absolute lexical Path on a qualified local filesystem.\n\nReject traversal, URI/UNC/backslash spellings and any symlink component,\nincluding dangling links. With exists=False, qualify the closest existing\nancestor; this does not require a fresh target. macOS requires a /dev/ df\ndevice, Linux requires a filesystem in the explicit allowlist. Unknown OS\nor filesystem fails closed. This read-only check does not authorize access\nor defend against concurrent path/mount replacement. ValueError indicates\nrejected input; filesystem/subprocess errors propagate. No audio imports."
+    },
+    {
+      "name": "dsp_lab.paths.relative_path",
+      "kind": "function",
+      "signature": "(root, value, *, exists=True, linux_filesystems=('ext2', 'ext3', 'ext4', 'xfs', 'btrfs', 'tmpfs', 'overlay', 'zfs', 'ramfs'))",
+      "doc": "Qualify a strict POSIX receipt-relative string beneath a local root.\n\nEmpty/dot/traversal components, absolute and backslash names are rejected.\nRoot must exist and pass local_path; target uses the supplied exists policy.\nReturn Path, with local_path errors and read-only/race limitations."
+    },
+    {
+      "name": "dsp_lab.tar_io.inspect_plain_tar",
+      "kind": "function",
+      "signature": "(path, *, max_regular_bytes, prefix=(), allowed_members=None, select_extensions=None, expected_regular_bytes=None, expected_regular_files=None, case_sensitive=False, destination=None)",
+      "doc": "Validate every plain-tar member, optionally extracting selected files.\n\nArgs:\n    path: Existing uncompressed tar, opened read-only. No network access.\n    max_regular_bytes: Positive integer bound on all regular-file bytes.\n    prefix: Explicit tuple of POSIX directory components required on every\n        member; removed from extracted names. Default imposes no prefix.\n    allowed_members: Optional iterable of exact full member names; any\n        unlisted member (including a directory) rejects the archive.\n    select_extensions: Optional iterable of lowercase/dotted suffixes,\n        matched case-insensitively. None selects every regular file.\n    expected_regular_bytes: Optional exact total bytes before extraction.\n    expected_regular_files: Optional exact regular-file count.\n    case_sensitive: False also rejects casefold-colliding member names.\n    destination: Optional NEW directory for selected files. Existing targets\n        and symlink ancestors reject; only a directory created by this call\n        is removed on extraction failure. Parent must already exist.\n\nReturns:\n    Dictionary with regular_bytes, regular_files, selected_files and members\n    (name, relative_path, bytes, selected, and extracted sha256 if requested).\n    Directories are validated but omitted from members. Order is tar order.\n    Input archive and unselected contents remain unchanged.\n\nRaises:\n    ValueError for unsafe names, duplicate/colliding paths, links/specials/\n    sparse members, bound/count mismatch, missing 1024-byte zero terminator,\n    invalid framing or truncated contents. OSError/tarfile errors propagate.\n    The complete archive is validated before destination creation. Extraction\n    uses exclusive file creation and bounded streaming; no extractall call.\n    This is a local trusted-parent API, not a concurrent filesystem attacker\n    sandbox. Call paths.local_path separately when locality is required.\n    Memory is proportional to member metadata, not file contents."
+    },
+    {
       "name": "dsp_lab.campaign.completed_cases",
       "kind": "function",
       "signature": "(function, cases, jobs=2)",

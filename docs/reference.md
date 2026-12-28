@@ -466,6 +466,74 @@ dsp_lab.provenance.write_json(path, value)
 
 Write finite JSON, then atomically replace the report without exposing partial bytes.
 
+## dsp_lab.paths.local_path
+
+```python
+dsp_lab.paths.local_path(value, *, exists=True, linux_filesystems=('ext2', 'ext3', 'ext4', 'xfs', 'btrfs', 'tmpfs', 'overlay', 'zfs', 'ramfs'))
+```
+
+Return an absolute lexical Path on a qualified local filesystem.
+
+Reject traversal, URI/UNC/backslash spellings and any symlink component,
+including dangling links. With exists=False, qualify the closest existing
+ancestor; this does not require a fresh target. macOS requires a /dev/ df
+device, Linux requires a filesystem in the explicit allowlist. Unknown OS
+or filesystem fails closed. This read-only check does not authorize access
+or defend against concurrent path/mount replacement. ValueError indicates
+rejected input; filesystem/subprocess errors propagate. No audio imports.
+
+## dsp_lab.paths.relative_path
+
+```python
+dsp_lab.paths.relative_path(root, value, *, exists=True, linux_filesystems=('ext2', 'ext3', 'ext4', 'xfs', 'btrfs', 'tmpfs', 'overlay', 'zfs', 'ramfs'))
+```
+
+Qualify a strict POSIX receipt-relative string beneath a local root.
+
+Empty/dot/traversal components, absolute and backslash names are rejected.
+Root must exist and pass local_path; target uses the supplied exists policy.
+Return Path, with local_path errors and read-only/race limitations.
+
+## dsp_lab.tar_io.inspect_plain_tar
+
+```python
+dsp_lab.tar_io.inspect_plain_tar(path, *, max_regular_bytes, prefix=(), allowed_members=None, select_extensions=None, expected_regular_bytes=None, expected_regular_files=None, case_sensitive=False, destination=None)
+```
+
+Validate every plain-tar member, optionally extracting selected files.
+
+Args:
+    path: Existing uncompressed tar, opened read-only. No network access.
+    max_regular_bytes: Positive integer bound on all regular-file bytes.
+    prefix: Explicit tuple of POSIX directory components required on every
+        member; removed from extracted names. Default imposes no prefix.
+    allowed_members: Optional iterable of exact full member names; any
+        unlisted member (including a directory) rejects the archive.
+    select_extensions: Optional iterable of lowercase/dotted suffixes,
+        matched case-insensitively. None selects every regular file.
+    expected_regular_bytes: Optional exact total bytes before extraction.
+    expected_regular_files: Optional exact regular-file count.
+    case_sensitive: False also rejects casefold-colliding member names.
+    destination: Optional NEW directory for selected files. Existing targets
+        and symlink ancestors reject; only a directory created by this call
+        is removed on extraction failure. Parent must already exist.
+
+Returns:
+    Dictionary with regular_bytes, regular_files, selected_files and members
+    (name, relative_path, bytes, selected, and extracted sha256 if requested).
+    Directories are validated but omitted from members. Order is tar order.
+    Input archive and unselected contents remain unchanged.
+
+Raises:
+    ValueError for unsafe names, duplicate/colliding paths, links/specials/
+    sparse members, bound/count mismatch, missing 1024-byte zero terminator,
+    invalid framing or truncated contents. OSError/tarfile errors propagate.
+    The complete archive is validated before destination creation. Extraction
+    uses exclusive file creation and bounded streaming; no extractall call.
+    This is a local trusted-parent API, not a concurrent filesystem attacker
+    sandbox. Call paths.local_path separately when locality is required.
+    Memory is proportional to member metadata, not file contents.
+
 ## dsp_lab.campaign.completed_cases
 
 ```python

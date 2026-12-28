@@ -177,3 +177,9 @@ cmake -S . -B build/cpp -DDSP_LAB_BUILD_TESTS=ON -DDSP_LAB_BUILD_EXAMPLES=ON
 cmake --build build/cpp
 ctest --test-dir build/cpp --output-on-failure
 ```
+
+## Standard-library local input APIs
+
+`dsp_lab.paths` and `dsp_lab.tar_io` require no extras or native compilation.
+See the [local input contract](api/local_inputs.md). Run
+`python examples/local_inputs.py` from an installed source checkout.

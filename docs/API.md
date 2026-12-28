@@ -45,6 +45,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Encode MIDI | `midi.encode_event` with explicit `bend_range_semitones` |
 | Schedule cases | `campaign.completed_cases` |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
+| Qualify local paths and inspect/extract completed plain tar | `paths.local_path`, `paths.relative_path`, `tar_io.inspect_plain_tar`; [ownership and policy](api/local_inputs.md) |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
 | Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |
 | Read binary words | `firmware.WordFormat`, `WordReader`, `decode_words`, `encode_words`, `sign_extend` |

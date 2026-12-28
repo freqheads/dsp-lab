@@ -192,3 +192,10 @@ python examples/image_frames.py
 ```
 
 For compiled FIR/oversampling experiments, see the [optional FIR/CMSIS API](api/cmsis_fir.md), including strict-FP source builds and the non-real-time timing helper. The consumer owns its coefficients, workload and acceptance criteria.
+
+## Local acquisition inputs
+
+Use [qualified local paths and completed tar APIs](api/local_inputs.md) for explicit
+filesystem/symlink policy and bounded selected extraction. Consumers retain
+receipt schemas, namespaces and acceptance policy. See the synthetic
+[example](../examples/local_inputs.py); no plugin or network is needed.
