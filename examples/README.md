@@ -1,5 +1,9 @@
 # Runnable DSP Lab examples
 
+[`cpp_parabolic_minimum.cpp`](cpp_parabolic_minimum.cpp) demonstrates the
+explicit, stateless three-point score-value helper on a known quadratic. See
+its [API and fallback contract](../docs/api/parabolic-minimum.md).
+
 The optional [prepared prefix FFT example](cpp_prepared_fft.cpp) prepares a
 4096-entry plan once, then transforms 64/128/256/512/1024/2048/4096-entry prefixes
 and checks that suffix values survive. Build it with `DSP_LAB_BUILD_EXAMPLES=ON`

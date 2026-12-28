@@ -100,6 +100,15 @@ It skips function side effects on hits and adds no audio queue. See the
 [API, lifecycle, example and validation limits](api/exact-unary-cache.md).
 No whole-consumer CPU improvement or default change is implied.
 
+## Optional bounded three-point minimum value
+
+`experimental::refineParabolicMinimum3Point` in the explicit header
+`<dsp_lab/runtime_parabolic_minimum.hpp>` evaluates a convex three-point score
+fit over caller-supplied half-sample bounds. It retains the raw center with an
+explicit status on invalid, negative or unsupported fits. It supplies no
+confidence/search policy and changes no tracker or consumer default. See the
+[API, fallback/endpoint contract and independent tests](api/parabolic-minimum.md).
+
 ## Rolling pitch analysis (opt-in prototype)
 
 Header: `<dsp_lab/runtime_pitch.hpp>`; include it explicitly. The
