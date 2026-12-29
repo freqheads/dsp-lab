@@ -598,6 +598,39 @@ copied state, channel independence and block partitions; UBSan checks the same
 cohort. These synthetic contracts do not establish any consumer's whole-chain
 sound parity, host/device qualification or performance.
 
+### Explicit floor transfer
+
+```cpp
+std::int32_t fixedFirstOrder24Q22Floor(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept;
+```
+
+This named variant reuses the same ordered three-product sum, signed24/Q22
+bounds, added feedback signs, caller-owned state, reset, coefficient-update
+and no-added-latency contracts above. Its sole arithmetic difference is
+`y = sat24(floor(sum / 2^22))`: negative fractions go toward minus infinity,
+including half-way values. Only the final output is clamped, and the stored
+history is the unmodified input and saturated output. Stability, units, rate,
+coefficient design and bypass/reset timing remain caller-owned. Neither variant
+contains floating-point arithmetic or changes the other variant's default.
+
+The shared portable `floorShiftClampI64x2<RightShift, OutputBits>(input)` in
+`runtime_integer.hpp` floors two independent signed64 lanes and clamps them to
+signed `OutputBits`. Shift and output widths are compile-time integers in
+`[1,32]`; all signed64 inputs, including `INT64_MIN`, are valid. It allocates
+nothing, throws nothing, retains no state, changes no native saturation flag,
+and adds no latency. Its unsigned shift/complement mechanism is also reused by
+the portable nearest-even transfer; no negative signed shift is used.
+
+The runnable example checks `fixedFirstOrder24Q22Floor(-1, {1<<21,0,1<<21},
+state)` with initially zero state returns `-1`, while the existing entry point
+returns zero. `tests/test_runtime_fixed_floor.py` uses an independent exact
+`Fraction` floor oracle for extrema, fractional boundaries in every product
+lane, cancellation, saturation, unequal interleaved channels, coefficient changes
+and resets under O2/O3/UBSan and portable-fallback builds. No firmware words or
+sound-specific filter designs are included in shared tests.
+
 ## Fixed second-order signed24/Q22 recurrence
 
 The same `<dsp_lab/runtime_fixed_filters.hpp>` header supplies:

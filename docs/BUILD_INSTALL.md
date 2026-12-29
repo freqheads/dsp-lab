@@ -199,3 +199,8 @@ The fixed-point runtime also provides the five-product second-order section
 See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
 and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
 header and requires no extra dependency or build option.
+
+The installed header-only runtime includes both nearest-even and explicit floor
+variants of the signed24/Q22 first-order recurrence; see the bounds, state and
+runnable example in [the runtime API](RUNTIME_DSP.md#explicit-floor-transfer).
+No additional binary dependency or build option is required.

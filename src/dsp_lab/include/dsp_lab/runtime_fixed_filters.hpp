@@ -30,7 +30,9 @@ struct FixedFirstOrder24Q22State {
 // No allocation, exceptions, floating arithmetic, smoothing, lookahead or
 // added sample latency. Rate, units/conversion, coefficient design, stability,
 // control timing, signal-chain placement and block iteration belong to callers.
-inline std::int32_t fixedFirstOrder24Q22(
+namespace detail {
+template<bool Floor>
+inline std::int32_t fixedFirstOrder24Q22Value(
     std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
     FixedFirstOrder24Q22State& state) noexcept {
     const auto sum = std::int64_t(coefficients.b0) * input
@@ -39,11 +41,32 @@ inline std::int32_t fixedFirstOrder24Q22(
     // Reuse the maintained exact transfer, with a discarded zero lane. Portable
     // selection keeps this scalar primitive independent of architecture flags
     // and avoids modifying the AArch64 cumulative saturation flag FPSR.QC.
-    const auto output = roundShiftEvenClampI64x2<22, 24,
-        IntegerTransferBackend::portable>({sum, 0})[0];
+    const auto output = Floor ? floorShiftClampI64x2<22, 24>({sum, 0})[0]
+        : roundShiftEvenClampI64x2<22, 24,
+            IntegerTransferBackend::portable>({sum, 0})[0];
     state.previousInput = input;
     state.previousOutput = output;
     return output;
+}
+
+} // namespace detail
+
+// Existing nearest-even entry point; its signature and arithmetic are retained.
+inline std::int32_t fixedFirstOrder24Q22(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept {
+    return detail::fixedFirstOrder24Q22Value<false>(input, coefficients, state);
+}
+
+// Same bounds, units, added-feedback signs, ownership and commit semantics as
+// fixedFirstOrder24Q22 above, but floor the ENTIRE sum /2^22 before signed24
+// saturation. Negative fractions round toward minus infinity, never toward zero.
+// No per-product rounding or clamp. Stored output is saturated; coefficient
+// changes retain state. Caller owns reset timing and coefficient stability.
+inline std::int32_t fixedFirstOrder24Q22Floor(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept {
+    return detail::fixedFirstOrder24Q22Value<true>(input, coefficients, state);
 }
 
 // Five signed24 coefficients with 22 fractional bits. Feedback signs are
