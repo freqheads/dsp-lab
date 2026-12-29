@@ -249,6 +249,11 @@ The [prepared fractional-reader API](api/resampling.md) documents
 past-history reads and cyclic-table interpolation, with explicit support,
 capacity, cutoff and phase policies.
 
+The optional [same-support period-residual API](api/period-residual.md) documents
+`runtime_period_residual.hpp`: bounded caller-read comparisons with one shared
+reference-energy denominator, explicit unavailable/error states and no implicit
+interpolation or fundamental-selection policy.
+
 Use the [C++ runtime API reference](RUNTIME_DSP.md) for the complete signatures,
 parameter contracts, arithmetic policies, examples and validation of FFT,
 filtering, smoothing, delay, compression, saturation and limiting blocks.

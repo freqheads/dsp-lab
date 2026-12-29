@@ -151,6 +151,13 @@ gain, envelope, smoothing or quality policy.
 
 ## Prepared fractional readers
 
+The separate experimental [same-support period residual API](api/period-residual.md)
+in `<dsp_lab/runtime_period_residual.hpp>` compares two positive periods using
+caller-provided reads and identical reference ages. It returns raw squared
+errors and scores sharing one reference-energy denominator, with an explicit
+pair/read bound and unavailable results on failure. It supplies no interpolator,
+physical interpolation-error bound, fundamental-selection policy or output queue.
+
 Include `<dsp_lab/runtime_resampling.hpp>` explicitly. `WindowedSincReader`
 prepares a fixed owned, DC-normalized Lanczos phase bank and reuses it for
 checked `DelayLine` history reads and periodic-table reads. Default support is

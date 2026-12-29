@@ -18,7 +18,16 @@ class AdaptiveRuntime(unittest.TestCase):
                        *include_flags(), str(ROOT/'examples/runtime_lti_variation_guard.cpp'),
                        '-o',str(binary)]
             if os.sys.platform == 'darwin':
-                command[1:1] = ['-isystem','/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1']
+                selected = subprocess.run(['xcrun','--sdk','macosx','--show-sdk-path'],
+                                          check=True,capture_output=True,text=True,timeout=30).stdout.strip()
+                self.assertTrue(selected, 'xcrun returned an empty macOS SDK path')
+                sdk = Path(selected)
+                self.assertTrue(sdk.is_dir(), 'Selected macOS SDK is not a directory: '+selected)
+                sdk_flags = ['-isysroot',str(sdk)]
+                libcxx = sdk/'usr/include/c++/v1'
+                if libcxx.is_dir():
+                    sdk_flags += ['-isystem',str(libcxx)]
+                command[1:1] = sdk_flags
             built = subprocess.run(command,capture_output=True,text=True)
             self.assertEqual(built.returncode,0,built.stderr)
             run = subprocess.run([str(binary)],capture_output=True,text=True,timeout=30)
