@@ -530,6 +530,74 @@ A ring of N samples advanced once per sample implements an N-sample delay.
 VoxShift uses this for its existing dry alignment, retaining its 2048-sample
 latency. This is intentionally different from a fractional delay's read offset.
 
+## Fixed first-order signed24/Q22 recurrence
+
+Header: `<dsp_lab/runtime_fixed_filters.hpp>` (also in `runtime.hpp`).
+
+```cpp
+struct FixedFirstOrder24Q22Coefficients {
+    std::int32_t b0 = 0, b1 = 0, feedback = 0;
+};
+struct FixedFirstOrder24Q22State {
+    std::int32_t previousInput = 0, previousOutput = 0;
+    void reset() noexcept;
+};
+std::int32_t fixedFirstOrder24Q22(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept;
+```
+
+Input and history are integer sample words; all three coefficients have 22
+fractional bits. Every argument word, including incoming history and
+coefficients, must be in `[-8388608, 8388607]`. These preconditions are unchecked.
+The function computes this ordered signed64 sum, without per-product rounding:
+
+```text
+sum = int64(b0)*input + int64(b1)*previousInput + int64(feedback)*previousOutput
+```
+
+Feedback is added. The adapter owns any sign change when converting a
+conventional denominator coefficient. Each product has magnitude at most
+`2^46`; the three-term sum has magnitude at most `3*2^46 < 2^48`, so every
+ordered partial sum fits signed64 and meets the existing transfer helper's
+positive-headroom precondition. The result is `sum / 2^22`, rounded to nearest
+with ties to even, then saturated to signed24. Equivalently, take the floor
+quotient and nonnegative remainder and increment for a remainder above half,
+or exactly half with an odd quotient. Negative ties obey the same rule.
+It reuses `roundShiftEvenClampI64x2<22,24,portable>` with a discarded zero lane;
+no native saturation flag is modified, including AArch64 `FPSR.QC`.
+
+After computing the result, the function saves the **unmodified** input and the
+**saturated** output to history, then returns that output. Zero initialization
+and `reset()` clear both history words. Coefficients may change on every sample;
+changing them never resets state. The function copies no coefficient arrays and
+retains no references. State is a small trivially copyable value; the caller
+owns it and may copy it to fork a stream. Give each independent channel its own
+state and serialize accesses to each state. Coefficients must remain unchanged
+during the call; sharing immutable coefficients across channels is supported.
+
+Processing and reset allocate nothing and throw nothing. They contain no
+floating-point arithmetic, smoothing, lookahead, or additional sample delay.
+The output is available for the current input; the recurrence's own frequency
+response is not host latency. No sample rate or block size is inferred. A caller
+can partition the same sample sequence into arbitrary blocks without changing
+results if it preserves coefficient/reset timing. Rate-dependent coefficient
+formulas, stability, signal units, double-to-word conversion, input clamping,
+control boundaries, bypass policy and stage placement belong to the consumer.
+This API supplies no sound-specific constants or firmware data.
+
+The [runnable synthetic example](../examples/cpp_runtime_fixed_filters.cpp)
+uses a half-input/half-feedback averaging recurrence and prints `4, 2, 1, 0`
+on separate lines. Build it through CMake with `DSP_LAB_BUILD_EXAMPLES=ON` or
+follow [the example command](../examples/README.md#fixed-first-order-integer-filter-c17).
+`tests/test_runtime_fixed_filters.py` checks the production-optimized C++ output
+against Python's independent exact `Fraction` ties-even oracle, including full
+signed24 bounds, negative/positive ties, saturation and coefficient changes.
+The C++ contract also checks independent integer-division arithmetic, reset,
+copied state, channel independence and block partitions; UBSan checks the same
+cohort. These synthetic contracts do not establish any consumer's whole-chain
+sound parity, host/device qualification or performance.
+
 ## Lookahead limiter API
 
 Header: `<dsp_lab/runtime_limiter.hpp>`.

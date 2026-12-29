@@ -245,3 +245,7 @@ The output budget is required; the caller owns/closes the detached images and
 keeps export formats, renderer integration and control mappings locally. Read
 the [image API](api/images.md) for source-over semantics, allocation limits and
 a runnable example.
+
+The C++ runtime also includes the
+[fixed first-order signed24/Q22 recurrence](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence),
+with caller-owned coefficients/history, exact ties-even rounding and saturation.

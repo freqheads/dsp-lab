@@ -199,3 +199,11 @@ explicit kernel and boundary policy; it does not assume FFT bins, a sample rate,
 display bandwidth, power/dB units, or a temporal response. See the
 [spectrum display contract](UI_SPECTRUM.md). Both UI headers use the existing
 `DSPLab::analysis` include target and are independent of the audio runtime.
+
+## Fixed-point first-order filters
+
+`<dsp_lab/runtime_fixed_filters.hpp>` supplies an explicit signed24 sample-word,
+Q22-coefficient recurrence with nearest-even rounding and saturated feedback
+history. Link `DSPLab::runtime`; no binary dependency is added. Read the
+[arithmetic/state contract](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
+for input bounds, additive feedback sign and adapter responsibilities.

@@ -64,6 +64,9 @@ if(DSP_LAB_BUILD_EXAMPLES)
   add_executable(dsp-lab-runtime-integer-transfer-example examples/cpp_runtime_integer_transfer.cpp)
   target_link_libraries(dsp-lab-runtime-integer-transfer-example PRIVATE DSPLab::runtime)
 
+  add_executable(dsp-lab-runtime-fixed-filters-example examples/cpp_runtime_fixed_filters.cpp)
+  target_link_libraries(dsp-lab-runtime-fixed-filters-example PRIVATE DSPLab::runtime)
+
   add_executable(dsp-lab-runtime-clock-example examples/cpp_runtime_clock.cpp)
   target_link_libraries(dsp-lab-runtime-clock-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-runtime-delay-storage-example examples/cpp_runtime_delay_storage.cpp)
@@ -102,6 +105,10 @@ if(DSP_LAB_BUILD_TESTS)
   add_executable(dsp-lab-runtime-integer-transfer-test tests/cpp/runtime_integer_transfer_test.cpp)
   target_link_libraries(dsp-lab-runtime-integer-transfer-test PRIVATE DSPLab::runtime)
   add_test(NAME dsp-lab-runtime-integer-transfer COMMAND dsp-lab-runtime-integer-transfer-test)
+
+  add_executable(dsp-lab-runtime-fixed-filters-test tests/cpp/runtime_fixed_filters_test.cpp)
+  target_link_libraries(dsp-lab-runtime-fixed-filters-test PRIVATE DSPLab::runtime)
+  add_test(NAME dsp-lab-runtime-fixed-filters COMMAND dsp-lab-runtime-fixed-filters-test)
 
   add_executable(dsp-lab-runtime-clock-test tests/cpp/runtime_clock_test.cpp)
   target_link_libraries(dsp-lab-runtime-clock-test PRIVATE DSPLab::runtime)

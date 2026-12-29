@@ -174,3 +174,19 @@ from temporal smoothing and leaves the display policy to the consumer.
 `python examples/local_inputs.py` validates a synthetic completed plain tar,
 extracts selected bytes into a new owned directory and checks its metadata.
 It needs only the base package and removes its temporary files.
+
+## Fixed first-order integer filter (C++17)
+
+[`cpp_runtime_fixed_filters.cpp`](cpp_runtime_fixed_filters.cpp) runs a synthetic
+Q22 averaging recurrence on signed24 sample words and resets both history words.
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_fixed_filters.cpp -o /tmp/dsp-lab-fixed-filters
+/tmp/dsp-lab-fixed-filters
+```
+
+Expected output is `4`, `2`, `1`, `0` on separate lines. CMake's
+`DSP_LAB_BUILD_EXAMPLES=ON` adds `dsp-lab-runtime-fixed-filters-example`; the installed-package consumer
+project adds `cpp-runtime-fixed-filters`.
+The [complete contract](../docs/RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
+defines bounds, ties-even rounding, saturation and caller-owned state.

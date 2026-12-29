@@ -183,3 +183,13 @@ ctest --test-dir build/cpp --output-on-failure
 `dsp_lab.paths` and `dsp_lab.tar_io` require no extras or native compilation.
 See the [local input contract](api/local_inputs.md). Run
 `python examples/local_inputs.py` from an installed source checkout.
+
+## Fixed-point recurrence headers
+
+A revision containing `<dsp_lab/runtime_fixed_filters.hpp>` supports the
+[fixed first-order signed24/Q22 API](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence).
+The header ships in both wheel and sdist; discover it using `dsp_lab.cpp.get_include()`
+or a CMake installation's `DSPLab::runtime` target. Build/run the
+[synthetic example](../examples/README.md#fixed-first-order-integer-filter-c17)
+after installing the reviewed revision. Consumer pins and published versions
+are independent of local shared-source development builds.
