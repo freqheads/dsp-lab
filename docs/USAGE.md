@@ -199,3 +199,9 @@ Use [qualified local paths and completed tar APIs](api/local_inputs.md) for expl
 filesystem/symlink policy and bounded selected extraction. Consumers retain
 receipt schemas, namespaces and acceptance policy. See the synthetic
 [example](../examples/local_inputs.py); no plugin or network is needed.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.

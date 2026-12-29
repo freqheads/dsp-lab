@@ -598,6 +598,68 @@ copied state, channel independence and block partitions; UBSan checks the same
 cohort. These synthetic contracts do not establish any consumer's whole-chain
 sound parity, host/device qualification or performance.
 
+## Fixed second-order signed24/Q22 recurrence
+
+The same `<dsp_lab/runtime_fixed_filters.hpp>` header supplies:
+
+```cpp
+struct FixedSecondOrder24Q22Coefficients {
+    std::int32_t b0 = 0, b1 = 0, b2 = 0, f1 = 0, f2 = 0;
+};
+struct FixedSecondOrder24Q22State {
+    std::int32_t input1 = 0, input2 = 0, output1 = 0, output2 = 0;
+    void reset() noexcept;
+};
+std::int32_t fixedSecondOrder24Q22(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept;
+```
+
+Input and all histories are integer sample words; all five coefficients have
+22 fractional bits. Every incoming word must be signed24
+(`[-8388608,8388607]`); bounds are unchecked. Histories `1` and `2` mean
+one and two samples ago. Feedback signs are included and **added**, so callers
+converting conventional denominator coefficients own both sign changes.
+
+```text
+sum = int64(b0)*input + int64(b1)*input1 + int64(b2)*input2
+    + int64(f1)*output1 + int64(f2)*output2
+output = sat24(nearest_even(sum / 2^22))
+input2 = input1; input1 = input
+output2 = output1; output1 = output
+```
+
+The ordered five-product sum has no per-product rounding or saturation.
+Each product magnitude is at most `2^46`, every partial sum is at most
+`5*2^46 < 2^49`, and even a doubled sum is below `2^50`. Thus signed64
+suffices, and an equivalent signed56 doubled-product accumulator cannot wrap.
+The maintained `roundShiftEvenClampI64x2<22,24,portable>` performs the single
+nearest-even rounding (including negative ties) and signed24 saturation,
+without modifying native saturation flags. Saturated output becomes history;
+unmodified input becomes input history. Cascade callers pass that saturated
+output to the next section themselves.
+
+State is caller-owned and trivially copyable. Value initialization and explicit
+`reset()` clear all four histories. Coefficient updates preserve history and
+retain no references. Use separate state per channel and section, serialize
+state access, and keep coefficients immutable during each call. Processing and
+reset allocate nothing, throw nothing and use no floating arithmetic. There is
+no smoothing, lookahead or added sample latency; the current output is available
+immediately. Signal units/conversion, coefficient design and stability, rate,
+control/reset clocks, bypass, external feedback, mix and topology belong to the
+caller. Arbitrary caller block boundaries do not affect sample results.
+
+The [runnable example](../examples/cpp_runtime_fixed_filters.cpp) also checks a
+synthetic second-order input-delay configuration `{0,1<<22,0,0,0}`: inputs
+`8,0` produce `0,8`, then explicit reset clears all histories. Build it using
+the preceding example command. `tests/test_runtime_fixed_second_order.py`
+compares all five returned/state words against an independent Python `Fraction`
+oracle under O2, O3, UBSan and scalar-fallback builds: all 1024 operand-extrema
+combinations, ties in each product lane, saturation boundaries, cancellation,
+20000 seeded random rows and 8192 interleaved coefficient/reset/channel updates.
+These are common-section arithmetic contracts, not whole-processor fidelity,
+native/device performance or stability guarantees.
+
 ## Lookahead limiter API
 
 Header: `<dsp_lab/runtime_limiter.hpp>`.

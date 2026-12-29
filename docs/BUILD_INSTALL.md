@@ -193,3 +193,9 @@ or a CMake installation's `DSPLab::runtime` target. Build/run the
 [synthetic example](../examples/README.md#fixed-first-order-integer-filter-c17)
 after installing the reviewed revision. Consumer pins and published versions
 are independent of local shared-source development builds.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.

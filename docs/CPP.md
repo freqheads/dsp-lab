@@ -207,3 +207,9 @@ Q22-coefficient recurrence with nearest-even rounding and saturated feedback
 history. Link `DSPLab::runtime`; no binary dependency is added. Read the
 [arithmetic/state contract](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
 for input bounds, additive feedback sign and adapter responsibilities.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.

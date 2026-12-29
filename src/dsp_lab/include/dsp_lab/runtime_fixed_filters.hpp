@@ -46,4 +46,45 @@ inline std::int32_t fixedFirstOrder24Q22(
     return output;
 }
 
+// Five signed24 coefficients with 22 fractional bits. Feedback signs are
+// included: f1 and f2 are ADDED, never negated by the kernel.
+struct FixedSecondOrder24Q22Coefficients {
+    std::int32_t b0 = 0, b1 = 0, b2 = 0, f1 = 0, f2 = 0;
+};
+
+// Separate input/output histories in signed24 sample words, newest first.
+// Caller owns one state per independent section/channel; copies fork a stream.
+struct FixedSecondOrder24Q22State {
+    std::int32_t input1 = 0, input2 = 0, output1 = 0, output2 = 0;
+    void reset() noexcept { input1 = input2 = output1 = output2 = 0; }
+};
+
+// PRECONDITION: input, all coefficients and incoming history words are in
+// [-8388608, 8388607], unchecked. Each widened product has magnitude <=2^46;
+// every ordered partial sum is bounded by 5*2^46 <2^49 (doubled <2^50), so
+// signed64 is sufficient and no signed56 accumulator wrap can occur either.
+// Round the entire sum /2^22 once, nearest ties-even, then saturate signed24.
+// History saves unmodified input and SATURATED output after the calculation.
+// Coefficient updates preserve history; no coefficient reference is retained.
+// Caller serializes state access and keeps coefficients immutable during calls.
+// No allocation, exceptions, float, smoothing, lookahead or added sample delay.
+// Coefficient design/stability, rate/units, conversion, control/reset timing,
+// cascade topology, external feedback and block iteration belong to callers.
+inline std::int32_t fixedSecondOrder24Q22(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept {
+    const auto sum = std::int64_t(coefficients.b0) * input
+        + std::int64_t(coefficients.b1) * state.input1
+        + std::int64_t(coefficients.b2) * state.input2
+        + std::int64_t(coefficients.f1) * state.output1
+        + std::int64_t(coefficients.f2) * state.output2;
+    const auto output = roundShiftEvenClampI64x2<22, 24,
+        IntegerTransferBackend::portable>({sum, 0})[0];
+    state.input2 = state.input1;
+    state.input1 = input;
+    state.output2 = state.output1;
+    state.output1 = output;
+    return output;
+}
+
 } // namespace dsp_lab::runtime
