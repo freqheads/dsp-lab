@@ -56,6 +56,75 @@ Optional AArch64 NEON block kernels are documented in
 The portable paths remain header-only defaults; CMSIS requires an explicitly
 built static target and, for biquads, an explicit fused-arithmetic policy.
 
+## Masked circular addresses and staged RAM writes
+
+`<dsp_lab/runtime_addressing.hpp>` provides the stateless C++17 function:
+
+```cpp
+std::optional<std::uint32_t> advanceCircularAddress24(
+    std::uint32_t address, std::int32_t signedDisplacement,
+    CircularAddress24 policy, AddressDirection direction) noexcept;
+// CircularAddress24 { std::uint32_t length, regionMask; }
+// AddressDirection::add or AddressDirection::subtract
+```
+
+Addresses and displacements use caller-defined **word** units. `address` is an
+unsigned24 absolute address; displacement is signed24 (`-8388608..8388607`).
+The explicit normal circular policy requires length`2..16777216`, a nonzero
+contiguous-low-bit region mask at most`0xffffff`, and length at most mask+1.
+`policy.valid()` checks these constraints. Invalid input, including an invalid
+direction enumeration, returns `nullopt`. No state is modified.
+
+The operation uses unsigned32 register addition/subtraction. The current
+address defines the aligned region base through its mask; the inclusive upper
+bound is base+length−1. If the displacement has no masked bits, correction is
+disabled. Otherwise a signed32 lower-bound comparison adds one length when
+needed, then a **separate** signed32 upper-bound comparison subtracts one length
+when needed. The result finally retains24 address bits. Signed32 comparisons
+are defined portably without implementation-defined unsigned-to-signed casts.
+
+This policy intentionally permits an address in neighboring memory. For
+example, address`0x1004`, displacement`13`, length`6` and mask`7` produce
+`0x100b`. Applying mathematical modulo would produce a different address.
+Callers supply the actual backing memory or reject an unavailable aperture;
+the helper neither invents memory nor clamps a result into an allocated ring.
+Its policy does not model bit-reversed, linear or multiple-wrap address modes.
+Select the appropriate operation from actual caller-owned machine state rather
+than guessing a mode from a ring length. Preserve each returned absolute address
+between updates, including after an excursion into a neighboring region.
+
+`<dsp_lab/runtime_memory.hpp>` provides
+`FixedWriteJournal<Word, Address, Capacity>` for integral word/address types and
+a positive compile-time capacity. It owns only a fixed array of staged entries:
+
+- `bool stage(Address, Word) noexcept` appends a write, retaining duplicate
+  addresses and their original order. Capacity failure returns false without
+  changing the existing entries or count.
+- `std::optional<Word> latest(Address) const noexcept` returns the newest staged
+  value for read-after-write forwarding. A staged zero is a present value;
+  an absent address returns `nullopt`, requiring a real backing-memory read.
+- `const Entry* at(std::size_t) const noexcept`, `size()` and static `capacity()`
+  expose the bounded sequence. An index outside the staged sequence returns
+  null. `Entry` contains `address` and `value`.
+- `clear()` logically discards the staged sequence. It neither publishes nor
+  clears backing memory. Value copies own independent journals.
+
+The caller owns RAM bounds, architectural permissions, word validity, alias
+mapping, read order and transaction completion. Validate the complete write set
+and finish all fallible processing before publishing entries in order. There is
+no automatic commit, allocation, I/O, lock, exception, implicit reset, lookahead
+or added sample latency in either mechanism. Caller serialization is required
+for shared RAM; these mechanisms provide no thread synchronization.
+
+The runnable [addressing example](../examples/cpp_runtime_addressing.cpp) prints
+`address 00100b staged -27`. Build target
+`dsp-lab-runtime-addressing-example` with `DSP_LAB_BUILD_EXAMPLES=ON` or compile
+the file against the packaged headers. `test_runtime_addressing.py` runs native
+optimized and UBSan checks for signed/neighbor/width boundaries, complete small
+ring unit-step walks, write forwarding, publication/discard, copies, capacity
+failure and zero processing allocations. Original machine/caller qualification
+belongs to each consuming plugin.
+
 ## Common contracts
 
 All runtime names are in `dsp_lab::runtime`. Floating-point template sample types

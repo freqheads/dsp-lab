@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: MIT
+#include <dsp_lab/runtime_addressing.hpp>
+#include <dsp_lab/runtime_memory.hpp>
+#include <cstdint>
+#include <cstdio>
+int main() {
+    namespace rt = dsp_lab::runtime;
+    // The returned neighbor address is intentional: caller must provide its
+    // real backing RAM rather than apply a second modulo or invent a value.
+    const auto address = rt::advanceCircularAddress24(0x1004, 13, {6, 7}, rt::AddressDirection::add);
+    if (!address) return 1;
+    rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> pending;
+    if (!pending.stage(*address, -27)) return 1;
+    std::printf("address %06x staged %d\n", unsigned(*address), int(*pending.latest(*address)));
+}

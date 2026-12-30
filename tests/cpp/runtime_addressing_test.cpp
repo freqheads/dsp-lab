@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: MIT
+#include <dsp_lab/runtime.hpp>
+#include <array>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+#include <new>
+
+namespace {
+bool tracking = false;
+std::uint64_t allocations = 0;
+void check(bool value, const char* name) {
+    if (!value) { std::fprintf(stderr, "FAIL %s\n", name); std::exit(1); }
+}
+}
+void* operator new(std::size_t count) {
+    if (tracking) ++allocations;
+    if (auto* p = std::malloc(count ? count : 1)) return p;
+    throw std::bad_alloc();
+}
+void* operator new[](std::size_t count) { return ::operator new(count); }
+void operator delete(void* p) noexcept { std::free(p); }
+void operator delete[](void* p) noexcept { std::free(p); }
+#if defined(__cpp_sized_deallocation)
+void operator delete(void* p, std::size_t) noexcept { std::free(p); }
+void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+#endif
+
+int main() {
+    namespace rt = dsp_lab::runtime;
+    using D = rt::AddressDirection;
+    struct Case { std::uint32_t address; std::int32_t offset; D direction; std::uint32_t expected; };
+    const std::array<Case, 17> known{{
+        {0x1005, 1, D::add, 0x1000}, {0x1000, 1, D::subtract, 0x1005},
+        {0x1004, 8, D::add, 0x100c}, {0x1004, 13, D::add, 0x100b},
+        {0x1000, 13, D::add, 0x1007}, {0, 13, D::subtract, 0xfffff9},
+        {0, -13, D::add, 0xfffff9}, {0, -1, D::add, 5},
+        {0, -1, D::subtract, 1}, {0x1000, 0, D::add, 0x1000},
+        {0x1000, -0x800000, D::add, 0x801000},
+        {0x1000, 0x7fffff, D::add, 0x800ff9},
+        {0xfffffe, 1, D::add, 0xfffff9},
+        {0xffffff, 1, D::add, 0xfffffa},
+        {0xfffffc, 8, D::add, 4}, {0, 6, D::add, 0},
+        {0, -6, D::add, 0}
+    }};
+    for (const auto& c : known) {
+        const auto result = rt::advanceCircularAddress24(c.address, c.offset, {6, 7}, c.direction);
+        check(result && *result == c.expected, "signed, aligned, neighbor and24-bit boundaries");
+    }
+    for (const auto policy : {rt::CircularAddress24{}, {1, 1}, {3, 1}, {8, 6},
+                              {0x1000001, 0xffffff}, {6, 0x1ffffff}})
+        check(!rt::advanceCircularAddress24(0, 1, policy, D::add), "invalid policy");
+    check(!rt::advanceCircularAddress24(0x1000000, 1, {6, 7}, D::add), "address width");
+    check(!rt::advanceCircularAddress24(0, -0x800001, {6, 7}, D::add), "negative offset width");
+    check(!rt::advanceCircularAddress24(0, 0x800000, {6, 7}, D::add), "positive offset width");
+    check(!rt::advanceCircularAddress24(0, 0, {6, 7}, static_cast<D>(2)), "direction");
+    check(rt::advanceCircularAddress24(0xffffff, 1, {0x1000000, 0xffffff}, D::add) == 0,
+          "maximum circular region");
+    tracking = true;
+    for (std::uint32_t length = 2; length <= 129; ++length) {
+        std::uint32_t mask = 1;
+        while (mask + 1 < length) mask = 2 * mask + 1;
+        for (const auto candidate : {0u, 0x80000u, 0xffffffu}) {
+            const auto base = candidate & ~mask;
+            for (std::uint32_t i = 0; i < length; ++i) {
+                const auto next = base + (i + 1) % length;
+                const auto previous = base + (i + length - 1) % length;
+                check(rt::advanceCircularAddress24(base + i, 1, {length, mask}, D::add) == next, "unit forward walk");
+                check(rt::advanceCircularAddress24(base + i, 1, {length, mask}, D::subtract) == previous, "unit backward walk");
+                check(rt::advanceCircularAddress24(base + i, -1, {length, mask}, D::add) == previous, "signed backward walk");
+                check(rt::advanceCircularAddress24(base + i, -1, {length, mask}, D::subtract) == next, "signed forward walk");
+            }
+        }
+    }
+    rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> writes;
+    std::array<std::int32_t, 3> memory{{17, 19, 23}};
+    check(writes.size() == 0 && !writes.latest(1) && !writes.at(0), "empty journal has no fabricated memory");
+    check(writes.stage(1, 0) && writes.latest(1) == 0 && memory[1] == 19, "stage zero without publication");
+    check(writes.stage(2, -27) && writes.stage(1, 31), "ordered aliases");
+    check(writes.latest(1) == 31 && writes.at(0)->value == 0, "latest forwards while order retained");
+    auto independent = writes;
+    writes.clear();
+    check(!writes.latest(1) && independent.latest(1) == 31 && memory[1] == 19, "copy and discard isolation");
+    check(independent.stage(0, 37) && !independent.stage(1, 41), "capacity failure is atomic");
+    check(independent.size() == 4 && independent.latest(1) == 31 && !independent.at(4), "overflow preserves transaction");
+    // Backing ownership, complete validation and publication belong to caller.
+    for (std::size_t i = 0; i < independent.size(); ++i)
+        check(independent.at(i)->address < memory.size(), "validate complete write set");
+    for (std::size_t i = 0; i < independent.size(); ++i) {
+        const auto& entry = *independent.at(i); memory[entry.address] = entry.value;
+    }
+    check(memory == std::array<std::int32_t, 3>{{37, 31, -27}}, "explicit ordered publication");
+    for (unsigned i = 0; i < 4096; ++i) {
+        writes.clear();
+        check(writes.stage(i, std::int32_t(i)) && writes.latest(i) == std::int32_t(i), "continued staging");
+    }
+    tracking = false;
+    check(allocations == 0, "no processing allocation");
+    std::puts("PASS masked circular addressing and bounded write journal contracts");
+}
