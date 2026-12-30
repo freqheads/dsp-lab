@@ -204,3 +204,10 @@ The installed header-only runtime includes both nearest-even and explicit floor
 variants of the signed24/Q22 first-order recurrence; see the bounds, state and
 runnable example in [the runtime API](RUNTIME_DSP.md#explicit-floor-transfer).
 No additional binary dependency or build option is required.
+
+The header-only `runtime_division.hpp` provides the checked retained-state
+non-restoring raw56/signed24 recurrence. It ships in wheel/sdist and the CMake
+header installation without additional runtime dependencies. Compile
+`examples/cpp_runtime_division.cpp` using the installed include path, or build
+`dsp-lab-runtime-division-example`; see its
+[full contract](RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state).

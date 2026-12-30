@@ -1057,3 +1057,51 @@ halfway interpolation followed by an explicit floor/saturating word transfer.
 The focused test covers endpoint/sign extremes,100000 independent arithmetic
 comparisons, extrapolation, preserved fractional bits and distinct transfer
 rounding choices.
+
+## Non-restoring fractional division with retained raw state
+
+Header: `<dsp_lab/runtime_division.hpp>`, also included by `runtime.hpp`.
+
+```cpp
+struct NonRestoringDivision56State {
+    std::uint64_t accumulator; // raw unsigned56 bit pattern
+    bool carry, overflow, stickyOverflow;
+};
+std::optional<NonRestoringDivision56State> nonRestoringDivide56x24(
+    NonRestoringDivision56State state, std::int32_t divisor, unsigned steps = 1) noexcept;
+```
+
+This integer digit recurrence preserves an explicitly supplied fractional
+divider register, including the low 24 quotient bits and upper 32 remainder
+bits. It does not normalize operands, extract a mathematical quotient, correct
+the final remainder, or saturate. The divisor must be signed 24, the accumulator
+raw 56, and `steps` must be 0–56. Invalid input returns `nullopt`; the caller's
+state remains unchanged. A zero divisor and mathematical quotient overflow
+retain the defined register arithmetic. They do not trap or return an invented
+quotient.
+
+Each step shifts the raw 56 accumulator left with incoming carry at bit 0. If
+the old accumulator sign differs from the divisor sign, it adds the signed
+divisor at bit 24; otherwise it subtracts it. The result wraps to 56 bits. Carry
+is true when the resulting bit 55 is zero. Overflow records a sign change due
+solely to that step's left shift, before divisor correction; stickyOverflow
+retains any earlier overflow. Other status bits are outside this API. Zero
+steps preserves all supplied bits/flags. Arithmetic uses unsigned modular
+operations throughout, including negative divisors.
+
+The caller owns the returned value, reset state, iteration grouping and all
+scaling and quotient/remainder extraction. Splitting an iteration sequence
+across calls preserves every retained bit and flag. There is no global state,
+allocation, locking, I/O, exception, buffering or signal latency; execution
+cost is linear in the explicit bounded step count. No chip emulator or device
+resource is needed.
+
+The runnable [division example](../examples/cpp_runtime_division.cpp) performs
+12 steps and prints `raw56 fffffc0c000000 carry 0`. Build the CMake target
+`dsp-lab-runtime-division-example`, or compile it against the installed headers.
+The native contract tests cover an independent two-limb model, full signed 24
+divisor edges, both carries, zero divisors, all step counts, invalid operands,
+retained/chunked state and last-versus-sticky overflow. Run
+`python -m unittest discover -s tests -p test_runtime_division.py -v` for O2,
+UBSan and example checks. Consumer instruction and full-graph fidelity remain
+separate qualification.

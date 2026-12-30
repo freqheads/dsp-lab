@@ -4,6 +4,7 @@
 #include "runtime_clock.hpp"
 #include "runtime_delay.hpp"
 #include "runtime_dynamics.hpp"
+#include "runtime_division.hpp"
 #include "runtime_fft.hpp"
 #include "runtime_filters.hpp"
 #include "runtime_fixed_filters.hpp"

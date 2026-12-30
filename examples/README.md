@@ -190,3 +190,12 @@ Expected output is `4`, `2`, `1`, `0` on separate lines. CMake's
 project adds `cpp-runtime-fixed-filters`.
 The [complete contract](../docs/RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
 defines bounds, ties-even rounding, saturation and caller-owned state.
+
+### Retained non-restoring fractional division (C++17)
+
+`cpp_runtime_division.cpp` demonstrates the explicit raw56/signed24 digit
+recurrence, without a chip emulator. Its state includes incoming carry, the
+last step's overflow and sticky overflow. See the
+[runtime API contract](../docs/RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state)
+for scaling, iteration bounds, zero divisors and caller-owned extraction.
+CMake target: `dsp-lab-runtime-division-example`.
