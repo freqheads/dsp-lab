@@ -211,3 +211,9 @@ header installation without additional runtime dependencies. Compile
 `examples/cpp_runtime_division.cpp` using the installed include path, or build
 `dsp-lab-runtime-division-example`; see its
 [full contract](RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state).
+
+The C++ runtime also includes checked24-bit reverse-carry address updates in
+`runtime_addressing.hpp`. The header and runnable addressing example are
+packaged in wheels and source archives; CMake installs the same header. See
+[the arithmetic contract](RUNTIME_DSP.md#reverse-carry-addresses). Consumers
+that use this API must pin a revision containing it and rebuild native binaries.

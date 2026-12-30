@@ -46,4 +46,27 @@ inline std::optional<std::uint32_t> advanceCircularAddress24(
     return next & 0xffffffu;
 }
 
+// Reverse-carry addition/subtraction in a 24-bit address register. Carry or
+// borrow propagates from bit23 toward bit0. The signed24 displacement is used
+// as its stored24 bit pattern; there is no ring length, alignment or clamp.
+// Invalid input returns nullopt; the operation is stateless and allocation-free.
+inline std::optional<std::uint32_t> advanceBitReversedAddress24(
+    std::uint32_t address, std::int32_t displacement,
+    AddressDirection direction) noexcept {
+    if (address > 0xffffffu || displacement < -0x800000 || displacement > 0x7fffff ||
+        (direction != AddressDirection::add && direction != AddressDirection::subtract))
+        return std::nullopt;
+    const auto reverse = [](std::uint32_t value) noexcept {
+        std::uint32_t result = 0;
+        for (unsigned bit = 0; bit < 24; ++bit) {
+            result = (result << 1) | (value & 1u);
+            value >>= 1;
+        }
+        return result;
+    };
+    const auto a = reverse(address);
+    const auto n = reverse(static_cast<std::uint32_t>(displacement) & 0xffffffu);
+    return reverse(direction == AddressDirection::add ? a + n : a - n);
+}
+
 } // namespace dsp_lab::runtime

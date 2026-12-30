@@ -199,3 +199,8 @@ last step's overflow and sticky overflow. See the
 [runtime API contract](../docs/RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state)
 for scaling, iteration bounds, zero divisors and caller-owned extraction.
 CMake target: `dsp-lab-runtime-division-example`.
+
+`cpp_runtime_addressing.cpp` demonstrates both checked circular and reverse-carry
+24-bit address updates and an explicit bounded write journal. The reverse-carry
+example retains the signed24 stored displacement and does not impose a ring or
+backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.

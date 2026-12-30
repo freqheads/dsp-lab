@@ -1105,3 +1105,23 @@ retained/chunked state and last-versus-sticky overflow. Run
 `python -m unittest discover -s tests -p test_runtime_division.py -v` for O2,
 UBSan and example checks. Consumer instruction and full-graph fidelity remain
 separate qualification.
+## Reverse-carry addresses
+
+`<dsp_lab/runtime_addressing.hpp>` also provides:
+
+```cpp
+std::optional<std::uint32_t> advanceBitReversedAddress24(
+    std::uint32_t address, std::int32_t signedDisplacement,
+    AddressDirection direction) noexcept;
+```
+
+Address units are caller-defined words. The address must fit unsigned24 and
+its displacement must fit signed24. Addition/subtraction uses the stored24
+bits of the displacement; carry/borrow propagates from bit23 toward bit0.
+Overflow beyond those24 bits is discarded. This is a reverse-carry address
+update, not an FFT permutation or a circular allocation policy. It imposes no
+alignment or length, performs no memory access, allocation or state mutation,
+and adds no buffering latency. Invalid inputs or directions return `nullopt`.
+For example, adding stored displacement`0x800000` (signed`-8388608`) at addresses0 and`0x800000` produces
+`0x800000` and`0x400000`, respectively. Callers own backing-memory validation.
+

@@ -31,6 +31,36 @@ int main() {
     namespace rt = dsp_lab::runtime;
     using D = rt::AddressDirection;
     struct Case { std::uint32_t address; std::int32_t offset; D direction; std::uint32_t expected; };
+    tracking = true;
+    // Independent serial carry/borrow oracle, ordered from most to least
+    // significant bit rather than using the implementation's bit reversal.
+    const auto serial = [](std::uint32_t a, std::uint32_t n, bool subtract) {
+        unsigned carry = 0; std::uint32_t result = 0;
+        for (int bit = 23; bit >= 0; --bit) {
+            const unsigned x = (a >> bit) & 1u, y = (n >> bit) & 1u;
+            const unsigned digit = subtract ? x - y - carry : x + y + carry;
+            result |= (digit & 1u) << bit;
+            carry = subtract ? unsigned(x < y + carry) : (digit >> 1);
+        }
+        return result;
+    };
+    check(rt::advanceBitReversedAddress24(0, -0x800000, D::add) == 0x800000u, "reverse first");
+    check(rt::advanceBitReversedAddress24(0x800000, -0x800000, D::add) == 0x400000u, "reverse next");
+    check(!rt::advanceBitReversedAddress24(0x1000000, 0, D::add), "reverse address bound");
+    check(!rt::advanceBitReversedAddress24(0, 0x800000, D::add), "reverse positive bound");
+    check(!rt::advanceBitReversedAddress24(0, -0x800001, D::add), "reverse negative bound");
+    check(!rt::advanceBitReversedAddress24(0, 0, static_cast<D>(77)), "reverse direction");
+    std::uint32_t reverseRandom = 0x870087;
+    for (unsigned i = 0; i < 262144; ++i) {
+        reverseRandom = reverseRandom * 1664525u + 1013904223u;
+        const auto a = reverseRandom & 0xffffffu;
+        reverseRandom = reverseRandom * 1664525u + 1013904223u;
+        const auto n = i < 24 ? 1u << i : reverseRandom & 0xffffffu;
+        const auto signedN = n < 0x800000 ? std::int32_t(n) : std::int32_t(n) - 0x1000000;
+        for (const auto direction : {D::add, D::subtract})
+            check(rt::advanceBitReversedAddress24(a, signedN, direction) ==
+                  serial(a, n, direction == D::subtract), "reverse serial recurrence");
+    }
     const std::array<Case, 17> known{{
         {0x1005, 1, D::add, 0x1000}, {0x1000, 1, D::subtract, 0x1005},
         {0x1004, 8, D::add, 0x100c}, {0x1004, 13, D::add, 0x100b},
