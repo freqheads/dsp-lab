@@ -204,3 +204,5 @@ CMake target: `dsp-lab-runtime-division-example`.
 24-bit address updates and an explicit bounded write journal. The reverse-carry
 example retains the signed24 stored displacement and does not impose a ring or
 backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
+
+`cpp_runtime_event_clock.cpp` demonstrates an explicitly initialized, bounded integer event clock; its event units and final side effects belong to the caller.

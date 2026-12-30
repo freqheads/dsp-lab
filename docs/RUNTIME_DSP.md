@@ -1170,3 +1170,51 @@ are likewise external builds; this is not a claim that the original emulator
 is sanitizer-clean.
 Its genuine shared-memory MMU setup must be available. The ordinary suite
 skips this external dependency.
+
+
+## Bounded integer event clocks
+
+`<dsp_lab/runtime_event_clock.hpp>` provides
+`FixedEventClock<Token, Capacity>`, where `Token` is integral and `Capacity>0`.
+Time is an unsigned64 count in one caller-declared unit, such as instructions,
+cycles or frames. The API never converts between units or samples a wall clock.
+Its default state is uninitialized: `valid()` is false and `now()` is empty.
+`reset(actualNow)` explicitly initializes time and clears pending events.
+
+`scheduleAt(at, token)` and `scheduleAfter(delay, token)` return false for an
+uninitialized clock, past time, unsigned overflow or capacity exhaustion;
+failure preserves state. Duplicate tokens are allowed. `cancel(token)` removes
+all matching events and returns their count. `next()` returns the earliest
+`Event{at,token}`, preserving insertion order for ties. No event is inferred
+from value-initialized storage. `size()` and static `capacity()` expose bounds.
+
+`advanceTo(target, budget, visitor)` and `advanceBy(elapsed, budget, visitor)`
+visit every due event through the target, inclusively. Time cannot go backward
+or overflow. The required budget counts deliveries and bounds same-time
+recursive scheduling. `visitor(const Event&, stagedClock)` returns bool; the
+event has already been removed and `stagedClock.now()==event.at`. The visitor
+may schedule or cancel on that staged clock, including new same-time events.
+It must not retain its address, reset/advance it recursively, mutate the original
+clock through an alias, throw, perform concurrent access or publish irreversible
+side effects. A nested reset/advance of the staged clock returns false.
+
+The clock adopts the staged queue/time only after every due event succeeds.
+Visitor rejection, exhausted budget, invalid target or overflow preserves the
+original clock completely. Side effects on other owners must be staged and
+accepted by the caller alongside the successful clock; this class cannot roll
+back external effects. A failed advance does not report partial success or
+silently drop a remaining event. Copies own independent arrays and counters;
+copy/reset should occur outside a visitor.
+
+All operations use fixed arrays, allocate zero memory, acquire no locks, perform
+no I/O, and add no implicit latency. Scheduling, cancellation and next-event
+selection take O(Capacity); advancing E events takes O(E*Capacity), bounded by
+the explicit budget. The caller owns event semantics, execution-cost annotations,
+clock-domain selection, reset/ownership and final publication. This mechanism
+alone does not establish device timing or a faithful instruction/peripheral model.
+
+Runnable example: `examples/cpp_runtime_event_clock.cpp` (also an installed CMake
+consumer target). The optimized/sanitized native checks compare30,000 operations
+against an independent stable event-list model and cover ties, same-time event
+insertion, cancellation, copied state, visitor failure, budget rollback, cold
+state, capacity, full unsigned64 bounds and allocation behavior.

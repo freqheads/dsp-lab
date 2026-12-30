@@ -141,3 +141,5 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 
 DSP Lab includes no reference plugin binaries, firmware, presets, or captured
 reference audio. [MIT license](LICENSE).
+
+The C++ runtime also provides [bounded integer event clocks](docs/RUNTIME_DSP.md#bounded-integer-event-clocks) with explicit caller time, stable event ordering, fixed capacity and transactional advance.

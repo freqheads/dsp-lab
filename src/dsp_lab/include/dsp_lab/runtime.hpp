@@ -2,6 +2,7 @@
 #pragma once
 #include "runtime_addressing.hpp"
 #include "runtime_clock.hpp"
+#include "runtime_event_clock.hpp"
 #include "runtime_delay.hpp"
 #include "runtime_dynamics.hpp"
 #include "runtime_division.hpp"
