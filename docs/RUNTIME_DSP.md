@@ -926,3 +926,65 @@ latency and evidence alongside the change.
 ## Optional FIR kernels
 
 The [double-precision FIR/CMSIS API](api/cmsis_fir.md) provides explicit newest-first and optional CMSIS backends, polyphase interpolation, phase-zero decimation, state-preserving capacity growth and external-source build support. Existing runtime defaults are unchanged. CMSIS is an optional Apache-2.0 C dependency; selecting it does not imply numerical identity or hardware speedup.
+
+## Explicit feedforward scaling and second-order transfer policy
+
+`runtime_fixed_filters.hpp` also provides:
+
+```cpp
+enum class FixedFilterRounding { nearestEven, floor };
+template<unsigned FeedforwardLeftShift,
+         FixedFilterRounding Rounding = FixedFilterRounding::nearestEven>
+std::int32_t fixedSecondOrder24Q22ShiftedFeedforward(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept;
+```
+
+All sample, coefficient and history words must be signed24; bounds are unchecked.
+`FeedforwardLeftShift` is a compile-time integer in `[0,12]`. The complete
+feedforward sum is scaled before the two unscaled added-feedback products:
+
+```text
+feedforward = b0*input + b1*input1 + b2*input2
+sum = feedforward * 2^FeedforwardLeftShift + f1*output1 + f2*output2
+output = sat24(rounding_policy(sum / 2^22))
+```
+
+`nearestEven` includes negative ties; `floor` rounds negative fractions toward
+minus infinity. There is no per-product rounding, clamping, coefficient scaling,
+normalization or implicit block cadence. The ordered signed64 sum is bounded by
+`3*2^58+2*2^46 < 2^60`, including shift12 and signed24 operand extremes. The
+existing portable transfer helpers perform the final rounding/saturation.
+The function stores unmodified input and saturated output in the same
+caller-owned four-word state as `fixedSecondOrder24Q22`. It retains no pointer,
+allocates nothing, throws nothing, changes no native saturation flag and adds no
+sample latency. Coefficient history, vector-edge policy, update clocks, reset,
+lane ownership, units, stability and sound-specific topology remain caller-owned.
+Shift0/nearestEven is arithmetically identical to the existing entry point;
+that original entry point and its defaults are unchanged.
+
+The existing runnable fixed-filter example checks the explicit shift5/floor case
+with zero history and `input=-1,b0=65536`: output is `-1`; nearestEven gives0.
+`tests/test_runtime_fixed_shifted.py` uses an independent Python `Fraction` oracle
+for both policies and shifts0/1/5/12, all1024 operand-extrema combinations per
+policy/shift, ties in every tap, cancellation, saturation and interleaved reset/
+coefficient changes. It runs O2/O3, UBSan and portable-fallback builds. Shared
+tests include no firmware, extracted coefficient data or consumer model names.
+
+### Exact signed24 interpolation accumulator
+
+`runtime_fixed_interpolation.hpp` provides
+`std::int64_t interpolateSigned24Accumulator(std::int32_t first, std::int32_t second, std::int32_t fractionQ23) noexcept`.
+All three arguments must be signed24 words, from -8388608 through8388607.
+The fraction uses Q23 units:4194304 is one half; negative values extrapolate.
+The exact result is `first*2^24 + 2*fractionQ23*(second-first)`, retaining24
+fractional bits and every multiply/add bit. Its magnitude is below2^49.
+There is no rounding, saturation, endpoint clamp, memory lookup or address policy.
+Compose a runtime integer transfer explicitly when a word result is required.
+This stateless value API owns no memory, allocates nothing, has no errors for
+valid arguments and introduces zero sample latency; it has no reset or cadence.
+[Runnable example](../examples/cpp_runtime_fixed_interpolation.cpp) shows a
+halfway interpolation followed by an explicit floor/saturating word transfer.
+The focused test covers endpoint/sign extremes,100000 independent arithmetic
+comparisons, extrapolation, preserved fractional bits and distinct transfer
+rounding choices.

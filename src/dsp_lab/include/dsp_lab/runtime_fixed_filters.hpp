@@ -82,6 +82,41 @@ struct FixedSecondOrder24Q22State {
     void reset() noexcept { input1 = input2 = output1 = output2 = 0; }
 };
 
+// Explicit transfer policy for recurrences whose boundary and steady-state
+// consumers use different transfers. This never changes coefficient/history
+// units or adds smoothing, lookahead, block ownership or a hidden cadence.
+enum class FixedFilterRounding { nearestEven, floor };
+
+// PRECONDITION: all sample, coefficient and incoming history words are
+// signed24, unchecked. FeedforwardLeftShift is in [0,12]. Compute the complete
+// three-product feedforward sum, multiply it by 2^FeedforwardLeftShift, ADD
+// the two unscaled feedback products, then transfer sum/2^22 using the explicit
+// policy and signed24 saturation. No intermediate product rounding/clamping.
+// The largest ordered partial sum is bounded by 3*2^58+2*2^46 < 2^60, so signed64
+// and the nearest-even helper's positive headroom are sufficient for all shifts.
+// Unmodified input and saturated output become state. Caller owns coefficient
+// timing, any coefficient history, vector-edge selection and independent lanes.
+// No allocation, exceptions, float, mutable globals or added sample latency.
+template<unsigned FeedforwardLeftShift,
+         FixedFilterRounding Rounding = FixedFilterRounding::nearestEven>
+inline std::int32_t fixedSecondOrder24Q22ShiftedFeedforward(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept {
+    static_assert(FeedforwardLeftShift <= 12, "FeedforwardLeftShift must be in [0,12]");
+    const auto feedforward = std::int64_t(coefficients.b0) * input
+        + std::int64_t(coefficients.b1) * state.input1
+        + std::int64_t(coefficients.b2) * state.input2;
+    const auto sum = feedforward * (std::int64_t{1} << FeedforwardLeftShift)
+        + std::int64_t(coefficients.f1) * state.output1
+        + std::int64_t(coefficients.f2) * state.output2;
+    const auto output = Rounding == FixedFilterRounding::floor
+        ? floorShiftClampI64x2<22,24>({sum,0})[0]
+        : roundShiftEvenClampI64x2<22,24,IntegerTransferBackend::portable>({sum,0})[0];
+    state.input2 = state.input1;state.input1 = input;
+    state.output2 = state.output1;state.output1 = output;
+    return output;
+}
+
 // PRECONDITION: input, all coefficients and incoming history words are in
 // [-8388608, 8388607], unchecked. Each widened product has magnitude <=2^46;
 // every ordered partial sum is bounded by 5*2^46 <2^49 (doubled <2^50), so
