@@ -1125,3 +1125,48 @@ and adds no buffering latency. Invalid inputs or directions return `nullopt`.
 For example, adding stored displacement`0x800000` (signed`-8388608`) at addresses0 and`0x800000` produces
 `0x800000` and`0x400000`, respectively. Callers own backing-memory validation.
 
+
+## DSP56300 stored address-register composition
+
+`runtime_addressing.hpp` adds `decodeDsp56300Modulo24(uint32_t modifier)` and
+`advanceDsp56300Address24(uint32_t address, int32_t displacement, uint32_t modifier,
+AddressDirection direction)`, returning optional decoded fields and optional
+unsigned24 word address respectively. Modifier/address widths are unsigned24;
+displacement is signed24. Invalid widths or direction return `nullopt`. Both
+functions are stateless, allocation-free, have no memory/flag/I/O effects and
+add no latency. The displacement is supplied explicitly for every visit.
+
+The decoder selects by the low16 modifier bits: FFFF is linear, zero is
+reverse-carry, 1..7FFF is single-correction circular, and 8000..FFFE uses
+a low14-bit multiple-wrap mask. A zero multiple mask executes reverse-carry.
+Single-correction keeps the complete modifier plus1 as its correction, and
+forms its mask by OR-ing the modifier shifted0..15 places. This finite
+propagation preserves upper-byte register patterns; it is deliberately
+separate from buffer-size or next-power-of-two policies. The public decoded
+`mode`, `regionMask` and `correction` describe the effective execution path.
+
+Linear results retain24bits. Reverse-carry reuses the existing maintained
+primitive. Multiple-wrap preserves unselected address bits and replaces the
+mask-selected field with the corresponding bits of its unsigned32 add/subtract.
+Single-correction shares the existing sequential signed32 lower/upper tests
+with `advanceCircularAddress24`; large offsets can reach neighboring memory.
+The full-register API describes emulator-compatible arithmetic, including
+noncontiguous masks which the external emulator diagnoses. It does not certify
+those configurations as valid physical hardware buffer setups. Never silently
+replace these operations with mathematical modulo, clipping or a zero address.
+
+The existing runnable addressing example also checks modifier8007: address1004
+plus13 produces1001, whereas modifier5 gives the single-correction neighbor100B.
+Native tests cover all modes, upper-byte patterns, serial carry/borrow, invalid
+inputs and zero allocations. The optional external comparison is enabled with
+`DSP_LAB_DSP56300_SOURCE` and `DSP_LAB_DSP56300_BUILD`; run
+`python -m unittest discover -s tests -p test_dsp56300_addressing_reference.py -v`.
+It compares against the provided emulator's actual modifier decoder and AGU,
+with an optimized candidate and a separately sanitized candidate/driver, with
+no firmware or captured initialization. The external oracle translation unit
+is compiled without sanitization because its preexisting inline sign-extension
+uses a signed left shift diagnosed by UBSan. The supplied emulator libraries
+are likewise external builds; this is not a claim that the original emulator
+is sanitizer-clean.
+Its genuine shared-memory MMU setup must be available. The ordinary suite
+skips this external dependency.

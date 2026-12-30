@@ -146,3 +146,8 @@ belong in `paths` and `tar_io`; adapters supply prefixes, suffixes, byte/count
 limits, receipt schemas and source identities. Test failure cleanup and unchanged
 original archives. Maintain [the local input contract](api/local_inputs.md),
 generated API index and synthetic example together.
+
+Optional full-register DSP56300 AGU differential checks use existing local
+emulator sources/libraries through `DSP_LAB_DSP56300_SOURCE` and
+`DSP_LAB_DSP56300_BUILD`. They download nothing and require shared-memory MMU
+access. See the runtime API for scope, commands and reserved-mask limitations.

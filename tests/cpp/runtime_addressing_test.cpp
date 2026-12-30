@@ -103,6 +103,65 @@ int main() {
             }
         }
     }
+    using Mode = rt::Dsp56300AddressMode;
+    const auto wide = rt::decodeDsp56300Modulo24(0x800001);
+    check(wide && wide->mode == Mode::singleCorrection && wide->regionMask == 0xffff01 &&
+          wide->correction == 0x800002, "full modifier finite propagation");
+    check(rt::advanceDsp56300Address24(0x1004, 13, 5, D::add) == 0x100b,
+          "decoded single correction preserves neighboring memory");
+    check(rt::advanceDsp56300Address24(0x1004, 13, 0x8007, D::add) == 0x1001,
+          "multiple wrap differs from one correction");
+    check(rt::advanceDsp56300Address24(0, -0x800000, 0x8000, D::add) == 0x800000,
+          "zero multiple mask executes reverse carry");
+    check(!rt::decodeDsp56300Modulo24(0x1000000), "modifier width");
+    check(!rt::advanceDsp56300Address24(0x1000000, 0, 0xffffff, D::add), "register address width");
+    check(!rt::advanceDsp56300Address24(0, 0x800000, 0xffffff, D::add), "register displacement width");
+    check(!rt::advanceDsp56300Address24(0, 0, 0xffffff, static_cast<D>(99)), "register direction");
+    std::uint32_t registerRandom = 0x985099;
+    for (unsigned trial = 0; trial < 262144; ++trial) {
+        registerRandom = registerRandom * 1664525u + 1013904223u;
+        const auto modifier = registerRandom & 0xffffffu;
+        registerRandom = registerRandom * 1664525u + 1013904223u;
+        const auto address = registerRandom & 0xffffffu;
+        registerRandom = registerRandom * 1664525u + 1013904223u;
+        const auto storedN = registerRandom & 0xffffffu;
+        const auto n = storedN < 0x800000 ? std::int32_t(storedN) : std::int32_t(storedN) - 0x1000000;
+        const auto low = modifier & 0xffffu;
+        const auto multipleMask = low & 0x3fffu;
+        for (const auto direction : {D::add, D::subtract}) {
+            std::uint32_t expected = 0;
+            if (low == 0xffffu) {
+                const auto mathematical = std::int64_t(address) + (direction == D::add ? n : -std::int64_t(n));
+                expected = std::uint32_t(mathematical) & 0xffffffu;
+            } else if (!low || (low > 0x7fff && !multipleMask)) {
+                expected = serial(address, storedN, direction == D::subtract);
+            } else if (low > 0x7fff) {
+                // Independent ordinary serial carry/borrow, retaining only the
+                // selected result bits and preserving all other address bits.
+                unsigned carry = 0; expected = address & ~multipleMask;
+                for (unsigned bit = 0; bit < 24; ++bit) {
+                    const auto x = ((address & multipleMask) >> bit) & 1u;
+                    const auto y = (storedN >> bit) & 1u;
+                    const auto digit = direction == D::add ? x + y + carry : x - y - carry;
+                    if ((multipleMask >> bit) & 1u) expected |= (digit & 1u) << bit;
+                    carry = direction == D::add ? digit >> 1 : unsigned(x < y + carry);
+                }
+            } else {
+                std::uint32_t mask = 0;
+                for (unsigned bit = 0; bit < 24; ++bit) if ((modifier >> bit) & 1u)
+                    for (unsigned distance = 0; distance < 16 && distance <= bit; ++distance)
+                        mask |= 1u << (bit - distance);
+                const auto lower = address & ~mask;
+                auto mathematical = std::int64_t(address) + (direction == D::add ? n : -std::int64_t(n));
+                const auto correction = storedN & mask ? std::int64_t(modifier) + 1 : 0;
+                if (mathematical < lower) mathematical += correction;
+                if (mathematical > std::int64_t(lower) + modifier) mathematical -= correction;
+                expected = std::uint32_t(mathematical) & 0xffffffu;
+            }
+            check(rt::advanceDsp56300Address24(address, n, modifier, direction) == expected,
+                  "full register mode and serial carry oracle");
+        }
+    }
     rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> writes;
     std::array<std::int32_t, 3> memory{{17, 19, 23}};
     check(writes.size() == 0 && !writes.latest(1) && !writes.at(0), "empty journal has no fabricated memory");

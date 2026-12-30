@@ -14,6 +14,9 @@ int main() {
     const auto reversed = rt::advanceBitReversedAddress24(
         0x800000, -0x800000, rt::AddressDirection::add);
     if (!reversed || *reversed != 0x400000) return 1;
+    const auto registerAddress = rt::advanceDsp56300Address24(
+        0x1004, 13, 0x8007, rt::AddressDirection::add);
+    if (!registerAddress || *registerAddress != 0x1001) return 1;
     rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> pending;
     if (!pending.stage(*address, -27)) return 1;
     std::printf("address %06x staged %d\n", unsigned(*address), int(*pending.latest(*address)));
