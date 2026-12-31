@@ -30,6 +30,7 @@ def main():
                   source_sha256=before, libraries_sha256={str(p): sha256(p) for p in libraries},
                   runs=[], ubsan=args.ubsan,
                   variable_shift_scope='Raw24 control word, low6 unsigned left count0..63, result/N/V only; interpreter-only, no JIT/hardware/fullSR claim',
+                  variable_right_shift_scope='Raw56 accumulator/raw24 count, low6 unsigned right count0..63, accumulator only; original literal ASR X0,A,A, no incoming/returnedCCR or consumer/JIT/hardware claim',
                   reference_sources_sha256={str(p): sha256(p) for p in (args.source/'dsp56kEmu/dsp.h', args.source/'dsp56kEmu/dsp_ops_alu.inl')})
     scratch = None
     try:
@@ -48,6 +49,8 @@ def main():
                 print(name, result.returncode, result.stdout, result.stderr, flush=True)
                 if result.returncode or result.stderr:
                     raise ValueError(name + ' failed')
+                if name == 'build':
+                    report['compiled_probe_sha256'] = sha256(binary)
                 if name == 'reference':
                     allowed = ('MemoryBuffer@213: MMU based DSP memory setup successful',
                                'Jit@154: No profiler detected',

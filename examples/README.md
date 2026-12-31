@@ -228,3 +228,8 @@ a complete status word; no unknown caller flags are filled.
 The accumulator example also checks the pure variable-ASL helper with raw1 and
 control `0xfffff8`. Its low6 count is56, producing zero with N clear and V set.
 No incoming SR is supplied or inferred; see the [variable-shift contract](../docs/RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
+
+
+The accumulator example also checks pure variable ASR: raw negative3 and control
+`0x800001` return raw negative2. The upper control bit does not reverse direction,
+and no incoming/outgoing CCR is constructed. See the [right-shift contract](../docs/RUNTIME_DSP.md#pure-variable-arithmetic-right-shift).

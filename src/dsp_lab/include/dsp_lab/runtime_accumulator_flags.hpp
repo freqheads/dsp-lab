@@ -84,6 +84,20 @@ inline std::optional<Dsp56300ShiftConditions56> shiftLeftDsp56300AccumulatorVari
         bits, (bits & detail::accumulator56Sign) != 0, top != 0 && top != topMask};
 }
 
+// Ordinary56 variable ASR, accumulator only. The raw unsigned24 control word
+// selects a right count through its low6 bits; upper bits never reverse it.
+// No incoming/returned CCR is needed. Actual arithmetic admission stays local.
+inline std::optional<std::uint64_t> shiftRightDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept {
+    if (accumulator > detail::accumulator56Mask || countWord > 0xffffffu) return {};
+    const unsigned count = countWord & 63u;
+    const bool negative = (accumulator & detail::accumulator56Sign) != 0;
+    if (count >= 56) return negative ? detail::accumulator56Mask : std::uint64_t{0};
+    const auto fill = negative ? detail::accumulator56Mask ^
+        (detail::accumulator56Mask >> count) : std::uint64_t{0};
+    return (accumulator >> count) | fill;
+}
+
 // Supported arithmetic modes: ordinary56, either documented scaling mode for
 // E/U classification, explicit incoming C/V/L/S and remaining status bits.
 // Sixteen-bit arithmetic, double multiply, arithmetic saturation and reserved

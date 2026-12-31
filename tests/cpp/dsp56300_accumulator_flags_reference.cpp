@@ -43,5 +43,19 @@ int main(){
    }
   }
  }
- std::printf("PASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=%llu rejected_wide_MAC=%llu exact_checks=%llu variable_scenarios=262144 variable_instruction_cases=524288 variable_exact_checks=%llu variable_count56_63=%llu max_error=0\n",(unsigned long long)(458752-rejectedWideMac),(unsigned long long)rejectedWideMac,(unsigned long long)checks,(unsigned long long)variableChecks,(unsigned long long)largeCounts);
+ // Independent ASR stream and single literal register-count instruction.
+ std::mt19937_64 rightRng(0x56300a58);std::uint64_t rightChecks=0,rightLargeCounts=0;
+ for(unsigned test=0;test<262144;++test){
+  const unsigned count=test%64,upper=test&64?upperWords[(test/64)%upperWords.size()]:unsigned(rightRng())&0x3ffffu,countWord=(upper<<6)|count;
+  const auto bits=test&64?edges[(test/128)%edges.size()]:rightRng()&mask,other=rightRng()&mask;
+  const unsigned status=unsigned(rightRng()&0xe803ffu)|std::array<unsigned,3>{{0,0x400,0x800}}[(test/7)%3];
+  const auto wanted=rt::shiftRightDsp56300AccumulatorVariable56(bits,countWord);if(!wanted)return 8;
+  if(!dsp.writeReg(Reg_SP,TReg24(0))||!dsp.writeReg(Reg_SC,TReg5(0))||!dsp.writeReg(Reg_A,TReg56(bits))||!dsp.writeReg(Reg_B,TReg56(other))||!dsp.writeReg(Reg_X0,TReg24(countWord))||!dsp.writeReg(Reg_SR,TReg24(status)))return 9;
+  TReg56 entry;TReg5 sc;if(!dsp.readReg(Reg_A,entry)||std::uint64_t(entry.var)!=bits||!dsp.readReg(Reg_SC,sc)||sc.var!=0||reg(Reg_X0)!=countWord||reg(Reg_SR)!=status)return 9;
+  dsp.memWriteP(0x1800,0x0c1e68);dsp.setPC(0x1800);dsp.execInterpreter();
+  TReg56 out,b;if(!dsp.readReg(Reg_A,out)||!dsp.readReg(Reg_B,b)||!dsp.readReg(Reg_SC,sc)||sc.var!=0||reg(Reg_SP)!=0||dsp.getPC().var!=0x1801||dsp.getCurrentInstructionPC()!=0x1800||reg(Reg_X0)!=countWord||std::uint64_t(b.var)!=other)return 9;
+  ++rightChecks;rightLargeCounts+=count>=55;
+  if((std::uint64_t(out.var)&mask)!=*wanted){std::fprintf(stderr,"variable ASR mismatch test=%u countWord=%x in=%llx wanted=%llx actual=%llx\n",test,countWord,(unsigned long long)bits,(unsigned long long)*wanted,(unsigned long long)(std::uint64_t(out.var)&mask));return 10;}
+ }
+ std::printf("PASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=%llu rejected_wide_MAC=%llu exact_checks=%llu variable_scenarios=262144 variable_instruction_cases=524288 variable_exact_checks=%llu variable_count56_63=%llu right_scenarios=262144 right_instruction_cases=262144 right_exact_checks=%llu right_count55_63=%llu max_error=0\n",(unsigned long long)(458752-rejectedWideMac),(unsigned long long)rejectedWideMac,(unsigned long long)checks,(unsigned long long)variableChecks,(unsigned long long)largeCounts,(unsigned long long)rightChecks,(unsigned long long)rightLargeCounts);
 }

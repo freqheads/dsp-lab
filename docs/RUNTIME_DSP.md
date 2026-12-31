@@ -1390,3 +1390,43 @@ interpreting that implementation as right-aligned was incorrect. An exploratory
 inline JIT harness failed its instruction boundary (PC ran beyond its stop) and
 is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
 is claimed. Consumer sequence qualification remains a separate gate.
+
+
+### Pure variable arithmetic right shift
+
+```cpp
+std::optional<std::uint64_t> shiftRightDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+The arguments are raw unsigned56 accumulator bits and a raw unsigned24 control
+word. The count is `countWord & 63`, from 0 through 63. Upper control bits are
+ignored, including the sign bit; they never select a left shift. The returned
+unsigned56 bits represent signed arithmetic right shift, flooring negative odd
+values. Count0 preserves the input. Counts55 through63 produce zero for
+nonnegative inputs and `0xffffffffffffff` for negative inputs.
+
+This accumulator-only operation accepts no incoming status word and returns no
+CCR, carry, sticky, scaling or rounding state. Its consumer owns actual CPU-mode
+admission and must prove that no omitted condition is live. The existing
+full-status shift API retains its actual-status and count0..55 contract.
+Malformed raw56 or raw24 widths return `nullopt`; no input is mutated. The
+header-only C++17 function is stateless, allocation-free and `noexcept`, with no
+I/O, ownership transfer, history, reset requirement or sample latency. Every
+host shift is unsigned64 with a bounded count; no implementation-defined
+negative signed shift is used.
+
+The runnable accumulator example checks raw negative3 with control `0x800001`:
+count1 returns raw negative2 (`0xfffffffffffffe`) without inventing caller CCR.
+Independent native tests use repeated signed division/floor for262,144 random
+inputs, plus all64 counts across extrema, negative odd values, alternating bits
+and upper-control aliases. O2 and UBSan both pass. The optional architecture
+runner adds262,144 actual `ASR X0,A,A` instructions and exact accumulator checks
+per build, including36,864 counts55..63. It verifies literal instruction PC,
+entry/readback, unchanged B/control registers and actual typed5-bit SC. Existing
+arithmetic and variable-left fixtures keep their separate RNG streams unchanged.
+
+The reference is the supplied original DSP56300 interpreter/library build under
+genuine MMU mapping, with source/library hashes and scratch-cleanup receipts.
+It uses no device firmware. These gates establish the declared arithmetic
+boundary, not a complete consumer sequence, JIT or physical-hardware behavior.

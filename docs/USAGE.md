@@ -211,3 +211,11 @@ For native fixed-point arithmetic with only live shift conditions available,
 explicit raw24 control word. See the [runtime contract](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions)
 and accumulator C++ example; the optional architecture runner qualifies all64
 counts separately from complete consumer or hardware behavior.
+
+
+When only an arithmetic-right-shift result is live, use
+`shiftRightDsp56300AccumulatorVariable56(raw56, raw24Control)` from the same C++
+header. It handles all64 low6 counts and negative-floor sign filling without a
+complete caller status word. See the [argument, mode and failure contract](RUNTIME_DSP.md#pure-variable-arithmetic-right-shift)
+and the existing accumulator example. CPU-mode and consumer-sequence validation
+remain the caller's responsibility.
