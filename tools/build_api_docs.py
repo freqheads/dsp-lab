@@ -14,8 +14,8 @@ from pathlib import Path
 from dsp_lab import __version__
 
 MODULES = (
-    'signals','metrics','quality','pitch','audio','pcm','midi','waveform','hosts','capture','archive','workspace',
-    'hygiene','profiling','provenance','campaign','benchmark','inspection','browser','listening','images','cpp','cmsis','firmware.words',
+    'signals','metrics','quality','spectral','pitch','audio','pcm','midi','waveform','hosts','capture','archive','workspace',
+    'hygiene','profiling','provenance','paths','tar_io','campaign','benchmark','inspection','browser','listening','images','cpp','cmsis','firmware.words',
     'firmware.containers','firmware.memory','firmware.traces','firmware.backends.base',
     'firmware.backends.command','firmware.backends.dsp56300',
 )

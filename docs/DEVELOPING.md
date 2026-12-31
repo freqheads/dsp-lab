@@ -29,6 +29,7 @@ from a mocked capture test. CI covers macOS/Linux and Python 3.9/3.13.
 | `signals` | Parameterized signal primitives; consuming plugins own profiles |
 | `audio`, `pcm`, `midi` | Explicit formats and sample/event encoding |
 | `waveform`, `metrics` | Generic reports and parameterized measurement primitives |
+| `spectral` | Lazy-import absolute band RMS power with explicit normalization and frame support |
 | `pitch` | Full-range stationary fundamental measurement with explicit Hz bounds and retained ambiguity evidence |
 | `hosts`, `messages`, `capture` | Transport, host lifecycle, capture provenance |
 | `provenance`, `campaign` | Streaming hashes, atomic reports, bounded execution |
@@ -169,3 +170,16 @@ disables certification while data stays usable. Test resets, partial writers,
 stale tokens, quiet/zero stereo and raw output transactions. Do not infer FP
 status equivalence under `-frounding-math` from the production Clang O2 recipe;
 the non-power-of-two threshold-conversion exception scope needs qualification.
+
+## Local input ownership
+
+Generic filesystem qualification and safe plain-tar inspection/materialization
+belong in `paths` and `tar_io`; adapters supply prefixes, suffixes, byte/count
+limits, receipt schemas and source identities. Test failure cleanup and unchanged
+original archives. Maintain [the local input contract](api/local_inputs.md),
+generated API index and synthetic example together.
+
+Optional full-register DSP56300 AGU differential checks use existing local
+emulator sources/libraries through `DSP_LAB_DSP56300_SOURCE` and
+`DSP_LAB_DSP56300_BUILD`. They download nothing and require shared-memory MMU
+access. See the runtime API for scope, commands and reserved-mask limitations.

@@ -16,6 +16,12 @@ as `dsp-lab-prepared-fft-example`, or use the installed-package CMake target
   with caller-owned fixed scratch and explicit reflection clipping;
   [API and build](../docs/api/burg-lpc.md).
 
+`cpp_runtime_delay_storage.cpp` uses `DelayLine<double,float>` to retain
+Float32 samples with double delay coordinates/interpolation. Build target
+`dsp-lab-runtime-delay-storage-example` has no external dependencies. Explicit
+storage narrowing needs complete-consumer audio and CPU qualification; the
+example makes neither claim.
+
 These examples use public APIs and synthetic inputs. They require no FreqHeads
 plugin or firmware image. Run them from this checkout after installing DSP Lab.
 Output directories must be new.
@@ -66,6 +72,64 @@ c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime.cpp -o /tmp
 Expected latency fields are `32 128`. CMake builds this as
 `dsp-lab-runtime-example` with `DSP_LAB_BUILD_EXAMPLES=ON`, or `cpp-runtime` in
 the installed-package consumer example. See [the complete API](../docs/RUNTIME_DSP.md).
+
+## Exact two-lane integer dot product (C++17)
+
+[`cpp_runtime_integer.cpp`](cpp_runtime_integer.cpp) computes five widening
+signed32 products per lane using the same five coefficients. It prints raw
+signed64 sums, without rounding, shifting or saturation:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_integer.cpp -o /tmp/dsp-lab-runtime-integer
+/tmp/dsp-lab-runtime-integer
+```
+
+Expected output: `4194304 -4194312`. CMake builds
+`dsp-lab-runtime-integer-example`, or the installed consumer's
+`cpp-runtime-integer`. The [runtime contract](../docs/RUNTIME_DSP.md#integer-dot-product-api)
+specifies overflow preconditions and portable/AArch64 NEON backend selection.
+
+## Paired integer rounding and clamp (C++17)
+
+[`cpp_runtime_integer_transfer.cpp`](cpp_runtime_integer_transfer.cpp) rounds
+two independent signed64 values after division by a compile-time power of two,
+using ties to even, then clamps to a caller-selected signed width:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_integer_transfer.cpp -o /tmp/dsp-lab-integer-transfer
+/tmp/dsp-lab-integer-transfer
+```
+
+Expected output is `2 -2` followed by `32767 -32768`. CMake targets are
+`dsp-lab-runtime-integer-transfer-example` and the installed consumer's
+`cpp-runtime-integer-transfer`. The [runtime contract](../docs/RUNTIME_DSP.md#paired-integer-rounding-and-clamp-api)
+specifies the positive input headroom, shift/output bounds, saturation and
+architecture status-flag behavior. No consumer-specific constants are built in.
+
+## Checked integer-rate frame mapping (C++17)
+
+[`cpp_runtime_clock.cpp`](cpp_runtime_clock.cpp) maps an integer event and a
+source-frame offset from 44100 to 48000 frames per second:
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_clock.cpp -o /tmp/dsp-lab-runtime-clock
+/tmp/dsp-lab-runtime-clock
+```
+
+Expected output:
+
+```text
+event 160
+location -131 0.387755102041
+```
+
+Use an installed revision that contains `runtime_clock.hpp`. To test this source
+checkout before installing a revision, replace the include argument with
+`-Isrc/dsp_lab/include`. CMake builds `dsp-lab-runtime-clock-example` with
+`DSP_LAB_BUILD_EXAMPLES=ON`; the installed consumer builds `cpp-runtime-clock`.
+The [API contract](../docs/RUNTIME_DSP.md#checked-integer-rate-frame-coordinates)
+defines checked integer bounds, fraction rounding and invalid configuration.
+No audio converter or interpolation policy is part of this example.
 
 ## Scalar UI Plotter geometry (C++17)
 
@@ -129,3 +193,68 @@ The [Faust and Signalsmith study guide](../docs/api/faust.md) provides dependenc
 pins, build/measure commands, arithmetic/reset contracts and retained raw
 results. These examples reuse the public benchmark/provenance APIs and require
 explicit external source trees. They do not enable production backends.
+
+## Local input archives
+
+`python examples/local_inputs.py` validates a synthetic completed plain tar,
+extracts selected bytes into a new owned directory and checks its metadata.
+It needs only the base package and removes its temporary files.
+
+## Fixed first-order integer filter (C++17)
+
+[`cpp_runtime_fixed_filters.cpp`](cpp_runtime_fixed_filters.cpp) runs a synthetic
+Q22 averaging recurrence on signed24 sample words and resets both history words.
+
+```sh
+c++ -std=c++17 -I"$(dsp-lab cpp --include-dir)" examples/cpp_runtime_fixed_filters.cpp -o /tmp/dsp-lab-fixed-filters
+/tmp/dsp-lab-fixed-filters
+```
+
+Expected output is `4`, `2`, `1`, `0` on separate lines. CMake's
+`DSP_LAB_BUILD_EXAMPLES=ON` adds `dsp-lab-runtime-fixed-filters-example`; the installed-package consumer
+project adds `cpp-runtime-fixed-filters`.
+The [complete contract](../docs/RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
+defines bounds, ties-even rounding, saturation and caller-owned state.
+
+### Retained non-restoring fractional division (C++17)
+
+`cpp_runtime_division.cpp` demonstrates the explicit raw56/signed24 digit
+recurrence, without a chip emulator. Its state includes incoming carry, the
+last step's overflow and sticky overflow. See the
+[runtime API contract](../docs/RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state)
+for scaling, iteration bounds, zero divisors and caller-owned extraction.
+CMake target: `dsp-lab-runtime-division-example`.
+
+`cpp_runtime_addressing.cpp` demonstrates both checked circular and reverse-carry
+24-bit address updates, an ordered bounded write journal, its optional indexed lookup and a plain-RAM
+`LatestWriteJournal` that coalesces repeated addresses while forwarding each
+intermediate value. The reverse-carry
+example retains the signed24 stored displacement and does not impose a ring or
+backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
+
+### Explicit accumulator arithmetic and status (C++17)
+
+`cpp_runtime_accumulator_flags.cpp` adds raw56 negative-one and one with an
+explicit incoming status, then prints `0 15` in hexadecimal. The returned C/Z/U
+flags are part of the result. The
+[complete API contract](../docs/RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
+states supported modes, scaling, sticky flags and the bounded fractional-MAC
+admission; it does not infer a live caller's status.
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_flags.cpp -o /tmp/dsp-lab-accumulator-example
+/tmp/dsp-lab-accumulator-example
+```
+
+The accumulator example also checks the pure N/Z/U/E classifier with an explicit
+scaling mode. That API returns named conditions without accepting or producing
+a complete status word; no unknown caller flags are filled.
+
+The accumulator example also checks the pure variable-ASL helper with raw1 and
+control `0xfffff8`. Its low6 count is56, producing zero with N clear and V set.
+No incoming SR is supplied or inferred; see the [variable-shift contract](../docs/RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
+
+
+The accumulator example also checks pure variable ASR: raw negative3 and control
+`0x800001` return raw negative2. The upper control bit does not reverse direction,
+and no incoming/outgoing CCR is constructed. See the [right-shift contract](../docs/RUNTIME_DSP.md#pure-variable-arithmetic-right-shift).

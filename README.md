@@ -67,6 +67,8 @@ firmware startup, special parameter conversions, and native engine comparisons.
 
 The header-only audio runtime shares FFT, filter, smoothing, delay, compressor,
 clipper and limiter mechanisms with explicit numerical/behavior policies.
+It also provides an exact two-lane signed32 widening dot product with explicit
+overflow preconditions and a portable/AArch64 NEON implementation.
 Link `DSPLab::runtime` or include `<dsp_lab/runtime.hpp>`. The
 [runtime API reference](docs/RUNTIME_DSP.md) documents every block, parameter,
 state/reset rule and latency, with examples and verification commands.

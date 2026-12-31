@@ -94,6 +94,14 @@ alignment is applied. A consumer may explicitly choose shared correlation alignm
 analysis instead; those operations are separate from the default explicit-offset
 comparison.
 
+For absolute band-level thresholds, use
+[`dsp_lab.spectral.band_power_dbfs`](api/spectral.md) (also available in
+`metrics`). It reports window-weighted RMS dBFS separately for each frame,
+band and channel, with zero/floor flags and exact frame support. Supply Hz
+band pairs, NFFT and hop; defaults are periodic Hann and complete frames only,
+with no padding or peak normalization. This new normalization leaves historical
+`metrics.band_energy_db` values and archived comparisons unchanged.
+
 ## Run a test without retaining audio
 
 ```sh
@@ -250,3 +258,16 @@ Optional fixed-capacity producer-certified periodic float tables can share
 coordinate/weight work across channels. See `CertifiedFloatPeriodicTable` in
 [RUNTIME_DSP.md](RUNTIME_DSP.md) and `examples/cpp_certified_periodic.cpp`.
 Use complete original per-channel mixed fallbacks for ineligible data.
+
+## Local acquisition inputs
+
+Use [qualified local paths and completed tar APIs](api/local_inputs.md) for explicit
+filesystem/symlink policy and bounded selected extraction. Consumers retain
+receipt schemas, namespaces and acceptance policy. See the synthetic
+[example](../examples/local_inputs.py); no plugin or network is needed.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.

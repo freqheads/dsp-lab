@@ -189,3 +189,74 @@ code and need neither this package nor Python on the user's MPC/DAW machine.
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+The header-only `IntegerRateFrameMapper` needs only C++17 and
+`DSPLab::runtime`, without Python or an additional binary library. Install a
+revision containing `<dsp_lab/runtime_clock.hpp>` before compiling the
+[integer-rate mapping example](../examples/README.md#checked-integer-rate-frame-mapping-c17).
+For source development, this builds the clock contract and example against that
+checkout, independently of any older Python-installed headers:
+
+```sh
+cmake -S . -B build/cpp -DDSP_LAB_BUILD_TESTS=ON -DDSP_LAB_BUILD_EXAMPLES=ON
+cmake --build build/cpp
+ctest --test-dir build/cpp --output-on-failure
+```
+
+## Standard-library local input APIs
+
+`dsp_lab.paths` and `dsp_lab.tar_io` require no extras or native compilation.
+See the [local input contract](api/local_inputs.md). Run
+`python examples/local_inputs.py` from an installed source checkout.
+
+## Fixed-point recurrence headers
+
+A revision containing `<dsp_lab/runtime_fixed_filters.hpp>` supports the
+[fixed first-order signed24/Q22 API](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence).
+The header ships in both wheel and sdist; discover it using `dsp_lab.cpp.get_include()`
+or a CMake installation's `DSPLab::runtime` target. Build/run the
+[synthetic example](../examples/README.md#fixed-first-order-integer-filter-c17)
+after installing the reviewed revision. Consumer pins and published versions
+are independent of local shared-source development builds.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.
+
+The installed header-only runtime includes both nearest-even and explicit floor
+variants of the signed24/Q22 first-order recurrence; see the bounds, state and
+runnable example in [the runtime API](RUNTIME_DSP.md#explicit-floor-transfer).
+No additional binary dependency or build option is required.
+
+The header-only `runtime_division.hpp` provides the checked retained-state
+non-restoring raw56/signed24 recurrence. It ships in wheel/sdist and the CMake
+header installation without additional runtime dependencies. Compile
+`examples/cpp_runtime_division.cpp` using the installed include path, or build
+`dsp-lab-runtime-division-example`; see its
+[full contract](RUNTIME_DSP.md#non-restoring-fractional-division-with-retained-raw-state).
+
+The C++ runtime also includes checked24-bit reverse-carry address updates in
+`runtime_addressing.hpp`. The header and runnable addressing example are
+packaged in wheels and source archives; CMake installs the same header. See
+[the arithmetic contract](RUNTIME_DSP.md#reverse-carry-addresses). Consumers
+that use this API must pin a revision containing it and rebuild native binaries.
+
+The `runtime_memory.hpp` header provides ordered `FixedWriteJournal`, its
+`IndexedWriteJournal` lookup variant, and
+plain-RAM `LatestWriteJournal` transactions. Rebuild header consumers after
+upgrading the dependency pin. The [addressing example](../examples/cpp_runtime_addressing.cpp)
+exercises all three policies with no optional dependencies; see the
+[RAM transaction contract](RUNTIME_DSP.md) for alias and
+publication preconditions.
+
+## Native accumulator flags and write journals
+
+The runtime supports pure explicit accumulator56 classification/arithmetic and
+ordered, indexed-ordered and latest-per-address fixed-capacity write journals
+together. They require only C++17; firmware, a processor emulator and Python are
+not runtime dependencies. See [the runtime contracts](RUNTIME_DSP.md) and the
+accumulator/addressing examples. The optional architecture comparison in
+`tools/check_dsp56300_accumulator_flags.py` needs caller-provided processor
+sources/libraries and real MMU mapping; it is separate from the ordinary tests.

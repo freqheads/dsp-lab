@@ -12,6 +12,8 @@ def _analysis_window(frames, name):
         return np.ones(frames, dtype=np.float64)
     raise ValueError("window must be 'hann' or 'rectangular'")
 
+from .spectral import band_power_dbfs
+
 
 def rms(audio, *, dtype=None):
     """Measure linear RMS; dtype lets the caller explicitly choose accumulation precision."""

@@ -38,6 +38,8 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Read audio | `audio.read_stereo`, `audio.read_float32_stereo`, `waveform.read_wav` |
 | Export PCM24 | `pcm.write_pcm24` |
 | Compare renders | `quality.windowed_residual_metrics`, `waveform.compare`, `metrics.rms`, `db`, `band_energy_db`, `harmonic_levels`, `harmonic_trajectory_projection`, `aligned_by_correlation` |
+
+| Measure absolute band RMS power | `spectral.band_power_dbfs` (also `metrics.band_power_dbfs`); [normalization and frame contract](api/spectral.md) |
 | Measure stationary fundamental | `pitch.yin_f0` with explicit full Hz bounds; [contract and limits](api/pitch.md) |
 | Host an effect | `hosts.load_plugin`, `hosts.apply_controls`, `capture.capture_effect` |
 | Call a native renderer | `hosts.render_float32` |
@@ -46,6 +48,7 @@ See [installation](BUILD_INSTALL.md) for a virtual environment and offline build
 | Evaluate optional Faust/Signalsmith candidates | [Runnable external DSP studies and preservation gates](api/faust.md) |
 | Measure CPU work serially | `<dsp_lab/benchmark.hpp>` and `benchmark.paired_order`, `validate_sample`, `summarize_pairs`; [timing contract](api/benchmark.md) |
 | Own temporary files | `workspace.audio_workspace`, `workspace.run_case` |
+| Qualify local paths and inspect/extract completed plain tar | `paths.local_path`, `paths.relative_path`, `tar_io.inspect_plain_tar`; [ownership and policy](api/local_inputs.md) |
 | Record evidence | `provenance.sha256`, `toolchain`, `write_json` |
 | Reuse exact animation pixels | `images.factor_opaque_frames`, `images.reconstruct_frame`; [pixel/ownership contract](api/images.md) |
 | Read binary words | `firmware.WordFormat`, `WordReader`, `decode_words`, `encode_words`, `sign_extend` |
@@ -112,6 +115,12 @@ bands = band_energy_db(reference, 48000, [0, 500, 2000, 24001],
 harmonics = harmonic_levels(reference, 1000, 48000, start_frame=0,
                             stop_frame=48000, min_frames=1024, max_harmonics=8)
 ```
+
+For absolute dBFS band thresholds, use the separate
+[`spectral.band_power_dbfs`](api/spectral.md) API. It returns independent
+`(frame, band, channel)` power/levels, zero/floor flags and explicit frame
+support with periodic-Hann/drop-incomplete defaults. Its one-sided RMS
+normalization does not change or relabel the historical `band_energy_db` API.
 
 ## Capture effects and call native renderers
 
@@ -284,3 +293,7 @@ bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
 
 For unfitted per-channel RMS/NRMS, peak/DC/level and residual-adjacency measurements on exact caller-supplied supports, use [`quality.windowed_residual_metrics`](api/quality.md). Floors and all acceptance thresholds remain caller policy.
+
+The C++ runtime also includes the
+[fixed first-order signed24/Q22 recurrence](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence),
+with caller-owned coefficients/history, exact ties-even rounding and saturation.

@@ -1,5 +1,24 @@
 # C++17 analysis API
 
+## Off-realtime planar Float32 capture
+
+`<dsp_lab/capture_pcm.hpp>` provides
+`bool dsp_lab::capture::writePlanarFloat32(FILE*, const float* left, const float* right, size_t frames) noexcept`.
+Call it **after** a measured audio callback, while the output buffers remain
+valid. It writes raw little-endian IEEE754 Float32 interleaved stereo, with no
+header, gain, clamp, fitting or sanitization; signed zero and nonfinite payload
+bits are retained. Only little-endian 32-bit IEEE754 hosts are admitted. Zero
+frames succeeds without accessing pointers; otherwise null pointers and an
+unsupported representation return false. Each source plane must contain at
+least `frames` elements. The caller owns opening, flushing and closing FILE*.
+
+The helper uses a bounded 2 KiB stack chunk. Stdio can allocate, block or lock,
+so this is capture infrastructure, never an audio processing primitive. False
+can follow a partial write; keep the failed artifact and report the error.
+The caller supplies explicit sample rate, geometry and source provenance in
+its own capture receipt. See `tests/cpp/capture_pcm_test.cpp` for a runnable
+temporary-file example and partition/bit-preservation/error checks.
+
 DSP Lab includes a small, portable, header-only C++ component and an optional
 DSP56300 decoder driver and reusable audio runtime. Plugin signal-chain design,
 specialized sound kernels and device-specific verification remain in their own
@@ -20,6 +39,18 @@ by `DSPLab::runtime` or included in the default aggregate runtime header.
 For the explicitly enabled, compiled AArch64 block-kernel target, see
 [CMSIS-DSP backends](CMSIS_DSP.md). The ordinary analysis/runtime targets remain
 portable and header-only.
+
+For exact checked integer-rate event ceilings and signed fractional frame
+locations, use `<dsp_lab/runtime_clock.hpp>` and `DSPLab::runtime`.
+The [frame-mapper contract](RUNTIME_DSP.md#checked-integer-rate-frame-coordinates)
+specifies all supported rate/frame bounds and failure behavior; the
+[standalone example](../examples/README.md#checked-integer-rate-frame-mapping-c17)
+requires no Python at runtime.
+
+For optional GNU Linux ARM64 render-thread affinity, see the
+[dedicated CPU placement contract](RUNTIME_DSP.md#dedicated-cpu-placement-for-render-workers).
+The header provides native-thread affinity snapshots, CPU topology discovery
+and scoped placement outside audio callbacks.
 
 ## Use headers from a Python installation
 
@@ -155,6 +186,14 @@ processing, explicitly include `<dsp_lab/runtime_prepared_fft.hpp>` and link
 `DSPLab::runtime`. See [the prepared prefix plan](api/prepared-fft.md) for its
 pointer/available-count contract, fixed-capacity ownership and runnable example.
 
+`<dsp_lab/runtime_integer.hpp>` supplies independent-lane widening dot products
+and `roundShiftEvenClampI64x2<RightShift, OutputBits>` for bounded signed64
+ties-to-even rounding and signed-width saturation. The latter has explicit
+positive headroom and compile-time width requirements; see its
+[complete contract](RUNTIME_DSP.md#paired-integer-rounding-and-clamp-api) before
+composing it with an accumulator. CMake builds its standalone example and
+portable/native oracle tests with the same options above.
+
 ## Scalar UI preview geometry
 
 
@@ -182,3 +221,17 @@ display bandwidth, power/dB units, or a temporal response. See the
 See [diagnostic runtime profiling](RUNTIME_PROFILE.md) for callback/worker CPU,
 bounded JSON reports and read-only exported-ZIP collection. Diagnostic clocks
 include overhead and require separate target-device qualification.
+
+## Fixed-point first-order filters
+
+`<dsp_lab/runtime_fixed_filters.hpp>` supplies an explicit signed24 sample-word,
+Q22-coefficient recurrence with nearest-even rounding and saturated feedback
+history. Link `DSPLab::runtime`; no binary dependency is added. Read the
+[arithmetic/state contract](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence)
+for input bounds, additive feedback sign and adapter responsibilities.
+
+The fixed-point runtime also provides the five-product second-order section
+`fixedSecondOrder24Q22`, with separate input/output histories and explicit reset.
+See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
+and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
+header and requires no extra dependency or build option.

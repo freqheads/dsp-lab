@@ -19,6 +19,18 @@ target_link_libraries(cpp-words PRIVATE DSPLab::analysis)
 add_executable(cpp-runtime cpp_runtime.cpp)
 target_link_libraries(cpp-runtime PRIVATE DSPLab::runtime)
 
+add_executable(cpp-runtime-integer cpp_runtime_integer.cpp)
+target_link_libraries(cpp-runtime-integer PRIVATE DSPLab::runtime)
+
+add_executable(cpp-runtime-integer-transfer cpp_runtime_integer_transfer.cpp)
+target_link_libraries(cpp-runtime-integer-transfer PRIVATE DSPLab::runtime)
+
+add_executable(cpp-runtime-fixed-filters cpp_runtime_fixed_filters.cpp)
+target_link_libraries(cpp-runtime-fixed-filters PRIVATE DSPLab::runtime)
+
+add_executable(cpp-runtime-clock cpp_runtime_clock.cpp)
+target_link_libraries(cpp-runtime-clock PRIVATE DSPLab::runtime)
+
 add_executable(cpp-ui-plotter cpp_ui_plotter.cpp)
 target_link_libraries(cpp-ui-plotter PRIVATE DSPLab::analysis)
 

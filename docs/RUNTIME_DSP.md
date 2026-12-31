@@ -1,7 +1,8 @@
 # Runtime DSP API (C++17)
 
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
-filters, smoothing, delays, compression, clipping, and lookahead limiting.
+filters, smoothing, delays, compression, clipping, lookahead limiting, and
+checked integer-rate frame coordinates.
 FATSTACK, Focus DX, Virion and VoxShift compose these primitives while retaining
 their own sound design, coefficient design, control mappings, state and routing.
 
@@ -55,10 +56,111 @@ Optional AArch64 NEON block kernels are documented in
 The portable paths remain header-only defaults; CMSIS requires an explicitly
 built static target and, for biquads, an explicit fused-arithmetic policy.
 
+## Masked circular addresses and staged RAM writes
+
+`<dsp_lab/runtime_addressing.hpp>` provides the stateless C++17 function:
+
+```cpp
+std::optional<std::uint32_t> advanceCircularAddress24(
+    std::uint32_t address, std::int32_t signedDisplacement,
+    CircularAddress24 policy, AddressDirection direction) noexcept;
+// CircularAddress24 { std::uint32_t length, regionMask; }
+// AddressDirection::add or AddressDirection::subtract
+```
+
+Addresses and displacements use caller-defined **word** units. `address` is an
+unsigned24 absolute address; displacement is signed24 (`-8388608..8388607`).
+The explicit normal circular policy requires length`2..16777216`, a nonzero
+contiguous-low-bit region mask at most`0xffffff`, and length at most mask+1.
+`policy.valid()` checks these constraints. Invalid input, including an invalid
+direction enumeration, returns `nullopt`. No state is modified.
+
+The operation uses unsigned32 register addition/subtraction. The current
+address defines the aligned region base through its mask; the inclusive upper
+bound is base+length−1. If the displacement has no masked bits, correction is
+disabled. Otherwise a signed32 lower-bound comparison adds one length when
+needed, then a **separate** signed32 upper-bound comparison subtracts one length
+when needed. The result finally retains24 address bits. Signed32 comparisons
+are defined portably without implementation-defined unsigned-to-signed casts.
+
+This policy intentionally permits an address in neighboring memory. For
+example, address`0x1004`, displacement`13`, length`6` and mask`7` produce
+`0x100b`. Applying mathematical modulo would produce a different address.
+Callers supply the actual backing memory or reject an unavailable aperture;
+the helper neither invents memory nor clamps a result into an allocated ring.
+Its policy does not model bit-reversed, linear or multiple-wrap address modes.
+Select the appropriate operation from actual caller-owned machine state rather
+than guessing a mode from a ring length. Preserve each returned absolute address
+between updates, including after an excursion into a neighboring region.
+
+`<dsp_lab/runtime_memory.hpp>` provides
+`FixedWriteJournal<Word, Address, Capacity>` for integral word/address types and
+a positive compile-time capacity. It owns only a fixed array of staged entries:
+
+- `bool stage(Address, Word) noexcept` appends a write, retaining duplicate
+  addresses and their original order. Capacity failure returns false without
+  changing the existing entries or count.
+- `std::optional<Word> latest(Address) const noexcept` returns the newest staged
+  value for read-after-write forwarding. A staged zero is a present value;
+  an absent address returns `nullopt`, requiring a real backing-memory read.
+- `const Entry* at(std::size_t) const noexcept`, `size()` and static `capacity()`
+  expose the bounded sequence. An index outside the staged sequence returns
+  null. `Entry` contains `address` and `value`.
+- `clear()` logically discards the staged sequence. It neither publishes nor
+  clears backing memory. Value copies own independent journals.
+
+`IndexedWriteJournal<Word, Address, Capacity>` (`indexedOrdered` policy)
+retains exactly the same complete ordered sequence, duplicate admission and
+capacity failures as the default journal. It adds a fixed newest-entry index
+with `2 * Capacity + 1` `size_t` slots. `stage()` appends every event and updates
+its address's newest offset; `latest()` probes the index instead of scanning the
+whole event log. Both are bounded by the bucket count, normally constant time;
+adversarial collisions remain linear. Signed/unsigned integral keys are exact,
+including zero. Copies own their lookup state. `clear()` also resets the fixed
+index in linear capacity time. There are no heap allocations or hidden backing
+writes. Size and copy/clear costs increase by the fixed index storage, so choose
+this policy explicitly for repeated read forwarding over long ordered logs.
+The ordinary three-argument journal still uses the original reverse search.
+
+`LatestWriteJournal<Word, Address, Capacity>` is the explicit plain-RAM variant
+(`FixedWriteJournal` with `WriteJournalPolicy::latestPerAddress`). It provides
+the same methods but retains one entry per address key. `stage()` replaces an
+existing value in-place, including at full capacity; only a new distinct key
+can exhaust capacity. `latest()` sees every replacement immediately. `at()`
+iterates unique entries in first-insertion order, not the order of last writes.
+Both staging and lookup are bounded linear searches. Copies and `clear()` have
+the same independent-storage/rollback behavior as the ordered journal. It adds
+no processing allocation, lock, I/O, reset, lookahead or sample latency.
+
+This variant is suitable only when publication means writing final plain-RAM
+values and intermediate stores are not externally observed. The caller must
+canonicalize all physical aliases to the same address key. Do not use it for
+memory-mapped I/O, event/audit logs, ordered callback adoption, or publication
+that triggers per-store effects. Keep the default ordered policy for those
+cases. The legacy three-template-argument journal preserves every store and
+its existing capacity/error behavior unchanged.
+
+The caller owns RAM bounds, architectural permissions, word validity, alias
+mapping, read order and transaction completion. Validate the complete write set
+and finish all fallible processing before publishing entries in order. There is
+no automatic commit, allocation, I/O, lock, exception, implicit reset, lookahead
+or added sample latency in either mechanism. Caller serialization is required
+for shared RAM; these mechanisms provide no thread synchronization.
+
+The runnable [addressing example](../examples/cpp_runtime_addressing.cpp) prints
+`address 00100b staged -27`. Build target
+`dsp-lab-runtime-addressing-example` with `DSP_LAB_BUILD_EXAMPLES=ON` or compile
+the file against the packaged headers. `test_runtime_addressing.py` runs native
+optimized and UBSan checks for signed/neighbor/width boundaries, complete small
+ring unit-step walks, write forwarding, publication/discard, copies, capacity
+failure and zero processing allocations. Original machine/caller qualification
+belongs to each consuming plugin.
+
 ## Common contracts
 
-All runtime names are in `dsp_lab::runtime`. Template sample types are `float`
-or `double`. Ordinary values are linear amplitudes or gain ratios unless stated
+All runtime names are in `dsp_lab::runtime`. Floating-point template sample types
+are `float` or `double`; the integer APIs use explicit signed32/signed64 operands
+and sums. Ordinary values are linear amplitudes or gain ratios unless stated
 otherwise. No block automatically changes sample rate, normalizes audio, links
 channels or adds latency beyond its documented state/algorithm. Callers own
 coefficient design and control cadence (sample, hop or callback), and must
@@ -346,6 +448,183 @@ histories, and returns the result. A usual stable rejection pole is `[0,1)`.
 Reset both histories to zero. VoxShift retains its own 10 Hz pole design and
 its conditional mixing with the drive signal.
 
+## Checked integer-rate frame coordinates
+
+Header: `<dsp_lab/runtime_clock.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+struct FrameLocation { std::int64_t frame = 0; double fraction = 0.; };
+class IntegerRateFrameMapper {
+public:
+    bool configure(std::uint32_t sourceRate, std::uint32_t targetRate) noexcept;
+    bool valid() const noexcept;
+    std::uint32_t sourceRate() const noexcept;
+    std::uint32_t targetRate() const noexcept;
+    bool ceil(std::uint64_t sourceFrame, std::uint64_t& result) const noexcept;
+    bool locate(std::uint64_t sourceFrame, std::uint64_t sourceFrameOffset,
+                FrameLocation& result) const noexcept;
+};
+```
+
+Rates are positive integer frames per second, each `1..UINT32_MAX` inclusive.
+The default mapper is invalid. `configure` stores the requested rates and reduces
+their ratio by their greatest common divisor. A zero rate returns `false` and
+invalidates a previous mapping; `valid` then returns `false`. Rate getters retain
+the requested values, including zeros after failed configuration. Reconfiguration
+requires caller serialization; immutable configured instances can be shared.
+There is no running frame counter or reset operation.
+
+`ceil` returns the exact mathematical integer
+`ceil(sourceFrame * targetRate / sourceRate)`. Inputs cover all `uint64_t` frame
+counts; a result above `UINT64_MAX` returns `false`. This permits an event to
+reach the first target frame at or after its source-frame time without a rounded
+floating-point ratio or accumulated block error.
+
+`locate` evaluates `(sourceFrame - sourceFrameOffset) * targetRate / sourceRate`.
+**Both inputs are nonnegative source-frame counts**, each `0..UINT64_MAX`.
+Their difference is taken as an unsigned magnitude before scaling; no unsigned
+subtraction wraps and neither input is prematurely cast to signed64. The
+returned `frame` is the exact floor, including negative preroll. A floor outside
+`INT64_MIN..INT64_MAX` returns `false`. A coordinate with floor `INT64_MAX` and
+a positive fraction is valid; consumers must separately check bounds when adding
+interpolation neighbors or offsets to either endpoint.
+
+`fraction` is the nonnegative rational remainder divided by the reduced source
+rate, converted independently to `double`, and is always in `[0,1)`. All operands
+of this division are exact integers of at most 32 bits. The API neither forms a
+large floating-point timestamp nor subtracts a large rounded integer from it.
+For example, rates `44100 -> 48000` reduce to `160/147`: `ceil(147)` is `160`,
+and `locate(0,120)` is frame `-131` plus fraction `57/147`.
+
+Both query methods return `false` on invalid rates or an out-of-range result and
+leave their output argument unchanged. Integer arithmetic decomposes the frame
+into quotient/remainder before multiplication, checks multiplication/addition
+bounds, and uses no wider integer extension, signed overflow, `long double`,
+floating-point floor/ceiling, heap allocation, locks, I/O or exceptions. Queries
+have bounded work independent of the frame count and add no sample latency.
+The caller owns counters and counter overflow, event ordering, offset policy,
+buffer/history bounds, filter design, interpolation, and resampling. Noninteger
+rates require a separately chosen consumer path rather than implicit rounding.
+
+This mathematical rational timebase is not a promise of bit-identical output to
+an existing floating-point timebase. Consumers must validate complete event,
+audio, state and declared-latency behavior under their actual compiler/arithmetic
+recipe before replacing a timebase. No consumer CPU or hardware gain is implied.
+
+The [runnable example](../examples/cpp_runtime_clock.cpp) and
+[build commands](../examples/README.md#checked-integer-rate-frame-mapping-c17)
+demonstrate event ceilings and negative preroll. Run
+`python -m unittest discover -s tests -p test_runtime_clock.py -v` for optimized
+and UBSan checks. Tests compile this checkout's new headers explicitly and use
+independent Python arbitrary-precision integer/rational oracles, full-product
+small-rate oracles, unsigned/signed endpoints, zero/maximum rates, output
+preservation on failure, and allocation checks.
+
+## Integer dot product API
+
+Header: `<dsp_lab/runtime_integer.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+enum class IntegerDotBackend { portable, native };
+template<IntegerDotBackend Backend = IntegerDotBackend::native>
+std::array<std::int64_t, 2> dot5I32x2(
+    const std::array<std::int32_t, 5>& coefficients,
+    const std::array<std::array<std::int32_t, 2>, 5>& values) noexcept;
+```
+
+The return value at `lane` is `sum(coefficients[term] * values[term][lane])`
+for `term=0..4`, accumulated in term order with signed64 precision. The two lanes
+use the **same** five coefficients and remain independent; values are term-major
+`values[term][lane]`. Products are signed32 by signed32 widened to signed64.
+There is no per-product rounding, fixed-point interpretation, shift, saturation,
+horizontal reduction, coefficient sign convention, or history commit. Consumers
+retain coefficient design, feedback signs, transfer rounding and filter topology.
+
+**Precondition:** every ordered partial sum for each lane fits `std::int64_t`.
+This is unchecked. A sufficient, stronger condition is
+`sum(abs(coefficients[term] * values[term][lane])) <= INT64_MAX`, interpreted in
+mathematical integers. Signed24 coefficients and inputs (`-8388608..8388607`)
+always satisfy that condition: each absolute product is at most `2^46`, and
+five products sum to less than `2^49`. Full signed32 endpoints are also valid
+when the caller establishes the partial-sum bound. An overflow violates the API
+contract; callers must not rely on native-instruction wrapping.
+
+`portable` uses ordinary widening scalar multiplication and addition. `native`
+selects AArch64 NEON `vmull_n_s32` and four `vmlal_n_s32` operations when both
+`__aarch64__` and `__ARM_NEON` are defined, otherwise it uses the portable path.
+Selection is compile-time and needs no external backend library or runtime
+dispatch. Both have the same valid-input result; NEON does not saturate or shift.
+Inputs remain caller-owned and unchanged; the stateless function has no reset,
+heap allocation, locks, exceptions, I/O or added sample latency. Concurrent calls
+may share immutable coefficient/input arrays. It imposes no sample rate or block
+size. Instruction selection alone establishes no consumer performance advantage.
+
+The [runnable example](../examples/cpp_runtime_integer.cpp) prints
+`4194304 -4194312`; [example build instructions](../examples/README.md#exact-two-lane-integer-dot-product-c17)
+use either installed headers or `DSPLab::runtime`. Native behavioral checks
+compare both backends to an independent signed-magnitude integer oracle across
+full signed32 multiplication endpoints, exact `INT64_MIN`/`INT64_MAX` sums,
+cancellation and deterministic signed24 random cases. Run them, including UBSan,
+with `python -m unittest discover -s tests -p test_runtime_integer.py -v`.
+
+## Paired integer rounding and clamp API
+
+Header: `<dsp_lab/runtime_integer.hpp>` (also in `<dsp_lab/runtime.hpp>`).
+
+```cpp
+enum class IntegerTransferBackend { portable, native };
+template<unsigned RightShift, unsigned OutputBits,
+         IntegerTransferBackend Backend = IntegerTransferBackend::native>
+std::array<std::int32_t, 2> roundShiftEvenClampI64x2(
+    const std::array<std::int64_t, 2>& input) noexcept;
+```
+
+Each independent lane returns `clamp(roundEven(input / 2^RightShift),
+-2^(OutputBits-1), 2^(OutputBits-1)-1)`, with the expression interpreted in
+mathematical integers. `roundEven` rounds to nearest, choosing the even integer
+at an exact half: `6/4 -> 2`, `10/4 -> 2`, `-6/4 -> -2`, `-10/4 -> -2`.
+`RightShift` and `OutputBits` are both compile-time integers in **1..32**;
+other values fail a `static_assert`. Output width includes the sign bit, so
+one bit yields `[-1, 0]`, and 32 bits yields the complete signed32 range.
+Callers choose fixed-point units and rounding cadence; this function assigns
+no format to its input and never rounds individual products of a dot product.
+
+**Unchecked precondition, for both backends:** each input is in
+`[INT64_MIN, INT64_MAX - 2^(RightShift-1)]`. The positive headroom guarantees
+that the native rounding prebias cannot overflow signed64. `INT64_MIN` itself
+is valid. Inputs above the upper bound violate the API contract even if a
+particular portable execution would produce a saturated result. There is no
+runtime validation, exception or implicit wider accumulator.
+
+`portable` derives a floor quotient and nonnegative remainder through unsigned
+arithmetic, then applies the tie/parity test and requested clamp. It uses no
+negative signed right shift, overflowing signed addition, negation of
+`INT64_MIN`, or out-of-range unsigned-to-signed conversion. `native` selects
+AArch64 NEON when both `__aarch64__` and `__ARM_NEON` are defined; otherwise it
+uses the portable path. NEON applies a parity-dependent prebias, then uses
+**saturating signed64-to-signed32 narrowing** (`vqshrn_n_s64`) before the
+requested-width clamp. Non-saturating narrowing would wrap some large valid
+inputs and is not interchangeable. Native saturation may set the architecture's
+cumulative **FPSR.QC** flag; the function neither clears nor restores that flag.
+Portable execution does not access it. Output values are identical for valid
+inputs regardless of backend.
+
+The function is stateless, leaves caller-owned inputs unchanged and introduces
+no allocation, locks, exceptions, I/O or sample latency. It needs no preparation
+or reset and imposes no rate, callback size, sample history or shared mutable DSP
+state. Immutable inputs may be shared by concurrent calls. It does not establish
+filter topology or consumer audio/performance equivalence.
+
+The [runnable example](../examples/cpp_runtime_integer_transfer.cpp) prints
+`2 -2` then `32767 -32768`; [build instructions](../examples/README.md#paired-integer-rounding-and-clamp-c17)
+work with installed headers or CMake. Tests compare native, portable and default
+backends against an independent signed-division/remainder oracle at all 1,024
+shift/width combinations, including negative ties, both lanes, `INT64_MIN`,
+maximum valid inputs and values outside signed32 after shifting. Optimized
+UBSan, scalar-fallback and invalid-template checks run with
+`python -m unittest discover -s tests -p test_runtime_integer_transfer.py -v`.
+The test compiler explicitly includes the source checkout's headers.
+
 ## Dynamics and saturation API
 
 Header: `<dsp_lab/runtime_dynamics.hpp>`.
@@ -409,7 +688,9 @@ distinct from `compressorReduction`.
 Header: `<dsp_lab/runtime_delay.hpp>`.
 
 ```cpp
-template<class T = double> class DelayLine {
+enum class DelayReset { physical, logical };
+template<class T = double, class Storage = T,
+         DelayReset Reset = DelayReset::physical> class DelayLine {
  public:
   explicit DelayLine(T zeroBelow = T(1e-20));
   void prepare(std::size_t capacity);
@@ -478,11 +759,212 @@ and actual capacities match and the complete window is valid. Other calls
 retain the fractional-read fallback. Coefficient/phase lookup, finite checks,
 accumulation order and transactional final assignment remain unchanged.
 
+The second template argument is an explicit retained-sample storage policy.
+`DelayLine<double,float>` stores each sample as Float32 while retaining double
+coordinates, clamping, interpolation, return values and write-side floor.
+Both stored samples are promoted **before** subtraction/interpolation. This
+differs from `DelayLine<float>`, which also uses float coordinates and can lose
+fractional delay resolution in a large ring. The default `Storage=T` retains
+the previous arithmetic and precision. These header-only types must be rebuilt
+when upgrading the pin; no binary ABI compatibility between header revisions
+is promised for template instantiations.
+
+Narrowing occurs once, on write, after the magnitude floor. The caller must
+keep finite inputs within the storage type's representable range; overflow,
+underflow, nonfinite and rounding behavior otherwise follow the native scalar
+conversion. Float32 storage uses half the sample bytes of double, but casts
+and cache behavior can offset any processing benefit. There is no allocation,
+resizing or additional latency in read/write/reset. This is a lossy opt-in;
+whole-consumer audio, long feedback tails, automation and CPU require separate
+qualification. No universal inaudibility or performance claim is implied.
+
+The third template argument selects reset cost, without changing the sample
+precision or interpolation. The default `DelayReset::physical` retains the
+full zero fill. `DelayReset::logical` resets only the cursor and an initialized
+span, in constant time with no allocation or sample writes. Fractional reads
+mask each stale interpolation tap with positive zero until sequential writes
+replace it; both taps use the same arithmetic as a physically cleared ring.
+After the first full wrap, reads use the normal unmasked path. Prepare still
+allocates and clears storage. Reprepare, reset before prepare, repeated resets,
+and reset after wrap have the same read-before-write latency as the default.
+
+For example, an effect that deliberately discards its tail when bypassed can
+use `DelayLine<double,double,DelayReset::logical>` and call `reset()` once on
+the transition to bypass. It can then skip its wet processing until enabled.
+The effect owns that audible bypass/re-enable policy; this block does not
+decide whether a tail should remain live. Copy/move and capacity ownership
+follow the owning vector. Logical reset retains inaccessible old sample bytes
+and is not a secure erasure mechanism. It trades a validity check during refill
+for bounded reset work; a full-consumer benchmark must establish any CPU gain.
+
 `exchangeDelay` returns `buffer[position]` then writes `input` there. The caller
 owns the ring, cursor advance, capacity and reset; position must be in bounds.
 A ring of N samples advanced once per sample implements an N-sample delay.
 VoxShift uses this for its existing dry alignment, retaining its 2048-sample
 latency. This is intentionally different from a fractional delay's read offset.
+
+## Fixed first-order signed24/Q22 recurrence
+
+Header: `<dsp_lab/runtime_fixed_filters.hpp>` (also in `runtime.hpp`).
+
+```cpp
+struct FixedFirstOrder24Q22Coefficients {
+    std::int32_t b0 = 0, b1 = 0, feedback = 0;
+};
+struct FixedFirstOrder24Q22State {
+    std::int32_t previousInput = 0, previousOutput = 0;
+    void reset() noexcept;
+};
+std::int32_t fixedFirstOrder24Q22(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept;
+```
+
+Input and history are integer sample words; all three coefficients have 22
+fractional bits. Every argument word, including incoming history and
+coefficients, must be in `[-8388608, 8388607]`. These preconditions are unchecked.
+The function computes this ordered signed64 sum, without per-product rounding:
+
+```text
+sum = int64(b0)*input + int64(b1)*previousInput + int64(feedback)*previousOutput
+```
+
+Feedback is added. The adapter owns any sign change when converting a
+conventional denominator coefficient. Each product has magnitude at most
+`2^46`; the three-term sum has magnitude at most `3*2^46 < 2^48`, so every
+ordered partial sum fits signed64 and meets the existing transfer helper's
+positive-headroom precondition. The result is `sum / 2^22`, rounded to nearest
+with ties to even, then saturated to signed24. Equivalently, take the floor
+quotient and nonnegative remainder and increment for a remainder above half,
+or exactly half with an odd quotient. Negative ties obey the same rule.
+It reuses `roundShiftEvenClampI64x2<22,24,portable>` with a discarded zero lane;
+no native saturation flag is modified, including AArch64 `FPSR.QC`.
+
+After computing the result, the function saves the **unmodified** input and the
+**saturated** output to history, then returns that output. Zero initialization
+and `reset()` clear both history words. Coefficients may change on every sample;
+changing them never resets state. The function copies no coefficient arrays and
+retains no references. State is a small trivially copyable value; the caller
+owns it and may copy it to fork a stream. Give each independent channel its own
+state and serialize accesses to each state. Coefficients must remain unchanged
+during the call; sharing immutable coefficients across channels is supported.
+
+Processing and reset allocate nothing and throw nothing. They contain no
+floating-point arithmetic, smoothing, lookahead, or additional sample delay.
+The output is available for the current input; the recurrence's own frequency
+response is not host latency. No sample rate or block size is inferred. A caller
+can partition the same sample sequence into arbitrary blocks without changing
+results if it preserves coefficient/reset timing. Rate-dependent coefficient
+formulas, stability, signal units, double-to-word conversion, input clamping,
+control boundaries, bypass policy and stage placement belong to the consumer.
+This API supplies no sound-specific constants or firmware data.
+
+The [runnable synthetic example](../examples/cpp_runtime_fixed_filters.cpp)
+uses a half-input/half-feedback averaging recurrence and prints `4, 2, 1, 0`
+on separate lines. Build it through CMake with `DSP_LAB_BUILD_EXAMPLES=ON` or
+follow [the example command](../examples/README.md#fixed-first-order-integer-filter-c17).
+`tests/test_runtime_fixed_filters.py` checks the production-optimized C++ output
+against Python's independent exact `Fraction` ties-even oracle, including full
+signed24 bounds, negative/positive ties, saturation and coefficient changes.
+The C++ contract also checks independent integer-division arithmetic, reset,
+copied state, channel independence and block partitions; UBSan checks the same
+cohort. These synthetic contracts do not establish any consumer's whole-chain
+sound parity, host/device qualification or performance.
+
+### Explicit floor transfer
+
+```cpp
+std::int32_t fixedFirstOrder24Q22Floor(
+    std::int32_t input, const FixedFirstOrder24Q22Coefficients& coefficients,
+    FixedFirstOrder24Q22State& state) noexcept;
+```
+
+This named variant reuses the same ordered three-product sum, signed24/Q22
+bounds, added feedback signs, caller-owned state, reset, coefficient-update
+and no-added-latency contracts above. Its sole arithmetic difference is
+`y = sat24(floor(sum / 2^22))`: negative fractions go toward minus infinity,
+including half-way values. Only the final output is clamped, and the stored
+history is the unmodified input and saturated output. Stability, units, rate,
+coefficient design and bypass/reset timing remain caller-owned. Neither variant
+contains floating-point arithmetic or changes the other variant's default.
+
+The shared portable `floorShiftClampI64x2<RightShift, OutputBits>(input)` in
+`runtime_integer.hpp` floors two independent signed64 lanes and clamps them to
+signed `OutputBits`. Shift and output widths are compile-time integers in
+`[1,32]`; all signed64 inputs, including `INT64_MIN`, are valid. It allocates
+nothing, throws nothing, retains no state, changes no native saturation flag,
+and adds no latency. Its unsigned shift/complement mechanism is also reused by
+the portable nearest-even transfer; no negative signed shift is used.
+
+The runnable example checks `fixedFirstOrder24Q22Floor(-1, {1<<21,0,1<<21},
+state)` with initially zero state returns `-1`, while the existing entry point
+returns zero. `tests/test_runtime_fixed_floor.py` uses an independent exact
+`Fraction` floor oracle for extrema, fractional boundaries in every product
+lane, cancellation, saturation, unequal interleaved channels, coefficient changes
+and resets under O2/O3/UBSan and portable-fallback builds. No firmware words or
+sound-specific filter designs are included in shared tests.
+
+## Fixed second-order signed24/Q22 recurrence
+
+The same `<dsp_lab/runtime_fixed_filters.hpp>` header supplies:
+
+```cpp
+struct FixedSecondOrder24Q22Coefficients {
+    std::int32_t b0 = 0, b1 = 0, b2 = 0, f1 = 0, f2 = 0;
+};
+struct FixedSecondOrder24Q22State {
+    std::int32_t input1 = 0, input2 = 0, output1 = 0, output2 = 0;
+    void reset() noexcept;
+};
+std::int32_t fixedSecondOrder24Q22(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept;
+```
+
+Input and all histories are integer sample words; all five coefficients have
+22 fractional bits. Every incoming word must be signed24
+(`[-8388608,8388607]`); bounds are unchecked. Histories `1` and `2` mean
+one and two samples ago. Feedback signs are included and **added**, so callers
+converting conventional denominator coefficients own both sign changes.
+
+```text
+sum = int64(b0)*input + int64(b1)*input1 + int64(b2)*input2
+    + int64(f1)*output1 + int64(f2)*output2
+output = sat24(nearest_even(sum / 2^22))
+input2 = input1; input1 = input
+output2 = output1; output1 = output
+```
+
+The ordered five-product sum has no per-product rounding or saturation.
+Each product magnitude is at most `2^46`, every partial sum is at most
+`5*2^46 < 2^49`, and even a doubled sum is below `2^50`. Thus signed64
+suffices, and an equivalent signed56 doubled-product accumulator cannot wrap.
+The maintained `roundShiftEvenClampI64x2<22,24,portable>` performs the single
+nearest-even rounding (including negative ties) and signed24 saturation,
+without modifying native saturation flags. Saturated output becomes history;
+unmodified input becomes input history. Cascade callers pass that saturated
+output to the next section themselves.
+
+State is caller-owned and trivially copyable. Value initialization and explicit
+`reset()` clear all four histories. Coefficient updates preserve history and
+retain no references. Use separate state per channel and section, serialize
+state access, and keep coefficients immutable during each call. Processing and
+reset allocate nothing, throw nothing and use no floating arithmetic. There is
+no smoothing, lookahead or added sample latency; the current output is available
+immediately. Signal units/conversion, coefficient design and stability, rate,
+control/reset clocks, bypass, external feedback, mix and topology belong to the
+caller. Arbitrary caller block boundaries do not affect sample results.
+
+The [runnable example](../examples/cpp_runtime_fixed_filters.cpp) also checks a
+synthetic second-order input-delay configuration `{0,1<<22,0,0,0}`: inputs
+`8,0` produce `0,8`, then explicit reset clears all histories. Build it using
+the preceding example command. `tests/test_runtime_fixed_second_order.py`
+compares all five returned/state words against an independent Python `Fraction`
+oracle under O2, O3, UBSan and scalar-fallback builds: all 1024 operand-extrema
+combinations, ties in each product lane, saturation boundaries, cancellation,
+20000 seeded random rows and 8192 interleaved coefficient/reset/channel updates.
+These are common-section arithmetic contracts, not whole-processor fidelity,
+native/device performance or stability guarantees.
 
 ## Lookahead limiter API
 
@@ -541,6 +1023,122 @@ allocation, deletion, locking or retry loop. The worker withdraws and reclaims
 storage only after the current lease releases; the consumer owns object
 allocation, mutable-data synchronization and audio shutdown. Read the complete
 [API, ownership, reclamation and runnable example](RT_RESOURCE.md) before use.
+
+## Bounded handoff between two threads
+
+`rt::SpscQueue<T, Capacity>` in `<dsp_lab/rt_spsc_queue.hpp>` transfers fixed-size
+payloads between one producer and one consumer. The queue starts empty and
+contains `Capacity` usable slots. Capacity is a nonzero power of two, and `T`
+must support list initialization from `{}` and be trivially copyable. Construct
+and destroy the queue off the real-time thread while neither actor can access it.
+
+| Actor | Operation | Contract |
+| --- | --- | --- |
+| Producer | `T* tryReserve() noexcept` | Obtain the next empty slot or null when full. Fill the payload in place. |
+| Producer | `T* tryReserve(std::size_t& count) noexcept` | Obtain the contiguous empty span at the write cursor. Writes its size to `count`, or zero and returns null when full. |
+| Producer | `void publish() noexcept` | Publish the reserved slot after filling it. Stop accessing the slot before publishing. |
+| Producer | `void publish(std::size_t count) noexcept` | Publish the initialized prefix of a reserved span. |
+| Consumer | `const T* tryPeek() noexcept` | Obtain the oldest published slot or null when empty. Read the payload in place. |
+| Consumer | `const T* tryPeek(std::size_t& count) noexcept` | Obtain the contiguous published span at the read cursor. Writes its size to `count`, or zero and returns null when empty. |
+| Consumer | `void consume() noexcept` | Release the peeked slot. Stop accessing the slot before consuming. |
+| Consumer | `void consume(std::size_t count) noexcept` | Release the read prefix of a peeked span. |
+
+Only one span can be reserved or peeked by each actor at a time. A span ends
+at physical wrap even if further items are available after wrap. Publish and
+consume each require a preceding successful reserve and peek, respectively.
+The committed count must be positive and cannot exceed the returned span
+size. The no-argument operations commit one item. Prefix operations end the
+current access. Call reserve or peek again to inspect the next span. Dropping
+a reservation without publishing leaves the queue unchanged. The producer
+must initialize all fields it exposes each time, as slot contents may survive
+reuse.
+Keep any pointed-to assets valid for the entire access separately.
+
+Acquire/release on always-lock-free cursors transfers slot access in FIFO
+order. The operations do no allocation, copies, system calls, waiting or
+retrying. Callers own wakeups, full/empty handling, scheduling, reset, and the
+meaning of timestamps and latency. Audio requests and results can travel in
+separate queues with opposite producer and consumer roles.
+
+```cpp
+#include <dsp_lab/rt_spsc_queue.hpp>
+
+struct Request { unsigned firstFrame; unsigned frames; };
+
+int main() {
+    dsp_lab::rt::SpscQueue<Request, 4> requests;
+    // Producer side.
+    auto* request = requests.tryReserve();
+    if (!request) return 1;
+    *request = {128, 64};
+    requests.publish();
+
+    // Consumer side.
+    const auto* pending = requests.tryPeek();
+    if (!pending || pending->firstFrame != 128 || pending->frames != 64) return 2;
+    requests.consume();
+    return requests.tryPeek() != nullptr;
+}
+```
+
+## Dedicated CPU placement for render workers
+
+`<dsp_lab/runtime_thread_placement.hpp>` provides setup-time placement on GNU
+Linux ARM64. The caller supplies the worker count, owns its render threads,
+and decides when to use general scheduling. Affinity limits where these
+workers can run. Other processes and plugin instances can still use those
+CPUs.
+
+| Operation | Contract |
+| --- | --- |
+| `ThreadCpuMask captureThreadCpuMask() noexcept` | Snapshot the caller's effective affinity. The GNU Linux ARM64 overload accepts the `pthread_t` of a known-live worker. Read errors produce an empty mask. |
+| `mask.intersected(other)`, `mask.count()`, `mask.contains(cpu)` | Intersect eligible logical CPUs, count them or test membership without system calls. |
+| `discoverDedicatedCpus<MaxWorkers>(requested, mask) noexcept` | Read topology for eligible logical CPUs from sysfs. The overload without a mask captures the caller's affinity. Discovery leaves all thread masks intact. |
+| `plan.count()`, `plan.cpu(index)` | The plan contains exactly `requested` distinct CPUs, or is empty. An out-of-range lookup returns `-1`. |
+| `ScopedThreadCpuAffinity::pin(cpu) noexcept` | Pin the caller to an eligible logical CPU. The GNU Linux ARM64 overload `pin(cpu, thread)` can pin a known-live worker. Success requires a singleton effective mask on readback. |
+| `ScopedThreadCpuAffinity::restore() noexcept` | Restore the captured mask and verify readback. A false result indicates incomplete restoration, for example after a cpuset change. Destruction attempts restoration when a lease still owns a pin. Portable fallback has no mask to restore. |
+
+The topology reader prefers the highest scheduler-capacity group available in
+the supplied mask. Where capacity does not distinguish CPUs, a known common
+MIDR model is sufficient. Cortex-A76 is preferred over Cortex-A55 on mixed
+systems with that known pair. An A55-only mask can select A55 CPUs. Ambiguous
+topologies, an insufficient preferred group, invalid requests and other
+platforms produce an empty plan. Logical CPU IDs follow the kernel's current
+enumeration and are limited to `CPU_SETSIZE` in the GNU affinity ABI.
+
+For multiple workers, capture their original masks and intersect them before
+choosing a plan. Keep one lease per assigned worker while placement is active.
+The lease records that worker's original mask before its first pin and allows
+reassignment within that mask. A lease has a single owner and follows one
+target until restored. Coordinate calls so each target remains live through
+capture, assignment, and restoration, with no competing affinity changes.
+If an assignment fails, explicitly restore every lease used in that attempt
+before using the general scheduler and handle a reported restoration failure.
+
+Discovery can allocate via stdio and block while reading sysfs. Capture, pin
+and restore use affinity system calls and do no sysfs reads. Run all these
+operations outside audio callbacks, with work quiescent during placement
+changes. On unsupported platforms pin returns false and discovery is empty.
+The API leaves priorities and system CPU policy intact. Use the usual
+platform thread linker flags, for example `-pthread` with GCC or Clang.
+
+```cpp
+#include <dsp_lab/runtime_thread_placement.hpp>
+#include <thread>
+
+int main() {
+    bool restored = true;
+    std::thread worker([&] {
+        const auto plan = dsp_lab::rt::discoverDedicatedCpus<1>(1);
+        dsp_lab::rt::ScopedThreadCpuAffinity lease;
+        const bool pinned = plan.count() == 1 && lease.pin(plan.cpu(0));
+        // Run the worker loop here, whether it is pinned or unpinned.
+        if (pinned) restored = lease.restore();
+    });
+    worker.join();
+    return restored ? 0 : 1;
+}
+```
 
 ## Build and regression helpers (Python)
 
@@ -1351,3 +1949,407 @@ int main(){
 See [adaptive runtime contracts](ADAPTIVE_RUNTIME.md) for Float FIR, exact-plan
 history handover, finite-difference models, lived extrema and nonowning output
 views. These additions do not alter existing runtime defaults.
+
+## Explicit feedforward scaling and second-order transfer policy
+
+`runtime_fixed_filters.hpp` also provides:
+
+```cpp
+enum class FixedFilterRounding { nearestEven, floor };
+template<unsigned FeedforwardLeftShift,
+         FixedFilterRounding Rounding = FixedFilterRounding::nearestEven>
+std::int32_t fixedSecondOrder24Q22ShiftedFeedforward(
+    std::int32_t input, const FixedSecondOrder24Q22Coefficients& coefficients,
+    FixedSecondOrder24Q22State& state) noexcept;
+```
+
+All sample, coefficient and history words must be signed24; bounds are unchecked.
+`FeedforwardLeftShift` is a compile-time integer in `[0,12]`. The complete
+feedforward sum is scaled before the two unscaled added-feedback products:
+
+```text
+feedforward = b0*input + b1*input1 + b2*input2
+sum = feedforward * 2^FeedforwardLeftShift + f1*output1 + f2*output2
+output = sat24(rounding_policy(sum / 2^22))
+```
+
+`nearestEven` includes negative ties; `floor` rounds negative fractions toward
+minus infinity. There is no per-product rounding, clamping, coefficient scaling,
+normalization or implicit block cadence. The ordered signed64 sum is bounded by
+`3*2^58+2*2^46 < 2^60`, including shift12 and signed24 operand extremes. The
+existing portable transfer helpers perform the final rounding/saturation.
+The function stores unmodified input and saturated output in the same
+caller-owned four-word state as `fixedSecondOrder24Q22`. It retains no pointer,
+allocates nothing, throws nothing, changes no native saturation flag and adds no
+sample latency. Coefficient history, vector-edge policy, update clocks, reset,
+lane ownership, units, stability and sound-specific topology remain caller-owned.
+Shift0/nearestEven is arithmetically identical to the existing entry point;
+that original entry point and its defaults are unchanged.
+
+The existing runnable fixed-filter example checks the explicit shift5/floor case
+with zero history and `input=-1,b0=65536`: output is `-1`; nearestEven gives0.
+`tests/test_runtime_fixed_shifted.py` uses an independent Python `Fraction` oracle
+for both policies and shifts0/1/5/12, all1024 operand-extrema combinations per
+policy/shift, ties in every tap, cancellation, saturation and interleaved reset/
+coefficient changes. It runs O2/O3, UBSan and portable-fallback builds. Shared
+tests include no firmware, extracted coefficient data or consumer model names.
+
+### Exact signed24 interpolation accumulator
+
+`runtime_fixed_interpolation.hpp` provides
+`std::int64_t interpolateSigned24Accumulator(std::int32_t first, std::int32_t second, std::int32_t fractionQ23) noexcept`.
+All three arguments must be signed24 words, from -8388608 through8388607.
+The fraction uses Q23 units:4194304 is one half; negative values extrapolate.
+The exact result is `first*2^24 + 2*fractionQ23*(second-first)`, retaining24
+fractional bits and every multiply/add bit. Its magnitude is below2^49.
+There is no rounding, saturation, endpoint clamp, memory lookup or address policy.
+Compose a runtime integer transfer explicitly when a word result is required.
+This stateless value API owns no memory, allocates nothing, has no errors for
+valid arguments and introduces zero sample latency; it has no reset or cadence.
+[Runnable example](../examples/cpp_runtime_fixed_interpolation.cpp) shows a
+halfway interpolation followed by an explicit floor/saturating word transfer.
+The focused test covers endpoint/sign extremes,100000 independent arithmetic
+comparisons, extrapolation, preserved fractional bits and distinct transfer
+rounding choices.
+
+## Non-restoring fractional division with retained raw state
+
+Header: `<dsp_lab/runtime_division.hpp>`, also included by `runtime.hpp`.
+
+```cpp
+struct NonRestoringDivision56State {
+    std::uint64_t accumulator; // raw unsigned56 bit pattern
+    bool carry, overflow, stickyOverflow;
+};
+std::optional<NonRestoringDivision56State> nonRestoringDivide56x24(
+    NonRestoringDivision56State state, std::int32_t divisor, unsigned steps = 1) noexcept;
+```
+
+This integer digit recurrence preserves an explicitly supplied fractional
+divider register, including the low 24 quotient bits and upper 32 remainder
+bits. It does not normalize operands, extract a mathematical quotient, correct
+the final remainder, or saturate. The divisor must be signed 24, the accumulator
+raw 56, and `steps` must be 0–56. Invalid input returns `nullopt`; the caller's
+state remains unchanged. A zero divisor and mathematical quotient overflow
+retain the defined register arithmetic. They do not trap or return an invented
+quotient.
+
+Each step shifts the raw 56 accumulator left with incoming carry at bit 0. If
+the old accumulator sign differs from the divisor sign, it adds the signed
+divisor at bit 24; otherwise it subtracts it. The result wraps to 56 bits. Carry
+is true when the resulting bit 55 is zero. Overflow records a sign change due
+solely to that step's left shift, before divisor correction; stickyOverflow
+retains any earlier overflow. Other status bits are outside this API. Zero
+steps preserves all supplied bits/flags. Arithmetic uses unsigned modular
+operations throughout, including negative divisors.
+
+The caller owns the returned value, reset state, iteration grouping and all
+scaling and quotient/remainder extraction. Splitting an iteration sequence
+across calls preserves every retained bit and flag. There is no global state,
+allocation, locking, I/O, exception, buffering or signal latency; execution
+cost is linear in the explicit bounded step count. No chip emulator or device
+resource is needed.
+
+The runnable [division example](../examples/cpp_runtime_division.cpp) performs
+12 steps and prints `raw56 fffffc0c000000 carry 0`. Build the CMake target
+`dsp-lab-runtime-division-example`, or compile it against the installed headers.
+The native contract tests cover an independent two-limb model, full signed 24
+divisor edges, both carries, zero divisors, all step counts, invalid operands,
+retained/chunked state and last-versus-sticky overflow. Run
+`python -m unittest discover -s tests -p test_runtime_division.py -v` for O2,
+UBSan and example checks. Consumer instruction and full-graph fidelity remain
+separate qualification.
+## Reverse-carry addresses
+
+`<dsp_lab/runtime_addressing.hpp>` also provides:
+
+```cpp
+std::optional<std::uint32_t> advanceBitReversedAddress24(
+    std::uint32_t address, std::int32_t signedDisplacement,
+    AddressDirection direction) noexcept;
+```
+
+Address units are caller-defined words. The address must fit unsigned24 and
+its displacement must fit signed24. Addition/subtraction uses the stored24
+bits of the displacement; carry/borrow propagates from bit23 toward bit0.
+Overflow beyond those24 bits is discarded. This is a reverse-carry address
+update, not an FFT permutation or a circular allocation policy. It imposes no
+alignment or length, performs no memory access, allocation or state mutation,
+and adds no buffering latency. Invalid inputs or directions return `nullopt`.
+For example, adding stored displacement`0x800000` (signed`-8388608`) at addresses0 and`0x800000` produces
+`0x800000` and`0x400000`, respectively. Callers own backing-memory validation.
+
+
+## DSP56300 stored address-register composition
+
+`runtime_addressing.hpp` adds `decodeDsp56300Modulo24(uint32_t modifier)` and
+`advanceDsp56300Address24(uint32_t address, int32_t displacement, uint32_t modifier,
+AddressDirection direction)`, returning optional decoded fields and optional
+unsigned24 word address respectively. Modifier/address widths are unsigned24;
+displacement is signed24. Invalid widths or direction return `nullopt`. Both
+functions are stateless, allocation-free, have no memory/flag/I/O effects and
+add no latency. The displacement is supplied explicitly for every visit.
+
+The decoder selects by the low16 modifier bits: FFFF is linear, zero is
+reverse-carry, 1..7FFF is single-correction circular, and 8000..FFFE uses
+a low14-bit multiple-wrap mask. A zero multiple mask executes reverse-carry.
+Single-correction keeps the complete modifier plus1 as its correction, and
+forms its mask by OR-ing the modifier shifted0..15 places. This finite
+propagation preserves upper-byte register patterns; it is deliberately
+separate from buffer-size or next-power-of-two policies. The public decoded
+`mode`, `regionMask` and `correction` describe the effective execution path.
+
+Linear results retain24bits. Reverse-carry reuses the existing maintained
+primitive. Multiple-wrap preserves unselected address bits and replaces the
+mask-selected field with the corresponding bits of its unsigned32 add/subtract.
+Single-correction shares the existing sequential signed32 lower/upper tests
+with `advanceCircularAddress24`; large offsets can reach neighboring memory.
+The full-register API describes emulator-compatible arithmetic, including
+noncontiguous masks which the external emulator diagnoses. It does not certify
+those configurations as valid physical hardware buffer setups. Never silently
+replace these operations with mathematical modulo, clipping or a zero address.
+
+The existing runnable addressing example also checks modifier8007: address1004
+plus13 produces1001, whereas modifier5 gives the single-correction neighbor100B.
+Native tests cover all modes, upper-byte patterns, serial carry/borrow, invalid
+inputs and zero allocations. The optional external comparison is enabled with
+`DSP_LAB_DSP56300_SOURCE` and `DSP_LAB_DSP56300_BUILD`; run
+`python -m unittest discover -s tests -p test_dsp56300_addressing_reference.py -v`.
+It compares against the provided emulator's actual modifier decoder and AGU,
+with an optimized candidate and a separately sanitized candidate/driver, with
+no firmware or captured initialization. The external oracle translation unit
+is compiled without sanitization because its preexisting inline sign-extension
+uses a signed left shift diagnosed by UBSan. The supplied emulator libraries
+are likewise external builds; this is not a claim that the original emulator
+is sanitizer-clean.
+Its genuine shared-memory MMU setup must be available. The ordinary suite
+skips this external dependency.
+
+## Explicit accumulator56 arithmetic and status
+
+`runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,
+checked arithmetic with actual DSP56300 status-word inputs:
+
+```cpp
+struct Dsp56300Accumulator56 {
+    std::uint64_t accumulator; // raw unsigned56 bits, not a host signed value
+    std::uint32_t status;      // actual unsigned24 incoming SR
+};
+std::optional<Dsp56300Accumulator56> addDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> subtractDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> testDsp56300Accumulator56(
+    Dsp56300Accumulator56 input);
+std::optional<Dsp56300Accumulator56> shiftLeftDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> shiftRightDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> multiplyDsp56300Fractional24(
+    Dsp56300Accumulator56 input, std::int32_t first, std::int32_t second,
+    bool accumulate, bool negate = false);
+```
+
+Each result owns raw56 accumulator bits and the updated unsigned24 status. The
+caller supplies the actual status at the declared arithmetic boundary; a
+zero-initialized object is not evidence of an executing processor's status.
+These are arithmetic primitives, with no opcode decoding, firmware execution,
+program counter, event scheduler or inferred caller/loop context.
+
+ADD and SUB wrap modulo2^56, set C to carry/borrow, set V on signed56 overflow,
+and set sticky L whenever V is set. TST preserves the accumulator, clears V,
+preserves C/L/S and classifies N/Z/E/U. Left shifts accept counts0..55, set C to
+the last shifted-out bit, and set V/L if any shifted-out sign transition occurs.
+Right shifts floor signed56, set C to the last outgoing bit and clear V. A zero
+shift clears C/V. These arithmetic operations preserve S and all untouched
+status bits. E classifies the actual sign-extension portion; U compares its two
+leading fractional bits under the explicitly supplied scaling mode. N uses
+bit55; Z tests the complete raw56 result.
+
+Fractional multiply forms `2*first*second`, optionally negates it and optionally
+adds the incoming signed56 accumulator. **Its complete mathematical sum must
+fit signed56.** An overflowing MAC returns `nullopt`; this bounded API does not
+choose an unqualified wide-MAC V policy. Admitted products/sums preserve C/L/S,
+clear V and classify N/Z/E/U. Callers must establish their own dataflow bounds
+before using this primitive to model a wider arithmetic sequence.
+
+All raw accumulators/operands must fit unsigned56 and input status unsigned24;
+multiplier inputs must fit signed24. Sixteen-bit arithmetic, double-precision
+multiply, arithmetic saturation and reserved S1/S0=11 scaling reject. Ordinary
+scaling and documented S1/S0=01/10 E/U classification are supported. Invalid
+widths, modes, counts and wide MAC sums return `nullopt` without mutation. There
+is no allocation, global state, exception, I/O or sample latency; every function
+is `noexcept` and header-only. Numerical multiplication and ordered sums fit
+host signed64 under these bounds.
+
+Build and run [the explicit-status example](../examples/cpp_runtime_accumulator_flags.cpp)
+using [the example recipe](../examples/README.md#explicit-accumulator-arithmetic-and-status-c17).
+Its raw56 negative-one plus one prints `0 15` in hexadecimal: zero result with
+C/Z/U set.
+
+Run the independent limb/range arithmetic and malformed-input contracts with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_flags.py -v
+```
+
+That includes O2, UBSan, runnable-example checks, full56 ADD/SUB edge cases,
+sticky-state and scaling classification, negative-floor shifts, random bounded
+MAC and explicit overflowing-MAC rejection. The optional architecture-only
+reference source and runner require an explicitly supplied upstream DSP56300
+source/build and genuine MMU support; they use no device firmware or private
+resources:
+
+```sh
+python tools/check_dsp56300_accumulator_flags.py --source /path/to/dsp56300/source \
+  --build /path/to/build --output /path/to/fresh-receipt.json
+```
+
+Repeat with `--ubsan`; `CXX`/`CXXFLAGS` supply host compiler/SDK settings. The
+runner uses DSP Lab workspaces and records source/library hashes, diagnostics,
+cleanup and admitted/rejected domain counts. Its declared bounded cohort has
+453,960 admitted arithmetic/status cases and4,792 explicitly rejected wide
+MAC cases per build, with1,170,064 exact checks. A development counterexample
+found that a wide MAC numeric wrap matched the upstream processor while a
+mathematical-overflow V hypothesis did not. That failure motivated the explicit
+bounded API; it does not validate either wide-MAC flag interpretation or physical
+hardware behavior. No firmware-consumer or full instruction sequence is
+qualified by this standalone helper cohort.
+
+The optional processor probe initializes and verifies SC through its actual
+5-bit register ABI before and after each admitted instruction. A failed register
+write/readback rejects the reference rather than implying a successful reset.
+
+### Pure accumulator classification
+
+```cpp
+enum class Dsp56300Scaling { none, down, up };
+struct Dsp56300AccumulatorClassification56 {
+    bool negative, zero, unnormalized, extension;
+};
+std::optional<Dsp56300AccumulatorClassification56> classifyDsp56300Accumulator56(
+    std::uint64_t accumulator, Dsp56300Scaling scaling);
+```
+
+This pure, allocation-free `noexcept` classifier takes raw unsigned56 bits and
+an explicit actual scaling mode. It returns the four named N/Z/U/E conditions;
+it accepts no status word and returns no invented full SR. Negative uses bit55,
+zero tests all56 bits, unnormalized compares leading fractional bits under the
+scaling mode, and extension tests its sign-extension integer portion. No caller
+C/V/L/S bits, rounding, arithmetic mode, scratch, flag history or elapsed time
+are inferred. Invalid raw width or an unrecognized enum value returns `nullopt`
+without mutation. The classifier has no retained state, I/O or sample latency.
+
+A consumer can use an independently proven live condition while keeping an
+unavailable full SR explicitly unknown. That consumer remains responsible for
+its liveness proof, actual mode admission and all externally observable return
+state. The example also checks an accumulator with a nontrivial extension.
+Native independent range tests cover each scaling mode; the optional processor
+cohort adds262,144 exact pure-classifier comparisons against actual TST N/Z/U/E
+bits, bringing its exact total to1,170,064 per build. The bounded MAC domain and
+retained wide-MAC counterexample remain unchanged.
+
+### Pure variable left shift and conditions
+
+```cpp
+struct Dsp56300ShiftConditions56 {
+    std::uint64_t accumulator;
+    bool negative, overflow;
+};
+std::optional<Dsp56300ShiftConditions56> shiftLeftDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+This ordinary56 operation takes raw unsigned56 accumulator bits and the actual
+raw unsigned24 variable-count control word. Only `countWord & 63` selects the
+left count, including 56 through 63. The upper18 bits are ignored; a high sign
+bit does not reverse direction. Counts at least56 produce zero. N is the final
+bit55; V records whether bit55 changed at any intermediate one-bit left shift.
+For counts56..63, V is true exactly when the input is nonzero. Count0 preserves
+the accumulator and clears V. The signed less condition after the shift is
+`negative != overflow`.
+
+The helper accepts no incoming CCR and returns no complete status word. It does
+not infer carry, sticky limit, scaling, modes, rounding, scratch or flag history.
+N/V are independent of scaling, but the consumer must admit the actual ordinary56
+arithmetic mode and prove that these are the only live conditions it consumes.
+Invalid raw56 or raw24 widths return `nullopt` without mutation. The operation
+is header-only, allocation-free, stateless and `noexcept`, with no I/O or sample
+latency. All host shifts use unsigned64 with bounded counts. The existing
+full-status shift functions retain their separate count0..55 contract.
+
+The runnable accumulator example now also checks raw1 with control `0xfffff8`
+(count56): result0, Nfalse, Vtrue, without constructing an incoming SR. Independent
+native O2/UBSan tests use repeated one-bit shifts for262,144 random inputs and
+all64 counts across edge accumulator/control words. The optional architecture
+runner above adds262,144 raw24-control fixtures and524,288 actual variable and
+immediate instructions per build, with2,097,152 exact result/N/V/LT checks.
+32,768 fixtures exercise counts56..63. Entry writes and readbacks, the actual
+5-bit SC ABI and the single-instruction PC boundary are checked. The existing
+arithmetic/status cohort and its RNG stream remain unchanged.
+
+Reference scope is the explicitly supplied DSP56300 interpreter build, with
+source/library hashes in its receipt, genuine MMU mapping and no private firmware.
+The qualified reference uses left-aligned internal accumulators (`g_aluShift=8`).
+A source-only suspicion about count56 overflow was rejected by actual execution;
+interpreting that implementation as right-aligned was incorrect. An exploratory
+inline JIT harness failed its instruction boundary (PC ran beyond its stop) and
+is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
+is claimed. Consumer sequence qualification remains a separate gate.
+
+
+### Pure variable arithmetic right shift
+
+```cpp
+std::optional<std::uint64_t> shiftRightDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+The arguments are raw unsigned56 accumulator bits and a raw unsigned24 control
+word. The count is `countWord & 63`, from 0 through 63. Upper control bits are
+ignored, including the sign bit; they never select a left shift. The returned
+unsigned56 bits represent signed arithmetic right shift, flooring negative odd
+values. Count0 preserves the input. Counts55 through63 produce zero for
+nonnegative inputs and `0xffffffffffffff` for negative inputs.
+
+This accumulator-only operation accepts no incoming status word and returns no
+CCR, carry, sticky, scaling or rounding state. Its consumer owns actual CPU-mode
+admission and must prove that no omitted condition is live. The existing
+full-status shift API retains its actual-status and count0..55 contract.
+Malformed raw56 or raw24 widths return `nullopt`; no input is mutated. The
+header-only C++17 function is stateless, allocation-free and `noexcept`, with no
+I/O, ownership transfer, history, reset requirement or sample latency. Every
+host shift is unsigned64 with a bounded count; no implementation-defined
+negative signed shift is used.
+
+The runnable accumulator example checks raw negative3 with control `0x800001`:
+count1 returns raw negative2 (`0xfffffffffffffe`) without inventing caller CCR.
+Independent native tests use repeated signed division/floor for262,144 random
+inputs, plus all64 counts across extrema, negative odd values, alternating bits
+and upper-control aliases. O2 and UBSan both pass. The optional architecture
+runner adds262,144 actual `ASR X0,A,A` instructions and exact accumulator checks
+per build, including36,864 counts55..63. It verifies literal instruction PC,
+entry/readback, unchanged B/control registers and actual typed5-bit SC. Existing
+arithmetic and variable-left fixtures keep their separate RNG streams unchanged.
+
+The reference is the supplied original DSP56300 interpreter/library build under
+genuine MMU mapping, with source/library hashes and scratch-cleanup receipts.
+It uses no device firmware. These gates establish the declared arithmetic
+boundary, not a complete consumer sequence, JIT or physical-hardware behavior.
+
+## Delay windows with storage and reset policies
+
+`DelayLine<T,Storage,Reset>` keeps `T` coordinate/interpolation arithmetic and
+`Storage` sample precision across `read`, `readWithArithmetic`, and borrowed
+integer windows. `IntegralWindow` masks uninitialized logical-reset history
+exactly as scalar reads do; no history mutation is permitted while borrowing.
+`ReverseSpan::data` points to `const Storage`, so raw reads expose retained
+precision. With logical reset, raw-window setup rejects until the entire ring
+is initialized, preserving the supplied cursor on rejection. Scalar/integral
+reads can consume those logical zeros immediately. Raw spans retain their
+separate nonfinite/signed-zero contract and never synthesize materialized data.
+The physical/default policy keeps its original read arithmetic and bounded
+wrap. No read, window query, reset or write allocates. Preparation still owns
+allocation. Mixed-storage/reset tests include stale NaNs, reset/refill, exact
+window/scalar comparisons and transactional raw-window rejection under O2,
+uncontracted arithmetic and sanitizers.
