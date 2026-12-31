@@ -217,3 +217,6 @@ The C++ runtime also includes checked24-bit reverse-carry address updates in
 packaged in wheels and source archives; CMake installs the same header. See
 [the arithmetic contract](RUNTIME_DSP.md#reverse-carry-addresses). Consumers
 that use this API must pin a revision containing it and rebuild native binaries.
+
+
+The optional `<dsp_lab/runtime_fixed_fifo.hpp>` ships in wheel/sdist and CMake installs. Build `dsp-lab-runtime-fixed-fifo-example` or installed `cpp-runtime-fixed-fifo`; no additional dependency is needed.

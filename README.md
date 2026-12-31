@@ -147,3 +147,6 @@ DSP Lab includes no reference plugin binaries, firmware, presets, or captured
 reference audio. [MIT license](LICENSE).
 
 The C++ runtime also provides [bounded integer event clocks](docs/RUNTIME_DSP.md#bounded-integer-event-clocks) with explicit caller time, stable event ordering, fixed capacity and transactional advance.
+
+
+The C++ runtime provides a [fixed-capacity single-owner FIFO](docs/RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) with explicit snapshots, drop-newest overflow and copyable inline state.

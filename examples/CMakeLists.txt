@@ -30,3 +30,6 @@ target_link_libraries(cpp-ui-spectrum PRIVATE DSPLab::analysis)
 
 add_executable(cpp-ui-scalar-widgets cpp_ui_scalar_widgets.cpp)
 target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)
+
+add_executable(cpp-runtime-fixed-fifo cpp_runtime_fixed_fifo.cpp)
+target_link_libraries(cpp-runtime-fixed-fifo PRIVATE DSPLab::runtime)

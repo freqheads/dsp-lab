@@ -233,3 +233,6 @@ No incoming SR is supplied or inferred; see the [variable-shift contract](../doc
 The accumulator example also checks pure variable ASR: raw negative3 and control
 `0x800001` return raw negative2. The upper control bit does not reverse direction,
 and no incoming/outgoing CCR is constructed. See the [right-shift contract](../docs/RUNTIME_DSP.md#pure-variable-arithmetic-right-shift).
+
+
+Run `cpp_runtime_fixed_fifo.cpp` or installed CMake target `cpp-runtime-fixed-fifo` for an explicit cold prefill and independent transactional queue copy. Expected output: `original 511 candidate 512`.

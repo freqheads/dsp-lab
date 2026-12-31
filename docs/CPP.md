@@ -224,3 +224,6 @@ the helpers do not recover status from a consumer's register-only carrier.
 The same header provides the [pure variable left-shift result and N/V conditions](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
 Pass the raw unsigned24 control word directly; the helper implements its low6
 count semantics for all64 counts without requiring or fabricating a full SR.
+
+
+For bounded single-owner transport, include `<dsp_lab/runtime_fixed_fifo.hpp>` and link `DSPLab::runtime`. The [FIFO contract](RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) documents ownership, exact empty/full behavior and explicit startup contents.

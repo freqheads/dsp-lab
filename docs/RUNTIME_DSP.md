@@ -1430,3 +1430,58 @@ The reference is the supplied original DSP56300 interpreter/library build under
 genuine MMU mapping, with source/library hashes and scratch-cleanup receipts.
 It uses no device firmware. These gates establish the declared arithmetic
 boundary, not a complete consumer sequence, JIT or physical-hardware behavior.
+
+## Fixed-capacity single-owner FIFO
+
+`<dsp_lab/runtime_fixed_fifo.hpp>` exposes `FixedFifo<T, Capacity>` in
+`dsp_lab::runtime`. Capacity must be positive. T must be trivially copyable, trivially copy assignable and
+trivially default constructible (for example `std::array<std::int32_t, 2>`).
+The queue copies payloads exactly, without validation, conversion or scaling.
+Storage is inline, fixed at compile time, with no allocation, locks or I/O.
+Serialize access externally; this is a single-owner queue, not a concurrent queue.
+
+Default construction is empty. `size()`, static `capacity()`, `empty()` and
+`full()` observe logical occupancy. `bool push(const T&) noexcept` appends in
+constant time; on full it returns false and preserves all queued data, dropping
+the attempted newest payload. `bool pop(T&) noexcept` removes the oldest item;
+`bool peek(T&) const noexcept` copies it without removal. Empty pop/peek return
+false and preserve both queue and output. The caller owns overflow latches,
+blocking/retry/wake policy, scheduling and interpretation of payloads.
+`bool replaceFront(const T&) noexcept` overwrites only the existing oldest
+payload in constant time. It returns false without mutation on empty. On
+success it preserves occupancy, both cursors and every other queued item,
+including across wrap and independent queue copies. It performs no payload
+conversion, allocation or notification.
+
+
+`clear() noexcept` resets occupancy in constant time without scrubbing retired
+storage. `bool prepare(const T* oldestFirst, std::size_t count) noexcept` replaces
+the queue in O(count) time from a caller-owned readable oldest-first range.
+Null with count0 means empty; count exceeding capacity or null with nonzero
+count returns false without mutation. No history or cold prefill is inferred.
+The caller supplies the actual startup/snapshot content, either with prepare
+or explicit pushes. Copies/assignments copy independent complete queue state,
+including wrapped indices, for caller-managed transactions. Operations add no
+automatic scheduling latency; the caller chooses when queued data is consumed.
+
+```cpp
+#include <dsp_lab/runtime_fixed_fifo.hpp>
+#include <array>
+#include <cstdint>
+using Frame = std::array<std::int32_t, 2>;
+dsp_lab::runtime::FixedFifo<Frame, 8192> queue;
+const std::array<Frame, 512> actualPrefill{};
+queue.prepare(actualPrefill.data(), actualPrefill.size());
+Frame oldest{};
+queue.pop(oldest);
+auto candidate = queue; // independent staged state
+candidate.push(Frame{-8388608, 8388607});
+candidate.replaceFront(Frame{12, 34}); // only the oldest payload changes
+```
+
+Run [the complete example](../examples/cpp_runtime_fixed_fifo.cpp), CMake target
+`dsp-lab-runtime-fixed-fifo-example`, or installed example `cpp-runtime-fixed-fifo`.
+`tests/test_runtime_fixed_fifo.py` compares 600000 operations against an
+independent deque model (capacities1,3,8192), plus full/empty/failed prepare,
+copy/wrap/reset, front-only replacement at wrapped/full/empty states and
+independent-copy/allocation-forbidden checks under O2, UBSan and ASan.
