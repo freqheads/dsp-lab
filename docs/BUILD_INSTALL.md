@@ -217,3 +217,10 @@ The C++ runtime also includes checked24-bit reverse-carry address updates in
 packaged in wheels and source archives; CMake installs the same header. See
 [the arithmetic contract](RUNTIME_DSP.md#reverse-carry-addresses). Consumers
 that use this API must pin a revision containing it and rebuild native binaries.
+
+The `runtime_memory.hpp` header provides both ordered `FixedWriteJournal` and
+plain-RAM `LatestWriteJournal` transactions. Rebuild header consumers after
+upgrading the dependency pin. The [addressing example](../examples/cpp_runtime_addressing.cpp)
+exercises both policies with no optional dependencies; see the
+[RAM transaction contract](RUNTIME_DSP.md) for alias and
+publication preconditions.

@@ -19,5 +19,10 @@ int main() {
     if (!registerAddress || *registerAddress != 0x1001) return 1;
     rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> pending;
     if (!pending.stage(*address, -27)) return 1;
+    // Use coalescing only for plain RAM whose intermediate stores are not
+    // external events. The caller canonicalizes physical alias keys first.
+    rt::LatestWriteJournal<std::int32_t, std::uint32_t, 1> image;
+    if (!image.stage(*address, 19) || !image.stage(*address, -27) ||
+        image.size() != 1 || image.latest(*address) != -27) return 1;
     std::printf("address %06x staged %d\n", unsigned(*address), int(*pending.latest(*address)));
 }

@@ -201,6 +201,8 @@ for scaling, iteration bounds, zero divisors and caller-owned extraction.
 CMake target: `dsp-lab-runtime-division-example`.
 
 `cpp_runtime_addressing.cpp` demonstrates both checked circular and reverse-carry
-24-bit address updates and an explicit bounded write journal. The reverse-carry
+24-bit address updates, an ordered bounded write journal and a plain-RAM
+`LatestWriteJournal` that coalesces repeated addresses while forwarding each
+intermediate value. The reverse-carry
 example retains the signed24 stored displacement and does not impose a ring or
 backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.

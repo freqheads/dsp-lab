@@ -184,6 +184,39 @@ int main() {
         writes.clear();
         check(writes.stage(i, std::int32_t(i)) && writes.latest(i) == std::int32_t(i), "continued staging");
     }
+    rt::LatestWriteJournal<std::int32_t, std::uint32_t, 17> image;
+    std::array<std::int32_t, 17> model{};
+    std::array<bool, 17> present{};
+    std::uint32_t sequence = 173;
+    for (unsigned i = 0; i < 100000; ++i) {
+        sequence = sequence * 1664525u + 1013904223u;
+        const auto address = sequence % 17;
+        const auto signedIndex = std::int32_t(i);
+        const auto value = i % 2 ? signedIndex : -signedIndex;
+        check(image.stage(address, value), "overwrites do not exhaust distinct-address capacity");
+        present[address] = true; model[address] = value;
+        for (unsigned j = 0; j < 17; ++j)
+            check(image.latest(j) == (present[j] ? std::optional<std::int32_t>{model[j]} : std::nullopt),
+                  "coalesced forwarding equals sequential RAM stores");
+    }
+    check(image.size() == 17 && !image.stage(99, 1), "new-address failure at full image is atomic");
+    check(image.stage(0, 0) && image.latest(0) == 0 && image.size() == 17,
+          "staged zero overwrite succeeds even at capacity");
+    model[0] = 0;
+    std::array<std::int32_t, 17> published{};
+    for (unsigned i = 0; i < image.size(); ++i) {
+        const auto* e = image.at(i);check(e && e->address < published.size(), "coalesced image entries");
+        published[e->address] = e->value;
+        for (unsigned j = 0; j < i; ++j) check(image.at(j)->address != e->address, "one entry per physical key");
+    }
+    check(published == model && !image.at(17), "coalesced commit equals sequential final RAM");
+    auto copiedImage = image;image.clear();
+    check(!image.size() && !image.latest(0) && copiedImage.size() == 17 && copiedImage.latest(0) == 0,
+          "coalesced copies and rollback own independent images");
+    rt::LatestWriteJournal<std::int32_t, std::uint32_t, 2> order;
+    check(order.stage(8, 1) && order.stage(4, 2) && order.stage(8, 3) &&
+          order.at(0)->address == 8 && order.at(0)->value == 3 && order.at(1)->address == 4,
+          "coalesced iteration preserves first-insertion order");
     tracking = false;
     check(allocations == 0, "no processing allocation");
     std::puts("PASS masked circular addressing and bounded write journal contracts");

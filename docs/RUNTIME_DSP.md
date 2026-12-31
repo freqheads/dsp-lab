@@ -109,6 +109,24 @@ a positive compile-time capacity. It owns only a fixed array of staged entries:
 - `clear()` logically discards the staged sequence. It neither publishes nor
   clears backing memory. Value copies own independent journals.
 
+`LatestWriteJournal<Word, Address, Capacity>` is the explicit plain-RAM variant
+(`FixedWriteJournal` with `WriteJournalPolicy::latestPerAddress`). It provides
+the same methods but retains one entry per address key. `stage()` replaces an
+existing value in-place, including at full capacity; only a new distinct key
+can exhaust capacity. `latest()` sees every replacement immediately. `at()`
+iterates unique entries in first-insertion order, not the order of last writes.
+Both staging and lookup are bounded linear searches. Copies and `clear()` have
+the same independent-storage/rollback behavior as the ordered journal. It adds
+no processing allocation, lock, I/O, reset, lookahead or sample latency.
+
+This variant is suitable only when publication means writing final plain-RAM
+values and intermediate stores are not externally observed. The caller must
+canonicalize all physical aliases to the same address key. Do not use it for
+memory-mapped I/O, event/audit logs, ordered callback adoption, or publication
+that triggers per-store effects. Keep the default ordered policy for those
+cases. The legacy three-template-argument journal preserves every store and
+its existing capacity/error behavior unchanged.
+
 The caller owns RAM bounds, architectural permissions, word validity, alias
 mapping, read order and transaction completion. Validate the complete write set
 and finish all fallible processing before publishing entries in order. There is
