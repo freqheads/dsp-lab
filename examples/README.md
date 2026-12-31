@@ -224,3 +224,7 @@ c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_flags.cpp 
 The accumulator example also checks the pure N/Z/U/E classifier with an explicit
 scaling mode. That API returns named conditions without accepting or producing
 a complete status word; no unknown caller flags are filled.
+
+The accumulator example also checks the pure variable-ASL helper with raw1 and
+control `0xfffff8`. Its low6 count is56, producing zero with N clear and V set.
+No incoming SR is supplied or inferred; see the [variable-shift contract](../docs/RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).

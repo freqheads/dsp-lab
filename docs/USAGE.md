@@ -205,3 +205,9 @@ The fixed-point runtime also provides the five-product second-order section
 See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
 and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
 header and requires no extra dependency or build option.
+
+For native fixed-point arithmetic with only live shift conditions available,
+`shiftLeftDsp56300AccumulatorVariable56` returns the raw result and N/V from an
+explicit raw24 control word. See the [runtime contract](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions)
+and accumulator C++ example; the optional architecture runner qualifies all64
+counts separately from complete consumer or hardware behavior.

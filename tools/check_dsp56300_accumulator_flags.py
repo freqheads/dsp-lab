@@ -28,7 +28,9 @@ def main():
     before = {str(p.relative_to(root)): sha256(p) for p in sources}
     report = dict(scope='Architecture-only explicit accumulator56/status helper; bounded fractional MAC, no firmware/hardware claim',
                   source_sha256=before, libraries_sha256={str(p): sha256(p) for p in libraries},
-                  runs=[], ubsan=args.ubsan)
+                  runs=[], ubsan=args.ubsan,
+                  variable_shift_scope='Raw24 control word, low6 unsigned left count0..63, result/N/V only; interpreter-only, no JIT/hardware/fullSR claim',
+                  reference_sources_sha256={str(p): sha256(p) for p in (args.source/'dsp56kEmu/dsp.h', args.source/'dsp56kEmu/dsp_ops_alu.inl')})
     scratch = None
     try:
         with audio_workspace() as scratch:

@@ -1342,3 +1342,51 @@ Native independent range tests cover each scaling mode; the optional processor
 cohort adds262,144 exact pure-classifier comparisons against actual TST N/Z/U/E
 bits, bringing its exact total to1,170,064 per build. The bounded MAC domain and
 retained wide-MAC counterexample remain unchanged.
+
+### Pure variable left shift and conditions
+
+```cpp
+struct Dsp56300ShiftConditions56 {
+    std::uint64_t accumulator;
+    bool negative, overflow;
+};
+std::optional<Dsp56300ShiftConditions56> shiftLeftDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+This ordinary56 operation takes raw unsigned56 accumulator bits and the actual
+raw unsigned24 variable-count control word. Only `countWord & 63` selects the
+left count, including 56 through 63. The upper18 bits are ignored; a high sign
+bit does not reverse direction. Counts at least56 produce zero. N is the final
+bit55; V records whether bit55 changed at any intermediate one-bit left shift.
+For counts56..63, V is true exactly when the input is nonzero. Count0 preserves
+the accumulator and clears V. The signed less condition after the shift is
+`negative != overflow`.
+
+The helper accepts no incoming CCR and returns no complete status word. It does
+not infer carry, sticky limit, scaling, modes, rounding, scratch or flag history.
+N/V are independent of scaling, but the consumer must admit the actual ordinary56
+arithmetic mode and prove that these are the only live conditions it consumes.
+Invalid raw56 or raw24 widths return `nullopt` without mutation. The operation
+is header-only, allocation-free, stateless and `noexcept`, with no I/O or sample
+latency. All host shifts use unsigned64 with bounded counts. The existing
+full-status shift functions retain their separate count0..55 contract.
+
+The runnable accumulator example now also checks raw1 with control `0xfffff8`
+(count56): result0, Nfalse, Vtrue, without constructing an incoming SR. Independent
+native O2/UBSan tests use repeated one-bit shifts for262,144 random inputs and
+all64 counts across edge accumulator/control words. The optional architecture
+runner above adds262,144 raw24-control fixtures and524,288 actual variable and
+immediate instructions per build, with2,097,152 exact result/N/V/LT checks.
+32,768 fixtures exercise counts56..63. Entry writes and readbacks, the actual
+5-bit SC ABI and the single-instruction PC boundary are checked. The existing
+arithmetic/status cohort and its RNG stream remain unchanged.
+
+Reference scope is the explicitly supplied DSP56300 interpreter build, with
+source/library hashes in its receipt, genuine MMU mapping and no private firmware.
+The qualified reference uses left-aligned internal accumulators (`g_aluShift=8`).
+A source-only suspicion about count56 overflow was rejected by actual execution;
+interpreting that implementation as right-aligned was incorrect. An exploratory
+inline JIT harness failed its instruction boundary (PC ran beyond its stop) and
+is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
+is claimed. Consumer sequence qualification remains a separate gate.

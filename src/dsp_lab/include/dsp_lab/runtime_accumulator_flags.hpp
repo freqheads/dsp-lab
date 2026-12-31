@@ -16,6 +16,11 @@ enum class Dsp56300Scaling { none, down, up };
 struct Dsp56300AccumulatorClassification56 {
     bool negative, zero, unnormalized, extension;
 };
+// Only conditions produced by the shift itself; no complete SR is inferred.
+struct Dsp56300ShiftConditions56 {
+    std::uint64_t accumulator;
+    bool negative, overflow;
+};
 namespace detail {
 inline constexpr std::uint64_t accumulator56Mask = 0xffffffffffffffULL;
 inline constexpr std::uint64_t accumulator56Sign = 0x80000000000000ULL;
@@ -61,6 +66,22 @@ inline std::optional<Dsp56300AccumulatorClassification56> classifyDsp56300Accumu
     return Dsp56300AccumulatorClassification56{
         (classified & 8u) != 0, (classified & 4u) != 0,
         (classified & 16u) != 0, (classified & 32u) != 0};
+}
+
+// Ordinary56 variable ASL: only bits5..0 of the raw unsigned24 control word
+// select the left count (0..63). Upper bits do not encode a signed direction.
+// N is the result sign; V records any bit55 transition during the whole shift.
+// Incoming CCR is neither needed nor returned. Caller owns actual-mode admission.
+inline std::optional<Dsp56300ShiftConditions56> shiftLeftDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept {
+    if (accumulator > detail::accumulator56Mask || countWord > 0xffffffu) return {};
+    const unsigned count = countWord & 63u;
+    if (count >= 56) return Dsp56300ShiftConditions56{0, false, accumulator != 0};
+    const auto bits = (accumulator << count) & detail::accumulator56Mask;
+    const auto topMask = detail::accumulator56Mask & ~((std::uint64_t{1} << (55 - count)) - 1);
+    const auto top = accumulator & topMask;
+    return Dsp56300ShiftConditions56{
+        bits, (bits & detail::accumulator56Sign) != 0, top != 0 && top != topMask};
 }
 
 // Supported arithmetic modes: ordinary56, either documented scaling mode for

@@ -23,5 +23,25 @@ int main(){
   if(op==2){const auto classified=rt::classifyDsp56300Accumulator56(bits,std::array<rt::Dsp56300Scaling,3>{{rt::Dsp56300Scaling::none,rt::Dsp56300Scaling::down,rt::Dsp56300Scaling::up}}[(test/7)%3]);if(!classified||classified->negative!=bool(actualStatus&8u)||classified->zero!=bool(actualStatus&4u)||classified->unnormalized!=bool(actualStatus&16u)||classified->extension!=bool(actualStatus&32u))return 4;checks+=4;}
   if(actualBits!=wanted->accumulator||actualStatus!=wanted->status){std::fprintf(stderr,"mismatch op=%u test=%u in=%llx operand=%llx SR=%x wanted=%llx/%x actual=%llx/%llx\n",op,test,(unsigned long long)bits,(unsigned long long)operand,status,(unsigned long long)wanted->accumulator,wanted->status,(unsigned long long)actualBits,(unsigned long long)actualStatus);return 1;}
  }
- std::printf("PASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=%llu rejected_wide_MAC=%llu exact_checks=%llu max_error=0\n",(unsigned long long)(458752-rejectedWideMac),(unsigned long long)rejectedWideMac,(unsigned long long)checks);
+ // Separate RNG preserves every pre-existing arithmetic/status fixture above.
+ std::mt19937_64 variableRng(0x56300a51);std::uint64_t variableChecks=0,largeCounts=0;
+ const std::array<unsigned,8> upperWords{{0,1,0x1ffff,0x20000,0x3fffe,0x3ffff,0x15555,0x2aaaa}};
+ for(unsigned test=0;test<262144;++test){
+  const unsigned count=test%64,upper=(test/64)%2?upperWords[(test/64)%upperWords.size()]:unsigned(variableRng())&0x3ffffu,countWord=(upper<<6)|count;
+  const auto bits=(test/64)%2?edges[(test/128)%edges.size()]:variableRng()&mask;
+  const unsigned status=unsigned(variableRng()&0xe803ffu)|std::array<unsigned,3>{{0,0x400,0x800}}[(test/7)%3];
+  const auto wanted=rt::shiftLeftDsp56300AccumulatorVariable56(bits,countWord);if(!wanted)return 5;
+  largeCounts+=count>=56;
+  for(unsigned form=0;form<2;++form){
+   if(!dsp.writeReg(Reg_SP,TReg24(0))||!dsp.writeReg(Reg_SC,TReg5(0))||!dsp.writeReg(Reg_A,TReg56(bits))||!dsp.writeReg(Reg_Y1,TReg24(countWord))||!dsp.writeReg(Reg_SR,TReg24(status)))return 6;
+   TReg56 entry;TReg5 sc;if(!dsp.readReg(Reg_A,entry)||std::uint64_t(entry.var)!=bits||!dsp.readReg(Reg_SC,sc)||sc.var!=0||reg(Reg_Y1)!=countWord||reg(Reg_SR)!=status)return 6;
+   dsp.memWriteP(0x1800,form?0x0c1d00|(count<<1):0x0c1e4e);dsp.setPC(0x1800);dsp.execInterpreter();
+   TReg56 out;if(!dsp.readReg(Reg_A,out)||!dsp.readReg(Reg_SC,sc)||sc.var!=0||dsp.getPC().var!=0x1801)return 6;
+   const auto actual=std::uint64_t(out.var)&mask;const unsigned sr=reg(Reg_SR);const bool negative=sr&8u,overflow=sr&2u;variableChecks+=4;
+   if(actual!=wanted->accumulator||negative!=wanted->negative||overflow!=wanted->overflow||(negative!=overflow)!=(wanted->negative!=wanted->overflow)){
+    std::fprintf(stderr,"variable ASL mismatch test=%u form=%u countWord=%x in=%llx wanted=%llx/N%uV%u actual=%llx/SR%x\n",test,form,countWord,(unsigned long long)bits,(unsigned long long)wanted->accumulator,unsigned(wanted->negative),unsigned(wanted->overflow),(unsigned long long)actual,sr);return 7;
+   }
+  }
+ }
+ std::printf("PASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=%llu rejected_wide_MAC=%llu exact_checks=%llu variable_scenarios=262144 variable_instruction_cases=524288 variable_exact_checks=%llu variable_count56_63=%llu max_error=0\n",(unsigned long long)(458752-rejectedWideMac),(unsigned long long)rejectedWideMac,(unsigned long long)checks,(unsigned long long)variableChecks,(unsigned long long)largeCounts);
 }
