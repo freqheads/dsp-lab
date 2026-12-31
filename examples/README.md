@@ -206,3 +206,21 @@ example retains the signed24 stored displacement and does not impose a ring or
 backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
 
 `cpp_runtime_event_clock.cpp` demonstrates an explicitly initialized, bounded integer event clock; its event units and final side effects belong to the caller.
+
+### Explicit accumulator arithmetic and status (C++17)
+
+`cpp_runtime_accumulator_flags.cpp` adds raw56 negative-one and one with an
+explicit incoming status, then prints `0 15` in hexadecimal. The returned C/Z/U
+flags are part of the result. The
+[complete API contract](../docs/RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
+states supported modes, scaling, sticky flags and the bounded fractional-MAC
+admission; it does not infer a live caller's status.
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_flags.cpp -o /tmp/dsp-lab-accumulator-example
+/tmp/dsp-lab-accumulator-example
+```
+
+The accumulator example also checks the pure N/Z/U/E classifier with an explicit
+scaling mode. That API returns named conditions without accepting or producing
+a complete status word; no unknown caller flags are filled.

@@ -1218,3 +1218,127 @@ consumer target). The optimized/sanitized native checks compare30,000 operations
 against an independent stable event-list model and cover ties, same-time event
 insertion, cancellation, copied state, visitor failure, budget rollback, cold
 state, capacity, full unsigned64 bounds and allocation behavior.
+
+## Explicit accumulator56 arithmetic and status
+
+`runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,
+checked arithmetic with actual DSP56300 status-word inputs:
+
+```cpp
+struct Dsp56300Accumulator56 {
+    std::uint64_t accumulator; // raw unsigned56 bits, not a host signed value
+    std::uint32_t status;      // actual unsigned24 incoming SR
+};
+std::optional<Dsp56300Accumulator56> addDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> subtractDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> testDsp56300Accumulator56(
+    Dsp56300Accumulator56 input);
+std::optional<Dsp56300Accumulator56> shiftLeftDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> shiftRightDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> multiplyDsp56300Fractional24(
+    Dsp56300Accumulator56 input, std::int32_t first, std::int32_t second,
+    bool accumulate, bool negate = false);
+```
+
+Each result owns raw56 accumulator bits and the updated unsigned24 status. The
+caller supplies the actual status at the declared arithmetic boundary; a
+zero-initialized object is not evidence of an executing processor's status.
+These are arithmetic primitives, with no opcode decoding, firmware execution,
+program counter, event scheduler or inferred caller/loop context.
+
+ADD and SUB wrap modulo2^56, set C to carry/borrow, set V on signed56 overflow,
+and set sticky L whenever V is set. TST preserves the accumulator, clears V,
+preserves C/L/S and classifies N/Z/E/U. Left shifts accept counts0..55, set C to
+the last shifted-out bit, and set V/L if any shifted-out sign transition occurs.
+Right shifts floor signed56, set C to the last outgoing bit and clear V. A zero
+shift clears C/V. These arithmetic operations preserve S and all untouched
+status bits. E classifies the actual sign-extension portion; U compares its two
+leading fractional bits under the explicitly supplied scaling mode. N uses
+bit55; Z tests the complete raw56 result.
+
+Fractional multiply forms `2*first*second`, optionally negates it and optionally
+adds the incoming signed56 accumulator. **Its complete mathematical sum must
+fit signed56.** An overflowing MAC returns `nullopt`; this bounded API does not
+choose an unqualified wide-MAC V policy. Admitted products/sums preserve C/L/S,
+clear V and classify N/Z/E/U. Callers must establish their own dataflow bounds
+before using this primitive to model a wider arithmetic sequence.
+
+All raw accumulators/operands must fit unsigned56 and input status unsigned24;
+multiplier inputs must fit signed24. Sixteen-bit arithmetic, double-precision
+multiply, arithmetic saturation and reserved S1/S0=11 scaling reject. Ordinary
+scaling and documented S1/S0=01/10 E/U classification are supported. Invalid
+widths, modes, counts and wide MAC sums return `nullopt` without mutation. There
+is no allocation, global state, exception, I/O or sample latency; every function
+is `noexcept` and header-only. Numerical multiplication and ordered sums fit
+host signed64 under these bounds.
+
+Build and run [the explicit-status example](../examples/cpp_runtime_accumulator_flags.cpp)
+using [the example recipe](../examples/README.md#explicit-accumulator-arithmetic-and-status-c17).
+Its raw56 negative-one plus one prints `0 15` in hexadecimal: zero result with
+C/Z/U set.
+
+Run the independent limb/range arithmetic and malformed-input contracts with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_flags.py -v
+```
+
+That includes O2, UBSan, runnable-example checks, full56 ADD/SUB edge cases,
+sticky-state and scaling classification, negative-floor shifts, random bounded
+MAC and explicit overflowing-MAC rejection. The optional architecture-only
+reference source and runner require an explicitly supplied upstream DSP56300
+source/build and genuine MMU support; they use no device firmware or private
+resources:
+
+```sh
+python tools/check_dsp56300_accumulator_flags.py --source /path/to/dsp56300/source \
+  --build /path/to/build --output /path/to/fresh-receipt.json
+```
+
+Repeat with `--ubsan`; `CXX`/`CXXFLAGS` supply host compiler/SDK settings. The
+runner uses DSP Lab workspaces and records source/library hashes, diagnostics,
+cleanup and admitted/rejected domain counts. Its declared bounded cohort has
+453,960 admitted arithmetic/status cases and4,792 explicitly rejected wide
+MAC cases per build, with1,170,064 exact checks. A development counterexample
+found that a wide MAC numeric wrap matched the upstream processor while a
+mathematical-overflow V hypothesis did not. That failure motivated the explicit
+bounded API; it does not validate either wide-MAC flag interpretation or physical
+hardware behavior. No firmware-consumer or full instruction sequence is
+qualified by this standalone helper cohort.
+
+The optional processor probe initializes and verifies SC through its actual
+5-bit register ABI before and after each admitted instruction. A failed register
+write/readback rejects the reference rather than implying a successful reset.
+
+### Pure accumulator classification
+
+```cpp
+enum class Dsp56300Scaling { none, down, up };
+struct Dsp56300AccumulatorClassification56 {
+    bool negative, zero, unnormalized, extension;
+};
+std::optional<Dsp56300AccumulatorClassification56> classifyDsp56300Accumulator56(
+    std::uint64_t accumulator, Dsp56300Scaling scaling);
+```
+
+This pure, allocation-free `noexcept` classifier takes raw unsigned56 bits and
+an explicit actual scaling mode. It returns the four named N/Z/U/E conditions;
+it accepts no status word and returns no invented full SR. Negative uses bit55,
+zero tests all56 bits, unnormalized compares leading fractional bits under the
+scaling mode, and extension tests its sign-extension integer portion. No caller
+C/V/L/S bits, rounding, arithmetic mode, scratch, flag history or elapsed time
+are inferred. Invalid raw width or an unrecognized enum value returns `nullopt`
+without mutation. The classifier has no retained state, I/O or sample latency.
+
+A consumer can use an independently proven live condition while keeping an
+unavailable full SR explicitly unknown. That consumer remains responsible for
+its liveness proof, actual mode admission and all externally observable return
+state. The example also checks an accumulator with a nontrivial extension.
+Native independent range tests cover each scaling mode; the optional processor
+cohort adds262,144 exact pure-classifier comparisons against actual TST N/Z/U/E
+bits, bringing its exact total to1,170,064 per build. The bounded MAC domain and
+retained wide-MAC counterexample remain unchanged.

@@ -14,3 +14,4 @@
 #include "runtime_limiter.hpp"
 #include "runtime_memory.hpp"
 #include "runtime_smoothing.hpp"
+#include "runtime_accumulator_flags.hpp"
