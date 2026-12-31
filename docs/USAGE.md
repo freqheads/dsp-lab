@@ -219,3 +219,11 @@ header. It handles all64 low6 counts and negative-floor sign filling without a
 complete caller status word. See the [argument, mode and failure contract](RUNTIME_DSP.md#pure-variable-arithmetic-right-shift)
 and the existing accumulator example. CPU-mode and consumer-sequence validation
 remain the caller's responsibility.
+
+For native analysis of complete processor stack snapshots, the
+[explicit DSP56300 stack API](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots)
+operates on caller-supplied packed SSH/SSL slots, numerical SP/SC and actual
+current SR. It distinguishes raw SSH writes from call-pair writes and provides
+checked failure without mutation. `examples/cpp_runtime_stack.cpp` is a synthetic
+integration; device entry/context and firmware-specific acceptance stay in the
+consumer.

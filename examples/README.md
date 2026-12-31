@@ -236,3 +236,17 @@ and no incoming/outgoing CCR is constructed. See the [right-shift contract](../d
 
 
 Run `cpp_runtime_fixed_fifo.cpp` or installed CMake target `cpp-runtime-fixed-fifo` for an explicit cold prefill and independent transactional queue copy. Expected output: `original 511 candidate 512`.
+
+## Explicit stack snapshot (C++17)
+
+`cpp_runtime_stack.cpp` supplies an explicit synthetic full16-slot/SP/SC/current-SR
+snapshot. A raw SSH push preserves the old next-slot SSL; a call-style pair push
+writes the supplied current SR. Expected output is `202 abcdef` (hexadecimal).
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_stack.cpp -o /tmp/dsp-lab-stack-example
+/tmp/dsp-lab-stack-example
+```
+
+The [stack contract](../docs/RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots)
+requires actual snapshots in real consumers and states the checked boundaries.

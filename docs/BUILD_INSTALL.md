@@ -220,3 +220,9 @@ that use this API must pin a revision containing it and rebuild native binaries.
 
 
 The optional `<dsp_lab/runtime_fixed_fifo.hpp>` ships in wheel/sdist and CMake installs. Build `dsp-lab-runtime-fixed-fifo-example` or installed `cpp-runtime-fixed-fifo`; no additional dependency is needed.
+
+The native runtime includes `dsp_lab/runtime_stack.hpp` for explicit full16-slot
+DSP56300 snapshots. Use a revision containing that header; older consumer pins
+remain unchanged. Both wheel and CMake installations carry the same header-only
+API and require no processor emulator at runtime. Its contract and optional
+local-reference check are in [RUNTIME_DSP.md](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots).

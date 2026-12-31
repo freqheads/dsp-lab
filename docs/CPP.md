@@ -227,3 +227,10 @@ count semantics for all64 counts without requiring or fabricating a full SR.
 
 
 For bounded single-owner transport, include `<dsp_lab/runtime_fixed_fifo.hpp>` and link `DSPLab::runtime`. The [FIFO contract](RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) documents ownership, exact empty/full behavior and explicit startup contents.
+
+Use `<dsp_lab/runtime_stack.hpp>` for checked transformations of actual full16
+packed SSH/SSL snapshots, independent numerical SP/SC and actual current SR.
+[Its runtime contract](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots) distinguishes
+raw SSH, call-pair and RTI behavior, documents bounded transitions and provides
+an architecture-only original-instruction replay. No return-stack depth or mode
+projection supplies missing status or inactive slot contents.

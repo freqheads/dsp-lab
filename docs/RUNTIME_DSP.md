@@ -1485,3 +1485,87 @@ Run [the complete example](../examples/cpp_runtime_fixed_fifo.cpp), CMake target
 independent deque model (capacities1,3,8192), plus full/empty/failed prepare,
 copy/wrap/reset, front-only replacement at wrapped/full/empty states and
 independent-copy/allocation-forbidden checks under O2, UBSan and ASan.
+
+## Explicit DSP56300 stack snapshots
+
+Header `<dsp_lab/runtime_stack.hpp>` (also in `runtime.hpp`) provides checked,
+allocation-free transformations of an explicitly supplied full stack snapshot:
+
+```cpp
+struct Dsp56300Stack16 {
+    std::array<std::uint64_t, 16> slots;
+    std::uint32_t pointer, count, status;
+};
+struct Dsp56300StackRead24 {
+    Dsp56300Stack16 state;
+    std::uint32_t value;
+};
+bool validDsp56300Stack16(const Dsp56300Stack16&) noexcept;
+std::optional<std::uint32_t> peekDsp56300Ssh24(const Dsp56300Stack16&) noexcept;
+std::optional<std::uint32_t> peekDsp56300Ssl24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300Ssh24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300Stack16> pushDsp56300Ssh24(const Dsp56300Stack16&, std::uint32_t value) noexcept;
+std::optional<Dsp56300Stack16> writeDsp56300Ssl24(const Dsp56300Stack16&, std::uint32_t value) noexcept;
+std::optional<Dsp56300Stack16> pushDsp56300PcSr24(const Dsp56300Stack16&, std::uint32_t returnAddress) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300Pc24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300PcSr24(const Dsp56300Stack16&) noexcept;
+```
+
+Each slot is an unsigned48 packed word: SSH/PC occupies bits47..24 and SSL
+bits23..0. All 16 slots are required, including inactive slots. `pointer` and
+`count` are the actual independent unsigned5 SP and SC, with no inferred relation
+between them. `status` is actual current unsigned24 SR. A zero-initialized object
+or a list of return PCs does not establish these actual values. The caller owns
+snapshot acquisition, state and transaction publication, and supplies a new
+actual `status` after arithmetic outside these primitives.
+
+The slot index is `pointer & 15`. Peeks change no state. Raw SSH pop reads the
+current SSH, decrements both SP/SC and leaves all slot bits and current SR intact.
+Raw SSH push increments both SP/SC and overwrites only the target SSH; its
+existing SSL is preserved. SSL write changes only the current slot's low24 bits
+without moving SP/SC or changing current SR. Call-style `pushDsp56300PcSr24`
+sets the new slot's PC and its SSL from the explicit return address and actual
+current SR. `popDsp56300Pc24` has the raw SSH-pop behavior. RTI-style
+`popDsp56300PcSr24` additionally restores current SR from that actual slot's SSL.
+Each pop result's `value` is the unsigned24 SSH/PC; zero is a valid value.
+
+State validation rejects a slot wider than48 bits, SP/SC wider than5 bits, or
+current SR wider than24 bits. Write payloads and return addresses must fit
+unsigned24. The admitted transition domain excludes slot-index wrap (pop at
+index0 or push at index15) and count under/overflow (pop with count0 or push with
+count31). These cases return `nullopt` without mutation. The optional upstream
+interpreter asserts on index wrap and does not establish an architectural
+count-overflow policy; this API supplies no invented fault or wrapping behavior.
+Peeks and in-place SSL writes admit valid snapshots at those boundaries.
+
+All functions are `noexcept`, use fixed storage, own returned copies and perform
+no allocation, I/O, opcode decoding, scheduling or global-state access. They have
+no signal-processing latency. There is no implicit reset, default current SR,
+firmware execution, exception/interrupt dispatch, or processor-PC update. The
+caller composes instruction timing, arithmetic flags, DO/REP behavior and actual
+return-PC control flow separately. Copies are independent and rejected calls
+leave the supplied snapshot unchanged.
+
+The original-instruction reference cohort has 53,584 admitted cases and
+1,018,096 exact comparisons over full slots, independent SP/SC and actual current
+SR. It covers MOVEC SSH/SSL reads and writes, JSR pair pushes, RTS and RTI; the
+3,760 index/count-boundary combinations are explicitly unqualified. The original
+semantics were recorded separately before the native implementation. This is an
+interpreter architecture check, with no firmware, JIT, hardware, complete CPU or
+consumer integration claim.
+
+See [`cpp_runtime_stack.cpp`](../examples/cpp_runtime_stack.cpp) for an explicit
+synthetic snapshot distinguishing raw SSH writes from call-pair writes. Run
+`python -m unittest discover -s tests -p test_runtime_stack.py -v` for contracts,
+copy independence, zero-value handling and ASan/UBSan. Optional upstream checks
+use existing local sources/libraries and download nothing:
+
+```sh
+python tools/check_dsp56300_stack.py --source /path/to/dsp56300/source \
+  --build /path/to/dsp-build --output /path/to/fresh-report.json
+```
+
+Add `--ubsan` for the sanitized reference driver. The optional unittest uses
+`DSP_LAB_DSP56300_SOURCE` (the external project root containing
+`source/cpu/dsp56300/source`) and `DSP_LAB_DSP56300_BUILD` (containing `dsp/`).
+Reference MMU access must be available; fallback memory mappings are rejected.

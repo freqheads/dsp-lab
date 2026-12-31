@@ -154,3 +154,9 @@ access. See the runtime API for scope, commands and reserved-mask limitations.
 
 
 Run `python -m unittest discover -s tests -p test_runtime_fixed_fifo.py -v` when changing the bounded single-owner FIFO. Preserve failed operations, exact ordering, copy independence and allocation-free payload storage.
+
+Changes to explicit hardware-stack transformations require
+`python -m unittest discover -s tests -p test_runtime_stack.py -v`, the optional
+caller-provided DSP56300 instruction differential, full suite, package resource
+and installed-header checks. Preserve all actual packed SSH/SSL slots, independent
+SP/SC and current SR; mode or return-PC depth cannot supply missing fields.

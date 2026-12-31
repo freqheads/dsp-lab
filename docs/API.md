@@ -249,3 +249,7 @@ a runnable example.
 The C++ runtime also includes the
 [fixed first-order signed24/Q22 recurrence](RUNTIME_DSP.md#fixed-first-order-signed24q22-recurrence),
 with caller-owned coefficients/history, exact ties-even rounding and saturation.
+
+For explicit full16 packed SSH/SSL snapshots and actual SP/SC/current SR, use
+[the C++ stack API](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots). Raw SSH
+writes, call-pair pushes and RTI pops retain their distinct status semantics.
