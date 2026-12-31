@@ -234,3 +234,8 @@ packed SSH/SSL snapshots, independent numerical SP/SC and actual current SR.
 raw SSH, call-pair and RTI behavior, documents bounded transitions and provides
 an architecture-only original-instruction replay. No return-stack depth or mode
 projection supplies missing status or inactive slot contents.
+
+`<dsp_lab/runtime_accumulator_rounding.hpp>` provides checked raw56 quantization
+with actual SR/scaling/RM, full returned status and unchanged-input failures.
+It is included by the ordinary runtime umbrella and `DSPLab::runtime`; no
+compiled dependency is introduced. See [the rounding contract](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).

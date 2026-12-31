@@ -15,6 +15,7 @@
 #include "runtime_memory.hpp"
 #include "runtime_smoothing.hpp"
 #include "runtime_accumulator_flags.hpp"
+#include "runtime_accumulator_rounding.hpp"
 #include "runtime_stack.hpp"
 
 #include "runtime_fixed_fifo.hpp"

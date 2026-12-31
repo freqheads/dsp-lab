@@ -253,3 +253,9 @@ with caller-owned coefficients/history, exact ties-even rounding and saturation.
 For explicit full16 packed SSH/SSL snapshots and actual SP/SC/current SR, use
 [the C++ stack API](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots). Raw SSH
 writes, call-pair pushes and RTI pops retain their distinct status semantics.
+
+The native `roundDsp56300Accumulator56` API rounds full raw56 accumulator bits
+using the caller's actual full SR, including scaling and both RM modes. See
+[the checked rounding contract](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status)
+for wrap, flag preservation, unsupported modes and the original-instruction
+witness. It returns a value without allocation or input mutation.

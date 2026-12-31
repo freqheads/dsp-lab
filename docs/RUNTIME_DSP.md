@@ -1250,7 +1250,7 @@ zero-initialized object is not evidence of an executing processor's status.
 These are arithmetic primitives, with no opcode decoding, firmware execution,
 program counter, event scheduler or inferred caller/loop context.
 
-ADD and SUB wrap modulo2^56, set C to carry/borrow, set V on signed56 overflow,
+ADD and SUB wrap modulo 2^56, set C to carry/borrow, set V on signed56 overflow,
 and set sticky L whenever V is set. TST preserves the accumulator, clears V,
 preserves C/L/S and classifies N/Z/E/U. Left shifts accept counts0..55, set C to
 the last shifted-out bit, and set V/L if any shifted-out sign transition occurs.
@@ -1569,3 +1569,74 @@ Add `--ubsan` for the sanitized reference driver. The optional unittest uses
 `DSP_LAB_DSP56300_SOURCE` (the external project root containing
 `source/cpu/dsp56300/source`) and `DSP_LAB_DSP56300_BUILD` (containing `dsp/`).
 Reference MMU access must be available; fallback memory mappings are rejected.
+
+## Raw56 accumulator rounding with actual status
+
+`#include <dsp_lab/runtime_accumulator_rounding.hpp>` supplies the header-only,
+allocation-free C++17 function:
+
+```cpp
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::roundDsp56300Accumulator56(
+    dsp_lab::runtime::Dsp56300Accumulator56 input) noexcept;
+```
+
+`input.accumulator` is unsigned raw56 accumulator storage, not a normalized
+float or a narrowed signed24 word. `input.status` is the caller's actual full
+unsigned24 SR. A processing-mode label cannot supply the other status fields.
+The output retains the same two-field representation. All raw56 inputs are
+supported in the admitted arithmetic modes, including zero and both signed
+boundary transitions. Quantization wraps modulo 2^56; it never clamps to 24 or 32
+bits and never saturates a signal.
+
+| Actual S0/S1 bits | Discarded low bits | Quantization step |
+| --- | --- | --- |
+| Both clear |24|2^24|
+| S0 set, S1 clear |25|2^25|
+| S1 set, S0 clear |23|2^23|
+
+Actual SR_RM clear selects nearest with exact ties to even. SR_RM set selects
+nearest with exact ties toward positive infinity, including negative ties.
+The low discarded bits are zero in the result. A second application is
+idempotent. No floating-point conversion, fitting or approximation is used.
+
+The returned actual status preserves C, S, L and all unrelated SR bits. V
+clears; N/Z/E/U classify the raw quantized result using the actual scaling
+bits. The qualified original-instruction RND semantics clear V even at raw56
+wrap boundaries; this is a rounding contract, not a new wide-MAC overflow
+policy. Compatibility, loop, cache, priority and other retained SR bits remain
+independent. The helper neither executes an instruction nor changes a PC,
+clock, stack, peripheral or external state.
+
+Input accumulator bits beyond 56, SR beyond 24, simultaneous S0/S1, and SA/DM/SM
+arithmetic modes reject with `nullopt`. Rejected calls leave the supplied input
+unchanged. No alternate rounding mode or substitute result is selected. The
+API owns only a returned value, has no reset/global state, allocates nothing,
+performs no I/O or locking, and has no signal-processing latency. A zero result
+is a valid present value.
+
+`examples/cpp_runtime_accumulator_rounding.cpp` contrasts the two RM histories
+at an exact half-way point. CMake example target
+`dsp-lab-runtime-accumulator-rounding-example` requires no Python runtime.
+
+Optional qualification uses caller-provided local DSP56300 sources and
+matching FORCE_INTERPRETER/DEBUGGER0 libraries, downloading nothing:
+
+```sh
+python tools/capture_dsp56300_rounding_semantics.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-independent.json
+python tools/check_dsp56300_rounding.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-api.json --ubsan
+```
+
+The independent quotient/remainder oracle was qualified before adding the API.
+Each optimized and UBSan original cohort contains 786,432 instructions and
+6,291,456 state checks across three scaling modes, two RM values and both
+accumulators, including 58,968 exact ties and 29,490 positive mathematical wrap
+cases. The API differential adds 1,572,864 native value/status/unchanged-input
+checks to the same unchanged reference cohort. Genuine MMU mapping, frozen
+original sources/libraries and cleanup are required. This is architecture-only
+original-interpreter qualification, not a physical-hardware or plugin-sonic
+claim.

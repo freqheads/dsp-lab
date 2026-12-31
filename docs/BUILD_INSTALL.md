@@ -226,3 +226,9 @@ DSP56300 snapshots. Use a revision containing that header; older consumer pins
 remain unchanged. Both wheel and CMake installations carry the same header-only
 API and require no processor emulator at runtime. Its contract and optional
 local-reference check are in [RUNTIME_DSP.md](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots).
+
+The runtime wheel/sdist and CMake installation include
+`runtime_accumulator_rounding.hpp`. Build the synthetic
+`dsp-lab-runtime-accumulator-rounding-example` or compile the installed
+`cpp_runtime_accumulator_rounding.cpp` example. Consumers must pin a revision
+containing this header before using its actual-SR/RM rounding API.

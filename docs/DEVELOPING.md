@@ -160,3 +160,10 @@ Changes to explicit hardware-stack transformations require
 caller-provided DSP56300 instruction differential, full suite, package resource
 and installed-header checks. Preserve all actual packed SSH/SSL slots, independent
 SP/SC and current SR; mode or return-PC depth cannot supply missing fields.
+
+Accumulator-rounding changes require
+`python -m unittest discover -s tests -p test_runtime_accumulator_rounding.py -v`,
+the optional caller-provided original RND witnesses, the full suite and package/
+installed-header checks. Preserve actual full SR, both RM tie policies, scaling,
+raw56 boundary transitions and unchanged-input failures. The independent
+semantics witness must remain separate from the API implementation.

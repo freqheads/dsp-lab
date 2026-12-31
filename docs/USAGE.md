@@ -227,3 +227,9 @@ current SR. It distinguishes raw SSH writes from call-pair writes and provides
 checked failure without mutation. `examples/cpp_runtime_stack.cpp` is a synthetic
 integration; device entry/context and firmware-specific acceptance stay in the
 consumer.
+
+For native raw56 rounding with an actual full status word, use
+[the accumulator-rounding API](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+Both rounding modes and three scaling modes are explicit in the supplied SR;
+returned values retain 56-bit width and actual flags. The synthetic C++ example
+requires no firmware, host, audio or Python runtime.

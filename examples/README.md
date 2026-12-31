@@ -250,3 +250,16 @@ c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_stack.cpp -o /tmp/dsp-
 
 The [stack contract](../docs/RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots)
 requires actual snapshots in real consumers and states the checked boundaries.
+
+## Actual-status raw56 rounding (C++17)
+
+`cpp_runtime_accumulator_rounding.cpp` supplies synthetic full SR snapshots at
+an exact half-way point. It prints `0 1000000`, illustrating nearest-even and
+nearest ties toward positive infinity, without narrowing the raw56 result.
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_rounding.cpp -o /tmp/dsp-lab-rounding-example
+/tmp/dsp-lab-rounding-example
+```
+
+See [the full arithmetic and failure contract](../docs/RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
