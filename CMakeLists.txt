@@ -93,6 +93,10 @@ add_executable(dsp-lab-runtime-division-example examples/cpp_runtime_division.cp
   add_executable(dsp-lab-runtime-fixed-filters-example examples/cpp_runtime_fixed_filters.cpp)
   target_link_libraries(dsp-lab-runtime-fixed-filters-example PRIVATE DSPLab::runtime)
 
+  add_executable(dsp-lab-runtime-fixed-fifo-example examples/cpp_runtime_fixed_fifo.cpp)
+  target_link_libraries(dsp-lab-runtime-fixed-fifo-example PRIVATE DSPLab::runtime)
+  add_executable(dsp-lab-runtime-event-clock-example examples/cpp_runtime_event_clock.cpp)
+  target_link_libraries(dsp-lab-runtime-event-clock-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-runtime-clock-example examples/cpp_runtime_clock.cpp)
   target_link_libraries(dsp-lab-runtime-clock-example PRIVATE DSPLab::runtime)
   add_executable(dsp-lab-runtime-delay-storage-example examples/cpp_runtime_delay_storage.cpp)
@@ -254,6 +258,12 @@ add_executable(dsp-lab-runtime-division-test tests/cpp/runtime_division_test.cpp
   target_link_libraries(dsp-lab-runtime-fixed-second-order-test PRIVATE DSPLab::runtime)
   add_test(NAME dsp-lab-runtime-fixed-second-order COMMAND dsp-lab-runtime-fixed-second-order-test)
 
+  add_executable(dsp-lab-runtime-fixed-fifo-test tests/cpp/runtime_fixed_fifo_test.cpp)
+  target_link_libraries(dsp-lab-runtime-fixed-fifo-test PRIVATE DSPLab::runtime)
+  add_test(NAME dsp-lab-runtime-fixed-fifo COMMAND dsp-lab-runtime-fixed-fifo-test)
+  add_executable(dsp-lab-runtime-event-clock-test tests/cpp/runtime_event_clock_test.cpp)
+  target_link_libraries(dsp-lab-runtime-event-clock-test PRIVATE DSPLab::runtime)
+  add_test(NAME dsp-lab-runtime-event-clock COMMAND dsp-lab-runtime-event-clock-test)
   add_executable(dsp-lab-runtime-clock-test tests/cpp/runtime_clock_test.cpp)
   target_link_libraries(dsp-lab-runtime-clock-test PRIVATE DSPLab::runtime)
   add_test(NAME dsp-lab-runtime-clock COMMAND dsp-lab-runtime-clock-test)

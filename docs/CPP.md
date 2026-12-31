@@ -235,3 +235,17 @@ The fixed-point runtime also provides the five-product second-order section
 See [its signed24/Q22 contract](RUNTIME_DSP.md#fixed-second-order-signed24q22-recurrence)
 and the runnable `examples/cpp_runtime_fixed_filters.cpp`. It ships in the same
 header and requires no extra dependency or build option.
+
+Checked accumulator arithmetic and explicit status transport are available in
+`dsp_lab/runtime_accumulator_flags.hpp` and the `runtime.hpp` umbrella. The
+[arithmetic/status contract](RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
+includes raw widths, supported modes, sticky flags, bounded MAC rejection and
+architecture-only qualification. Supply actual status at each declared boundary;
+the helpers do not recover status from a consumer's register-only carrier.
+
+The same header provides the [pure variable left-shift result and N/V conditions](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
+Pass the raw unsigned24 control word directly; the helper implements its low6
+count semantics for all64 counts without requiring or fabricating a full SR.
+
+
+For bounded single-owner transport, include `<dsp_lab/runtime_fixed_fifo.hpp>` and link `DSPLab::runtime`. The [FIFO contract](RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) documents ownership, exact empty/full behavior and explicit startup contents.

@@ -3,6 +3,7 @@
 #include "runtime_addressing.hpp"
 #include "runtime_accumulator_flags.hpp"
 #include "runtime_clock.hpp"
+#include "runtime_event_clock.hpp"
 #include "runtime_delay.hpp"
 #include "runtime_dynamics.hpp"
 #include "runtime_division.hpp"
@@ -21,3 +22,6 @@
 #include "runtime_fused_tdf2.hpp"
 #include "runtime_reflected_mapped.hpp"
 #include "runtime_tiny_state.hpp"
+
+
+#include "runtime_fixed_fifo.hpp"

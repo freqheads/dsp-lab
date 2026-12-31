@@ -183,3 +183,6 @@ Optional full-register DSP56300 AGU differential checks use existing local
 emulator sources/libraries through `DSP_LAB_DSP56300_SOURCE` and
 `DSP_LAB_DSP56300_BUILD`. They download nothing and require shared-memory MMU
 access. See the runtime API for scope, commands and reserved-mask limitations.
+
+
+Run `python -m unittest discover -s tests -p test_runtime_fixed_fifo.py -v` when changing the bounded single-owner FIFO. Preserve failed operations, exact ordering, copy independence and allocation-free payload storage.

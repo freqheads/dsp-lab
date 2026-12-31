@@ -28,6 +28,9 @@ target_link_libraries(cpp-runtime-integer-transfer PRIVATE DSPLab::runtime)
 add_executable(cpp-runtime-fixed-filters cpp_runtime_fixed_filters.cpp)
 target_link_libraries(cpp-runtime-fixed-filters PRIVATE DSPLab::runtime)
 
+add_executable(cpp-runtime-event-clock cpp_runtime_event_clock.cpp)
+target_link_libraries(cpp-runtime-event-clock PRIVATE DSPLab::runtime)
+
 add_executable(cpp-runtime-clock cpp_runtime_clock.cpp)
 target_link_libraries(cpp-runtime-clock PRIVATE DSPLab::runtime)
 
@@ -39,3 +42,6 @@ target_link_libraries(cpp-ui-spectrum PRIVATE DSPLab::analysis)
 
 add_executable(cpp-ui-scalar-widgets cpp_ui_scalar_widgets.cpp)
 target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)
+
+add_executable(cpp-runtime-fixed-fifo cpp_runtime_fixed_fifo.cpp)
+target_link_libraries(cpp-runtime-fixed-fifo PRIVATE DSPLab::runtime)

@@ -2125,6 +2125,55 @@ is sanitizer-clean.
 Its genuine shared-memory MMU setup must be available. The ordinary suite
 skips this external dependency.
 
+
+
+## Bounded integer event clocks
+
+`<dsp_lab/runtime_event_clock.hpp>` provides
+`FixedEventClock<Token, Capacity>`, where `Token` is integral and `Capacity>0`.
+Time is an unsigned64 count in one caller-declared unit, such as instructions,
+cycles or frames. The API never converts between units or samples a wall clock.
+Its default state is uninitialized: `valid()` is false and `now()` is empty.
+`reset(actualNow)` explicitly initializes time and clears pending events.
+
+`scheduleAt(at, token)` and `scheduleAfter(delay, token)` return false for an
+uninitialized clock, past time, unsigned overflow or capacity exhaustion;
+failure preserves state. Duplicate tokens are allowed. `cancel(token)` removes
+all matching events and returns their count. `next()` returns the earliest
+`Event{at,token}`, preserving insertion order for ties. No event is inferred
+from value-initialized storage. `size()` and static `capacity()` expose bounds.
+
+`advanceTo(target, budget, visitor)` and `advanceBy(elapsed, budget, visitor)`
+visit every due event through the target, inclusively. Time cannot go backward
+or overflow. The required budget counts deliveries and bounds same-time
+recursive scheduling. `visitor(const Event&, stagedClock)` returns bool; the
+event has already been removed and `stagedClock.now()==event.at`. The visitor
+may schedule or cancel on that staged clock, including new same-time events.
+It must not retain its address, reset/advance it recursively, mutate the original
+clock through an alias, throw, perform concurrent access or publish irreversible
+side effects. A nested reset/advance of the staged clock returns false.
+
+The clock adopts the staged queue/time only after every due event succeeds.
+Visitor rejection, exhausted budget, invalid target or overflow preserves the
+original clock completely. Side effects on other owners must be staged and
+accepted by the caller alongside the successful clock; this class cannot roll
+back external effects. A failed advance does not report partial success or
+silently drop a remaining event. Copies own independent arrays and counters;
+copy/reset should occur outside a visitor.
+
+All operations use fixed arrays, allocate zero memory, acquire no locks, perform
+no I/O, and add no implicit latency. Scheduling, cancellation and next-event
+selection take O(Capacity); advancing E events takes O(E*Capacity), bounded by
+the explicit budget. The caller owns event semantics, execution-cost annotations,
+clock-domain selection, reset/ownership and final publication. This mechanism
+alone does not establish device timing or a faithful instruction/peripheral model.
+
+Runnable example: `examples/cpp_runtime_event_clock.cpp` (also an installed CMake
+consumer target). The optimized/sanitized native checks compare30,000 operations
+against an independent stable event-list model and cover ties, same-time event
+insertion, cancellation, copied state, visitor failure, budget rollback, cold
+state, capacity, full unsigned64 bounds and allocation behavior.
+
 ## Explicit accumulator56 arithmetic and status
 
 `runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,
@@ -2353,3 +2402,58 @@ wrap. No read, window query, reset or write allocates. Preparation still owns
 allocation. Mixed-storage/reset tests include stale NaNs, reset/refill, exact
 window/scalar comparisons and transactional raw-window rejection under O2,
 uncontracted arithmetic and sanitizers.
+
+## Fixed-capacity single-owner FIFO
+
+`<dsp_lab/runtime_fixed_fifo.hpp>` exposes `FixedFifo<T, Capacity>` in
+`dsp_lab::runtime`. Capacity must be positive. T must be trivially copyable, trivially copy assignable and
+trivially default constructible (for example `std::array<std::int32_t, 2>`).
+The queue copies payloads exactly, without validation, conversion or scaling.
+Storage is inline, fixed at compile time, with no allocation, locks or I/O.
+Serialize access externally; this is a single-owner queue, not a concurrent queue.
+
+Default construction is empty. `size()`, static `capacity()`, `empty()` and
+`full()` observe logical occupancy. `bool push(const T&) noexcept` appends in
+constant time; on full it returns false and preserves all queued data, dropping
+the attempted newest payload. `bool pop(T&) noexcept` removes the oldest item;
+`bool peek(T&) const noexcept` copies it without removal. Empty pop/peek return
+false and preserve both queue and output. The caller owns overflow latches,
+blocking/retry/wake policy, scheduling and interpretation of payloads.
+`bool replaceFront(const T&) noexcept` overwrites only the existing oldest
+payload in constant time. It returns false without mutation on empty. On
+success it preserves occupancy, both cursors and every other queued item,
+including across wrap and independent queue copies. It performs no payload
+conversion, allocation or notification.
+
+
+`clear() noexcept` resets occupancy in constant time without scrubbing retired
+storage. `bool prepare(const T* oldestFirst, std::size_t count) noexcept` replaces
+the queue in O(count) time from a caller-owned readable oldest-first range.
+Null with count0 means empty; count exceeding capacity or null with nonzero
+count returns false without mutation. No history or cold prefill is inferred.
+The caller supplies the actual startup/snapshot content, either with prepare
+or explicit pushes. Copies/assignments copy independent complete queue state,
+including wrapped indices, for caller-managed transactions. Operations add no
+automatic scheduling latency; the caller chooses when queued data is consumed.
+
+```cpp
+#include <dsp_lab/runtime_fixed_fifo.hpp>
+#include <array>
+#include <cstdint>
+using Frame = std::array<std::int32_t, 2>;
+dsp_lab::runtime::FixedFifo<Frame, 8192> queue;
+const std::array<Frame, 512> actualPrefill{};
+queue.prepare(actualPrefill.data(), actualPrefill.size());
+Frame oldest{};
+queue.pop(oldest);
+auto candidate = queue; // independent staged state
+candidate.push(Frame{-8388608, 8388607});
+candidate.replaceFront(Frame{12, 34}); // only the oldest payload changes
+```
+
+Run [the complete example](../examples/cpp_runtime_fixed_fifo.cpp), CMake target
+`dsp-lab-runtime-fixed-fifo-example`, or installed example `cpp-runtime-fixed-fifo`.
+`tests/test_runtime_fixed_fifo.py` compares 600000 operations against an
+independent deque model (capacities1,3,8192), plus full/empty/failed prepare,
+copy/wrap/reset, front-only replacement at wrapped/full/empty states and
+independent-copy/allocation-forbidden checks under O2, UBSan and ASan.

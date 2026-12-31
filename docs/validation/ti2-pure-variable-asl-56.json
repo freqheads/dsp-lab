@@ -1,0 +1,273 @@
+{
+  "scope": "Final qualification of focused pure variable ASL proposal; not consumer, JIT or hardware parity",
+  "base_commit": "9878f2cc7beac63937fae7f83880f0e689fc725d",
+  "proposal_patch_sha256": "8e1cc5970bb141f53beec84e38cc21f5d7cbe43769dbf90e55c26884f8f211e8",
+  "files_sha256": {
+    "docs/CPP.md": "049fa1171508ea0ae81df267910a406ce200091b9809cb01116f329c6461f4b3",
+    "docs/RUNTIME_DSP.md": "4206cdf3712fe2b9793771f922a78b51ea16b7ea295c23c8817276bf4c45ad14",
+    "docs/USAGE.md": "6fbc4a6e7d9e5817a28bcdb971af35ecb6a3322c44db1c09c669ce740fcbc1ac",
+    "examples/README.md": "9c5616f12ee2aa87ef755abe96ad6506182f8db16611e27fe639f2b1f9692f81",
+    "examples/cpp_runtime_accumulator_flags.cpp": "5abb231c8837831cce3df6c9bfe29112eeca7abc49f65a9938db450108d762a3",
+    "src/dsp_lab/include/dsp_lab/runtime_accumulator_flags.hpp": "f7647ed7d89f35bfd331c265a44173d0c1b48d8c84546c4057a443ce9f5f5712",
+    "tests/cpp/dsp56300_accumulator_flags_reference.cpp": "5978a67466765f72ffc297017b30ffe1b5f67bcf9d800645a9b8c7c9fd1650df",
+    "tests/cpp/runtime_accumulator_flags_test.cpp": "ea482d47a3780413f26c0e19293e68fa490e2ca0ed0e9d5c5645aad13a55efd3",
+    "tools/check_dsp56300_accumulator_flags.py": "55ffac59e3016923b1f5742cd6d5233bc704d16eace8e581302f382cd724c523"
+  },
+  "architecture_reports": {
+    "o2": {
+      "scope": "Architecture-only explicit accumulator56/status helper; bounded fractional MAC, no firmware/hardware claim",
+      "source_sha256": {
+        "src/dsp_lab/include/dsp_lab/runtime_accumulator_flags.hpp": "f7647ed7d89f35bfd331c265a44173d0c1b48d8c84546c4057a443ce9f5f5712",
+        "tests/cpp/dsp56300_accumulator_flags_reference.cpp": "5978a67466765f72ffc297017b30ffe1b5f67bcf9d800645a9b8c7c9fd1650df",
+        "tools/check_dsp56300_accumulator_flags.py": "55ffac59e3016923b1f5742cd6d5233bc704d16eace8e581302f382cd724c523"
+      },
+      "libraries_sha256": {
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kEmu/libdsp56kEmu.a": "6703be56beff2039b096642a4f06a94cd77b493e155ebbdbe862cb78efed7efd",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kBase/libdsp56kBase.a": "e98fbb5de1adba181305c4102b187e1349332d03350ddbb0f860639c820b98d3",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/asmjit/libasmjit.a": "40d50ea1c53da9a619d9f0d0dbfba06464350db67638ba4708831b9f1a931fe4"
+      },
+      "runs": [
+        {
+          "name": "build",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic",
+            "-DDSP56300_DEBUGGER=0",
+            "-DASMJIT_STATIC",
+            "-I/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/src/dsp_lab/include",
+            "-isystem",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source",
+            "-isystem",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/asmjit/src",
+            "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/cpp/dsp56300_accumulator_flags_reference.cpp",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kEmu/libdsp56kEmu.a",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kBase/libdsp56kBase.a",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/asmjit/libasmjit.a",
+            "-lpthread",
+            "-o",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ahndtodu/reference"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "reference",
+          "command": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-ahndtodu/reference"
+          ],
+          "exit": 0,
+          "stdout": "MemoryBuffer@213: MMU based DSP memory setup successful\nJit@154: No profiler detected\nPASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=453960 rejected_wide_MAC=4792 exact_checks=1170064 variable_scenarios=262144 variable_instruction_cases=524288 variable_exact_checks=2097152 variable_count56_63=32768 max_error=0\n",
+          "stderr": ""
+        }
+      ],
+      "ubsan": false,
+      "variable_shift_scope": "Raw24 control word, low6 unsigned left count0..63, result/N/V only; interpreter-only, no JIT/hardware/fullSR claim",
+      "reference_sources_sha256": {
+        "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/dsp56kEmu/dsp.h": "97175c0d977557c2862fd5263161c1cb8c60a2a33fc123f968071c6bfa735726",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/dsp56kEmu/dsp_ops_alu.inl": "81c2a00a1face89aba4fda915ac5f6adc889cb70303d14cf328d6213296c602c"
+      },
+      "source_stable": true,
+      "scratch_removed": true
+    },
+    "ubsan": {
+      "scope": "Architecture-only explicit accumulator56/status helper; bounded fractional MAC, no firmware/hardware claim",
+      "source_sha256": {
+        "src/dsp_lab/include/dsp_lab/runtime_accumulator_flags.hpp": "f7647ed7d89f35bfd331c265a44173d0c1b48d8c84546c4057a443ce9f5f5712",
+        "tests/cpp/dsp56300_accumulator_flags_reference.cpp": "5978a67466765f72ffc297017b30ffe1b5f67bcf9d800645a9b8c7c9fd1650df",
+        "tools/check_dsp56300_accumulator_flags.py": "55ffac59e3016923b1f5742cd6d5233bc704d16eace8e581302f382cd724c523"
+      },
+      "libraries_sha256": {
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kEmu/libdsp56kEmu.a": "6703be56beff2039b096642a4f06a94cd77b493e155ebbdbe862cb78efed7efd",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kBase/libdsp56kBase.a": "e98fbb5de1adba181305c4102b187e1349332d03350ddbb0f860639c820b98d3",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/asmjit/libasmjit.a": "40d50ea1c53da9a619d9f0d0dbfba06464350db67638ba4708831b9f1a931fe4"
+      },
+      "runs": [
+        {
+          "name": "build",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-isystem",
+            "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+            "-O1",
+            "-fsanitize=undefined",
+            "-fno-sanitize-recover=all",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic",
+            "-DDSP56300_DEBUGGER=0",
+            "-DASMJIT_STATIC",
+            "-I/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/src/dsp_lab/include",
+            "-isystem",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source",
+            "-isystem",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/asmjit/src",
+            "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/cpp/dsp56300_accumulator_flags_reference.cpp",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kEmu/libdsp56kEmu.a",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/dsp56kBase/libdsp56kBase.a",
+            "/Users/cnolet/Documents/New project 2/virion-mpc/build/reference/dsp/asmjit/libasmjit.a",
+            "-lpthread",
+            "-o",
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-hshbprir/reference"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "reference",
+          "command": [
+            "/private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-hshbprir/reference"
+          ],
+          "exit": 0,
+          "stdout": "MemoryBuffer@213: MMU based DSP memory setup successful\nJit@154: No profiler detected\nPASS architecture-only accumulator56 arithmetic/status reference admitted_scenarios=453960 rejected_wide_MAC=4792 exact_checks=1170064 variable_scenarios=262144 variable_instruction_cases=524288 variable_exact_checks=2097152 variable_count56_63=32768 max_error=0\n",
+          "stderr": ""
+        }
+      ],
+      "ubsan": true,
+      "variable_shift_scope": "Raw24 control word, low6 unsigned left count0..63, result/N/V only; interpreter-only, no JIT/hardware/fullSR claim",
+      "reference_sources_sha256": {
+        "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/dsp56kEmu/dsp.h": "97175c0d977557c2862fd5263161c1cb8c60a2a33fc123f968071c6bfa735726",
+        "/Users/cnolet/Documents/New project 2/virion-mpc/private/gearmulator/source/cpu/dsp56300/source/dsp56kEmu/dsp_ops_alu.inl": "81c2a00a1face89aba4fda915ac5f6adc889cb70303d14cf328d6213296c602c"
+      },
+      "source_stable": true,
+      "scratch_removed": true
+    }
+  },
+  "instrumentation_scope": "O2 and UBSan compile native header/probe; explicitly supplied prebuilt original architecture libraries are hash recorded and are not rebuilt/instrumented by this gate.",
+  "full_suite": {
+    "exit": 0,
+    "tests": 180,
+    "skipped": 8,
+    "seconds": 509.38438606262207,
+    "command": [
+      "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/../virion-ti2-completion-100/private/ti2-completion-100/environment-event-clock-build/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "CXXFLAGS": "-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "CPLUS_INCLUDE_PATH": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1",
+    "receipt_sha256": "cd2934c3ca8b48e9ccbd5d55ebed283ab5fe47c45dce48e2cf112addd219932f",
+    "summary": "inated_suite_cleans_audio_from_interrupted_case) ... ok\n\n----------------------------------------------------------------------\nRan 180 tests in 500.341s\n\nOK (skipped=8)\n"
+  },
+  "retained_failed_environment_attempts": [
+    {
+      "receipt_sha256": "9467684e821f68f4628c16a43b4a07476481ac385e5e6f55bb4b0ff719c72f81",
+      "exit": 1,
+      "command": [
+        "/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "reason": "Invalid interpreter selection: resolving the venv symlink invoked base Python and caused missing-module errors.",
+      "summary": ")\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/test_vital_api.py\", line 16, in <module>\n    from dsp_lab.cpp import cmake_dir, get_include, vital_include_flags\nModuleNotFoundError: No module named 'dsp_lab'\n\n\n======================================================================\nERROR: test_waveform (unittest.loader._FailedTest.test_waveform)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_waveform\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/test_waveform.py\", line 8, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n\n\n======================================================================\nERROR: test_workspace (unittest.loader._FailedTest.test_workspace)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_workspace\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.5/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/test_workspace.py\", line 11, in <module>\n    from dsp_lab.workspace import run_case\nModuleNotFoundError: No module named 'dsp_lab'\n\n\n----------------------------------------------------------------------\nRan 66 tests in 177.185s\n\nFAILED (errors=28, skipped=4)\n"
+    },
+    {
+      "receipt_sha256": "8b7c848d5e0d08bc6a3fa41fc498116e927f0db03ac0ffadde43559e7a6a4dbb",
+      "exit": 1,
+      "command": [
+        "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/../virion-ti2-completion-100/private/ti2-completion-100/environment-event-clock-build/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "reason": "FIR test did not forward CXXFLAGS, so the macOS C++ SDK include path was missing. The same unchanged source passes with explicit CPLUS_INCLUDE_PATH.",
+      "summary": " required'\ntest_python_setup_rejects_missing_or_unqualified_header (test_vital_api.VitalRuntime.test_python_setup_rejects_missing_or_unqualified_header) ... ok\ntest_identity_gain_polarity_delay (test_waveform.ComparisonTests.test_identity_gain_polarity_delay) ... ok\ntest_pcm_decoding (test_waveform.ComparisonTests.test_pcm_decoding) ... ok\ntest_silence_and_invalid_overlap (test_waveform.ComparisonTests.test_silence_and_invalid_overlap) ... ok\ntest_truncated_pcm_rejected (test_waveform.ComparisonTests.test_truncated_pcm_rejected) ... ok\ntest_command_placeholder_points_to_owned_workspace (test_workspace.TemporaryAudioTests.test_command_placeholder_points_to_owned_workspace) ... ok\ntest_each_case_is_removed_before_the_next_and_reports_survive (test_workspace.TemporaryAudioTests.test_each_case_is_removed_before_the_next_and_reports_survive) ... ok\ntest_failed_case_cleans_partial_audio_and_keeps_unowned_files (test_workspace.TemporaryAudioTests.test_failed_case_cleans_partial_audio_and_keeps_unowned_files) ... ok\ntest_git_guard_detects_extension_and_renamed_waveform (test_workspace.TemporaryAudioTests.test_git_guard_detects_extension_and_renamed_waveform) ... ok\ntest_terminated_suite_cleans_audio_from_interrupted_case (test_workspace.TemporaryAudioTests.test_terminated_suite_cleans_audio_from_interrupted_case) ... ok\n\n======================================================================\nFAIL: test_portable_fir_contracts (test_fir_runtime.FirRuntime.test_portable_fir_contracts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/test_fir_runtime.py\", line 18, in test_portable_fir_contracts\n    self.assertEqual(built.returncode,0,built.stdout+built.stderr)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 0 : In file included from /Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/cpp/fir_test.cpp:1:\n/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-completion-100/src/dsp_lab/include/dsp_lab/runtime_fir.hpp:2:10: fatal error: 'algorithm' file not found\n    2 | #include <algorithm>\n      |          ^~~~~~~~~~~\n1 error generated.\n\n\n----------------------------------------------------------------------\nRan 180 tests in 427.157s\n\nFAILED (failures=1, skipped=8)\n"
+    }
+  ],
+  "package": {
+    "scope": "Local unpublished proposal package verification",
+    "runs": [
+      {
+        "name": "package",
+        "exit": 0,
+        "stdout_tail": "s_dsp_lab-1.2.0.dev10.dist-info/licenses/LICENSE'\nadding 'freqheads_dsp_lab-1.2.0.dev10.dist-info/METADATA'\nadding 'freqheads_dsp_lab-1.2.0.dev10.dist-info/WHEEL'\nadding 'freqheads_dsp_lab-1.2.0.dev10.dist-info/entry_points.txt'\nadding 'freqheads_dsp_lab-1.2.0.dev10.dist-info/top_level.txt'\nadding 'freqheads_dsp_lab-1.2.0.dev10.dist-info/RECORD'\nremoving build/bdist.macosx-15.0-arm64/wheel\nSuccessfully built freqheads_dsp_lab-1.2.0.dev10.tar.gz and freqheads_dsp_lab-1.2.0.dev10-py3-none-any.whl\n",
+        "stderr_tail": "* Getting build dependencies for sdist...\n* Building sdist...\n* Building wheel from sdist\n* Getting build dependencies for wheel...\n* Building wheel...\n"
+      },
+      {
+        "name": "venv",
+        "exit": 0,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      {
+        "name": "install",
+        "exit": 0,
+        "stdout": "Processing /private/var/folders/9c/br0hh9tn2wx7drvspng5pv5r0000gp/T/plugin-audio-test-1_wflfsv/dist/freqheads_dsp_lab-1.2.0.dev10-py3-none-any.whl\nInstalling collected packages: freqheads-dsp-lab\nSuccessfully installed freqheads-dsp-lab-1.2.0.dev10\n",
+        "stderr": "WARNING: The directory '/Users/cnolet/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+      },
+      {
+        "name": "pip-check",
+        "exit": 0,
+        "stdout": "No broken requirements found.\n",
+        "stderr": "WARNING: The directory '/Users/cnolet/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+      },
+      {
+        "name": "example-build",
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "example",
+        "exit": 0,
+        "stdout": "0 15\n",
+        "stderr": ""
+      }
+    ],
+    "header_sha256": "f7647ed7d89f35bfd331c265a44173d0c1b48d8c84546c4057a443ce9f5f5712",
+    "wheel_sha256": "bb23354eba068726f3aae966492d1b98e88a22705a6dd1725a95eff6554e2120",
+    "sdist_sha256": "e748ff77135888e69e9a198563c72289274b118881b511795e0bb64f7c88ebeb",
+    "installed_example_uses_only_packaged_include": true,
+    "scratch_removed": true
+  },
+  "rejected_hypotheses": {
+    "source_sha256": "4ce52e9812ebc390a6ff99f488a2c6911f3ae642b078fae33265dfa7903a18df",
+    "scope": "Rejected exploratory JIT harness; not a valid instruction-boundary reference",
+    "interpreter_edge_scan": {
+      "counts": 64,
+      "edge_accumulators": 5,
+      "reported_mismatches": 0,
+      "qualification": "Exploratory only, superseded by complete O2/UBSan receipts"
+    },
+    "jit_harness_failure": {
+      "stop_boundary_expected": "0x1900",
+      "observed_PC": "0x100000",
+      "reported_mismatches": 216,
+      "qualification": "Invalid harness; no backend divergence claim"
+    },
+    "initial_failure": "First attempt used undefined jump opcode0x0c1802. Corrected absolute-jump attempt still missed the boundary. Neither JIT attempt qualifies numerical output.",
+    "rejected_source_hypothesis": "Count56 V discrepancy inferred by incorrectly treating internal accumulator as right-aligned; actual build g_aluShift8 and interpreter tests refute it.",
+    "development_install_failure": "Editable no-build-isolation install failed: setuptools.build_meta absent. Built wheel/sdist with existing build environment and installed noneditable wheel instead."
+  },
+  "cleanup": {
+    "removed_owned_scratch": [
+      "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/src/freqheads_dsp_lab.egg-info",
+      "/Users/cnolet/Documents/ChatGPT/Virion Plugin/virion-ti2-100-slot-service/private/ti2-completion-100/agent100/pure-asl/package",
+      "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/tests/__pycache__",
+      "/Users/cnolet/Documents/ChatGPT/Virion Plugin/dsp-lab-ti2-pure-asl-100/src/dsp_lab/__pycache__"
+    ],
+    "retained_environment": "Noneditable localwheel environment-dev is active for agent098 C1C integration only; remove after fresh published-pin qualification",
+    "scratch_removed_by_reference_and_package_workspaces": true
+  }
+}

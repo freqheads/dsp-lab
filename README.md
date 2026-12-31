@@ -79,6 +79,10 @@ An optional [CMSIS-DSP AArch64 backend](docs/CMSIS_DSP.md) provides compiled
 block biquads and float multiplication. It requires an explicit dependency and
 backend/arithmetic choice; portable defaults and existing consumers stay intact.
 
+Checked [accumulator arithmetic and explicit status](docs/RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
+adds raw56/status results with documented modes, sticky flags and bounded MAC
+admission; actual caller status remains an explicit input.
+
 ## Reuse scalar UI preview geometry (C++17)
 
 Optional display storage can use [`rt_resource.hpp`](docs/RT_RESOURCE.md): a
@@ -143,3 +147,8 @@ its adapter. [CMake-only builds](docs/CPP.md) support C++ users without Python.
 
 DSP Lab includes no reference plugin binaries, firmware, presets, or captured
 reference audio. [MIT license](LICENSE).
+
+The C++ runtime also provides [bounded integer event clocks](docs/RUNTIME_DSP.md#bounded-integer-event-clocks) with explicit caller time, stable event ordering, fixed capacity and transactional advance.
+
+
+The C++ runtime provides a [fixed-capacity single-owner FIFO](docs/RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) with explicit snapshots, drop-newest overflow and copyable inline state.

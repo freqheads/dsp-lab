@@ -260,3 +260,5 @@ not runtime dependencies. See [the runtime contracts](RUNTIME_DSP.md) and the
 accumulator/addressing examples. The optional architecture comparison in
 `tools/check_dsp56300_accumulator_flags.py` needs caller-provided processor
 sources/libraries and real MMU mapping; it is separate from the ordinary tests.
+
+The optional `<dsp_lab/runtime_fixed_fifo.hpp>` ships in wheel/sdist and CMake installs. Build `dsp-lab-runtime-fixed-fifo-example` or installed `cpp-runtime-fixed-fifo`; no additional dependency is needed.
