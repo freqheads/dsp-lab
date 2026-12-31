@@ -109,6 +109,19 @@ a positive compile-time capacity. It owns only a fixed array of staged entries:
 - `clear()` logically discards the staged sequence. It neither publishes nor
   clears backing memory. Value copies own independent journals.
 
+`IndexedWriteJournal<Word, Address, Capacity>` (`indexedOrdered` policy)
+retains exactly the same complete ordered sequence, duplicate admission and
+capacity failures as the default journal. It adds a fixed newest-entry index
+with `2 * Capacity + 1` `size_t` slots. `stage()` appends every event and updates
+its address's newest offset; `latest()` probes the index instead of scanning the
+whole event log. Both are bounded by the bucket count, normally constant time;
+adversarial collisions remain linear. Signed/unsigned integral keys are exact,
+including zero. Copies own their lookup state. `clear()` also resets the fixed
+index in linear capacity time. There are no heap allocations or hidden backing
+writes. Size and copy/clear costs increase by the fixed index storage, so choose
+this policy explicitly for repeated read forwarding over long ordered logs.
+The ordinary three-argument journal still uses the original reverse search.
+
 `LatestWriteJournal<Word, Address, Capacity>` is the explicit plain-RAM variant
 (`FixedWriteJournal` with `WriteJournalPolicy::latestPerAddress`). It provides
 the same methods but retains one entry per address key. `stage()` replaces an

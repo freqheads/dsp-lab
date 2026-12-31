@@ -19,6 +19,9 @@ int main() {
     if (!registerAddress || *registerAddress != 0x1001) return 1;
     rt::FixedWriteJournal<std::int32_t, std::uint32_t, 4> pending;
     if (!pending.stage(*address, -27)) return 1;
+    rt::IndexedWriteJournal<int, unsigned, 4> indexed;
+    if (!indexed.stage(1, 3) || !indexed.stage(1, -27) || indexed.size() != 2 ||
+        indexed.latest(1) != -27 || indexed.at(0)->value != 3) return 1;
     // Use coalescing only for plain RAM whose intermediate stores are not
     // external events. The caller canonicalizes physical alias keys first.
     rt::LatestWriteJournal<std::int32_t, std::uint32_t, 1> image;

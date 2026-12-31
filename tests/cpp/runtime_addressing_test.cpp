@@ -217,6 +217,39 @@ int main() {
     check(order.stage(8, 1) && order.stage(4, 2) && order.stage(8, 3) &&
           order.at(0)->address == 8 && order.at(0)->value == 3 && order.at(1)->address == 4,
           "coalesced iteration preserves first-insertion order");
+    rt::FixedWriteJournal<std::int32_t, std::int32_t, 17> serialWrites;
+    rt::IndexedWriteJournal<std::int32_t, std::int32_t, 17> indexed;
+    // Multiples of 35 collide in the 2*17+1 bucket index, including signed
+    // keys and wraparound probes. Duplicates remain actual ordered events.
+    for (unsigned turn = 0; turn < 1000; ++turn) {
+        serialWrites.clear(); indexed.clear();
+        for (unsigned i = 0; i < 20; ++i) {
+            sequence = sequence * 1664525u + 1013904223u;
+            const auto address = (std::int32_t(sequence % 9) - 4) * 35 + 34;
+            const auto value = std::int32_t(i) - std::int32_t(turn);
+            check(serialWrites.stage(address, value) == indexed.stage(address, value),
+                  "indexed ordered capacity exactly preserves serial event admission");
+            for (int key = -6; key <= 6; ++key)
+                check(serialWrites.latest(key * 35 + 34) == indexed.latest(key * 35 + 34),
+                      "indexed signed collision lookup equals reverse sequential search");
+            check(serialWrites.size() == indexed.size(), "indexed ordered duplicate count");
+            for (unsigned j = 0; j < serialWrites.size(); ++j)
+                check(serialWrites.at(j)->address == indexed.at(j)->address &&
+                      serialWrites.at(j)->value == indexed.at(j)->value,
+                      "indexed publication retains every event in original order");
+        }
+        auto independentIndex = indexed;
+        indexed.clear();
+        check(!indexed.latest(34) && !indexed.size() && independentIndex.size() == 17,
+              "indexed copies and clear own independent lookup state");
+        for (unsigned j = 0; j < serialWrites.size(); ++j)
+            check(serialWrites.latest(serialWrites.at(j)->address) == independentIndex.latest(serialWrites.at(j)->address),
+                  "copied index refers only to its copied entries");
+    }
+    rt::IndexedWriteJournal<int, unsigned, 1> singleton;
+    check(singleton.stage(0, 0) && singleton.latest(0) == 0 &&
+          !singleton.stage(0, 7) && singleton.latest(0) == 0 && !singleton.latest(3),
+          "indexed ordered single-entry zero/full collision failure");
     tracking = false;
     check(allocations == 0, "no processing allocation");
     std::puts("PASS masked circular addressing and bounded write journal contracts");
