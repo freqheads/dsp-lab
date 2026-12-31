@@ -225,3 +225,13 @@ upgrading the dependency pin. The [addressing example](../examples/cpp_runtime_a
 exercises all three policies with no optional dependencies; see the
 [RAM transaction contract](RUNTIME_DSP.md) for alias and
 publication preconditions.
+
+## Native accumulator flags and write journals
+
+The runtime supports pure explicit accumulator56 classification/arithmetic and
+ordered, indexed-ordered and latest-per-address fixed-capacity write journals
+together. They require only C++17; firmware, a processor emulator and Python are
+not runtime dependencies. See [the runtime contracts](RUNTIME_DSP.md) and the
+accumulator/addressing examples. The optional architecture comparison in
+`tools/check_dsp56300_accumulator_flags.py` needs caller-provided processor
+sources/libraries and real MMU mapping; it is separate from the ordinary tests.

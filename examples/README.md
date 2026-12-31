@@ -206,3 +206,30 @@ CMake target: `dsp-lab-runtime-division-example`.
 intermediate value. The reverse-carry
 example retains the signed24 stored displacement and does not impose a ring or
 backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
+
+### Explicit accumulator arithmetic and status (C++17)
+
+`cpp_runtime_accumulator_flags.cpp` adds raw56 negative-one and one with an
+explicit incoming status, then prints `0 15` in hexadecimal. The returned C/Z/U
+flags are part of the result. The
+[complete API contract](../docs/RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
+states supported modes, scaling, sticky flags and the bounded fractional-MAC
+admission; it does not infer a live caller's status.
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_flags.cpp -o /tmp/dsp-lab-accumulator-example
+/tmp/dsp-lab-accumulator-example
+```
+
+The accumulator example also checks the pure N/Z/U/E classifier with an explicit
+scaling mode. That API returns named conditions without accepting or producing
+a complete status word; no unknown caller flags are filled.
+
+The accumulator example also checks the pure variable-ASL helper with raw1 and
+control `0xfffff8`. Its low6 count is56, producing zero with N clear and V set.
+No incoming SR is supplied or inferred; see the [variable-shift contract](../docs/RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
+
+
+The accumulator example also checks pure variable ASR: raw negative3 and control
+`0x800001` return raw negative2. The upper control bit does not reverse direction,
+and no incoming/outgoing CCR is constructed. See the [right-shift contract](../docs/RUNTIME_DSP.md#pure-variable-arithmetic-right-shift).

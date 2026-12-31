@@ -1201,3 +1201,215 @@ are likewise external builds; this is not a claim that the original emulator
 is sanitizer-clean.
 Its genuine shared-memory MMU setup must be available. The ordinary suite
 skips this external dependency.
+
+## Explicit accumulator56 arithmetic and status
+
+`runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,
+checked arithmetic with actual DSP56300 status-word inputs:
+
+```cpp
+struct Dsp56300Accumulator56 {
+    std::uint64_t accumulator; // raw unsigned56 bits, not a host signed value
+    std::uint32_t status;      // actual unsigned24 incoming SR
+};
+std::optional<Dsp56300Accumulator56> addDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> subtractDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, std::uint64_t operand);
+std::optional<Dsp56300Accumulator56> testDsp56300Accumulator56(
+    Dsp56300Accumulator56 input);
+std::optional<Dsp56300Accumulator56> shiftLeftDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> shiftRightDsp56300Accumulator56(
+    Dsp56300Accumulator56 input, unsigned count);
+std::optional<Dsp56300Accumulator56> multiplyDsp56300Fractional24(
+    Dsp56300Accumulator56 input, std::int32_t first, std::int32_t second,
+    bool accumulate, bool negate = false);
+```
+
+Each result owns raw56 accumulator bits and the updated unsigned24 status. The
+caller supplies the actual status at the declared arithmetic boundary; a
+zero-initialized object is not evidence of an executing processor's status.
+These are arithmetic primitives, with no opcode decoding, firmware execution,
+program counter, event scheduler or inferred caller/loop context.
+
+ADD and SUB wrap modulo2^56, set C to carry/borrow, set V on signed56 overflow,
+and set sticky L whenever V is set. TST preserves the accumulator, clears V,
+preserves C/L/S and classifies N/Z/E/U. Left shifts accept counts0..55, set C to
+the last shifted-out bit, and set V/L if any shifted-out sign transition occurs.
+Right shifts floor signed56, set C to the last outgoing bit and clear V. A zero
+shift clears C/V. These arithmetic operations preserve S and all untouched
+status bits. E classifies the actual sign-extension portion; U compares its two
+leading fractional bits under the explicitly supplied scaling mode. N uses
+bit55; Z tests the complete raw56 result.
+
+Fractional multiply forms `2*first*second`, optionally negates it and optionally
+adds the incoming signed56 accumulator. **Its complete mathematical sum must
+fit signed56.** An overflowing MAC returns `nullopt`; this bounded API does not
+choose an unqualified wide-MAC V policy. Admitted products/sums preserve C/L/S,
+clear V and classify N/Z/E/U. Callers must establish their own dataflow bounds
+before using this primitive to model a wider arithmetic sequence.
+
+All raw accumulators/operands must fit unsigned56 and input status unsigned24;
+multiplier inputs must fit signed24. Sixteen-bit arithmetic, double-precision
+multiply, arithmetic saturation and reserved S1/S0=11 scaling reject. Ordinary
+scaling and documented S1/S0=01/10 E/U classification are supported. Invalid
+widths, modes, counts and wide MAC sums return `nullopt` without mutation. There
+is no allocation, global state, exception, I/O or sample latency; every function
+is `noexcept` and header-only. Numerical multiplication and ordered sums fit
+host signed64 under these bounds.
+
+Build and run [the explicit-status example](../examples/cpp_runtime_accumulator_flags.cpp)
+using [the example recipe](../examples/README.md#explicit-accumulator-arithmetic-and-status-c17).
+Its raw56 negative-one plus one prints `0 15` in hexadecimal: zero result with
+C/Z/U set.
+
+Run the independent limb/range arithmetic and malformed-input contracts with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_flags.py -v
+```
+
+That includes O2, UBSan, runnable-example checks, full56 ADD/SUB edge cases,
+sticky-state and scaling classification, negative-floor shifts, random bounded
+MAC and explicit overflowing-MAC rejection. The optional architecture-only
+reference source and runner require an explicitly supplied upstream DSP56300
+source/build and genuine MMU support; they use no device firmware or private
+resources:
+
+```sh
+python tools/check_dsp56300_accumulator_flags.py --source /path/to/dsp56300/source \
+  --build /path/to/build --output /path/to/fresh-receipt.json
+```
+
+Repeat with `--ubsan`; `CXX`/`CXXFLAGS` supply host compiler/SDK settings. The
+runner uses DSP Lab workspaces and records source/library hashes, diagnostics,
+cleanup and admitted/rejected domain counts. Its declared bounded cohort has
+453,960 admitted arithmetic/status cases and4,792 explicitly rejected wide
+MAC cases per build, with1,170,064 exact checks. A development counterexample
+found that a wide MAC numeric wrap matched the upstream processor while a
+mathematical-overflow V hypothesis did not. That failure motivated the explicit
+bounded API; it does not validate either wide-MAC flag interpretation or physical
+hardware behavior. No firmware-consumer or full instruction sequence is
+qualified by this standalone helper cohort.
+
+The optional processor probe initializes and verifies SC through its actual
+5-bit register ABI before and after each admitted instruction. A failed register
+write/readback rejects the reference rather than implying a successful reset.
+
+### Pure accumulator classification
+
+```cpp
+enum class Dsp56300Scaling { none, down, up };
+struct Dsp56300AccumulatorClassification56 {
+    bool negative, zero, unnormalized, extension;
+};
+std::optional<Dsp56300AccumulatorClassification56> classifyDsp56300Accumulator56(
+    std::uint64_t accumulator, Dsp56300Scaling scaling);
+```
+
+This pure, allocation-free `noexcept` classifier takes raw unsigned56 bits and
+an explicit actual scaling mode. It returns the four named N/Z/U/E conditions;
+it accepts no status word and returns no invented full SR. Negative uses bit55,
+zero tests all56 bits, unnormalized compares leading fractional bits under the
+scaling mode, and extension tests its sign-extension integer portion. No caller
+C/V/L/S bits, rounding, arithmetic mode, scratch, flag history or elapsed time
+are inferred. Invalid raw width or an unrecognized enum value returns `nullopt`
+without mutation. The classifier has no retained state, I/O or sample latency.
+
+A consumer can use an independently proven live condition while keeping an
+unavailable full SR explicitly unknown. That consumer remains responsible for
+its liveness proof, actual mode admission and all externally observable return
+state. The example also checks an accumulator with a nontrivial extension.
+Native independent range tests cover each scaling mode; the optional processor
+cohort adds262,144 exact pure-classifier comparisons against actual TST N/Z/U/E
+bits, bringing its exact total to1,170,064 per build. The bounded MAC domain and
+retained wide-MAC counterexample remain unchanged.
+
+### Pure variable left shift and conditions
+
+```cpp
+struct Dsp56300ShiftConditions56 {
+    std::uint64_t accumulator;
+    bool negative, overflow;
+};
+std::optional<Dsp56300ShiftConditions56> shiftLeftDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+This ordinary56 operation takes raw unsigned56 accumulator bits and the actual
+raw unsigned24 variable-count control word. Only `countWord & 63` selects the
+left count, including 56 through 63. The upper18 bits are ignored; a high sign
+bit does not reverse direction. Counts at least56 produce zero. N is the final
+bit55; V records whether bit55 changed at any intermediate one-bit left shift.
+For counts56..63, V is true exactly when the input is nonzero. Count0 preserves
+the accumulator and clears V. The signed less condition after the shift is
+`negative != overflow`.
+
+The helper accepts no incoming CCR and returns no complete status word. It does
+not infer carry, sticky limit, scaling, modes, rounding, scratch or flag history.
+N/V are independent of scaling, but the consumer must admit the actual ordinary56
+arithmetic mode and prove that these are the only live conditions it consumes.
+Invalid raw56 or raw24 widths return `nullopt` without mutation. The operation
+is header-only, allocation-free, stateless and `noexcept`, with no I/O or sample
+latency. All host shifts use unsigned64 with bounded counts. The existing
+full-status shift functions retain their separate count0..55 contract.
+
+The runnable accumulator example now also checks raw1 with control `0xfffff8`
+(count56): result0, Nfalse, Vtrue, without constructing an incoming SR. Independent
+native O2/UBSan tests use repeated one-bit shifts for262,144 random inputs and
+all64 counts across edge accumulator/control words. The optional architecture
+runner above adds262,144 raw24-control fixtures and524,288 actual variable and
+immediate instructions per build, with2,097,152 exact result/N/V/LT checks.
+32,768 fixtures exercise counts56..63. Entry writes and readbacks, the actual
+5-bit SC ABI and the single-instruction PC boundary are checked. The existing
+arithmetic/status cohort and its RNG stream remain unchanged.
+
+Reference scope is the explicitly supplied DSP56300 interpreter build, with
+source/library hashes in its receipt, genuine MMU mapping and no private firmware.
+The qualified reference uses left-aligned internal accumulators (`g_aluShift=8`).
+A source-only suspicion about count56 overflow was rejected by actual execution;
+interpreting that implementation as right-aligned was incorrect. An exploratory
+inline JIT harness failed its instruction boundary (PC ran beyond its stop) and
+is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
+is claimed. Consumer sequence qualification remains a separate gate.
+
+
+### Pure variable arithmetic right shift
+
+```cpp
+std::optional<std::uint64_t> shiftRightDsp56300AccumulatorVariable56(
+    std::uint64_t accumulator, std::uint32_t countWord) noexcept;
+```
+
+The arguments are raw unsigned56 accumulator bits and a raw unsigned24 control
+word. The count is `countWord & 63`, from 0 through 63. Upper control bits are
+ignored, including the sign bit; they never select a left shift. The returned
+unsigned56 bits represent signed arithmetic right shift, flooring negative odd
+values. Count0 preserves the input. Counts55 through63 produce zero for
+nonnegative inputs and `0xffffffffffffff` for negative inputs.
+
+This accumulator-only operation accepts no incoming status word and returns no
+CCR, carry, sticky, scaling or rounding state. Its consumer owns actual CPU-mode
+admission and must prove that no omitted condition is live. The existing
+full-status shift API retains its actual-status and count0..55 contract.
+Malformed raw56 or raw24 widths return `nullopt`; no input is mutated. The
+header-only C++17 function is stateless, allocation-free and `noexcept`, with no
+I/O, ownership transfer, history, reset requirement or sample latency. Every
+host shift is unsigned64 with a bounded count; no implementation-defined
+negative signed shift is used.
+
+The runnable accumulator example checks raw negative3 with control `0x800001`:
+count1 returns raw negative2 (`0xfffffffffffffe`) without inventing caller CCR.
+Independent native tests use repeated signed division/floor for262,144 random
+inputs, plus all64 counts across extrema, negative odd values, alternating bits
+and upper-control aliases. O2 and UBSan both pass. The optional architecture
+runner adds262,144 actual `ASR X0,A,A` instructions and exact accumulator checks
+per build, including36,864 counts55..63. It verifies literal instruction PC,
+entry/readback, unchanged B/control registers and actual typed5-bit SC. Existing
+arithmetic and variable-left fixtures keep their separate RNG streams unchanged.
+
+The reference is the supplied original DSP56300 interpreter/library build under
+genuine MMU mapping, with source/library hashes and scratch-cleanup receipts.
+It uses no device firmware. These gates establish the declared arithmetic
+boundary, not a complete consumer sequence, JIT or physical-hardware behavior.

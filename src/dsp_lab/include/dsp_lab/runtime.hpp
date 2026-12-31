@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "runtime_addressing.hpp"
+#include "runtime_accumulator_flags.hpp"
 #include "runtime_clock.hpp"
 #include "runtime_delay.hpp"
 #include "runtime_dynamics.hpp"
