@@ -1275,6 +1275,58 @@ against an independent stable event-list model and cover ties, same-time event
 insertion, cancellation, copied state, visitor failure, budget rollback, cold
 state, capacity, full unsigned64 bounds and allocation behavior.
 
+## Pure ordinary unscaled accumulator56 NEG and ABS
+
+`<dsp_lab/runtime_accumulator_unary.hpp>` (also included by `runtime.hpp`) adds:
+
+```cpp
+std::optional<Dsp56300Accumulator56> negateDsp56300Accumulator56(
+    Dsp56300Accumulator56 input) noexcept;
+std::optional<Dsp56300Accumulator56> absoluteDsp56300Accumulator56(
+    Dsp56300Accumulator56 input) noexcept;
+```
+
+The caller supplies actual unsigned56 accumulator bits and the complete unsigned24
+current status. Admission is the existing checked ordinary arithmetic domain,
+plus an explicit scaling-none requirement: both S1/S0 bits must be zero.
+Sixteen-bit arithmetic, double multiply, arithmetic saturation and invalid
+raw/status widths reject as in SUB/TST. Both scaled modes also reject. Every
+unrelated admitted SR bit is preserved, including LF when the caller owns a DO
+loop. These pure functions do not infer, validate or modify loop address/count,
+stack slots, execution state or caller timing. Quiet-execution restrictions do
+not belong to this arithmetic contract. No SUB/TST mode contract is extended.
+
+NEG forms zero minus the complete signed56 value, wrapping modulo `2^56`.
+ABS negates negative input and preserves nonnegative input. Both preserve incoming
+C and S, classify N/Z/E/U from the complete result, clear old V, and preserve
+sticky L unless new signed overflow sets V/L. The minimum signed56 value remains
+its original raw bits and sets V/L for either operation. An E classification
+alone adds no bus-limiter L or growth S. Every admitted status bit outside the
+written N/Z/E/U/V fields is preserved, apart from overflow setting sticky L.
+
+Results own their raw56 bits and complete status; inputs remain unchanged.
+Invalid raw/status widths or unsupported modes return `nullopt`. Both functions
+are header-only, stateless, `noexcept`, allocation-free and perform no I/O,
+locking, buffering, reset, warming or added latency. They model pure arithmetic,
+with no opcode/site mapping, parallel move/store, selected bus participant,
+memory/address update, instruction retirement or hardware context. Callers must
+qualify those compositions separately. No scaled NEG/ABS behavior is inferred.
+
+Run `examples/cpp_runtime_accumulator_unary.cpp`; raw negative two with incoming
+C prints `2 311 2 311` in hexadecimal. The native contract compares 17,301,504
+synthetic results per build against independent unsigned two's-complement and
+bit-field arithmetic. It covers all CCR histories, every one of the 2,048 admitted
+preserved high/IPL combinations, LF preservation, raw56 boundaries, minimum overflow, random fractions,
+unchanged-input rejection, zero allocations, and optimized plus ASan/UBSan builds:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_unary.py -v
+```
+
+These public tests and examples contain synthetic inputs only. Consumer-owned
+finite reference evidence and caller admission remain separate; no private
+firmware, raw reference logs or universal processor qualification is packaged.
+
 ## Explicit accumulator56 arithmetic and status
 
 `runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,

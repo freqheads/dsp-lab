@@ -275,3 +275,18 @@ See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
 `dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
 `python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
 These operations use explicit current status and do not infer parallel bus effects.
+
+### Ordinary unscaled accumulator NEG and ABS
+
+`cpp_runtime_accumulator_unary.cpp` supplies raw negative two and actual status
+with C set; NEG and ABS both print `2 311`. Build with C++17 and the packaged
+include directory using the compiler/SDK settings above, or build the CMake
+`dsp-lab-runtime-accumulator-unary-example` target. Run the independent optimized
+and sanitizer contracts with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_unary.py -v
+```
+
+See [the exact mode, flag, ownership and failure contract](../docs/RUNTIME_DSP.md#pure-ordinary-unscaled-accumulator56-neg-and-abs).
+This pure API does not supply a parallel store, memory address or caller context.

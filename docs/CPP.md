@@ -251,6 +251,12 @@ with actual SR/scaling/RM, full returned status and unchanged-input failures.
 It is included by the ordinary runtime umbrella and `DSPLab::runtime`; no
 compiled dependency is introduced. See [the rounding contract](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
 
+`<dsp_lab/runtime_accumulator_unary.hpp>` provides pure fullraw56 NEG/ABS with
+incoming carry preservation in an explicit ordinary/scaling-none status profile.
+See [the runtime contract](RUNTIME_DSP.md#pure-ordinary-unscaled-accumulator56-neg-and-abs)
+and `examples/cpp_runtime_accumulator_unary.cpp`; scaled and parallel-bus
+compositions require separate consumer qualification.
+
 `<dsp_lab/runtime_accumulator_logic.hpp>` adds ALU-only unsigned24 AND and
 one-bit logical left/right shifts of the middle word of a raw56 accumulator.
 It preserves extension and fraction words and uses middle-word condition
