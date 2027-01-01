@@ -241,3 +241,9 @@ use `setDsp56300Word24Bit`. The previous data bit supplies C; all other status
 bits remain unchanged. See the [runtime contract](RUNTIME_DSP.md#raw24-data-word-bit-set-with-actual-status)
 and `examples/cpp_runtime_word_bits.cpp`. SR destinations, memory transactions
 and processor execution remain separate caller responsibilities.
+
+For offline literal-output audits, [terminal literal provenance](api/terminal_literals.md)
+provides explicit presentation normalization, raw character offsets and ordered
+anchored matches inside a caller-selected command span. The caller retains raw
+captures and owns span selection and acceptance; no terminal behavior or output
+values are inferred. See `examples/terminal_literals.py`.
