@@ -1,5 +1,10 @@
 # DSP Lab API guide
 
+For C++ variable-count accumulator shifts with actual incoming and returned
+status, see the [runtime contract](RUNTIME_DSP.md#variable-left-shift-with-actual-status)
+and [C++ integration guide](CPP.md). These pure helpers do not execute firmware
+or infer device state.
+
 For optional POSIX interactive tools, see [PTY transport and strict Suite56 register parsing](api/terminal.md). Runtime and simulator paths are caller supplied; no vendor software is bundled.
 
 For offline literal log-to-capture linkage, see [terminal literal provenance](api/terminal_literals.md): explicit normalization policies, original source ranges and ordered anchored matching within caller-selected command spans.

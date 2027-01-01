@@ -87,6 +87,9 @@ Checked [accumulator arithmetic and explicit status](docs/RUNTIME_DSP.md#explici
 and [logical accumulator operations](docs/RUNTIME_DSP.md#logical-operations-on-accumulator-middle-words)
 add raw56/status results with documented modes, sticky flags and bounded MAC
 admission; actual caller status remains an explicit input.
+The [variable left-shift status helper](docs/RUNTIME_DSP.md#variable-left-shift-with-actual-status)
+adds complete raw56/SR24 results for all64 variable counts while preserving the
+existing bounded shift APIs.
 
 The [accumulator-pair transfer growth classifier](docs/RUNTIME_DSP.md#accumulator-transfer-growth-terms-from-an-actual-pair)
 returns separate terms from two actual full-status snapshots. Missing or

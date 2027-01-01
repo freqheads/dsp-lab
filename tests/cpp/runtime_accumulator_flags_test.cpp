@@ -14,7 +14,36 @@ static unsigned flags(unsigned previous,std::uint64_t bits,bool carry,bool overf
  const int scale=int((previous/1024)%2)-int((previous/2048)%2);const auto value=signed56(bits),limit=std::int64_t{1}<<(47+scale);const auto pair=(bits/(std::uint64_t{1}<<(46+scale)))%4;
  unsigned out=(previous&~0x3eu)|(bits?0:4u)|(value<0?8u:0)|(pair==0||pair==3?16u:0)|(value < -limit || value>=limit?32u:0)|(overflow?0x42u:0);if(writeCarry)out=(out&~1u)|unsigned(carry);return out;
 }
+static void variableLeftStatus(){
+ std::uint64_t cases=0;
+ const auto verify=[&](std::uint64_t bits,unsigned status,unsigned control){
+  const State input{bits,status};const auto actual=rt::shiftLeftDsp56300AccumulatorVariableWithStatus56(input,control);
+  const unsigned count=control%64u;auto expected=bits;bool carry=false,overflow=false;
+  // Full-width hardware carry holds after the56th shift. Compute the expected
+  // data/flags independently using one-bit arithmetic, not production helpers.
+  const unsigned steps=count<56?count:56;
+  for(unsigned n=0;n<steps;++n){const bool sign=signed56(expected)<0;carry=sign;expected=(expected*2)&mask;overflow|=(signed56(expected)<0)!=sign;}
+  check(actual&&actual->accumulator==expected&&actual->status==flags(status,expected,carry,overflow,true),"variable ASL actual status/all64 counts");
+  check(input.accumulator==bits&&input.status==status,"variable ASL unchanged input");
+  if(count<56){const auto bounded=rt::shiftLeftDsp56300Accumulator56(input,count);check(bounded&&actual->accumulator==bounded->accumulator&&actual->status==bounded->status,"variable ASL old bounded preservation");}
+  ++cases;
+ };
+ for(auto bits:std::array<std::uint64_t,7>{{0,1,mask,mask-1,0x80000000000000ULL,0x7fffffffffffffULL,0x55555555555555ULL}})
+  for(unsigned count=0;count<64;++count)
+   for(unsigned upper:std::array<unsigned,6>{{0,1,0x1ffff,0x20000,0x3fffe,0x3ffff}})
+    for(unsigned scale:{0u,0x400u,0x800u})
+     for(unsigned background:{0u,1u,0x40u,0x41u,0x80u,0x81u,0xc0u,0xc1u})verify(bits,scale|background,(upper<<6)|count);
+ std::mt19937_64 random(0x61736c7374617475ULL);
+ for(unsigned i=0;i<32768;++i){const auto bits=random()&mask;const unsigned status=(unsigned(random())&0xe983ffu)|((i%3)<<10),control=unsigned(random())&0xffffffu;verify(bits,status,control);}
+ for(unsigned status:{0xc00u,0x4000u,0x20000u,0x100000u,0x1000000u})
+  check(!rt::shiftLeftDsp56300AccumulatorVariableWithStatus56({0,status},63),"variable ASL unsupported actual modes/status");
+ check(!rt::shiftLeftDsp56300AccumulatorVariableWithStatus56({mask+1,0},0)&&!rt::shiftLeftDsp56300AccumulatorVariableWithStatus56({0,0},0x1000000u),"variable ASL invalid raw widths");
+ const auto wide=rt::shiftLeftDsp56300AccumulatorVariableWithStatus56({1,0x80},0xfffff8);
+ check(wide&&wide->accumulator==0&&wide->status==0xd7,"variable ASL full-width carry/overflow/stickyS");
+ std::printf("PASS variable ASL actual status cases=%llu\n",static_cast<unsigned long long>(cases));
+}
 int main(){
+ variableLeftStatus();
  auto r=rt::addDsp56300Accumulator56({mask,0},1);check(r&&r->accumulator==0&&r->status==0x15,"negative plus one carry/zero");r=rt::addDsp56300Accumulator56({0x7fffffffffffff,0},1);check(r&&r->accumulator==0x80000000000000&&r->status==0x7a,"signed overflow and sticky limit");r=rt::subtractDsp56300Accumulator56({0,0},1);check(r&&r->accumulator==mask&&r->status==0x19,"borrow and sign");r=rt::testDsp56300Accumulator56({0,0xff});check(r&&r->status==0xd5,"test preserves C/L/S, clears V");r=rt::shiftLeftDsp56300Accumulator56({0x80000000000000,0},1);check(r&&r->accumulator==0&&r->status==0x57,"left shift sign loss");r=rt::shiftRightDsp56300Accumulator56({mask,0},1);check(r&&r->accumulator==mask&&r->status==0x19,"right negative floor/carry");
  std::mt19937_64 rng(0x56300cc56),variableRng(0x56300a51);for(unsigned test=0;test<262144;++test){const auto a=rng()&mask,b=rng()&mask;const unsigned status=unsigned(rng()&0xe803ffu)|std::array<unsigned,3>{{0,0x400,0x800}}[test%3];const State input{a,status};
   const auto classified=rt::classifyDsp56300Accumulator56(a,std::array<rt::Dsp56300Scaling,3>{{rt::Dsp56300Scaling::none,rt::Dsp56300Scaling::down,rt::Dsp56300Scaling::up}}[test%3]);check(classified&&((classified->zero?4u:0u)|(classified->negative?8u:0u)|(classified->unnormalized?16u:0u)|(classified->extension?32u:0u))==(flags(status,a,false,false,false)&0x3cu),"pure classification independent of unrelated status bits");

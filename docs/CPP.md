@@ -230,6 +230,12 @@ The same header provides the [pure variable left-shift result and N/V conditions
 Pass the raw unsigned24 control word directly; the helper implements its low6
 count semantics for all64 counts without requiring or fabricating a full SR.
 
+When actual incoming status is available, the
+[variable left-shift status API](RUNTIME_DSP.md#variable-left-shift-with-actual-status)
+also returns complete updated SR for counts0..63, including full-width carry
+for encodings56..63. It preserves the earlier bounded API and requires explicit
+raw56, SR24 and count24 inputs; it does not infer caller state.
+
 
 For bounded single-owner transport, include `<dsp_lab/runtime_fixed_fifo.hpp>` and link `DSPLab::runtime`. The [FIFO contract](RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) documents ownership, exact empty/full behavior and explicit startup contents.
 

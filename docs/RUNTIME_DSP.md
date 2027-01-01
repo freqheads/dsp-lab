@@ -1448,6 +1448,41 @@ is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
 is claimed. Consumer sequence qualification remains a separate gate.
 
 
+### Variable left shift with actual status
+
+```cpp
+std::optional<Dsp56300Accumulator56> shiftLeftDsp56300AccumulatorVariableWithStatus56(
+    Dsp56300Accumulator56 input, std::uint32_t countWord) noexcept;
+```
+
+Supply actual raw unsigned56 accumulator bits, actual unsigned24 incoming SR
+and the unmodified unsigned24 variable-count operand. Its low six bits select
+count0..63; upper bits do not reverse direction. Counts0..55 return exactly the
+existing bounded full-status left-shift result. For encodings56..63 the result
+is zero, C is original bit0 from the full-width shift, and nonzero input sets
+V and sticky L. C does not advance through additional zero bits for these
+encodings. A zero input clears C/V and preserves incoming L/S. All counts
+preserve S and untouched status bits, classify N/Z/U/E with the actual supported
+scaling mode, and preserve sticky L unless overflow sets it. Count0 clears C/V.
+
+The same actual-mode/width admission as the bounded arithmetic API applies:
+ordinary56 and documented scaling modes are supported; sixteen-bit arithmetic,
+double multiply, arithmetic saturation, reserved scaling, oversized raw56/SR24
+or count24 inputs return `nullopt` without mutation. There is no retained state,
+reset, allocation, exception, I/O or sample latency. The operation is header-only
+and uses explicit unsigned arithmetic. It performs no instruction execution,
+parallel bus transfer, status reconstruction, scheduling or resource access.
+The earlier pure N/V helper and bounded full-status left/right APIs retain
+their contracts; in particular those bounded APIs still reject count56.
+
+The runnable accumulator example checks `{1,0x80}` with raw count `0xfffff8`:
+result0 and full SR `0xd7` (C/V/Z/U/L/S). Native optimized and UBSan tests add
+97,280 full-status cases, including all64 counts, edge raw upper bits, sticky
+backgrounds and scaling modes, independent one-bit arithmetic with full-width
+carry, malformed inputs and exact preservation of the old bounded results.
+Use the accumulator test/example commands above. Consumer instruction/caller
+qualification, device state and sonic parity remain separate responsibilities.
+
 ### Pure variable arithmetic right shift
 
 ```cpp

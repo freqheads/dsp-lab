@@ -161,6 +161,20 @@ inline std::optional<Dsp56300Accumulator56> shiftLeftDsp56300Accumulator56(
     const bool overflow = top != 0 && top != topMask;
     return detail::accumulator56Flags(input.status, bits, carry, overflow, true);
 }
+// Variable-count ASL with actual full status. The unsigned24 operand selects
+// count through its low6 bits. Wide encodings56..63 produce zero; C retains
+// original bit0 from the full56 shift, and nonzero input sets V/sticky L.
+// This is separate from the existing bounded-count arithmetic API above.
+inline std::optional<Dsp56300Accumulator56> shiftLeftDsp56300AccumulatorVariableWithStatus56(
+    Dsp56300Accumulator56 input, std::uint32_t countWord) noexcept {
+    if (!detail::validAccumulator56(input) || countWord > 0xffffffu) return {};
+    const unsigned count = countWord & 63u;
+    if (count < 56) return shiftLeftDsp56300Accumulator56(input, count);
+    const auto shifted = shiftLeftDsp56300AccumulatorVariable56(input.accumulator, countWord);
+    if (!shifted) return {};
+    return detail::accumulator56Flags(input.status, shifted->accumulator,
+        (input.accumulator & 1u) != 0, shifted->overflow, true);
+}
 inline std::optional<Dsp56300Accumulator56> shiftRightDsp56300Accumulator56(
     Dsp56300Accumulator56 input, unsigned count) noexcept {
     if (!detail::validAccumulator56(input) || count > 55) return {};

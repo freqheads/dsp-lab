@@ -209,6 +209,10 @@ backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
 
 ### Explicit accumulator arithmetic and status (C++17)
 
+The example also checks full-status variable ASL with raw count `0xfffff8`:
+raw accumulator1 and actual SR `0x80` produce zero and SR `0xd7`. The old
+example stdout remains `0 15`; see the [variable-status contract](../docs/RUNTIME_DSP.md#variable-left-shift-with-actual-status).
+
 `cpp_runtime_accumulator_flags.cpp` adds raw56 negative-one and one with an
 explicit incoming status, then prints `0 15` in hexadecimal. The returned C/Z/U
 flags are part of the result. The
