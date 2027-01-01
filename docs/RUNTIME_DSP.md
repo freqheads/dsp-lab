@@ -1715,3 +1715,96 @@ hardware. A present result containing two false values is a valid result.
 `examples/cpp_runtime_transfer_growth.cpp` is runnable and prints `1 0` from
 explicit synthetic snapshots, then verifies that a missing peer rejects.
 The CMake example target is `dsp-lab-runtime-transfer-growth-example`.
+
+## Logical operations on accumulator middle words
+
+Include `<dsp_lab/runtime_accumulator_logic.hpp>`:
+
+```cpp
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::andDsp56300Accumulator56(
+    Dsp56300Accumulator56 actual, std::uint32_t source24) noexcept;
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::logicalShiftLeftOneDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept;
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::logicalShiftRightOneDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept;
+```
+
+These are pure ALU operations on bits 47–24 (A1 or B1) of the supplied raw56
+accumulator. Bits 55–48 and 23–0 remain exactly unchanged. AND consumes a
+decoded unsigned 24-bit source operand; a short immediate must already be zero
+extended by the caller. Each shift moves the middle word by exactly one bit
+and inserts zero. There is no variable-count decoding, arithmetic sign
+extension, saturation, instruction dispatch or firmware execution.
+
+The actual complete incoming 24-bit status is required. N describes bit 47 of
+the result, Z tests only bits 47–24, and V clears. AND preserves C. Left shift
+copies old bit 47 into C; right shift copies old bit 24 into C. S, L, E, U and all unrelated
+status bits remain unchanged by this ALU operation, independently of the
+extension/fraction values and the new middle word. In particular, a nonzero
+extension or fraction does not prevent Z, and the raw 56-bit sign is not N.
+
+Accumulator-to-bus moves are separate from the ALU operation. An authored
+instruction with a parallel move can require an additional sticky-S or
+limiting effect. The caller must compose that effect using the genuine
+pre-instruction transfer participants; these functions do not infer it from
+the destination accumulator. They do not manufacture missing current status.
+
+Inputs must fit a raw unsigned 56-bit value and a 24-bit status word. The existing accumulator-domain
+guards apply: status mask `0x124000` must be clear, and scaling bits `0xC00`
+must not both be set. Other actual status bits, including the admitted scaling
+patterns and rounding/compatibility/loop histories, remain explicit. An AND
+source above `0xFFFFFF` is invalid, including an implicitly converted negative
+signed source. Rejection returns `nullopt`; no input is changed. Callers own
+register/memory extraction and decoded source representation.
+
+All functions are allocation-free, stateless and `noexcept`; they add no
+latency, buffering, reset state, clock ownership or external runtime. Native
+contracts cover 1,572,864 deterministic raw56/status/operand histories for all
+three operations, 14 literal controls that distinguish middle-word flags from
+full 56-bit flags, invalid fields, unchanged inputs and allocation freedom.
+Optimized and ASan/UBSan variants and the runnable CMake example are provided:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_logic.py -v
+```
+
+`examples/cpp_runtime_accumulator_logic.cpp` prints:
+
+```text
+ab0b0000012345 8880f1
+ab160000012345 8880f0
+ab058000012345 8880f0
+```
+
+The contract follows the DSP56300 Family Manual, Rev. 5: AND on printed
+pages 13-11–12, LSL on 13-93–94, LSR on 13-95–96, and the accumulator-to-bus
+condition rules on page 5-14. Original-interpreter comparisons use synthetic standalone
+instructions with no parallel move; they are separate from physical TI2,
+full-instruction parallel-transfer and complete-plugin qualification.
+
+Optional original-model qualification uses caller-provided local DSP56300
+sources and a matching FORCE_INTERPRETER/DEBUGGER0 build. The build directory
+must retain its verified `provenance.json`, including source/library hashes
+and the actual interpreter-mode probe result. The checker verifies those
+inputs and requires genuine MMU mapping; it downloads nothing:
+
+```sh
+python tools/check_dsp56300_accumulator_logic.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-logic.json
+python tools/check_dsp56300_accumulator_logic.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-logic-ubsan.json --ubsan
+```
+
+Each profile checks 2,359,536 synthetic instructions across both accumulators,
+all 256 CCR values, the admitted scaling/RM histories and every SP/SC5 cell.
+Its 141,572,160 exact checks include peer/accumulator aliases, 30 context
+registers, all 16 packed stack slots, PC and retirement; 9,438,144 additional
+checks cover native API values and unchanged inputs. It authenticates all six
+instruction encodings and includes 240 literal controls. No variable-count
+or parallel move is exercised. All generated source/build scratch is removed;
+the caller-selected scalar receipt remains.

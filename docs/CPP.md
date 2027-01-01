@@ -244,3 +244,11 @@ projection supplies missing status or inactive slot contents.
 with actual SR/scaling/RM, full returned status and unchanged-input failures.
 It is included by the ordinary runtime umbrella and `DSPLab::runtime`; no
 compiled dependency is introduced. See [the rounding contract](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+
+`<dsp_lab/runtime_accumulator_logic.hpp>` adds ALU-only unsigned24 AND and
+one-bit logical left/right shifts of the middle word of a raw56 accumulator.
+It preserves extension and fraction words and uses middle-word condition
+codes, rather than classifying the whole accumulator. Actual current status
+is explicit; parallel moves, bus transfers and timing remain caller-owned.
+See [the logical-operation contract](RUNTIME_DSP.md#logical-operations-on-accumulator-middle-words)
+and `examples/cpp_runtime_accumulator_logic.cpp`.
