@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify the native raw56/full-SR RND helper against original instructions."""
+"""Check manual-defined rounding V/L while retaining conflicting original behavior."""
 import argparse
 import os
 import shlex
@@ -29,7 +29,7 @@ def main():
     original_before={str(p.relative_to(args.source)):sha256(p) for p in original_files}
     cache=args.build.parent/'CMakeCache.txt';ninja=args.build.parent/'build.ninja'
     if '-DDSP56K_FORCE_INTERPRETER' not in cache.read_text() or '-DDSP56300_DEBUGGER=0' not in ninja.read_text():raise ValueError('Use a matching FORCE_INTERPRETER DEBUGGER0 build')
-    report = dict(scope='Native API and independent architecture-only raw56 RND mathematical quotient/remainder semantics, actual fullSR, three scaling modes, both RM values and both accumulators; no firmware/JIT/hardware claim',
+    report = dict(scope='Manual-defined RND V/L correction; independent raw56 data and actual fullSR. Original-interpreter historical comparator remains strict; required positive-overflow V/L disputes counted separately. No physical hardware or plugin claim',
                   source_sha256=before, libraries_sha256={str(p): sha256(p) for p in libraries},
                   runs=[], ubsan=args.ubsan,
                   reference_sources_sha256=original_before, original_build_config_sha256={str(cache):sha256(cache),str(ninja):sha256(ninja)})
@@ -56,11 +56,11 @@ def main():
                 if name == 'reference':
                     allowed = ('MemoryBuffer@213: MMU based DSP memory setup successful',
                                'Jit@154: No profiler detected',
-                               'PASS architecture-only RND runtime ')
+                               'DISPUTE ', 'PASS manual_specification_RND runtime ')
                     if result.stdout.count(allowed[0]) != 1 or not all(
                             line.startswith(allowed) for line in result.stdout.splitlines()):
                         raise ValueError('Unexpected reference diagnostics or missing genuine MMU mapping')
-                    if 'cases=786432 ' not in result.stdout or 'raw56/fullSR/scaling012/RM01/bothAccumulators/unchangedPeer=1' not in result.stdout:
+                    if 'manual_original_V_disagreements=58980 ' not in result.stdout or 'original_V_clear_historical=1 manual_V_L_required=1 physical_hardware_unexecuted=1' not in result.stdout or 'cases=786432 ' not in result.stdout or 'raw56/fullSR/scaling012/RM01/bothAccumulators/unchangedPeer=1' not in result.stdout:
                         raise ValueError('Missing authentic rounding-domain witness counts')
             report['original_source_stable']=original_before=={str(p.relative_to(args.source)):sha256(p) for p in original_files}
             if not report['original_source_stable']:raise ValueError('Original source changed during qualification')

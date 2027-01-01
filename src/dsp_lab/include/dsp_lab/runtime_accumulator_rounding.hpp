@@ -8,7 +8,11 @@ namespace dsp_lab::runtime {
 // S0/S1 select discarded low bits: 00=24, 01=25, 10=23. RM=0 uses nearest,
 // ties-even; RM=1 uses nearest, ties toward positive infinity. The quantized
 // result retains raw56 width, including wrap, rather than narrowing/clamping.
-// C/S/L and unrelated SR bits remain; V clears and N/Z/E/U classify the result.
+// C/S and unrelated SR bits remain; L is sticky. V records signed56 rounding
+// overflow, setting L too; otherwise V clears. N/Z/E/U classify the raw result.
+// V/L follow DSP56300 Family Manual Rev.5, RND13-163/164 and SR5-14/16.
+// The original interpreter clears V even at positive sign-boundary wraps; it
+// is a conflicting model at that boundary, not the source of truth for V/L.
 // Unsupported SA/DM/SM modes, reserved S0/S1=11, or wider fields return nullopt.
 // No inferred SR, allocation, shared state, mutation or signal latency.
 inline std::optional<Dsp56300Accumulator56> roundDsp56300Accumulator56(
@@ -24,7 +28,11 @@ inline std::optional<Dsp56300Accumulator56> roundDsp56300Accumulator56(
     if (!(input.status & 0x200000u) && !(rounded & lower))
         rounded &= ~(half << 1u);
     rounded &= ~lower & detail::accumulator56Mask;
-    return testDsp56300Accumulator56({rounded, input.status});
+    const bool overflow = !(input.accumulator & detail::accumulator56Sign) &&
+        (rounded & detail::accumulator56Sign);
+    auto result = testDsp56300Accumulator56({rounded, input.status});
+    if (result && overflow) result->status |= 0x42u;
+    return result;
 }
 
 } // namespace dsp_lab::runtime

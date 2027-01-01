@@ -1,0 +1,22 @@
+{
+  "scope": "Independent official vendor-model ordinary RND comparison, independently reparsed and recomputed from actual before-state",
+  "reference": {
+    "url": "https://www.nxp.com/lgfiles/updates/Suite56/DSP56300_Tools.exe",
+    "banner": "MOTOROLA DSP56300 SIMULATOR: VERSION6.4.4 06-19-2002",
+    "vendor_pe_sha256": "aaf362cc002dbe9efec5cb892e91d06cec3c748857329c6bb1490d541fca62fe",
+    "device": "DSP56362",
+    "physical_hardware": false,
+    "vendor_binary_bundled": false
+  },
+  "cases": 288,
+  "axes": "2 accumulators x 3 scaling modes x 2 RM modes x 4 incoming L/S histories x 6 boundary/tie vectors",
+  "before_state_instruction_peer_PC_verified": true,
+  "corrected_header_sha256": "639144e77b9f6c212ed74d32a47c3baed363416d74a148607a060ebfe926c71a",
+  "corrected_disputes": {"data": 0, "full_sr": 0},
+  "historical_f2_disputes": {"data": 0, "full_sr": 48, "V": 48, "L": 24, "S": 0, "outside_VL": 0},
+  "evidence_archive_sha256": "3a7b94f98ffa45816c72d19e9a5ad9ce958ee5908332cda4ebb4e573e558c944",
+  "reference_manifest_sha256": "7e8a6183b8eff35c8a065a543346f44dac0b78ceaa887cdde377eb56de034421",
+  "native_reproduction_workspace_removed": true,
+  "limits": ["No physical TI2 measurement", "No parallel transfer S policy or other ALU instruction claim", "DM/SM/SA and reserved scaling remain rejected"],
+  "private_resources_published": false
+}

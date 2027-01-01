@@ -1597,14 +1597,18 @@ bits and never saturates a signal.
 
 Actual SR_RM clear selects nearest with exact ties to even. SR_RM set selects
 nearest with exact ties toward positive infinity, including negative ties.
-The low discarded bits are zero in the result. A second application is
-idempotent. No floating-point conversion, fitting or approximation is used.
+The low discarded bits are zero in the result. A second application preserves the quantized data. Its V clears because the
+already quantized value cannot overflow; L remains sticky. No floating-point conversion, fitting or approximation is used.
 
-The returned actual status preserves C, S, L and all unrelated SR bits. V
-clears; N/Z/E/U classify the raw quantized result using the actual scaling
-bits. The qualified original-instruction RND semantics clear V even at raw56
-wrap boundaries; this is a rounding contract, not a new wide-MAC overflow
-policy. Compatibility, loop, cache, priority and other retained SR bits remain
+The returned actual status preserves C, S and unrelated SR bits. L is sticky.
+V records a signed56 rounding overflow and also sets L; otherwise V clears.
+N/Z/E/U classify the raw quantized result using the actual scaling bits.
+The V/L source of truth is the DSP56300 Family Manual Rev. 5, instruction RND
+(printed pages 13-163/164) and SR definitions (5-14/16). The original
+interpreter clears V, including positive signed56 wrap cases, and can fail to
+set L there. That conflicting model is retained as historical reference
+behavior; it does not override the manual-defined overflow flags. This is not
+a new wide-MAC overflow policy. Compatibility, loop, cache, priority and other retained SR bits remain
 independent. The helper neither executes an instruction nor changes a PC,
 clock, stack, peripheral or external state.
 
@@ -1631,12 +1635,21 @@ python tools/check_dsp56300_rounding.py \
   --output /local/fresh-api.json --ubsan
 ```
 
-The independent quotient/remainder oracle was qualified before adding the API.
+The independent quotient/remainder data witness was qualified before adding
+the API. Its original-interpreter V-clear expectation is historical
+characterization, not a hardware flag oracle.
 Each optimized and UBSan original cohort contains 786,432 instructions and
 6,291,456 state checks across three scaling modes, two RM values and both
 accumulators, including 58,968 exact ties and 29,490 positive mathematical wrap
-cases. The API differential adds 1,572,864 native value/status/unchanged-input
-checks to the same unchanged reference cohort. Genuine MMU mapping, frozen
+cases. The corrected API check adds 1,572,864 native value/status/unchanged-input
+checks to the same reference cohort. It retains the strict historical original
+comparator and separately requires 58,980 V disputes at positive mathematical
+wraps; L disputes are counted where incoming L is clear. Native and original
+results must agree outside the specifically disputed V/L bits. Genuine MMU mapping, frozen
 original sources/libraries and cleanup are required. This is architecture-only
 original-interpreter qualification, not a physical-hardware or plugin-sonic
 claim.
+
+See [RND overflow reference validity](RND_OVERFLOW_REFERENCE_VALIDITY.md) for the
+manual source, historical immutable receipts, exact controls and remaining
+physical-hardware qualification boundary.

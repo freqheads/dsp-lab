@@ -27,12 +27,13 @@ int main(){
   Value input{test&1?edges[(test/2)%edges.size()]:rng()&mask,(unsigned(rng())&0xffffffu&~0x324c00u)|scaling|(rm?0x200000u:0u)};const auto original=input;
   const auto signedBits=input.accumulator&sign?-1-std::int64_t(mask^input.accumulator):std::int64_t(input.accumulator);
   auto q=signedBits/std::int64_t(quantum),rem=signedBits%std::int64_t(quantum);if(rem<0){--q;rem+=std::int64_t(quantum);}if(std::uint64_t(rem)>half||(std::uint64_t(rem)==half&&(rm||q%2)))++q;
-  const auto wanted=std::uint64_t(q*std::int64_t(quantum))&mask,integerMask=mask&~((std::uint64_t(1)<<boundary)-1),integer=wanted&integerMask;
+  const auto mathematical=q*std::int64_t(quantum);const bool overflow=mathematical>=std::int64_t(sign);
+  const auto wanted=std::uint64_t(mathematical)&mask,integerMask=mask&~((std::uint64_t(1)<<boundary)-1),integer=wanted&integerMask;
   const unsigned flags=(wanted==0?4u:0u)|(wanted&sign?8u:0u)|(((wanted>>boundary)&1u)==((wanted>>(boundary-1))&1u)?16u:0u)|(integer!=0&&integer!=integerMask?32u:0u);
-  const auto result=rt::roundDsp56300Accumulator56(input);assert(result&&result->accumulator==wanted&&result->status==((input.status&~0x3eu)|flags)&&same(input,original));
-  assert(!(result->accumulator&(quantum-1))&&(result->status&0xffffc1u)==(input.status&0xffffc1u));const auto again=rt::roundDsp56300Accumulator56(*result);assert(again&&same(*again,*result));++cases;
+  const auto result=rt::roundDsp56300Accumulator56(input);assert(result&&result->accumulator==wanted&&result->status==((input.status&~0x3eu)|flags|(overflow?0x42u:0u))&&same(input,original));
+  assert(!(result->accumulator&(quantum-1))&&(result->status&0xffff81u)==(input.status&0xffff81u)&&(!(input.status&0x40u)||(result->status&0x40u)));const auto again=rt::roundDsp56300Accumulator56(*result);assert(again&&again->accumulator==result->accumulator&&again->status==(result->status&~2u));++cases;
  }
  for(const auto input:std::array<Value,8>{{{std::uint64_t(1)<<56,0},{0,0x1000000},{0,0xc00},{0,0x20000},{0,0x4000},{0,0x100000},{mask+1,0x300},{mask,0xffffff}}}){const auto original=input;assert(!rt::roundDsp56300Accumulator56(input)&&same(input,original));++cases;}
  const auto zero=rt::roundDsp56300Accumulator56({0,0});assert(zero&&zero->accumulator==0&&zero->status==0x14);++cases;
- forbidAllocation=false;std::cout<<"PASS raw56 accumulator rounding contracts cases="<<cases<<" actualSR/RM/scaling/ties/rawWrap/flags/idempotence/copy/noallocation/noexcept/unchangedReject=1\n";
+ forbidAllocation=false;std::cout<<"PASS raw56 accumulator rounding contracts cases="<<cases<<" actualSR/RM/scaling/ties/rawWrap/manualVL/dataIdempotence/transientV/copy/noallocation/noexcept/unchangedReject=1\n";
 }
