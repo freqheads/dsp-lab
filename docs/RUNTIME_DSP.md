@@ -1,5 +1,61 @@
 # Runtime DSP API (C++17)
 
+## Raw24 data-word bit set with actual status
+
+`<dsp_lab/runtime_word_bits.hpp>` provides a pure ordinary-data-word operation:
+
+```cpp
+struct Dsp56300Word24 { std::uint32_t word, status; };
+std::optional<Dsp56300Word24> setDsp56300Word24Bit(
+    Dsp56300Word24 actual, unsigned bit) noexcept;
+```
+
+Both fields are unsigned raw 24-bit snapshots; `bit` is an index in `0..23`.
+The returned word sets that bit, and C (status bit 0) receives the **previous
+data bit**, regardless of incoming C. Every other status bit is preserved
+exactly. Setting an already-set bit therefore returns C=1. No arithmetic
+classification or sticky-status inference occurs. Inputs above `0xFFFFFF`
+or a bit index outside the range return `nullopt`, without mutation.
+
+The function accepts all raw status patterns because this is a data-word
+transformation. It does not admit processor modes, execute an instruction,
+model an SR-register destination, perform a memory transaction, or apply
+accumulator transfer rules. Callers own those separate contracts, including
+instruction timing, peripheral effects and loop/exception handling. In
+particular, do not apply this API directly to an SR destination whose authored
+bit update can interact with C.
+
+The API is stateless, allocation-free and `noexcept`. Inputs and results are
+values owned by the caller. There is no reset, buffering, latency or external
+runtime. `examples/cpp_runtime_word_bits.cpp` prints `1 fe` and `1 1`, showing
+contrasting previous data bits. Run its contracts and example with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_word_bits.py -v
+```
+
+Native checks cover all 24 positions, all 256 incoming CCR patterns, upper
+status fields, repeated sets, seeded random words, invalid widths and allocation
+freedom. The optional checker uses caller-provided local original-interpreter
+sources and a matching FORCE_INTERPRETER/DEBUGGER1 build with retained
+`provenance.json`. It authenticates source/library hashes and requires genuine
+MMU mapping, all 24 synthetic X0 BSET encodings and exact full-register/raw-stack
+state and retirement across 360,448 cases. It downloads nothing and executes
+no TI2 firmware. This is original-model qualification, separate from vendor
+simulation, physical hardware and complete consumer qualification.
+
+```sh
+python tools/check_dsp56300_word_bits.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-word-bits.json
+# Add --ubsan for AddressSanitizer and UndefinedBehaviorSanitizer on the probe.
+```
+
+The externally supplied reference libraries retain their own build flags;
+`--ubsan` instruments the probe, not a rebuild of those libraries. Generated
+probe scratch is removed on completion or handled failure; the fresh
+caller-selected scalar/provenance receipt remains.
+
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
 filters, smoothing, delays, compression, clipping, lookahead limiting, and
 checked integer-rate frame coordinates.

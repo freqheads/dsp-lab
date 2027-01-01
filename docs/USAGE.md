@@ -235,3 +235,9 @@ For native raw56 rounding with an actual full status word, use
 Both rounding modes and three scaling modes are explicit in the supplied SR;
 returned values retain 56-bit width and actual flags. The synthetic C++ example
 requires no firmware, host, audio or Python runtime.
+
+For an ordinary raw24 data-word bit set with an actual full status snapshot,
+use `setDsp56300Word24Bit`. The previous data bit supplies C; all other status
+bits remain unchanged. See the [runtime contract](RUNTIME_DSP.md#raw24-data-word-bit-set-with-actual-status)
+and `examples/cpp_runtime_word_bits.cpp`. SR destinations, memory transactions
+and processor execution remain separate caller responsibilities.

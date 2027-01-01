@@ -1,0 +1,82 @@
+{
+  "scope": "Pure ordinary raw24 data-word BSET, previous data bit to C and all other full24 status bits preserved. Synthetic original-interpreter qualification only; no firmware, vendor/hardware, instruction dispatch or complete-plugin claim.",
+  "source_sha256": {
+    "src/dsp_lab/include/dsp_lab/runtime_word_bits.hpp": "e357b7ee2068207576a7be3ef7b396bd04301b7fd9af5ed4be98b6007fef5a5f",
+    "tests/cpp/dsp56300_word_bits_reference.cpp": "87bb01196b572ec72c51a807940a71c808af8e56dd4e092daaa19d9ad2c9b8fe",
+    "tests/cpp/runtime_word_bits_test.cpp": "c4dc143ab6caa116072c18385e90c1e2be0222e8cfcb4e48499ef4a3aa743c22",
+    "tools/check_dsp56300_word_bits.py": "26ad8801c8c488d6b62434eda18b0a6813618e131c9c92b27f91bb22130aaf24",
+    "tests/test_dsp56300_word_bits_reference.py": "c9211353e399b7556e77bc0d1f63cdc0d9fa818144727729843e9d98d07c3232",
+    "tests/test_runtime_word_bits.py": "a2c6177cce89efb0afc2a91705f361317201656018e10de20ba9746270bc390c"
+  },
+  "reference_profiles": {
+    "word-bits-r60-reference-o2-mmu.json": {
+      "cases": 360448,
+      "positions": 24,
+      "boundaryCases": 294912,
+      "randomCases": 65536,
+      "carry0": 224033,
+      "carry1": 136415,
+      "literalFacts": 24,
+      "fullCoreAndRaw16": 1,
+      "dataReads": 0,
+      "writes": 0,
+      "actualInstructions": 360448,
+      "actualModelCycles": 720896,
+      "firmwareUsed": 0,
+      "hardwareClaim": 0
+    },
+    "word-bits-r60-reference-san-mmu.json": {
+      "cases": 360448,
+      "positions": 24,
+      "boundaryCases": 294912,
+      "randomCases": 65536,
+      "carry0": 224033,
+      "carry1": 136415,
+      "literalFacts": 24,
+      "fullCoreAndRaw16": 1,
+      "dataReads": 0,
+      "writes": 0,
+      "actualInstructions": 360448,
+      "actualModelCycles": 720896,
+      "firmwareUsed": 0,
+      "hardwareClaim": 0
+    }
+  },
+  "reference_contract": {
+    "all_full_registers_and_16_raw_stack_slots": true,
+    "actual_retirement_per_case": {
+      "instructions": 1,
+      "model_cycles": 2
+    },
+    "genuine_MMU_required": true,
+    "probe_optimized_and_address_undefined_sanitized": true,
+    "external_static_libraries_rebuilt_with_sanitizers": false,
+    "strict_parser_replayed_after_parser_only_hardening": true
+  },
+  "native_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "run": 217,
+    "skipped": 16,
+    "passed": 201,
+    "failures": 0,
+    "errors": 0,
+    "skip_limits": "Optional CMake/external backend integrations unavailable; no hardware or plugin-host qualification."
+  },
+  "package": {
+    "wheel_and_sdist_built": true,
+    "fresh_wheel_install": true,
+    "packaged_header_example_compiled_and_output_verified": true,
+    "version": "1.2.0.dev14",
+    "generated_package_scratch_removed": true
+  },
+  "retained_failures": [
+    "Sandbox memory fallback was rejected by the genuine-MMU gate; corrected permission reruns passed.",
+    "First broad run lacked Pillow, legacy FIR C++ header search configuration and terminal process access; complete existing environment rerun passed.",
+    "Package smoke setup first lacked setuptools, then used an incorrect include locator name; corrected fresh package check passed."
+  ],
+  "limitations": [
+    "SR-register destinations and memory/peripheral transactions are outside this pure API.",
+    "Caller owns processor modes, execution timing, exceptions, loops and accumulator transfer effects.",
+    "Original-model qualification is distinct from independent vendor simulation and physical hardware."
+  ]
+}

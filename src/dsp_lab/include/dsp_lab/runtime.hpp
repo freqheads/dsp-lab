@@ -20,3 +20,5 @@
 #include "runtime_stack.hpp"
 
 #include "runtime_fixed_fifo.hpp"
+
+#include "runtime_word_bits.hpp"
