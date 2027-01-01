@@ -1653,3 +1653,65 @@ claim.
 See [RND overflow reference validity](RND_OVERFLOW_REFERENCE_VALIDITY.md) for the
 manual source, historical immutable receipts, exact controls and remaining
 physical-hardware qualification boundary.
+
+## Accumulator transfer growth terms from an actual pair
+
+`#include <dsp_lab/runtime_accumulator_flags.hpp>` supplies a pure C++17
+classifier:
+
+```cpp
+struct dsp_lab::runtime::Dsp56300TransferGrowth56 {
+    bool aGrowth, bGrowth;
+};
+std::optional<dsp_lab::runtime::Dsp56300TransferGrowth56>
+dsp_lab::runtime::classifyDsp56300TransferGrowth56(
+    std::optional<dsp_lab::runtime::Dsp56300Accumulator56> actualA,
+    std::optional<dsp_lab::runtime::Dsp56300Accumulator56> actualB) noexcept;
+```
+
+Both arguments must be genuine raw56 accumulator/full24-SR snapshots from the
+same pre-bus-read boundary. Their complete SR words must match, including
+unrelated condition and mode bits. Unknown snapshots are `nullopt` and reject;
+they must not be replaced with zero. A known numeric zero is valid. The caller
+owns the provenance and phase of the supplied snapshots: numerical equality
+of the SR words does not establish that they were captured at the same instant.
+
+The returned booleans compare raw bit pairs 46/45 with no scaling, 47/46
+with scaling down (SR S0=1), and 45/44 with scaling up (SR S1=1). A term is true
+when its pair differs. The DSP56300 Family Manual Rev. 5 is internally
+inconsistent: the scaling-mode table on printed page 5-13 (PDF page 93) gives
+these directions, while the separate S-bit row on printed page 5-14 (PDF page
+94) labels the scaling directions oppositely. The down row on page 5-13 also
+prints the B expression as B7 XOR B46; that apparent typo is not silently
+repaired as a source citation.
+
+Thirty-four predeclared controls on unmodified NXP Suite56 simulator VERSION
+6.4.4 (06-19-2002), unprotected 56362, independently support the implemented
+pair table for both accumulators. The controls include all three modes,
+selected/null/peer/incoming-S cases and up-mode limiting. The prior reversed
+scaling proposal disagreed on eight cases; negated U disagreed on ten. Both
+failures are retained in the separate evidence. These positions differ from
+the existing U classifier; negated U is not a replacement. The native test
+also checks 196,608 complete pairs and an independent conceptual pre-limit bus
+fraction-bits22/21 oracle. This is vendor-model qualification, not physical TI2
+or whole-plugin sonic parity.
+
+This function does **not** choose the actual bus-read participants, combine
+the terms with OR, update sticky S, return an inferred full SR or perform a
+transfer. The consumer must qualify the instruction's participants and
+pre-transfer phase before applying a status policy. An original model with
+disabled S updates cannot establish those facts. The separate terms let a
+caller retain that uncertainty explicitly.
+
+Missing snapshots, inconsistent actual SR, fields wider than their declared
+raw56/full24 widths, SA/DM/SM and reserved scaling reject with `nullopt`. The
+supported arithmetic domain matches the existing full-status accumulator
+helpers; RM may be either value. No existing validator or consumer admission
+is widened. The classifier preserves its inputs, allocates nothing, owns no
+state or reset, performs no I/O or locking, and has zero signal latency. It
+does not execute an instruction, access PCU/AGU state or qualify physical
+hardware. A present result containing two false values is a valid result.
+
+`examples/cpp_runtime_transfer_growth.cpp` is runnable and prints `1 0` from
+explicit synthetic snapshots, then verifies that a missing peer rejects.
+The CMake example target is `dsp-lab-runtime-transfer-growth-example`.

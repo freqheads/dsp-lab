@@ -85,6 +85,11 @@ Checked [accumulator arithmetic and explicit status](docs/RUNTIME_DSP.md#explici
 adds raw56/status results with documented modes, sticky flags and bounded MAC
 admission; actual caller status remains an explicit input.
 
+The [accumulator-pair transfer growth classifier](docs/RUNTIME_DSP.md#accumulator-transfer-growth-terms-from-an-actual-pair)
+returns separate terms from two actual full-status snapshots. Missing or
+inconsistent context rejects; instruction participants and sticky-S policy
+remain the caller's responsibility.
+
 ## Reuse scalar UI preview geometry (C++17)
 
 Optional display storage can use [`rt_resource.hpp`](docs/RT_RESOURCE.md): a

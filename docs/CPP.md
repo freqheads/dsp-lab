@@ -221,6 +221,11 @@ includes raw widths, supported modes, sticky flags, bounded MAC rejection and
 architecture-only qualification. Supply actual status at each declared boundary;
 the helpers do not recover status from a consumer's register-only carrier.
 
+The same header exposes [separate transfer growth terms](RUNTIME_DSP.md#accumulator-transfer-growth-terms-from-an-actual-pair)
+from a complete actual pair. Read the scaling-table contradiction and independent
+vendor-model qualification before using those terms in an instruction policy.
+`dsp-lab-runtime-transfer-growth-example` builds a synthetic example with CMake.
+
 The same header provides the [pure variable left-shift result and N/V conditions](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
 Pass the raw unsigned24 control word directly; the helper implements its low6
 count semantics for all64 counts without requiring or fabricating a full SR.

@@ -78,8 +78,15 @@ class TerminalTests(unittest.TestCase):
                     with self.assertRaises(ValueError): child.read_until_quiet(timeout=timeout, quiet=quiet)
             with self.assertRaises(RuntimeError): child.send_line('late')
             with PtySession(['/nonexistent/dsp-lab-test-executable'], cwd=directory, env={}, fresh_worker=True) as child:
-                self.assertIn(b'PTY exec failed:', child.read_until_quiet(timeout=2, quiet=.1).data)
-            self.assertEqual(child.returncode, 127)
+                started = time.monotonic()
+                result = child.read_until_quiet(timeout=2, quiet=.1)
+                elapsed = time.monotonic() - started
+            diagnostic = {'raw': result.data, 'eof': result.eof,
+                          'timed_out': result.timed_out, 'read_seconds': elapsed,
+                          'returncode_after_cleanup': child.returncode,
+                          'closed': child.closed, 'cleanup_complete': child.cleanup_complete}
+            self.assertIn(b'PTY exec failed:', result.data, diagnostic)
+            self.assertEqual(child.returncode, 127, diagnostic)
 
 
     def test_live_child_permission_failure_allows_retry(self):
