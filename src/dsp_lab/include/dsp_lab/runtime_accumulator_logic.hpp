@@ -43,4 +43,29 @@ inline std::optional<Dsp56300Accumulator56> logicalShiftRightOneDsp56300Accumula
         (actual.status & ~0x0fu) | (before & 1u ? 1u : 0u) |
             (middle & 0x800000u ? 8u : 0u) | (middle == 0 ? 4u : 0u)};
 }
+// Rotate bits47..24 left through actual incoming C. C receives old bit47;
+// N/Z describe the new middle word and V clears. Extension/fraction and
+// S/L/E/U/remaining full-status bits are preserved. No bus transfer implied.
+inline std::optional<Dsp56300Accumulator56> rotateLeftOneDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept {
+    if (!detail::validAccumulator56(actual)) return std::nullopt;
+    const auto before = (actual.accumulator >> 24) & 0xffffffu;
+    const auto middle = ((before << 1) | (actual.status & 1u)) & 0xffffffu;
+    return Dsp56300Accumulator56{
+        (actual.accumulator & 0xff000000ffffffULL) | (middle << 24),
+        (actual.status & ~0x0fu) | (before & 0x800000u ? 1u : 0u) |
+            (middle & 0x800000u ? 8u : 0u) | (middle == 0 ? 4u : 0u)};
+}
+// Invert only bits47..24. N/Z classify that word and V clears; C and every
+// other full-status bit remain unchanged. This is not raw56 complement.
+inline std::optional<Dsp56300Accumulator56> notDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept {
+    if (!detail::validAccumulator56(actual)) return std::nullopt;
+    const auto middle = ((actual.accumulator >> 24) & 0xffffffu) ^ 0xffffffu;
+    return Dsp56300Accumulator56{
+        (actual.accumulator & 0xff000000ffffffULL) | (middle << 24),
+        (actual.status & ~0x0eu) | (middle & 0x800000u ? 8u : 0u) |
+            (middle == 0 ? 4u : 0u)};
+}
+
 }

@@ -258,3 +258,11 @@ codes, rather than classifying the whole accumulator. Actual current status
 is explicit; parallel moves, bus transfers and timing remain caller-owned.
 See [the logical-operation contract](RUNTIME_DSP.md#logical-operations-on-accumulator-middle-words)
 and `examples/cpp_runtime_accumulator_logic.cpp`.
+
+
+The checked middle24 rotate-through-C/complement and raw24 bit-change APIs
+are documented in [the runtime contract](RUNTIME_DSP.md#middle-word-rotate-and-complement-raw24-bit-change).
+See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
+`dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
+`python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+These operations use explicit current status and do not infer parallel bus effects.

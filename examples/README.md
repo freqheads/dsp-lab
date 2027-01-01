@@ -267,3 +267,11 @@ c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_rounding.c
 ```
 
 See [the full arithmetic and failure contract](../docs/RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+
+
+The checked middle24 rotate-through-C/complement and raw24 bit-change APIs
+are documented in [the runtime contract](../docs/RUNTIME_DSP.md#middle-word-rotate-and-complement-raw24-bit-change).
+See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
+`dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
+`python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+These operations use explicit current status and do not infer parallel bus effects.

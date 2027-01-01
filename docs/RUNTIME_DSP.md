@@ -1899,3 +1899,63 @@ checks cover native API values and unchanged inputs. It authenticates all six
 instruction encodings and includes 240 literal controls. No variable-count
 or parallel move is exercised. All generated source/build scratch is removed;
 the caller-selected scalar receipt remains.
+
+
+## Middle-word rotate and complement; raw24 bit change
+
+`<dsp_lab/runtime_accumulator_logic.hpp>` provides these pure, checked C++17
+operations on an explicit `Dsp56300Accumulator56 { accumulator, status }`:
+
+```cpp
+std::optional<Dsp56300Accumulator56>
+rotateLeftOneDsp56300Accumulator24(Dsp56300Accumulator56 actual) noexcept;
+std::optional<Dsp56300Accumulator56>
+notDsp56300Accumulator24(Dsp56300Accumulator56 actual) noexcept;
+```
+
+Both operate only on bits47..24; extension bits55..48 and fraction bits23..0
+remain unchanged. Rotate inserts actual incoming C into bit24, copies old
+bit47 into C, sets N from new bit47, sets Z when the new middle word is zero,
+and clears V. Complement inverts the middle24 word, sets N/Z the same way,
+clears V, and preserves C. Both preserve S/L/E/U and all unrelated current
+status bits. They do not perform a full56 logical shift or sign extension.
+
+Inputs must fit raw56/full24 and the existing accumulator arithmetic domain:
+SA/DM/SM and reserved scaling reject; admitted scaling0/1/2 and RM0/1 are
+preserved explicitly. Invalid input returns `nullopt` without modifying its
+value. These functions add no parallel-transfer S/limiting effect, memory,
+PCU/AGU behavior, bus participants, timing or instruction execution. Consumers
+must separately qualify actual operand snapshots and instruction composition.
+
+`<dsp_lab/runtime_word_bits.hpp>` adds:
+
+```cpp
+std::optional<Dsp56300Word24>
+changeDsp56300Word24Bit(Dsp56300Word24 actual, unsigned bit) noexcept;
+```
+
+The raw unsigned24 word and full unsigned24 status must fit their widths and
+`bit` must be0..23. The selected word bit toggles and C receives its previous
+value; every other status bit remains unchanged. This word operation accepts
+all actual full24 status patterns because it performs no accumulator ALU
+classification. The caller extracts and publishes register fields; SR-register
+destinations, memory transactions, parallel transfers and bit instruction
+execution are not part of this API. Invalid input returns `nullopt`.
+
+All three APIs are stateless, allocation-free, nonmutating and `noexcept`, with
+zero buffering/latency and no reset, hidden clock, I/O or runtime dependency.
+The runnable `examples/cpp_runtime_seed_bit_ops.cpp` prints:
+
+```text
+ab579bdf012345 8880f1
+ab543210012345 8880f1
+0 8880ff
+```
+
+Run `python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+Literal controls distinguish middle-word from raw56 flags; contract checks
+cover all CCR patterns, scaling/RM histories, Cin/Cout, unchanged outer words,
+25-step carry-ring rotation, complement/bit-toggle involutions, invalid fields
+and allocation freedom. Synthetic original-interpreter evidence is a separate
+model-only qualification, not vendor or physical-hardware evidence. Complete
+consumer caller/parallel/loop/status histories require their own qualification.
