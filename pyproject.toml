@@ -9,7 +9,7 @@ description = "Shared audio experiment, capture, analysis and plugin host toolin
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "docs/SUITE56_ORIGIN.md"]
 authors = [{name = "FreqHeads"}]
 
 [project.optional-dependencies]

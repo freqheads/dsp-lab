@@ -1,5 +1,7 @@
 # FreqHeads DSP Lab
 
+Optional POSIX interactive-tool transport and strict Suite56 register parsing are documented in [the terminal guide](docs/api/terminal.md). Supply your own runtime and licensed simulator; neither is bundled or installed. Try `python examples/terminal_registers.py` for a synthetic example.
+
 Generate repeatable audio, capture plugin output, compare renders, and analyze
 binary words, memory images and processor listings through reusable Python and
 C++ interfaces. DSP Lab works independently of any plugin project or organization.

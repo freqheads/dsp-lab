@@ -15,9 +15,9 @@ from dsp_lab import __version__
 
 MODULES = (
     'signals','metrics','spectral','pitch','audio','pcm','midi','waveform','hosts','capture','archive','workspace',
-    'hygiene','provenance','paths','tar_io','campaign','inspection','browser','listening','images','cpp','cmsis','firmware.words',
+    'hygiene','provenance','paths','tar_io','campaign','inspection','terminal','browser','listening','images','cpp','cmsis','firmware.words',
     'firmware.containers','firmware.memory','firmware.traces','firmware.backends.base',
-    'firmware.backends.command','firmware.backends.dsp56300',
+    'firmware.backends.command','firmware.backends.dsp56300','firmware.suite56',
 )
 
 

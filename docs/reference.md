@@ -558,6 +558,72 @@ mode chooses an nm-compatible symbol reader or objdump-compatible -d output.
 No shell is involved. Return the exact command, executable digest and tool
 output; architecture-specific interpretation remains with the consumer.
 
+## dsp_lab.terminal.PtyRead
+
+```python
+dsp_lab.terminal.PtyRead(data: bytes, eof: bool, timed_out: bool) -> None
+```
+
+One fresh raw output chunk; timeout/EOF never imply protocol success.
+
+## dsp_lab.terminal.PtySession
+
+```python
+dsp_lab.terminal.PtySession(argv, *, cwd, env, fresh_worker, max_output_bytes=4194304, rows=40, columns=160)
+```
+
+Own a POSIX child and PTY, with explicit argv/cwd/environment.
+
+Call only from a fresh dedicated single-threaded worker process, attested
+explicitly with ``fresh_worker=True``. The active Python-thread guard only
+rejects observable violations; it cannot detect native/ObjC/BLAS threads or
+prove fork safety. Do not call from a threaded application. No shell is used.
+``env`` replaces, rather than updates, the child
+environment. Bytes are preserved, including terminal echoes/ANSI controls.
+The cumulative transcript is bounded by ``max_output_bytes``; overflow
+raises ``BufferError``. Use as a context manager to terminate/reap the child
+process group and close the PTY. A denied signal closes the FD but leaves
+``cleanup_complete=False`` and raises; retry ``close()`` after restoring
+permission or recover the owned process externally. No installation,
+runtime discovery, readiness detection or application protocol is implied.
+POSIX-only imports are lazy so importing DSP Lab works on other platforms.
+
+### dsp_lab.terminal.PtySession.close
+
+```python
+close(self)
+```
+
+Terminate/reap the owned child group and close FD; denied cleanup retries.
+
+``closed`` describes only the terminal FD. ``cleanup_complete`` becomes
+true only after group signals were accepted (or the group was absent)
+and the owned leader was reaped. Grandchildren cannot be reaped by this
+process. Permission failures remain visible and leave completion false;
+a subsequent close retries cleanup without closing an FD twice.
+
+### dsp_lab.terminal.PtySession.read_until_quiet
+
+```python
+read_until_quiet(self, *, timeout, quiet, require_output=True)
+```
+
+Read fresh bytes until quiet seconds, EOF or timeout seconds.
+
+Both durations must be finite positive seconds and quiet <= timeout.
+With require_output=True, initial silence waits until timeout. A quiet
+return is only a transport observation: consumers must validate fresh
+command responses and exact readback before interpreting a tool result.
+On timeout partial bytes remain in both result and transcript.
+
+### dsp_lab.terminal.PtySession.send_line
+
+```python
+send_line(self, command)
+```
+
+Write one UTF-8 command plus CR; reject embedded command separators.
+
 ## dsp_lab.browser.BrowserCheckFailed
 
 ```python
@@ -1191,3 +1257,19 @@ dsp_lab.firmware.backends.dsp56300.driver_source() -> pathlib._local.Path
 ```
 
 Return the packaged C++ wrapper source to build with the upstream disassembler.
+
+## dsp_lab.firmware.suite56.parse_suite56_registers
+
+```python
+dsp_lab.firmware.suite56.parse_suite56_registers(response, *, required)
+```
+
+Parse one fresh response, requiring every explicitly named register.
+
+``response`` is raw bytes (Latin-1) or text. ``required`` is a nonempty
+iterable of distinct lowercase register names. Return observed hexadecimal
+register values as ints. Missing, duplicate, out-of-range fields or unknown
+required names raise ValueError; no zero defaults or cross-response merging.
+ANSI controls are stripped. Accumulator extensions are 8 bits; other
+supported registers are bounded to 24 bits. A complete valid response says
+nothing about whether it reflects the requested fixture: verify readback.

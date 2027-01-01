@@ -249,6 +249,36 @@
       "doc": "Run an installed symbol/disassembly tool against one executable file.\n\nmode chooses an nm-compatible symbol reader or objdump-compatible -d output.\nNo shell is involved. Return the exact command, executable digest and tool\noutput; architecture-specific interpretation remains with the consumer."
     },
     {
+      "name": "dsp_lab.terminal.PtyRead",
+      "kind": "class",
+      "signature": "(data: bytes, eof: bool, timed_out: bool) -> None",
+      "doc": "One fresh raw output chunk; timeout/EOF never imply protocol success.",
+      "methods": []
+    },
+    {
+      "name": "dsp_lab.terminal.PtySession",
+      "kind": "class",
+      "signature": "(argv, *, cwd, env, fresh_worker, max_output_bytes=4194304, rows=40, columns=160)",
+      "doc": "Own a POSIX child and PTY, with explicit argv/cwd/environment.\n\nCall only from a fresh dedicated single-threaded worker process, attested\nexplicitly with ``fresh_worker=True``. The active Python-thread guard only\nrejects observable violations; it cannot detect native/ObjC/BLAS threads or\nprove fork safety. Do not call from a threaded application. No shell is used.\n``env`` replaces, rather than updates, the child\nenvironment. Bytes are preserved, including terminal echoes/ANSI controls.\nThe cumulative transcript is bounded by ``max_output_bytes``; overflow\nraises ``BufferError``. Use as a context manager to terminate/reap the child\nprocess group and close the PTY. A denied signal closes the FD but leaves\n``cleanup_complete=False`` and raises; retry ``close()`` after restoring\npermission or recover the owned process externally. No installation,\nruntime discovery, readiness detection or application protocol is implied.\nPOSIX-only imports are lazy so importing DSP Lab works on other platforms.",
+      "methods": [
+        {
+          "name": "close",
+          "signature": "(self)",
+          "doc": "Terminate/reap the owned child group and close FD; denied cleanup retries.\n\n``closed`` describes only the terminal FD. ``cleanup_complete`` becomes\ntrue only after group signals were accepted (or the group was absent)\nand the owned leader was reaped. Grandchildren cannot be reaped by this\nprocess. Permission failures remain visible and leave completion false;\na subsequent close retries cleanup without closing an FD twice."
+        },
+        {
+          "name": "read_until_quiet",
+          "signature": "(self, *, timeout, quiet, require_output=True)",
+          "doc": "Read fresh bytes until quiet seconds, EOF or timeout seconds.\n\nBoth durations must be finite positive seconds and quiet <= timeout.\nWith require_output=True, initial silence waits until timeout. A quiet\nreturn is only a transport observation: consumers must validate fresh\ncommand responses and exact readback before interpreting a tool result.\nOn timeout partial bytes remain in both result and transcript."
+        },
+        {
+          "name": "send_line",
+          "signature": "(self, command)",
+          "doc": "Write one UTF-8 command plus CR; reject embedded command separators."
+        }
+      ]
+    },
+    {
       "name": "dsp_lab.browser.BrowserCheckFailed",
       "kind": "class",
       "signature": "(message, output_dir)",
@@ -575,6 +605,12 @@
       "kind": "function",
       "signature": "() -> pathlib._local.Path",
       "doc": "Return the packaged C++ wrapper source to build with the upstream disassembler."
+    },
+    {
+      "name": "dsp_lab.firmware.suite56.parse_suite56_registers",
+      "kind": "function",
+      "signature": "(response, *, required)",
+      "doc": "Parse one fresh response, requiring every explicitly named register.\n\n``response`` is raw bytes (Latin-1) or text. ``required`` is a nonempty\niterable of distinct lowercase register names. Return observed hexadecimal\nregister values as ints. Missing, duplicate, out-of-range fields or unknown\nrequired names raise ValueError; no zero defaults or cross-response merging.\nANSI controls are stripped. Accumulator extensions are 8 bits; other\nsupported registers are bounded to 24 bits. A complete valid response says\nnothing about whether it reflects the requested fixture: verify readback."
     }
   ]
 }

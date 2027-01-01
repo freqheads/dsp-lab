@@ -1,5 +1,7 @@
 # Use DSP Lab
 
+For interactive external analysis tools on POSIX, use the [PTY transport and strict register parser](api/terminal.md). The synthetic `examples/terminal_registers.py` runs without a vendor runtime. Tool readiness, device selection, fixture readback and interpretation remain explicit consumer responsibilities.
+
 For plugin preview pages, use `dsp-lab browser-check TARGET --output NEW_DIR`.
 Add `--checks plugin-owned-checks.mjs` for control/preset assertions. See the
 [browser guide](BROWSER_CHECKS.md) and [API reference](api/browser.md). Before

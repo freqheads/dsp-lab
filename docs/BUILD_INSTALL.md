@@ -1,5 +1,7 @@
 # Build and install DSP Lab
 
+The optional POSIX PTY transport uses only the Python standard library. No Wine, VM, vendor simulator, or license is installed by DSP Lab. Supply any external tool yourself; see [the terminal guide](api/terminal.md).
+
 ## Requirements
 
 - Python 3.9 or later, pip, and Git for installation from source.

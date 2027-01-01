@@ -1,5 +1,7 @@
 # DSP Lab API guide
 
+For optional POSIX interactive tools, see [PTY transport and strict Suite56 register parsing](api/terminal.md). Runtime and simulator paths are caller supplied; no vendor software is bundled.
+
 For hash-verified reuse of retained reference captures, see the
 [archive validation API](api/archive.md). Capture controls and reset/timing
 expectations stay with the experiment; the shared helper verifies their declared
