@@ -156,6 +156,20 @@ a positive compile-time capacity. It owns only a fixed array of staged entries:
 - `bool stage(Address, Word) noexcept` appends a write, retaining duplicate
   addresses and their original order. Capacity failure returns false without
   changing the existing entries or count.
+- `template<std::size_t SourceCapacity> bool append(const
+  FixedWriteJournal<Word, Address, SourceCapacity>& source) noexcept` appends
+  every entry in `source` in its original order, including duplicate addresses
+  and zero values. Source and destination must have the same integral word and
+  address types; their positive compile-time capacities may differ. If the
+  entire source sequence does not fit the remaining destination capacity, it
+  returns false without changing any destination entry or its count. An empty
+  source succeeds even when the destination is full. The source remains
+  unchanged unless it is the destination itself: self-append snapshots the
+  original count and duplicates that sequence exactly once, subject to the same
+  atomic capacity check. Appending into a fresh empty destination copies the
+  complete staged history to a different capacity; it does not clear an
+  existing destination or coalesce writes. Existing destination entries retain
+  their order, and `latest()` forwards from the combined sequence.
 - `std::optional<Word> latest(Address) const noexcept` returns the newest staged
   value for read-after-write forwarding. A staged zero is a present value;
   an absent address returns `nullopt`, requiring a real backing-memory read.
@@ -171,11 +185,21 @@ and finish all fallible processing before publishing entries in order. There is
 no automatic commit, allocation, I/O, lock, exception, implicit reset, lookahead
 or added sample latency in either mechanism. Caller serialization is required
 for shared RAM; these mechanisms provide no thread synchronization.
+`append()` takes time linear in the source entry count, uses constant auxiliary
+storage, and never reads or publishes backing RAM. Source and destination must
+not be modified concurrently. It performs no address, word, permission, alias
+or architectural-state validation beyond preserving their integral values;
+the caller owns those policies and the decision to accept a larger capacity.
 
 The runnable [addressing example](../examples/cpp_runtime_addressing.cpp) prints
 `address 00100b staged -27`. Build target
 `dsp-lab-runtime-addressing-example` with `DSP_LAB_BUILD_EXAMPLES=ON` or compile
-the file against the packaged headers. `test_runtime_addressing.py` runs native
+the file against the packaged headers. It also copies a staged history into a
+larger journal, self-appends it once, and verifies the source is unchanged while
+retaining the same printed output. `test_runtime_journal_append.py` exercises
+cross-capacity append/copy, duplicates, zero and extreme values, exact fits,
+atomic failures, empty/full journals, self-append, independent value copies and
+zero allocations in optimized and ASan/UBSan builds. `test_runtime_addressing.py` runs native
 optimized and UBSan checks for signed/neighbor/width boundaries, complete small
 ring unit-step walks, write forwarding, publication/discard, copies, capacity
 failure and zero processing allocations. Original machine/caller qualification
