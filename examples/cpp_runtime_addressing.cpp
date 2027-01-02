@@ -27,5 +27,10 @@ int main() {
     rt::LatestWriteJournal<std::int32_t, std::uint32_t, 1> image;
     if (!image.stage(*address, 19) || !image.stage(*address, -27) ||
         image.size() != 1 || image.latest(*address) != -27) return 1;
+    // Preserve the whole ordered history when a caller needs more capacity.
+    rt::FixedWriteJournal<std::int32_t, std::uint32_t, 8> expanded;
+    if (!expanded.append(pending) || !expanded.append(expanded) ||
+        expanded.size() != 2 || expanded.latest(*address) != -27 ||
+        pending.size() != 1) return 1;
     std::printf("address %06x staged %d\n", unsigned(*address), int(*pending.latest(*address)));
 }

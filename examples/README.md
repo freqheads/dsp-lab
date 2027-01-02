@@ -226,9 +226,10 @@ for scaling, iteration bounds, zero divisors and caller-owned extraction.
 CMake target: `dsp-lab-runtime-division-example`.
 
 `cpp_runtime_addressing.cpp` demonstrates both checked circular and reverse-carry
-24-bit address updates, an ordered bounded write journal, its optional indexed lookup and a plain-RAM
-`LatestWriteJournal` that coalesces repeated addresses while forwarding each
-intermediate value. The reverse-carry
+24-bit address updates, an ordered bounded write journal, its indexed lookup,
+and copying its full history to a larger capacity or self-appending once.
+The plain-RAM `LatestWriteJournal` separately coalesces repeated addresses
+while forwarding intermediate values. The reverse-carry
 example retains the signed24 stored displacement and does not impose a ring or
 backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
 
@@ -237,6 +238,10 @@ backing-memory policy. Build target: `dsp-lab-runtime-addressing-example`.
 `cpp_runtime_event_clock.cpp` demonstrates an explicitly initialized, bounded integer event clock; its event units and final side effects belong to the caller.
 
 ### Explicit accumulator arithmetic and status (C++17)
+
+The example also checks full-status variable ASL with raw count `0xfffff8`:
+raw accumulator1 and actual SR `0x80` produce zero and SR `0xd7`. The old
+example stdout remains `0 15`; see the [variable-status contract](../docs/RUNTIME_DSP.md#variable-left-shift-with-actual-status).
 
 `cpp_runtime_accumulator_flags.cpp` adds raw56 negative-one and one with an
 explicit incoming status, then prints `0 15` in hexadecimal. The returned C/Z/U
@@ -265,3 +270,53 @@ and no incoming/outgoing CCR is constructed. See the [right-shift contract](../d
 
 
 Run `cpp_runtime_fixed_fifo.cpp` or installed CMake target `cpp-runtime-fixed-fifo` for an explicit cold prefill and independent transactional queue copy. Expected output: `original 511 candidate 512`.
+
+## Explicit stack snapshot (C++17)
+
+`cpp_runtime_stack.cpp` supplies an explicit synthetic full16-slot/SP/SC/current-SR
+snapshot. A raw SSH push preserves the old next-slot SSL; a call-style pair push
+writes the supplied current SR. Expected output is `202 abcdef` (hexadecimal).
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_stack.cpp -o /tmp/dsp-lab-stack-example
+/tmp/dsp-lab-stack-example
+```
+
+The [stack contract](../docs/RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots)
+requires actual snapshots in real consumers and states the checked boundaries.
+
+## Actual-status raw56 rounding (C++17)
+
+`cpp_runtime_accumulator_rounding.cpp` supplies synthetic full SR snapshots at
+an exact half-way point. It prints `0 1000000`, illustrating nearest-even and
+nearest ties toward positive infinity, without narrowing the raw56 result.
+
+```sh
+c++ -std=c++17 -Isrc/dsp_lab/include examples/cpp_runtime_accumulator_rounding.cpp -o /tmp/dsp-lab-rounding-example
+/tmp/dsp-lab-rounding-example
+```
+
+See [the full arithmetic and failure contract](../docs/RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+
+
+The checked middle24 rotate-through-C/complement and raw24 bit-change APIs
+are documented in [the runtime contract](../docs/RUNTIME_DSP.md#middle-word-rotate-and-complement-raw24-bit-change).
+See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
+`dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
+`python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+These operations use explicit current status and do not infer parallel bus effects.
+
+### Ordinary unscaled accumulator NEG and ABS
+
+`cpp_runtime_accumulator_unary.cpp` supplies raw negative two and actual status
+with C set; NEG and ABS both print `2 311`. Build with C++17 and the packaged
+include directory using the compiler/SDK settings above, or build the CMake
+`dsp-lab-runtime-accumulator-unary-example` target. Run the independent optimized
+and sanitizer contracts with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_unary.py -v
+```
+
+See [the exact mode, flag, ownership and failure contract](../docs/RUNTIME_DSP.md#pure-ordinary-unscaled-accumulator56-neg-and-abs).
+This pure API does not supply a parallel store, memory address or caller context.

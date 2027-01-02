@@ -1,5 +1,61 @@
 # Runtime DSP API (C++17)
 
+## Raw24 data-word bit set with actual status
+
+`<dsp_lab/runtime_word_bits.hpp>` provides a pure ordinary-data-word operation:
+
+```cpp
+struct Dsp56300Word24 { std::uint32_t word, status; };
+std::optional<Dsp56300Word24> setDsp56300Word24Bit(
+    Dsp56300Word24 actual, unsigned bit) noexcept;
+```
+
+Both fields are unsigned raw 24-bit snapshots; `bit` is an index in `0..23`.
+The returned word sets that bit, and C (status bit 0) receives the **previous
+data bit**, regardless of incoming C. Every other status bit is preserved
+exactly. Setting an already-set bit therefore returns C=1. No arithmetic
+classification or sticky-status inference occurs. Inputs above `0xFFFFFF`
+or a bit index outside the range return `nullopt`, without mutation.
+
+The function accepts all raw status patterns because this is a data-word
+transformation. It does not admit processor modes, execute an instruction,
+model an SR-register destination, perform a memory transaction, or apply
+accumulator transfer rules. Callers own those separate contracts, including
+instruction timing, peripheral effects and loop/exception handling. In
+particular, do not apply this API directly to an SR destination whose authored
+bit update can interact with C.
+
+The API is stateless, allocation-free and `noexcept`. Inputs and results are
+values owned by the caller. There is no reset, buffering, latency or external
+runtime. `examples/cpp_runtime_word_bits.cpp` prints `1 fe` and `1 1`, showing
+contrasting previous data bits. Run its contracts and example with:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_word_bits.py -v
+```
+
+Native checks cover all 24 positions, all 256 incoming CCR patterns, upper
+status fields, repeated sets, seeded random words, invalid widths and allocation
+freedom. The optional checker uses caller-provided local original-interpreter
+sources and a matching FORCE_INTERPRETER/DEBUGGER1 build with retained
+`provenance.json`. It authenticates source/library hashes and requires genuine
+MMU mapping, all 24 synthetic X0 BSET encodings and exact full-register/raw-stack
+state and retirement across 360,448 cases. It downloads nothing and executes
+no TI2 firmware. This is original-model qualification, separate from vendor
+simulation, physical hardware and complete consumer qualification.
+
+```sh
+python tools/check_dsp56300_word_bits.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-word-bits.json
+# Add --ubsan for AddressSanitizer and UndefinedBehaviorSanitizer on the probe.
+```
+
+The externally supplied reference libraries retain their own build flags;
+`--ubsan` instruments the probe, not a rebuild of those libraries. Generated
+probe scratch is removed on completion or handled failure; the fresh
+caller-selected scalar/provenance receipt remains.
+
 DSP Lab's header-only audio runtime provides reusable mechanisms for FFTs,
 filters, smoothing, delays, compression, clipping, lookahead limiting, and
 checked integer-rate frame coordinates.
@@ -100,6 +156,20 @@ a positive compile-time capacity. It owns only a fixed array of staged entries:
 - `bool stage(Address, Word) noexcept` appends a write, retaining duplicate
   addresses and their original order. Capacity failure returns false without
   changing the existing entries or count.
+- `template<std::size_t SourceCapacity> bool append(const
+  FixedWriteJournal<Word, Address, SourceCapacity>& source) noexcept` appends
+  every entry in `source` in its original order, including duplicate addresses
+  and zero values. Source and destination must have the same integral word and
+  address types; their positive compile-time capacities may differ. If the
+  entire source sequence does not fit the remaining destination capacity, it
+  returns false without changing any destination entry or its count. An empty
+  source succeeds even when the destination is full. The source remains
+  unchanged unless it is the destination itself: self-append snapshots the
+  original count and duplicates that sequence exactly once, subject to the same
+  atomic capacity check. Appending into a fresh empty destination copies the
+  complete staged history to a different capacity; it does not clear an
+  existing destination or coalesce writes. Existing destination entries retain
+  their order, and `latest()` forwards from the combined sequence.
 - `std::optional<Word> latest(Address) const noexcept` returns the newest staged
   value for read-after-write forwarding. A staged zero is a present value;
   an absent address returns `nullopt`, requiring a real backing-memory read.
@@ -146,11 +216,21 @@ and finish all fallible processing before publishing entries in order. There is
 no automatic commit, allocation, I/O, lock, exception, implicit reset, lookahead
 or added sample latency in either mechanism. Caller serialization is required
 for shared RAM; these mechanisms provide no thread synchronization.
+`append()` takes time linear in the source entry count, uses constant auxiliary
+storage, and never reads or publishes backing RAM. Source and destination must
+not be modified concurrently. It performs no address, word, permission, alias
+or architectural-state validation beyond preserving their integral values;
+the caller owns those policies and the decision to accept a larger capacity.
 
 The runnable [addressing example](../examples/cpp_runtime_addressing.cpp) prints
 `address 00100b staged -27`. Build target
 `dsp-lab-runtime-addressing-example` with `DSP_LAB_BUILD_EXAMPLES=ON` or compile
-the file against the packaged headers. `test_runtime_addressing.py` runs native
+the file against the packaged headers. It also copies a staged history into a
+larger journal, self-appends it once, and verifies the source is unchanged while
+retaining the same printed output. `test_runtime_journal_append.py` exercises
+cross-capacity append/copy, duplicates, zero and extreme values, exact fits,
+atomic failures, empty/full journals, self-append, independent value copies and
+zero allocations in optimized and ASan/UBSan builds. `test_runtime_addressing.py` runs native
 optimized and UBSan checks for signed/neighbor/width boundaries, complete small
 ring unit-step walks, write forwarding, publication/discard, copies, capacity
 failure and zero processing allocations. Original machine/caller qualification
@@ -2174,6 +2254,58 @@ against an independent stable event-list model and cover ties, same-time event
 insertion, cancellation, copied state, visitor failure, budget rollback, cold
 state, capacity, full unsigned64 bounds and allocation behavior.
 
+## Pure ordinary unscaled accumulator56 NEG and ABS
+
+`<dsp_lab/runtime_accumulator_unary.hpp>` (also included by `runtime.hpp`) adds:
+
+```cpp
+std::optional<Dsp56300Accumulator56> negateDsp56300Accumulator56(
+    Dsp56300Accumulator56 input) noexcept;
+std::optional<Dsp56300Accumulator56> absoluteDsp56300Accumulator56(
+    Dsp56300Accumulator56 input) noexcept;
+```
+
+The caller supplies actual unsigned56 accumulator bits and the complete unsigned24
+current status. Admission is the existing checked ordinary arithmetic domain,
+plus an explicit scaling-none requirement: both S1/S0 bits must be zero.
+Sixteen-bit arithmetic, double multiply, arithmetic saturation and invalid
+raw/status widths reject as in SUB/TST. Both scaled modes also reject. Every
+unrelated admitted SR bit is preserved, including LF when the caller owns a DO
+loop. These pure functions do not infer, validate or modify loop address/count,
+stack slots, execution state or caller timing. Quiet-execution restrictions do
+not belong to this arithmetic contract. No SUB/TST mode contract is extended.
+
+NEG forms zero minus the complete signed56 value, wrapping modulo `2^56`.
+ABS negates negative input and preserves nonnegative input. Both preserve incoming
+C and S, classify N/Z/E/U from the complete result, clear old V, and preserve
+sticky L unless new signed overflow sets V/L. The minimum signed56 value remains
+its original raw bits and sets V/L for either operation. An E classification
+alone adds no bus-limiter L or growth S. Every admitted status bit outside the
+written N/Z/E/U/V fields is preserved, apart from overflow setting sticky L.
+
+Results own their raw56 bits and complete status; inputs remain unchanged.
+Invalid raw/status widths or unsupported modes return `nullopt`. Both functions
+are header-only, stateless, `noexcept`, allocation-free and perform no I/O,
+locking, buffering, reset, warming or added latency. They model pure arithmetic,
+with no opcode/site mapping, parallel move/store, selected bus participant,
+memory/address update, instruction retirement or hardware context. Callers must
+qualify those compositions separately. No scaled NEG/ABS behavior is inferred.
+
+Run `examples/cpp_runtime_accumulator_unary.cpp`; raw negative two with incoming
+C prints `2 311 2 311` in hexadecimal. The native contract compares 17,301,504
+synthetic results per build against independent unsigned two's-complement and
+bit-field arithmetic. It covers all CCR histories, every one of the 2,048 admitted
+preserved high/IPL combinations, LF preservation, raw56 boundaries, minimum overflow, random fractions,
+unchanged-input rejection, zero allocations, and optimized plus ASan/UBSan builds:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_unary.py -v
+```
+
+These public tests and examples contain synthetic inputs only. Consumer-owned
+finite reference evidence and caller admission remain separate; no private
+firmware, raw reference logs or universal processor qualification is packaged.
+
 ## Explicit accumulator56 arithmetic and status
 
 `runtime_accumulator_flags.hpp` (also included by `runtime.hpp`) provides pure,
@@ -2205,7 +2337,7 @@ zero-initialized object is not evidence of an executing processor's status.
 These are arithmetic primitives, with no opcode decoding, firmware execution,
 program counter, event scheduler or inferred caller/loop context.
 
-ADD and SUB wrap modulo2^56, set C to carry/borrow, set V on signed56 overflow,
+ADD and SUB wrap modulo 2^56, set C to carry/borrow, set V on signed56 overflow,
 and set sticky L whenever V is set. TST preserves the accumulator, clears V,
 preserves C/L/S and classifies N/Z/E/U. Left shifts accept counts0..55, set C to
 the last shifted-out bit, and set V/L if any shifted-out sign transition occurs.
@@ -2347,6 +2479,41 @@ is invalid evidence. No interpreter/JIT divergence or JIT/hardware qualification
 is claimed. Consumer sequence qualification remains a separate gate.
 
 
+### Variable left shift with actual status
+
+```cpp
+std::optional<Dsp56300Accumulator56> shiftLeftDsp56300AccumulatorVariableWithStatus56(
+    Dsp56300Accumulator56 input, std::uint32_t countWord) noexcept;
+```
+
+Supply actual raw unsigned56 accumulator bits, actual unsigned24 incoming SR
+and the unmodified unsigned24 variable-count operand. Its low six bits select
+count0..63; upper bits do not reverse direction. Counts0..55 return exactly the
+existing bounded full-status left-shift result. For encodings56..63 the result
+is zero, C is original bit0 from the full-width shift, and nonzero input sets
+V and sticky L. C does not advance through additional zero bits for these
+encodings. A zero input clears C/V and preserves incoming L/S. All counts
+preserve S and untouched status bits, classify N/Z/U/E with the actual supported
+scaling mode, and preserve sticky L unless overflow sets it. Count0 clears C/V.
+
+The same actual-mode/width admission as the bounded arithmetic API applies:
+ordinary56 and documented scaling modes are supported; sixteen-bit arithmetic,
+double multiply, arithmetic saturation, reserved scaling, oversized raw56/SR24
+or count24 inputs return `nullopt` without mutation. There is no retained state,
+reset, allocation, exception, I/O or sample latency. The operation is header-only
+and uses explicit unsigned arithmetic. It performs no instruction execution,
+parallel bus transfer, status reconstruction, scheduling or resource access.
+The earlier pure N/V helper and bounded full-status left/right APIs retain
+their contracts; in particular those bounded APIs still reject count56.
+
+The runnable accumulator example checks `{1,0x80}` with raw count `0xfffff8`:
+result0 and full SR `0xd7` (C/V/Z/U/L/S). Native optimized and UBSan tests add
+97,280 full-status cases, including all64 counts, edge raw upper bits, sticky
+backgrounds and scaling modes, independent one-bit arithmetic with full-width
+carry, malformed inputs and exact preservation of the old bounded results.
+Use the accumulator test/example commands above. Consumer instruction/caller
+qualification, device state and sonic parity remain separate responsibilities.
+
 ### Pure variable arithmetic right shift
 
 ```cpp
@@ -2457,3 +2624,386 @@ Run [the complete example](../examples/cpp_runtime_fixed_fifo.cpp), CMake target
 independent deque model (capacities1,3,8192), plus full/empty/failed prepare,
 copy/wrap/reset, front-only replacement at wrapped/full/empty states and
 independent-copy/allocation-forbidden checks under O2, UBSan and ASan.
+
+## Explicit DSP56300 stack snapshots
+
+Header `<dsp_lab/runtime_stack.hpp>` (also in `runtime.hpp`) provides checked,
+allocation-free transformations of an explicitly supplied full stack snapshot:
+
+```cpp
+struct Dsp56300Stack16 {
+    std::array<std::uint64_t, 16> slots;
+    std::uint32_t pointer, count, status;
+};
+struct Dsp56300StackRead24 {
+    Dsp56300Stack16 state;
+    std::uint32_t value;
+};
+bool validDsp56300Stack16(const Dsp56300Stack16&) noexcept;
+std::optional<std::uint32_t> peekDsp56300Ssh24(const Dsp56300Stack16&) noexcept;
+std::optional<std::uint32_t> peekDsp56300Ssl24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300Ssh24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300Stack16> pushDsp56300Ssh24(const Dsp56300Stack16&, std::uint32_t value) noexcept;
+std::optional<Dsp56300Stack16> writeDsp56300Ssl24(const Dsp56300Stack16&, std::uint32_t value) noexcept;
+std::optional<Dsp56300Stack16> pushDsp56300PcSr24(const Dsp56300Stack16&, std::uint32_t returnAddress) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300Pc24(const Dsp56300Stack16&) noexcept;
+std::optional<Dsp56300StackRead24> popDsp56300PcSr24(const Dsp56300Stack16&) noexcept;
+```
+
+Each slot is an unsigned48 packed word: SSH/PC occupies bits47..24 and SSL
+bits23..0. All 16 slots are required, including inactive slots. `pointer` and
+`count` are the actual independent unsigned5 SP and SC, with no inferred relation
+between them. `status` is actual current unsigned24 SR. A zero-initialized object
+or a list of return PCs does not establish these actual values. The caller owns
+snapshot acquisition, state and transaction publication, and supplies a new
+actual `status` after arithmetic outside these primitives.
+
+The slot index is `pointer & 15`. Peeks change no state. Raw SSH pop reads the
+current SSH, decrements both SP/SC and leaves all slot bits and current SR intact.
+Raw SSH push increments both SP/SC and overwrites only the target SSH; its
+existing SSL is preserved. SSL write changes only the current slot's low24 bits
+without moving SP/SC or changing current SR. Call-style `pushDsp56300PcSr24`
+sets the new slot's PC and its SSL from the explicit return address and actual
+current SR. `popDsp56300Pc24` has the raw SSH-pop behavior. RTI-style
+`popDsp56300PcSr24` additionally restores current SR from that actual slot's SSL.
+Each pop result's `value` is the unsigned24 SSH/PC; zero is a valid value.
+
+State validation rejects a slot wider than48 bits, SP/SC wider than5 bits, or
+current SR wider than24 bits. Write payloads and return addresses must fit
+unsigned24. The admitted transition domain excludes slot-index wrap (pop at
+index0 or push at index15) and count under/overflow (pop with count0 or push with
+count31). These cases return `nullopt` without mutation. The optional upstream
+interpreter asserts on index wrap and does not establish an architectural
+count-overflow policy; this API supplies no invented fault or wrapping behavior.
+Peeks and in-place SSL writes admit valid snapshots at those boundaries.
+
+All functions are `noexcept`, use fixed storage, own returned copies and perform
+no allocation, I/O, opcode decoding, scheduling or global-state access. They have
+no signal-processing latency. There is no implicit reset, default current SR,
+firmware execution, exception/interrupt dispatch, or processor-PC update. The
+caller composes instruction timing, arithmetic flags, DO/REP behavior and actual
+return-PC control flow separately. Copies are independent and rejected calls
+leave the supplied snapshot unchanged.
+
+The original-instruction reference cohort has 53,584 admitted cases and
+1,018,096 exact comparisons over full slots, independent SP/SC and actual current
+SR. It covers MOVEC SSH/SSL reads and writes, JSR pair pushes, RTS and RTI; the
+3,760 index/count-boundary combinations are explicitly unqualified. The original
+semantics were recorded separately before the native implementation. This is an
+interpreter architecture check, with no firmware, JIT, hardware, complete CPU or
+consumer integration claim.
+
+See [`cpp_runtime_stack.cpp`](../examples/cpp_runtime_stack.cpp) for an explicit
+synthetic snapshot distinguishing raw SSH writes from call-pair writes. Run
+`python -m unittest discover -s tests -p test_runtime_stack.py -v` for contracts,
+copy independence, zero-value handling and ASan/UBSan. Optional upstream checks
+use existing local sources/libraries and download nothing:
+
+```sh
+python tools/check_dsp56300_stack.py --source /path/to/dsp56300/source \
+  --build /path/to/dsp-build --output /path/to/fresh-report.json
+```
+
+Add `--ubsan` for the sanitized reference driver. The optional unittest uses
+`DSP_LAB_DSP56300_SOURCE` (the external project root containing
+`source/cpu/dsp56300/source`) and `DSP_LAB_DSP56300_BUILD` (containing `dsp/`).
+Reference MMU access must be available; fallback memory mappings are rejected.
+
+## Raw56 accumulator rounding with actual status
+
+`#include <dsp_lab/runtime_accumulator_rounding.hpp>` supplies the header-only,
+allocation-free C++17 function:
+
+```cpp
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::roundDsp56300Accumulator56(
+    dsp_lab::runtime::Dsp56300Accumulator56 input) noexcept;
+```
+
+`input.accumulator` is unsigned raw56 accumulator storage, not a normalized
+float or a narrowed signed24 word. `input.status` is the caller's actual full
+unsigned24 SR. A processing-mode label cannot supply the other status fields.
+The output retains the same two-field representation. All raw56 inputs are
+supported in the admitted arithmetic modes, including zero and both signed
+boundary transitions. Quantization wraps modulo 2^56; it never clamps to 24 or 32
+bits and never saturates a signal.
+
+| Actual S0/S1 bits | Discarded low bits | Quantization step |
+| --- | --- | --- |
+| Both clear |24|2^24|
+| S0 set, S1 clear |25|2^25|
+| S1 set, S0 clear |23|2^23|
+
+Actual SR_RM clear selects nearest with exact ties to even. SR_RM set selects
+nearest with exact ties toward positive infinity, including negative ties.
+The low discarded bits are zero in the result. A second application preserves the quantized data. Its V clears because the
+already quantized value cannot overflow; L remains sticky. No floating-point conversion, fitting or approximation is used.
+
+The returned actual status preserves C, S and unrelated SR bits. L is sticky.
+V records a signed56 rounding overflow and also sets L; otherwise V clears.
+N/Z/E/U classify the raw quantized result using the actual scaling bits.
+The V/L source of truth is the DSP56300 Family Manual Rev. 5, instruction RND
+(printed pages 13-163/164) and SR definitions (5-14/16). The original
+interpreter clears V, including positive signed56 wrap cases, and can fail to
+set L there. That conflicting model is retained as historical reference
+behavior; it does not override the manual-defined overflow flags. This is not
+a new wide-MAC overflow policy. Compatibility, loop, cache, priority and other retained SR bits remain
+independent. The helper neither executes an instruction nor changes a PC,
+clock, stack, peripheral or external state.
+
+Input accumulator bits beyond 56, SR beyond 24, simultaneous S0/S1, and SA/DM/SM
+arithmetic modes reject with `nullopt`. Rejected calls leave the supplied input
+unchanged. No alternate rounding mode or substitute result is selected. The
+API owns only a returned value, has no reset/global state, allocates nothing,
+performs no I/O or locking, and has no signal-processing latency. A zero result
+is a valid present value.
+
+`examples/cpp_runtime_accumulator_rounding.cpp` contrasts the two RM histories
+at an exact half-way point. CMake example target
+`dsp-lab-runtime-accumulator-rounding-example` requires no Python runtime.
+
+Optional qualification uses caller-provided local DSP56300 sources and
+matching FORCE_INTERPRETER/DEBUGGER0 libraries, downloading nothing:
+
+```sh
+python tools/capture_dsp56300_rounding_semantics.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-independent.json
+python tools/check_dsp56300_rounding.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-api.json --ubsan
+```
+
+The independent quotient/remainder data witness was qualified before adding
+the API. Its original-interpreter V-clear expectation is historical
+characterization, not a hardware flag oracle.
+Each optimized and UBSan original cohort contains 786,432 instructions and
+6,291,456 state checks across three scaling modes, two RM values and both
+accumulators, including 58,968 exact ties and 29,490 positive mathematical wrap
+cases. The corrected API check adds 1,572,864 native value/status/unchanged-input
+checks to the same reference cohort. It retains the strict historical original
+comparator and separately requires 58,980 V disputes at positive mathematical
+wraps; L disputes are counted where incoming L is clear. Native and original
+results must agree outside the specifically disputed V/L bits. Genuine MMU mapping, frozen
+original sources/libraries and cleanup are required. This is architecture-only
+original-interpreter qualification, not a physical-hardware or plugin-sonic
+claim.
+
+See [RND overflow reference validity](RND_OVERFLOW_REFERENCE_VALIDITY.md) for the
+manual source, historical immutable receipts, exact controls and remaining
+physical-hardware qualification boundary.
+
+## Accumulator transfer growth terms from an actual pair
+
+`#include <dsp_lab/runtime_accumulator_flags.hpp>` supplies a pure C++17
+classifier:
+
+```cpp
+struct dsp_lab::runtime::Dsp56300TransferGrowth56 {
+    bool aGrowth, bGrowth;
+};
+std::optional<dsp_lab::runtime::Dsp56300TransferGrowth56>
+dsp_lab::runtime::classifyDsp56300TransferGrowth56(
+    std::optional<dsp_lab::runtime::Dsp56300Accumulator56> actualA,
+    std::optional<dsp_lab::runtime::Dsp56300Accumulator56> actualB) noexcept;
+```
+
+Both arguments must be genuine raw56 accumulator/full24-SR snapshots from the
+same pre-bus-read boundary. Their complete SR words must match, including
+unrelated condition and mode bits. Unknown snapshots are `nullopt` and reject;
+they must not be replaced with zero. A known numeric zero is valid. The caller
+owns the provenance and phase of the supplied snapshots: numerical equality
+of the SR words does not establish that they were captured at the same instant.
+
+The returned booleans compare raw bit pairs 46/45 with no scaling, 47/46
+with scaling down (SR S0=1), and 45/44 with scaling up (SR S1=1). A term is true
+when its pair differs. The DSP56300 Family Manual Rev. 5 is internally
+inconsistent: the scaling-mode table on printed page 5-13 (PDF page 93) gives
+these directions, while the separate S-bit row on printed page 5-14 (PDF page
+94) labels the scaling directions oppositely. The down row on page 5-13 also
+prints the B expression as B7 XOR B46; that apparent typo is not silently
+repaired as a source citation.
+
+Thirty-four predeclared controls on unmodified NXP Suite56 simulator VERSION
+6.4.4 (06-19-2002), unprotected 56362, independently support the implemented
+pair table for both accumulators. The controls include all three modes,
+selected/null/peer/incoming-S cases and up-mode limiting. The prior reversed
+scaling proposal disagreed on eight cases; negated U disagreed on ten. Both
+failures are retained in the separate evidence. These positions differ from
+the existing U classifier; negated U is not a replacement. The native test
+also checks 196,608 complete pairs and an independent conceptual pre-limit bus
+fraction-bits22/21 oracle. This is vendor-model qualification, not physical TI2
+or whole-plugin sonic parity.
+
+This function does **not** choose the actual bus-read participants, combine
+the terms with OR, update sticky S, return an inferred full SR or perform a
+transfer. The consumer must qualify the instruction's participants and
+pre-transfer phase before applying a status policy. An original model with
+disabled S updates cannot establish those facts. The separate terms let a
+caller retain that uncertainty explicitly.
+
+Missing snapshots, inconsistent actual SR, fields wider than their declared
+raw56/full24 widths, SA/DM/SM and reserved scaling reject with `nullopt`. The
+supported arithmetic domain matches the existing full-status accumulator
+helpers; RM may be either value. No existing validator or consumer admission
+is widened. The classifier preserves its inputs, allocates nothing, owns no
+state or reset, performs no I/O or locking, and has zero signal latency. It
+does not execute an instruction, access PCU/AGU state or qualify physical
+hardware. A present result containing two false values is a valid result.
+
+`examples/cpp_runtime_transfer_growth.cpp` is runnable and prints `1 0` from
+explicit synthetic snapshots, then verifies that a missing peer rejects.
+The CMake example target is `dsp-lab-runtime-transfer-growth-example`.
+
+## Logical operations on accumulator middle words
+
+Include `<dsp_lab/runtime_accumulator_logic.hpp>`:
+
+```cpp
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::andDsp56300Accumulator56(
+    Dsp56300Accumulator56 actual, std::uint32_t source24) noexcept;
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::logicalShiftLeftOneDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept;
+std::optional<dsp_lab::runtime::Dsp56300Accumulator56>
+dsp_lab::runtime::logicalShiftRightOneDsp56300Accumulator24(
+    Dsp56300Accumulator56 actual) noexcept;
+```
+
+These are pure ALU operations on bits 47–24 (A1 or B1) of the supplied raw56
+accumulator. Bits 55–48 and 23–0 remain exactly unchanged. AND consumes a
+decoded unsigned 24-bit source operand; a short immediate must already be zero
+extended by the caller. Each shift moves the middle word by exactly one bit
+and inserts zero. There is no variable-count decoding, arithmetic sign
+extension, saturation, instruction dispatch or firmware execution.
+
+The actual complete incoming 24-bit status is required. N describes bit 47 of
+the result, Z tests only bits 47–24, and V clears. AND preserves C. Left shift
+copies old bit 47 into C; right shift copies old bit 24 into C. S, L, E, U and all unrelated
+status bits remain unchanged by this ALU operation, independently of the
+extension/fraction values and the new middle word. In particular, a nonzero
+extension or fraction does not prevent Z, and the raw 56-bit sign is not N.
+
+Accumulator-to-bus moves are separate from the ALU operation. An authored
+instruction with a parallel move can require an additional sticky-S or
+limiting effect. The caller must compose that effect using the genuine
+pre-instruction transfer participants; these functions do not infer it from
+the destination accumulator. They do not manufacture missing current status.
+
+Inputs must fit a raw unsigned 56-bit value and a 24-bit status word. The existing accumulator-domain
+guards apply: status mask `0x124000` must be clear, and scaling bits `0xC00`
+must not both be set. Other actual status bits, including the admitted scaling
+patterns and rounding/compatibility/loop histories, remain explicit. An AND
+source above `0xFFFFFF` is invalid, including an implicitly converted negative
+signed source. Rejection returns `nullopt`; no input is changed. Callers own
+register/memory extraction and decoded source representation.
+
+All functions are allocation-free, stateless and `noexcept`; they add no
+latency, buffering, reset state, clock ownership or external runtime. Native
+contracts cover 1,572,864 deterministic raw56/status/operand histories for all
+three operations, 14 literal controls that distinguish middle-word flags from
+full 56-bit flags, invalid fields, unchanged inputs and allocation freedom.
+Optimized and ASan/UBSan variants and the runnable CMake example are provided:
+
+```sh
+python -m unittest discover -s tests -p test_runtime_accumulator_logic.py -v
+```
+
+`examples/cpp_runtime_accumulator_logic.cpp` prints:
+
+```text
+ab0b0000012345 8880f1
+ab160000012345 8880f0
+ab058000012345 8880f0
+```
+
+The contract follows the DSP56300 Family Manual, Rev. 5: AND on printed
+pages 13-11–12, LSL on 13-93–94, LSR on 13-95–96, and the accumulator-to-bus
+condition rules on page 5-14. Original-interpreter comparisons use synthetic standalone
+instructions with no parallel move; they are separate from physical TI2,
+full-instruction parallel-transfer and complete-plugin qualification.
+
+Optional original-model qualification uses caller-provided local DSP56300
+sources and a matching FORCE_INTERPRETER/DEBUGGER0 build. The build directory
+must retain its verified `provenance.json`, including source/library hashes
+and the actual interpreter-mode probe result. The checker verifies those
+inputs and requires genuine MMU mapping; it downloads nothing:
+
+```sh
+python tools/check_dsp56300_accumulator_logic.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-logic.json
+python tools/check_dsp56300_accumulator_logic.py \
+  --source /local/dsp56300/source --build /local/build/dsp \
+  --output /local/fresh-logic-ubsan.json --ubsan
+```
+
+Each profile checks 2,359,536 synthetic instructions across both accumulators,
+all 256 CCR values, the admitted scaling/RM histories and every SP/SC5 cell.
+Its 141,572,160 exact checks include peer/accumulator aliases, 30 context
+registers, all 16 packed stack slots, PC and retirement; 9,438,144 additional
+checks cover native API values and unchanged inputs. It authenticates all six
+instruction encodings and includes 240 literal controls. No variable-count
+or parallel move is exercised. All generated source/build scratch is removed;
+the caller-selected scalar receipt remains.
+
+
+## Middle-word rotate and complement; raw24 bit change
+
+`<dsp_lab/runtime_accumulator_logic.hpp>` provides these pure, checked C++17
+operations on an explicit `Dsp56300Accumulator56 { accumulator, status }`:
+
+```cpp
+std::optional<Dsp56300Accumulator56>
+rotateLeftOneDsp56300Accumulator24(Dsp56300Accumulator56 actual) noexcept;
+std::optional<Dsp56300Accumulator56>
+notDsp56300Accumulator24(Dsp56300Accumulator56 actual) noexcept;
+```
+
+Both operate only on bits47..24; extension bits55..48 and fraction bits23..0
+remain unchanged. Rotate inserts actual incoming C into bit24, copies old
+bit47 into C, sets N from new bit47, sets Z when the new middle word is zero,
+and clears V. Complement inverts the middle24 word, sets N/Z the same way,
+clears V, and preserves C. Both preserve S/L/E/U and all unrelated current
+status bits. They do not perform a full56 logical shift or sign extension.
+
+Inputs must fit raw56/full24 and the existing accumulator arithmetic domain:
+SA/DM/SM and reserved scaling reject; admitted scaling0/1/2 and RM0/1 are
+preserved explicitly. Invalid input returns `nullopt` without modifying its
+value. These functions add no parallel-transfer S/limiting effect, memory,
+PCU/AGU behavior, bus participants, timing or instruction execution. Consumers
+must separately qualify actual operand snapshots and instruction composition.
+
+`<dsp_lab/runtime_word_bits.hpp>` adds:
+
+```cpp
+std::optional<Dsp56300Word24>
+changeDsp56300Word24Bit(Dsp56300Word24 actual, unsigned bit) noexcept;
+```
+
+The raw unsigned24 word and full unsigned24 status must fit their widths and
+`bit` must be0..23. The selected word bit toggles and C receives its previous
+value; every other status bit remains unchanged. This word operation accepts
+all actual full24 status patterns because it performs no accumulator ALU
+classification. The caller extracts and publishes register fields; SR-register
+destinations, memory transactions, parallel transfers and bit instruction
+execution are not part of this API. Invalid input returns `nullopt`.
+
+All three APIs are stateless, allocation-free, nonmutating and `noexcept`, with
+zero buffering/latency and no reset, hidden clock, I/O or runtime dependency.
+The runnable `examples/cpp_runtime_seed_bit_ops.cpp` prints:
+
+```text
+ab579bdf012345 8880f1
+ab543210012345 8880f1
+0 8880ff
+```
+
+Run `python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+Literal controls distinguish middle-word from raw56 flags; contract checks
+cover all CCR patterns, scaling/RM histories, Cin/Cout, unchanged outer words,
+25-step carry-ring rotation, complement/bit-toggle involutions, invalid fields
+and allocation freedom. Synthetic original-interpreter evidence is a separate
+model-only qualification, not vendor or physical-hardware evidence. Complete
+consumer caller/parallel/loop/status histories require their own qualification.

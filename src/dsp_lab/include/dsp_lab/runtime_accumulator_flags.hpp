@@ -16,6 +16,11 @@ enum class Dsp56300Scaling { none, down, up };
 struct Dsp56300AccumulatorClassification56 {
     bool negative, zero, unnormalized, extension;
 };
+// Individual growth terms only. This is not a sticky-S result and does not
+// select which accumulator(s) participate in an authored bus transfer.
+struct Dsp56300TransferGrowth56 {
+    bool aGrowth, bGrowth;
+};
 // Only conditions produced by the shift itself; no complete SR is inferred.
 struct Dsp56300ShiftConditions56 {
     std::uint64_t accumulator;
@@ -66,6 +71,27 @@ inline std::optional<Dsp56300AccumulatorClassification56> classifyDsp56300Accumu
     return Dsp56300AccumulatorClassification56{
         (classified & 8u) != 0, (classified & 4u) != 0,
         (classified & 16u) != 0, (classified & 32u) != 0};
+}
+
+// Actual full-SR snapshots of BOTH accumulators at the same pre-transfer
+// boundary are required. Unknown peers are nullopt, never an inferred zero.
+// The complete SR words must agree. Source values/status are never rewritten.
+// Vendor-qualified transfer-growth positions: none=46/45, down=47/46, up=45/44.
+// The manual scaling table agrees; its separate S-bit table contradicts it.
+// The caller owns the genuine read participants, phase and sticky-S policy.
+inline std::optional<Dsp56300TransferGrowth56> classifyDsp56300TransferGrowth56(
+    std::optional<Dsp56300Accumulator56> actualA,
+    std::optional<Dsp56300Accumulator56> actualB) noexcept {
+    if (!actualA || !actualB || actualA->status != actualB->status ||
+        !detail::validAccumulator56(*actualA) || !detail::validAccumulator56(*actualB))
+        return std::nullopt;
+    const unsigned high = (actualA->status & 0x400u) ? 47u
+        : (actualA->status & 0x800u) ? 45u : 46u;
+    const auto growth = [high](std::uint64_t bits) noexcept {
+        return ((bits >> high) & 1u) != ((bits >> (high - 1u)) & 1u);
+    };
+    return Dsp56300TransferGrowth56{
+        growth(actualA->accumulator), growth(actualB->accumulator)};
 }
 
 // Ordinary56 variable ASL: only bits5..0 of the raw unsigned24 control word
@@ -134,6 +160,20 @@ inline std::optional<Dsp56300Accumulator56> shiftLeftDsp56300Accumulator56(
     const auto top = input.accumulator & topMask;
     const bool overflow = top != 0 && top != topMask;
     return detail::accumulator56Flags(input.status, bits, carry, overflow, true);
+}
+// Variable-count ASL with actual full status. The unsigned24 operand selects
+// count through its low6 bits. Wide encodings56..63 produce zero; C retains
+// original bit0 from the full56 shift, and nonzero input sets V/sticky L.
+// This is separate from the existing bounded-count arithmetic API above.
+inline std::optional<Dsp56300Accumulator56> shiftLeftDsp56300AccumulatorVariableWithStatus56(
+    Dsp56300Accumulator56 input, std::uint32_t countWord) noexcept {
+    if (!detail::validAccumulator56(input) || countWord > 0xffffffu) return {};
+    const unsigned count = countWord & 63u;
+    if (count < 56) return shiftLeftDsp56300Accumulator56(input, count);
+    const auto shifted = shiftLeftDsp56300AccumulatorVariable56(input.accumulator, countWord);
+    if (!shifted) return {};
+    return detail::accumulator56Flags(input.status, shifted->accumulator,
+        (input.accumulator & 1u) != 0, shifted->overflow, true);
 }
 inline std::optional<Dsp56300Accumulator56> shiftRightDsp56300Accumulator56(
     Dsp56300Accumulator56 input, unsigned count) noexcept {

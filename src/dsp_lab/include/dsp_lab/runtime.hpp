@@ -23,5 +23,12 @@
 #include "runtime_reflected_mapped.hpp"
 #include "runtime_tiny_state.hpp"
 
+#include "runtime_accumulator_flags.hpp"
+#include "runtime_accumulator_unary.hpp"
+#include "runtime_accumulator_rounding.hpp"
+#include "runtime_accumulator_logic.hpp"
+#include "runtime_stack.hpp"
 
 #include "runtime_fixed_fifo.hpp"
+
+#include "runtime_word_bits.hpp"

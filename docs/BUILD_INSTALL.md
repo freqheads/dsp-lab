@@ -1,5 +1,7 @@
 # Build and install DSP Lab
 
+The optional POSIX PTY transport uses only the Python standard library. No Wine, VM, vendor simulator, or license is installed by DSP Lab. Supply any external tool yourself; see [the terminal guide](api/terminal.md).
+
 ## Requirements
 
 - Python 3.9 or later, pip, and Git for installation from source.
@@ -262,3 +264,15 @@ accumulator/addressing examples. The optional architecture comparison in
 sources/libraries and real MMU mapping; it is separate from the ordinary tests.
 
 The optional `<dsp_lab/runtime_fixed_fifo.hpp>` ships in wheel/sdist and CMake installs. Build `dsp-lab-runtime-fixed-fifo-example` or installed `cpp-runtime-fixed-fifo`; no additional dependency is needed.
+
+The native runtime includes `dsp_lab/runtime_stack.hpp` for explicit full16-slot
+DSP56300 snapshots. Use a revision containing that header; older consumer pins
+remain unchanged. Both wheel and CMake installations carry the same header-only
+API and require no processor emulator at runtime. Its contract and optional
+local-reference check are in [RUNTIME_DSP.md](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots).
+
+The runtime wheel/sdist and CMake installation include
+`runtime_accumulator_rounding.hpp`. Build the synthetic
+`dsp-lab-runtime-accumulator-rounding-example` or compile the installed
+`cpp_runtime_accumulator_rounding.cpp` example. Consumers must pin a revision
+containing this header before using its actual-SR/RM rounding API.

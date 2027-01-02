@@ -1,5 +1,7 @@
 # Use DSP Lab
 
+For interactive external analysis tools on POSIX, use the [PTY transport and strict register parser](api/terminal.md). The synthetic `examples/terminal_registers.py` runs without a vendor runtime. Tool readiness, device selection, fixture readback and interpretation remain explicit consumer responsibilities.
+
 For plugin preview pages, use `dsp-lab browser-check TARGET --output NEW_DIR`.
 Add `--checks plugin-owned-checks.mjs` for control/preset assertions. See the
 [browser guide](BROWSER_CHECKS.md) and [API reference](api/browser.md). Before
@@ -285,3 +287,37 @@ header. It handles all64 low6 counts and negative-floor sign filling without a
 complete caller status word. See the [argument, mode and failure contract](RUNTIME_DSP.md#pure-variable-arithmetic-right-shift)
 and the existing accumulator example. CPU-mode and consumer-sequence validation
 remain the caller's responsibility.
+
+For native analysis of complete processor stack snapshots, the
+[explicit DSP56300 stack API](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots)
+operates on caller-supplied packed SSH/SSL slots, numerical SP/SC and actual
+current SR. It distinguishes raw SSH writes from call-pair writes and provides
+checked failure without mutation. `examples/cpp_runtime_stack.cpp` is a synthetic
+integration; device entry/context and firmware-specific acceptance stay in the
+consumer.
+
+For native raw56 rounding with an actual full status word, use
+[the accumulator-rounding API](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+Both rounding modes and three scaling modes are explicit in the supplied SR;
+returned values retain 56-bit width and actual flags. The synthetic C++ example
+requires no firmware, host, audio or Python runtime.
+
+For an ordinary raw24 data-word bit set with an actual full status snapshot,
+use `setDsp56300Word24Bit`. The previous data bit supplies C; all other status
+bits remain unchanged. See the [runtime contract](RUNTIME_DSP.md#raw24-data-word-bit-set-with-actual-status)
+and `examples/cpp_runtime_word_bits.cpp`. SR destinations, memory transactions
+and processor execution remain separate caller responsibilities.
+
+For offline literal-output audits, [terminal literal provenance](api/terminal_literals.md)
+provides explicit presentation normalization, raw character offsets and ordered
+anchored matches inside a caller-selected command span. The caller retains raw
+captures and owns span selection and acceptance; no terminal behavior or output
+values are inferred. See `examples/terminal_literals.py`.
+
+
+The checked middle24 rotate-through-C/complement and raw24 bit-change APIs
+are documented in [the runtime contract](RUNTIME_DSP.md#middle-word-rotate-and-complement-raw24-bit-change).
+See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
+`dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
+`python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+These operations use explicit current status and do not infer parallel bus effects.

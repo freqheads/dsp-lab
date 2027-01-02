@@ -1,5 +1,9 @@
 # FreqHeads DSP Lab
 
+Optional POSIX interactive-tool transport and strict Suite56 register parsing are documented in [the terminal guide](docs/api/terminal.md). Supply your own runtime and licensed simulator; neither is bundled or installed. Try `python examples/terminal_registers.py` for a synthetic example.
+
+For offline log audits, [terminal literal provenance](docs/api/terminal_literals.md) supplies explicit presentation normalization, source ranges and ordered anchored matches inside caller-selected command spans.
+
 Generate repeatable audio, capture plugin output, compare renders, and analyze
 binary words, memory images and processor listings through reusable Python and
 C++ interfaces. DSP Lab works independently of any plugin project or organization.
@@ -80,8 +84,17 @@ block biquads and float multiplication. It requires an explicit dependency and
 backend/arithmetic choice; portable defaults and existing consumers stay intact.
 
 Checked [accumulator arithmetic and explicit status](docs/RUNTIME_DSP.md#explicit-accumulator56-arithmetic-and-status)
-adds raw56/status results with documented modes, sticky flags and bounded MAC
+and [logical accumulator operations](docs/RUNTIME_DSP.md#logical-operations-on-accumulator-middle-words)
+add raw56/status results with documented modes, sticky flags and bounded MAC
 admission; actual caller status remains an explicit input.
+The [variable left-shift status helper](docs/RUNTIME_DSP.md#variable-left-shift-with-actual-status)
+adds complete raw56/SR24 results for all64 variable counts while preserving the
+existing bounded shift APIs.
+
+The [accumulator-pair transfer growth classifier](docs/RUNTIME_DSP.md#accumulator-transfer-growth-terms-from-an-actual-pair)
+returns separate terms from two actual full-status snapshots. Missing or
+inconsistent context rejects; instruction participants and sticky-S policy
+remain the caller's responsibility.
 
 ## Reuse scalar UI preview geometry (C++17)
 

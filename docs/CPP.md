@@ -243,9 +243,54 @@ includes raw widths, supported modes, sticky flags, bounded MAC rejection and
 architecture-only qualification. Supply actual status at each declared boundary;
 the helpers do not recover status from a consumer's register-only carrier.
 
+The same header exposes [separate transfer growth terms](RUNTIME_DSP.md#accumulator-transfer-growth-terms-from-an-actual-pair)
+from a complete actual pair. Read the scaling-table contradiction and independent
+vendor-model qualification before using those terms in an instruction policy.
+`dsp-lab-runtime-transfer-growth-example` builds a synthetic example with CMake.
+
 The same header provides the [pure variable left-shift result and N/V conditions](RUNTIME_DSP.md#pure-variable-left-shift-and-conditions).
 Pass the raw unsigned24 control word directly; the helper implements its low6
 count semantics for all64 counts without requiring or fabricating a full SR.
 
+When actual incoming status is available, the
+[variable left-shift status API](RUNTIME_DSP.md#variable-left-shift-with-actual-status)
+also returns complete updated SR for counts0..63, including full-width carry
+for encodings56..63. It preserves the earlier bounded API and requires explicit
+raw56, SR24 and count24 inputs; it does not infer caller state.
+
 
 For bounded single-owner transport, include `<dsp_lab/runtime_fixed_fifo.hpp>` and link `DSPLab::runtime`. The [FIFO contract](RUNTIME_DSP.md#fixed-capacity-single-owner-fifo) documents ownership, exact empty/full behavior and explicit startup contents.
+
+Use `<dsp_lab/runtime_stack.hpp>` for checked transformations of actual full16
+packed SSH/SSL snapshots, independent numerical SP/SC and actual current SR.
+[Its runtime contract](RUNTIME_DSP.md#explicit-dsp56300-stack-snapshots) distinguishes
+raw SSH, call-pair and RTI behavior, documents bounded transitions and provides
+an architecture-only original-instruction replay. No return-stack depth or mode
+projection supplies missing status or inactive slot contents.
+
+`<dsp_lab/runtime_accumulator_rounding.hpp>` provides checked raw56 quantization
+with actual SR/scaling/RM, full returned status and unchanged-input failures.
+It is included by the ordinary runtime umbrella and `DSPLab::runtime`; no
+compiled dependency is introduced. See [the rounding contract](RUNTIME_DSP.md#raw56-accumulator-rounding-with-actual-status).
+
+`<dsp_lab/runtime_accumulator_unary.hpp>` provides pure fullraw56 NEG/ABS with
+incoming carry preservation in an explicit ordinary/scaling-none status profile.
+See [the runtime contract](RUNTIME_DSP.md#pure-ordinary-unscaled-accumulator56-neg-and-abs)
+and `examples/cpp_runtime_accumulator_unary.cpp`; scaled and parallel-bus
+compositions require separate consumer qualification.
+
+`<dsp_lab/runtime_accumulator_logic.hpp>` adds ALU-only unsigned24 AND and
+one-bit logical left/right shifts of the middle word of a raw56 accumulator.
+It preserves extension and fraction words and uses middle-word condition
+codes, rather than classifying the whole accumulator. Actual current status
+is explicit; parallel moves, bus transfers and timing remain caller-owned.
+See [the logical-operation contract](RUNTIME_DSP.md#logical-operations-on-accumulator-middle-words)
+and `examples/cpp_runtime_accumulator_logic.cpp`.
+
+
+The checked middle24 rotate-through-C/complement and raw24 bit-change APIs
+are documented in [the runtime contract](RUNTIME_DSP.md#middle-word-rotate-and-complement-raw24-bit-change).
+See `examples/cpp_runtime_seed_bit_ops.cpp` and the CMake
+`dsp-lab-runtime-seed-bit-ops-example` target; native contracts run via
+`python -m unittest discover -s tests -p test_runtime_seed_bit_ops.py -v`.
+These operations use explicit current status and do not infer parallel bus effects.

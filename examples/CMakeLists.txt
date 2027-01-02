@@ -45,3 +45,6 @@ target_link_libraries(cpp-ui-scalar-widgets PRIVATE DSPLab::analysis)
 
 add_executable(cpp-runtime-fixed-fifo cpp_runtime_fixed_fifo.cpp)
 target_link_libraries(cpp-runtime-fixed-fifo PRIVATE DSPLab::runtime)
+
+add_executable(cpp-runtime-word-bits cpp_runtime_word_bits.cpp)
+target_link_libraries(cpp-runtime-word-bits PRIVATE DSPLab::runtime)

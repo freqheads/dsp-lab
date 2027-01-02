@@ -47,6 +47,19 @@ public:
         }
         return true;
     }
+    // Append a snapshot of another journal's ordered entries. A capacity
+    // failure leaves this journal unchanged. Self-append duplicates the
+    // original sequence exactly once; no backing memory is accessed.
+    template<std::size_t SourceCapacity>
+    bool append(const FixedWriteJournal<Word, Address, SourceCapacity>& source) noexcept {
+        const auto count = source.size();
+        if (count > Capacity - size_) return false;
+        for (std::size_t i = 0; i < count; ++i) {
+            const auto* entry = source.at(i);
+            entries_[size_++] = {entry->address, entry->value};
+        }
+        return true;
+    }
     std::optional<Word> latest(Address address) const noexcept {
         if constexpr (Policy == WriteJournalPolicy::indexedOrdered) {
             const auto offset = index_[findBucket(address)];
